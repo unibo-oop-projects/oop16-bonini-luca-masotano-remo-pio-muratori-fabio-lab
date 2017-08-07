@@ -1,8 +1,16 @@
 package controller;
 
+/**
+ * Handles the game.
+ */
 public interface GameController {
+    /**
+     * Updates game model.
+     */
+    void gameLoop();
 
-	void gameLoop();
-
-	void save();
+    /**
+     * Handles the saves.
+     */
+    void save();
 }

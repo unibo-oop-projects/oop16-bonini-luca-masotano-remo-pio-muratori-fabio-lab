@@ -1,11 +1,11 @@
 package controller;
 
 public interface ModelWrapper {
-	
-	void getX();
-	
-	void getY();
-	
-	void getSprite();
+        
+    void getX();
+
+    void getY();
+
+    void getSprite();
 
 }

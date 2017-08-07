@@ -1,7 +1,7 @@
 package controller;
 
 public interface InputHandler {
-	
-	void viewObserver();
+
+    void viewObserver();
 
 }
