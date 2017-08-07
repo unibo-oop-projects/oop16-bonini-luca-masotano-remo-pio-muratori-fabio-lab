@@ -1,1 +1,1 @@
-OOP 2016 Java Course Project
+OOP 2016 Java Curse Project
