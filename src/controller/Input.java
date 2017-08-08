@@ -8,42 +8,42 @@ public enum Input {
     /**
      * Moves the player up.
      */
-    W,
+    MOVE_UP,
 
     /**
      * Moves the player left.
      */
-    A,
+    MOVE_LEFT,
 
     /**
      * Moves the player down.
      */
-    S,
+    MOVE_DOWN,
 
     /**
      * Moves the player right.
      */
-    D,
+    MOVE_RIGHT,
 
     /**
      * Shoots up.
      */
-    UP,
+    SHOOT_UP,
 
     /**
      * Shoots down.
      */
-    DOWN,
+    SHOOT_DOWN,
 
     /**
      * Shoots right.
      */
-    RIGHT,
+    SHOOT_RIGHT,
 
     /**
      * Shoots left.
      */
-    LEFT,
+    SHOOT_LEFT,
 
     /**
      * Toggles pause menu.
