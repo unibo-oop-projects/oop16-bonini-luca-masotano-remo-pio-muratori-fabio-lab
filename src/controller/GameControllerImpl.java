@@ -5,8 +5,8 @@ package controller;
  */
 public class GameControllerImpl implements GameController {
 
-    private final int SECONDNANO = 1000000000;
-    private final int SECONDMICRO = 1000000;
+    private static final int SECONDNANO = 1000000000;
+    private static final int SECONDMICRO = 1000000;
 
     @Override
     public void gameLoop() {
@@ -18,10 +18,10 @@ public class GameControllerImpl implements GameController {
 
         while (running) {
 
-            long now = System.nanoTime();
-            long updateLength = now - lastLoop;
+            final long now = System.nanoTime();
+            final long updateLength = now - lastLoop;
             lastLoop = now;
-            double delta = updateLength / ((double) optimalTime);
+            final double delta = updateLength / ((double) optimalTime);
 
             lastFpsCounter += updateLength;
             fps++;
@@ -33,10 +33,11 @@ public class GameControllerImpl implements GameController {
             }
 
             update(delta);
-            
+
             try {
-                Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO)
-            };
+                Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
+            } catch (Exception e) {
+            }
         }
 
     }
