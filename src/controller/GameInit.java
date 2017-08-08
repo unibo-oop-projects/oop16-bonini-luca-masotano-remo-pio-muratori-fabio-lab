@@ -1,13 +1,18 @@
 package controller;
 
-import view.MainGIU;
+import view.MainGUI;
 
 /**
  * Main class where the game is launched.
  */
 public class GameInit {
 
-    public static void main(String[] args) {
+    /**
+     * Launches the game.
+     * 
+     * @param args useless
+     */
+    public static void main(final String[] args) {
         MainGUI.launch(args);
     }
 

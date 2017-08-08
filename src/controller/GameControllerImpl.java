@@ -15,7 +15,7 @@ public class GameControllerImpl implements GameController {
         final int optimalTime = SECONDNANO / targetFps;
         int lastFpsCounter = 0;
         int fps = 0;
-        boolean running = true;
+        boolean running = false;
 
         while (running) {
 
@@ -33,7 +33,7 @@ public class GameControllerImpl implements GameController {
                 fps = 0;
             }
 
-            update(delta);
+            //update(delta);
 
             try {
                 Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
