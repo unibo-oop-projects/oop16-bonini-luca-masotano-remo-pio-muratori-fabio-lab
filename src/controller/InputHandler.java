@@ -9,7 +9,7 @@ public interface InputHandler {
      * Preset of input keys used in the game.
      */
     enum Keys {
-        UP, DOWN, RIGHT, LEFT, SPACE
+        W, A, S, D, UP, DOWN, RIGHT, LEFT, SPACE, ESC
     }
 
     /**
