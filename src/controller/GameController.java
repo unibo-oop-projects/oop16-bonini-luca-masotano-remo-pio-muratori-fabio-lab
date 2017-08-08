@@ -1,7 +1,7 @@
 package controller;
 
 /**
- * Handles the game.
+ * Handles the GameLoop and the game's saves.
  */
 public interface GameController {
     /**
