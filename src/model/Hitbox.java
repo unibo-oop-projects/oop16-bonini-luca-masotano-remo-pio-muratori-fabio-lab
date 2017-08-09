@@ -65,14 +65,16 @@ public final class Hitbox {
      * Set the new position of the entire Hitbox, which is moved to the new
      * location.
      * 
-     * @param originXY
-     *            the new coordinates X and Y of the first point.
+     * @param x
+     *            the new coordinates X of the first point.
+     * @param y
+     *            the new coordinates Y of the first point.
      */
-    public void setOrigin(final Point2D originXY) {
+    public void setOrigin(final int x, final int y) {
         c.forEach(t -> {
-            final double x = t.getX() - originXY.getX();
-            final double y = t.getY() - originXY.getY();
-            t.add(new Point2D(x, y));
+            final double px = t.getX() - x;
+            final double py = t.getY() - y;
+            t.add(new Point2D(px, py));
         });
     }
 
