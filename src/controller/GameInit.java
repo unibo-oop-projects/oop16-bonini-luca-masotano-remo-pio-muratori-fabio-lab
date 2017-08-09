@@ -1,5 +1,6 @@
 package controller;
 
+import javafx.application.Application;
 import view.MainGUI;
 
 /**
@@ -13,7 +14,7 @@ public class GameInit {
      * @param args useless
      */
     public static void main(final String[] args) {
-        MainGUI.launch(args);
+        Application.launch(MainGUI.class, args);
     }
 
 }

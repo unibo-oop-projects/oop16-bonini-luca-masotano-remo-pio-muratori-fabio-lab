@@ -44,9 +44,4 @@ public enum Input {
      * Shoots left.
      */
     SHOOT_LEFT,
-
-    /**
-     * Toggles pause menu.
-     */
-    ESC
 }
