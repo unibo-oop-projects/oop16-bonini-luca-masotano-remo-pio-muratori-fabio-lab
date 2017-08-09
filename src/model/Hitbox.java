@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 
 import javafx.geometry.Point2D;
@@ -15,7 +16,7 @@ import javafx.geometry.Point2D;
  *
  */
 public final class Hitbox {
-    private final List<Point2D> c;
+    private List<Point2D> c;
 
     /**
      * 
@@ -71,11 +72,14 @@ public final class Hitbox {
      *            the new coordinates Y of the first point.
      */
     public void setOrigin(final int x, final int y) {
+        final double px = x - this.getOriginX();
+        final double py = y - this.getOriginY();
+        final List<Point2D> nc = new ArrayList<Point2D>();
         c.forEach(t -> {
-            final double px = t.getX() - x;
-            final double py = t.getY() - y;
-            t.add(new Point2D(px, py));
+            nc.add(t.add(new Point2D(px, py)));
+            System.out.println(t.getX() + " - " + t.getY());
         });
+        c = nc;
     }
 
     /**
