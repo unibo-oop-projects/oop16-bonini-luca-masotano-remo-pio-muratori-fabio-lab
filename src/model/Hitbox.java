@@ -1,7 +1,10 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 
 import javafx.geometry.Point2D;
 
@@ -12,14 +15,14 @@ import javafx.geometry.Point2D;
  *
  */
 public final class Hitbox {
-    private final Collection<Point2D> c;
+    private final List<Point2D> c;
 
     /**
      * 
      * @param c
      *            A collection of points
      */
-    public Hitbox(final Collection<Point2D> c) {
+    public Hitbox(final List<Point2D> c) {
         this.c = c;
     }
 
@@ -44,17 +47,48 @@ public final class Hitbox {
 
     /**
      * 
+     * @return The coordinate x of the first point of the Hitbox
+     */
+    public int getOriginX() {
+        return (int) c.get(0).getX();
+    }
+
+    /**
+     * 
+     * @return The coordinate y of the first point of the Hitbox
+     */
+    public int getOriginY() {
+        return (int) c.get(0).getY();
+    }
+
+    /**
+     * Set the new position of the entire Hitbox, which is moved to the new
+     * location.
+     * 
+     * @param originXY
+     *            the new coordinates X and Y of the first point.
+     */
+    public void setOrigin(final Point2D originXY) {
+        c.forEach(t -> {
+            final double x = t.getX() - originXY.getX();
+            final double y = t.getY() - originXY.getY();
+            t.add(new Point2D(x, y));
+        });
+    }
+
+    /**
+     * 
      * Build an Hitbox.
      *
      */
     public static class Builder {
-        private final Collection<Point2D> c;
+        private final List<Point2D> c;
 
         /**
          * The Builder's constructor initialize a collection of Point.
          */
         public Builder() {
-            c = new HashSet<Point2D>();
+            c = new ArrayList<Point2D>();
         }
 
         /**
