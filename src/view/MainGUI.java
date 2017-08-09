@@ -1,12 +1,14 @@
 package view;
 
+import controller.InputHandler;
+import controller.InputHandlerImpl;
 import javafx.application.Application;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-import view.scene.InGameScene;
 import view.scene.InitMenuScene;
-import view.scene.PauseScene;
 
+/**
+ * Used to initialize the view, providing useful methods to over view classes.
+ */
 public class MainGUI extends Application {
 
     private static final int SCALE = 3;
@@ -14,6 +16,7 @@ public class MainGUI extends Application {
     private static final double HEIGHT = WIDTH * 9 / 16;
     private static Stage stage;
 
+    private static InputHandler ih = new InputHandlerImpl();
 
     @Override
     public void start(final Stage stage) throws Exception {
@@ -28,16 +31,31 @@ public class MainGUI extends Application {
         MainGUI.stage.show();
     }
 
+    /**
+     * @return the stage in which is set the scene
+     */
     public static Stage getStage() {
         return stage;
     }
+
+    /**
+     * @return the width of the screen.
+     */
     public static double getWidth() {
         return WIDTH;
     }
+
+    /**
+     * @return the height of the screen.
+     */
     public static double getHeight() {
         return HEIGHT;
     }
-    public static void main(String[] args) {
-        launch(args);
+
+    /**
+     * @return the input handler managed by controller.
+     */
+    public static InputHandler getInputHandler() {
+        return ih;
     }
 }
