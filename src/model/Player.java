@@ -3,9 +3,6 @@ package model;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import javafx.geometry.Point2D;
-import model.InputMovementStrategy.Direction;
-
 /**
  * 
  * Represents the player.
@@ -23,7 +20,7 @@ public class Player extends Character {
      * @param height
      */
     public Player(final int x, final int y, final int width, final int height, final int steps) {
-        c = new ArrayList();
+        c = new ArrayList<Direction>();
         super.setHitbox(HitboxStaticFactory.getRectangularHitbox(x, y, width, height));
         super.setSteps(steps);
         super.setDirection(0);
