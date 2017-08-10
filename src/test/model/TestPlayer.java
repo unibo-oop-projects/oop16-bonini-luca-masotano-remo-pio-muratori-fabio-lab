@@ -12,17 +12,28 @@ import model.Player.Direction;
 
 public class TestPlayer {
 
+    /**
+     * Test the behavior of the Player class when it's moving in the space.
+     */
     @Test
     public void testMovement() {
-        final Player p = new Player(0, 0, 50, 50, 5);
+        Player p = new Player(0, 0, 50, 50, 5);
         p.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)));
-        /*p.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)));
-        p.update(new ArrayList<Direction>(Arrays.asList(Direction.DOWN)));
-        p.update(new ArrayList<Direction>(Arrays.asList(Direction.LEFT)));*/
-
         assertEquals(5, p.getHitbox().getOriginY());
-        
-        //fail("Not yet implemented");
+        p.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)));
+        assertEquals(5, p.getHitbox().getOriginX());
+        p = new Player(0, 0, 50, 50, 5);
+        p.update(new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT)));
+        assertEquals(5, p.getHitbox().getOriginY());
+        assertEquals(5, p.getHitbox().getOriginX());
+
+        /*
+         * p.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)));
+         * p.update(new ArrayList<Direction>(Arrays.asList(Direction.DOWN)));
+         * p.update(new ArrayList<Direction>(Arrays.asList(Direction.LEFT)));
+         */
+
+        // fail("Not yet implemented");
     }
 
 }
