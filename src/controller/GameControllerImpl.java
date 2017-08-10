@@ -7,15 +7,16 @@ public class GameControllerImpl implements GameController {
 
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
+    private long lastLoop = System.nanoTime();
+    private static final int TARGET_FPS = 60;
+    private final int optimalTime = SECONDNANO / TARGET_FPS;
+    private int lastFpsCounter;
+    private int fps;
+    private boolean running;
+    private Thread thread;
 
     @Override
     public void gameLoop() {
-        long lastLoop = System.nanoTime();
-        final int targetFps = 60;
-        final int optimalTime = SECONDNANO / targetFps;
-        int lastFpsCounter = 0;
-        int fps = 0;
-        boolean running = false;
 
         while (running) {
 
@@ -33,7 +34,7 @@ public class GameControllerImpl implements GameController {
                 fps = 0;
             }
 
-            //update(delta);
+            // update(delta);
 
             try {
                 Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
@@ -47,6 +48,28 @@ public class GameControllerImpl implements GameController {
     @Override
     public void save() {
         // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public synchronized void start() {
+
+        running = true;
+
+        thread = new Thread((Runnable) this, "gameloop");
+        thread.start();
+    }
+
+    @Override
+    public synchronized void stop() {
+
+        running = false;
+
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            System.err.println(e);
+        }
 
     }
 
