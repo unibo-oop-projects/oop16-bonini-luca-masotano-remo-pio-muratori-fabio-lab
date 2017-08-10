@@ -23,7 +23,7 @@ public final class HitboxStaticFactory {
      * 
      * @return A rectangular Hitbox
      */
-    public static Hitbox getRectangularHitbox(final int x, final int y, final int width, final int height) {
+    public static Hitbox getRectangularHitbox(final double x, final double y, final double width, final double height) {
 
         return new Hitbox.Builder().add(x, y).add(x + width, y).add(x + width, y + height).add(x, y + height).build();
     }
