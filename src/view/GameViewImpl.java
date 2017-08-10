@@ -1,9 +1,6 @@
 package view;
 
-import java.util.Collections;
-import java.util.Objects;
 import java.util.Set;
-import java.util.TreeSet;
 
 /**
  * Implementation of GameView Interface;
@@ -15,14 +12,13 @@ public class GameViewImpl implements GameView {
     private Set<Object> dynamicObjects;
 
     @Override
-    public void setDynamicCollection(Set collection) {
+    public void setDynamicCollection(final Set collection) {
         this.dynamicObjects = collection;
     }
 
     @Override
-    public void setStaticCollection(Set collection) {
+    public void setStaticCollection(final Set collection) {
         this.staticObjects = collection;
-        
     }
 
     @Override
