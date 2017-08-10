@@ -77,7 +77,6 @@ public final class Hitbox {
         final List<Point2D> nc = new ArrayList<Point2D>();
         c.forEach(t -> {
             nc.add(t.add(new Point2D(px, py)));
-            System.out.println(t.getX() + " - " + t.getY());
         });
         c = nc;
     }
