@@ -20,6 +20,7 @@ public final class GameInit {
      */
     public static void main(final String[] args) {
         Application.launch(MainGUI.class, args);
+        new GameControllerImpl().start();
     }
 
 }

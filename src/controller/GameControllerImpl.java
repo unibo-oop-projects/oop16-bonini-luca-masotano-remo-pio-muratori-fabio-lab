@@ -1,9 +1,11 @@
 package controller;
 
+import util.Log;
+
 /**
  * Implements interface GameController.
  */
-public class GameControllerImpl implements GameController {
+public class GameControllerImpl implements GameController, Runnable {
 
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
@@ -13,10 +15,38 @@ public class GameControllerImpl implements GameController {
     private int lastFpsCounter;
     private int fps;
     private boolean running;
-    private Thread thread;
+    //private Thread thread;
 
     @Override
-    public void gameLoop() {
+    public void save() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public synchronized void start() {
+
+        running = true;
+
+        //thread = new Thread(this, "gameloop");
+        //thread.start();
+    }
+
+    @Override
+    public synchronized void stop() {
+
+        running = false;
+
+        /*try {
+            thread.join();
+        } catch (InterruptedException e) {
+            System.err.println(e);
+        }*/
+
+    }
+
+    @Override
+    public void run() {
 
         while (running) {
 
@@ -39,36 +69,8 @@ public class GameControllerImpl implements GameController {
             try {
                 Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
             } catch (Exception e) {
-                System.err.println(e);
+                Log.getLog().write("GameController: " + e.getMessage());
             }
-        }
-
-    }
-
-    @Override
-    public void save() {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public synchronized void start() {
-
-        running = true;
-
-        thread = new Thread((Runnable) this, "gameloop");
-        thread.start();
-    }
-
-    @Override
-    public synchronized void stop() {
-
-        running = false;
-
-        try {
-            thread.join();
-        } catch (InterruptedException e) {
-            System.err.println(e);
         }
 
     }
