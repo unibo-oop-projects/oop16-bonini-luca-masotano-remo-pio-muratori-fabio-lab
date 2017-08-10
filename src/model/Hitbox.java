@@ -71,7 +71,7 @@ public final class Hitbox {
      * @param y
      *            the new coordinates Y of the first point.
      */
-    public void setOrigin(final int x, final int y) {
+    public void setOrigin(final double x, final double y) {
         final double px = x - this.getOriginX();
         final double py = y - this.getOriginY();
         final List<Point2D> nc = new ArrayList<Point2D>();
@@ -104,7 +104,7 @@ public final class Hitbox {
          *            The coordinate y
          * @return itself.
          */
-        public Builder add(final int x, final int y) {
+        public Builder add(final double x, final double y) {
             c.add(new Point2D(x, y));
             return this;
         }

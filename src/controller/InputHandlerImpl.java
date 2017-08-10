@@ -1,7 +1,6 @@
 package controller;
 
 import java.util.Set;
-import controller.GameControllerImpl;
 
 import javafx.scene.input.KeyCode;
 
@@ -45,6 +44,27 @@ public class InputHandlerImpl implements InputHandler {
             inputs.add(Input.SHOOT_RIGHT);
             break;
         }
+    }
+
+    @Override
+    public void viewObserver(final String string) {
+
+        switch (string) {
+        default:
+            break;
+        case "start":
+            Controller.get().startGameLoop();
+            Controller.get().setLoop(true);
+            break;
+        case "stop":
+            Controller.get().setLoop(false);
+            break;
+        case "exit":
+            Controller.get().stopGameLoop();
+            break;
+
+        }
+
     }
 
 }
