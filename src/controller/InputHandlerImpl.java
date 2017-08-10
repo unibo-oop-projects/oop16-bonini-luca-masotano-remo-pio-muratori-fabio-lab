@@ -43,9 +43,6 @@ public class InputHandlerImpl implements InputHandler {
         case RIGHT:
             inputs.add(Input.SHOOT_RIGHT);
             break;
-        case ESCAPE:
-            inputs.add(Input.ESC);
-            break;
 
         }
     }
