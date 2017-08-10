@@ -1,6 +1,9 @@
 package view;
 
 import java.util.Set;
+import java.util.TreeSet;
+
+import view.scene.InGameScene;
 
 /**
  * Implementation of GameView Interface;
@@ -23,7 +26,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public void renderObjects() {
-        // TODO Auto-generated method stub
+        ((InGameScene) InGameScene.getScene()).draw(staticObjects, dynamicObjects);
     }
 
 }

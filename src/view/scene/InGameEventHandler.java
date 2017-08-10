@@ -43,7 +43,7 @@ public class InGameEventHandler {
     }
 
     /**
-     * To send input periodically 
+     * Send input periodically to the controller observer 
      */
     private void setKeySender() {
         Timeline gameLoop = new Timeline();
@@ -55,7 +55,6 @@ public class InGameEventHandler {
                     @Override
                     public void handle(final ActionEvent arg0) {
                         for (KeyCode elem : kset) {
-                            System.out.println(Arrays.asList(kset));
                             MainGUI.getInputHandler().viewObserver(elem);
                         }
                     }
