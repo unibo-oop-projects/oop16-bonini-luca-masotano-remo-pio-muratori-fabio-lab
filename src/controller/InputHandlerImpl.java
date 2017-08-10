@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.Set;
+import controller.GameControllerImpl;
 
 import javafx.scene.input.KeyCode;
 
@@ -43,7 +44,6 @@ public class InputHandlerImpl implements InputHandler {
         case RIGHT:
             inputs.add(Input.SHOOT_RIGHT);
             break;
-
         }
     }
 
