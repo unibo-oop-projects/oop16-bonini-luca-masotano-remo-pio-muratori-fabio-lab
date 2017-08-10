@@ -9,25 +9,17 @@ import java.util.Collection;
  */
 public abstract class Character extends MovableEntity {
 
-    private ShootingType st;
-
     /**
      * Create a bullet shoot by this character.
      * 
-     * @return The bullet shoot
+     * @return A Collection of bullet shot
      */
-    public Collection<Bullet> shoot() {
-        return st.shoot();
-    }
+    public abstract Collection<Bullet> shoot();
 
-    /**
-     * Change the movement followed by this entity.
-     * 
-     * @param st
-     *            The new Shooting type adopted
-     */
-    protected void changeShootingType(final ShootingType st) {
-        this.st = st;
+    @Override
+    public void update() {
+        super.update();
+        shoot();
     }
 
 }

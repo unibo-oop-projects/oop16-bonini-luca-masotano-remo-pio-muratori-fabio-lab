@@ -8,8 +8,8 @@ package model;
 public interface Movable extends Entity {
 
     /**
-     * Perform the movement, and thus the change of coordinates, of an entity.
+     * Perform operations to update an entity.
      */
-    void move();
+    void update();
 
 }
