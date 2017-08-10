@@ -18,9 +18,6 @@ public final class InGameScene extends Scene {
 
     private static InGameScene igs = new InGameScene();
 
-    private static Canvas c = new Canvas(MainGUI.getWidth(), MainGUI.getHeight());
-    private static GraphicsContext gc = c.getGraphicsContext2D();
-
     private InGameScene() {
         super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
 
@@ -36,6 +33,8 @@ public final class InGameScene extends Scene {
     private static Parent getParent() {
         Pane root = new Pane();
 
+        Canvas c = new Canvas(MainGUI.getWidth(), MainGUI.getHeight());
+        GraphicsContext gc = c.getGraphicsContext2D();
         gc.setFill(Color.BISQUE);
         gc.fillRect(0, 0, MainGUI.getWidth(), MainGUI.getHeight());
 
