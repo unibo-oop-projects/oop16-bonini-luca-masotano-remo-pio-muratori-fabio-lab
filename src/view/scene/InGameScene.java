@@ -1,9 +1,5 @@
 package view.scene;
 
-import java.util.Arrays;
-import java.util.Set;
-import java.util.TreeSet;
-
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -20,21 +16,17 @@ public final class InGameScene extends Scene {
 
     private static InGameScene igs = new InGameScene();
 
-    private Set<KeyCode> allowedKeys = new TreeSet<>(Arrays.asList(
-            KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D,
-            KeyCode.UP, KeyCode.DOWN, KeyCode.LEFT, KeyCode.RIGHT,
-            KeyCode.ESCAPE));
-
     private InGameScene() {
         super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
 
         super.setOnKeyPressed(e-> {
-            if (allowedKeys.contains(e.getCode())) {
-                if (e.getCode().equals(KeyCode.ESCAPE)) {
-                    MainGUI.getStage().setScene(PauseScene.getScene());
-                }
+            if (e.getCode().equals(KeyCode.ESCAPE)) {
+                MainGUI.getStage().setScene(PauseScene.getScene());
             }
+
         });
+
+        new InGameEventHandler(this);
     }
 
     private static Parent getParent() {
