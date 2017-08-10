@@ -8,8 +8,15 @@ import javafx.scene.input.KeyCode;
 public interface InputHandler {
 
     /**
-     * @param k Key pressed
+     * @param k
+     *            Key pressed
      */
     void viewObserver(KeyCode k);
+
+    /**
+     * @param string
+     *            needed to start, stop the gameloop
+     */
+    void viewObserver(String string);
 
 }
