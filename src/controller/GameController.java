@@ -13,4 +13,14 @@ public interface GameController {
      * Handles the saves.
      */
     void save();
+
+    /**
+     * Starts the game loop.
+     */
+    void start();
+
+    /**
+     * Pauses the loop.
+     */
+    void stop();
 }
