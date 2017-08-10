@@ -10,19 +10,17 @@ import java.io.IOException;
  */
 public final class Log {
 
+    private static final Log SINGLETON = new Log();
+
     private Log() {
 
-    }
-
-    private static class LogHandler {
-        private static final Log SINGLETON = new Log();
     }
 
     /**
      * @return the instance of Log
      */
     public static Log getLog() {
-        return LogHandler.SINGLETON;
+        return SINGLETON;
     }
 
     /**
@@ -38,7 +36,7 @@ public final class Log {
                 log.createNewFile();
             }
 
-            PrintWriter write = new PrintWriter(new FileWriter(log, true));
+            final PrintWriter write = new PrintWriter(new FileWriter(log, true));
             write.println(text);
             write.close();
 
