@@ -79,11 +79,7 @@ public class GameControllerImpl extends Thread implements GameController {
     @Override
     public void setRunning(final boolean set) {
 
-        if (set) {
-            running = true;
-        } else {
-            running = false;
-        }
+        running = set;
 
     }
 
