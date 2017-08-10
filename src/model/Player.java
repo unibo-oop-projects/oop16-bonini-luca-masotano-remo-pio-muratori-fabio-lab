@@ -15,11 +15,18 @@ public class Player extends Character {
     /**
      * 
      * @param x
+     *            The coordinate x
      * @param y
+     *            The coordinate y
      * @param width
+     *            The width of the player
      * @param height
+     *            The height of the player
+     * @param steps
+     *            Number of "steps" performed during a movement.
      */
     public Player(final int x, final int y, final int width, final int height, final int steps) {
+        super();
         c = new ArrayList<Direction>();
         super.setHitbox(HitboxStaticFactory.getRectangularHitbox(x, y, width, height));
         super.setSteps(steps);
