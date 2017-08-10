@@ -25,7 +25,7 @@ public class Player extends Character {
      * @param steps
      *            Number of "steps" performed during a movement.
      */
-    public Player(final int x, final int y, final int width, final int height, final int steps) {
+    public Player(final double x, final double y, final double width, final double height, final double steps) {
         super();
         c = new ArrayList<Direction>();
         super.setHitbox(HitboxStaticFactory.getRectangularHitbox(x, y, width, height));
@@ -39,11 +39,12 @@ public class Player extends Character {
         return null;
     }
 
+    /*Aggiungere Considere that RIGHT and LEFT can be pressed together.*/
     @Override
     public void move() {
         if (c.contains(Direction.RIGHT)) {
             super.getHitbox().setOrigin(super.getX() + super.getSteps(), super.getY());
-        }
+        } 
         if (c.contains(Direction.LEFT)) {
             super.getHitbox().setOrigin(super.getX() - super.getSteps(), super.getY());
         }
