@@ -5,7 +5,7 @@ import util.Log;
 /**
  * Implements interface GameController.
  */
-public class GameControllerImpl implements GameController, Runnable {
+public class GameControllerImpl extends Thread implements GameController {
 
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
@@ -15,7 +15,7 @@ public class GameControllerImpl implements GameController, Runnable {
     private int lastFpsCounter;
     private int fps;
     private boolean running;
-    //private Thread thread;
+    // private Thread thread;
 
     @Override
     public void save() {
@@ -23,27 +23,22 @@ public class GameControllerImpl implements GameController, Runnable {
 
     }
 
-    @Override
-    public synchronized void start() {
-
-        running = true;
-
-        //thread = new Thread(this, "gameloop");
-        //thread.start();
-    }
-
-    @Override
-    public synchronized void stop() {
-
-        running = false;
-
-        /*try {
-            thread.join();
-        } catch (InterruptedException e) {
-            System.err.println(e);
-        }*/
-
-    }
+    /*
+     * @Override public synchronized void start() {
+     * 
+     * running = true;
+     * 
+     * thread = new Thread(this, "gameloop"); thread.start(); }
+     * 
+     * @Override public synchronized void stop() {
+     * 
+     * running = false;
+     * 
+     * try { thread.join(); } catch (InterruptedException e) {
+     * System.err.println(e); }
+     * 
+     * }
+     */
 
     @Override
     public void run() {
@@ -71,6 +66,23 @@ public class GameControllerImpl implements GameController, Runnable {
             } catch (Exception e) {
                 Log.getLog().write("GameController: " + e.getMessage());
             }
+        }
+
+    }
+
+    @Override
+    public boolean isRunning() {
+
+        return running;
+    }
+
+    @Override
+    public void setRunning(final boolean set) {
+
+        if (set) {
+            running = true;
+        } else {
+            running = false;
         }
 
     }
