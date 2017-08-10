@@ -40,8 +40,8 @@ public final class InitMenuScene extends Scene {
 
         newGame.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                Scene s = InGameScene.getScene();
-                MainGUI.getStage().setScene(s);
+                MainGUI.getInputHandler().viewObserver("start");
+                MainGUI.getStage().setScene(InGameScene.getScene());
             }
         });
 

@@ -29,8 +29,13 @@ public class InGameEventHandler {
      */
     public InGameEventHandler(final Scene scene) {
         scene.setOnKeyPressed(e-> {
-            if (!kset.contains(e.getCode())) {
+            if (!kset.contains(e.getCode()) && e.getCode() != KeyCode.ESCAPE) {
                 kset.add(e.getCode());
+            } else {
+                if (e.getCode().equals(KeyCode.ESCAPE)) {
+                        MainGUI.getInputHandler().viewObserver("stop");
+                    MainGUI.getStage().setScene(PauseScene.getScene());
+                }
             }
         });
         scene.setOnKeyReleased(e-> {

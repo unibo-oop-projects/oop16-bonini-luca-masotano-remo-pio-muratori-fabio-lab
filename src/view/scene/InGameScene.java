@@ -21,12 +21,6 @@ public final class InGameScene extends Scene {
     private InGameScene() {
         super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
 
-        super.setOnKeyPressed(e-> {
-            if (e.getCode().equals(KeyCode.ESCAPE)) {
-                MainGUI.getStage().setScene(PauseScene.getScene());
-            }
-        });
-
         new InGameEventHandler(this);
     }
 

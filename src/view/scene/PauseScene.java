@@ -24,8 +24,7 @@ public final class PauseScene extends Scene {
 
             if (e.getCode() == KeyCode.ESCAPE) {
                 MainGUI.getStage().setScene(InGameScene.getScene());
-
-                MainGUI.getInputHandler().viewObserver(e.getCode());
+                MainGUI.getInputHandler().viewObserver("start");
             }
         });
     }
