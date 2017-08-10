@@ -7,7 +7,7 @@ package model;
  */
 public abstract class MovableEntity extends RoomEntity implements Movable {
 
-    private int steps;
+    private double steps;
 
     /**
      * Perform the movement of an object.
@@ -15,7 +15,7 @@ public abstract class MovableEntity extends RoomEntity implements Movable {
      */
     public abstract void move();
 
-    public int getSteps() {
+    public double getSteps() {
         return steps;
     }
 
