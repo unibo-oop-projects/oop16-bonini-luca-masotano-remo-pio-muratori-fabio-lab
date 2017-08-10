@@ -1,7 +1,6 @@
 package view;
 
 import java.util.Set;
-import java.util.TreeSet;
 
 import view.scene.InGameScene;
 
