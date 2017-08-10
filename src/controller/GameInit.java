@@ -6,12 +6,17 @@ import view.MainGUI;
 /**
  * Main class where the game is launched.
  */
-public class GameInit {
+public final class GameInit {
+
+    private GameInit() {
+
+    }
 
     /**
      * Launches the game.
      * 
-     * @param args useless
+     * @param args
+     *            useless
      */
     public static void main(final String[] args) {
         Application.launch(MainGUI.class, args);
