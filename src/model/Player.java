@@ -8,27 +8,21 @@ import java.util.Collection;
  * Represents the player.
  *
  */
-public class Player extends Character {
+public class Player<T extends Hitbox> extends Character<T> {
 
     private Collection<Direction> c;
 
     /**
      * 
-     * @param x
-     *            The coordinate x
-     * @param y
-     *            The coordinate y
-     * @param width
-     *            The width of the player
-     * @param height
-     *            The height of the player
+     * @param h
+     *            The hitbox of this player.
      * @param steps
      *            Number of "steps" performed during a movement.
      */
-    public Player(final double x, final double y, final double width, final double height, final double steps) {
+    public Player(final T h, final int steps) {
         super();
         c = new ArrayList<Direction>();
-        super.setHitbox(HitboxStaticFactory.getRectangularHitbox(x, y, width, height));
+        super.setHitbox(h);
         super.setSteps(steps);
         super.setDirection(0);
     }
@@ -43,16 +37,16 @@ public class Player extends Character {
     @Override
     public void move() {
         if (c.contains(Direction.RIGHT)) {
-            super.getHitbox().setOrigin(super.getX() + super.getSteps(), super.getY());
+            super.getHitbox().changePosition(super.getX() + super.getSteps(), super.getY());
         } 
         if (c.contains(Direction.LEFT)) {
-            super.getHitbox().setOrigin(super.getX() - super.getSteps(), super.getY());
+            super.getHitbox().changePosition(super.getX() - super.getSteps(), super.getY());
         }
         if (c.contains(Direction.UP)) {
-            super.getHitbox().setOrigin(super.getX(), super.getY() + super.getSteps());
+            super.getHitbox().changePosition(super.getX(), super.getY() + super.getSteps());
         }
         if (c.contains(Direction.DOWN)) {
-            super.getHitbox().setOrigin(super.getX(), super.getY() - super.getSteps());
+            super.getHitbox().changePosition(super.getX(), super.getY() - super.getSteps());
         }
     }
 
