@@ -5,7 +5,7 @@ import util.Log;
 /**
  * Implements interface GameController.
  */
-public class GameControllerImpl extends Thread implements GameController {
+public class GameControllerImpl implements GameController, Runnable {
 
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
@@ -15,7 +15,7 @@ public class GameControllerImpl extends Thread implements GameController {
     private int lastFpsCounter;
     private int fps;
     private boolean running;
-    // private Thread thread;
+    private Thread thread;
 
     @Override
     public void save() {
@@ -23,22 +23,26 @@ public class GameControllerImpl extends Thread implements GameController {
 
     }
 
-    /*
-     * @Override public synchronized void start() {
-     * 
-     * running = true;
-     * 
-     * thread = new Thread(this, "gameloop"); thread.start(); }
-     * 
-     * @Override public synchronized void stop() {
-     * 
-     * running = false;
-     * 
-     * try { thread.join(); } catch (InterruptedException e) {
-     * System.err.println(e); }
-     * 
-     * }
-     */
+    @Override
+    public synchronized void start() {
+        if (!running) {
+            running = true;
+            thread = new Thread(this, "Game Loop");
+            thread.start();
+        }
+    }
+
+    @Override
+    public synchronized void stop() {
+        if (running) {
+            running = false;
+            try {
+                thread.join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
     @Override
     public void run() {
@@ -67,19 +71,6 @@ public class GameControllerImpl extends Thread implements GameController {
                 Log.getLog().write("GameController: " + e.getMessage());
             }
         }
-
-    }
-
-    @Override
-    public boolean isRunning() {
-
-        return running;
-    }
-
-    @Override
-    public void setRunning(final boolean set) {
-
-        running = set;
 
     }
 
