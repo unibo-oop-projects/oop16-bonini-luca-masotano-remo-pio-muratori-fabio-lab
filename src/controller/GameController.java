@@ -19,18 +19,4 @@ public interface GameController {
      * Pauses the loop.
      */
     void stop();
-
-    /**
-     * 
-     * @return true if the gameloop is running.
-     */
-    boolean isRunning();
-
-    /**
-     * Sets the game controller (run or pause).
-     * 
-     * @param set
-     *            value true: run, false: pause
-     */
-    void setRunning(boolean set);
 }

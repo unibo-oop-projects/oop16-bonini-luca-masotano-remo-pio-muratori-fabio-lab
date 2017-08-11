@@ -9,37 +9,14 @@ public class Controller {
 
     private final GameController gamecontrollerimpl = new GameControllerImpl();
 
-    /**
-     * @return gameloop
-     */
+    /*@return gameloop*/
+
     public GameController getGameLoop() {
         return gamecontrollerimpl;
     }
 
-    /**
-     * Starts game loop.
-     */
-    public void startGameLoop() {
-        gamecontrollerimpl.start();
-    }
+    /*@return controller*/
 
-    /**
-     * Stops game loop.
-     */
-    public void stopGameLoop() {
-        gamecontrollerimpl.stop();
-    }
-
-    /**
-     * @param va sets game loop
-     */
-    public void setLoop(final boolean va) {
-        gamecontrollerimpl.setRunning(va);
-    }
-
-    /**
-     * @return controller
-     */
     public static Controller get() {
         return c;
     }

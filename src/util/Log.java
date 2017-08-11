@@ -36,7 +36,7 @@ public final class Log {
                 log.createNewFile();
             }
 
-            final PrintWriter write = new PrintWriter(new FileWriter(log, true));
+            final PrintWriter write = new PrintWriter(new FileWriter(log));
             write.println(text);
             write.close();
 
