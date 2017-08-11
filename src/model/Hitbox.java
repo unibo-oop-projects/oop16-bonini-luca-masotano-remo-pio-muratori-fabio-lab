@@ -1,120 +1,62 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-
-import javafx.geometry.Point2D;
-
 /**
  * The shape used to check collisions between entities. It's represented with a
  * set of pair of coordinates. Based on the order of insert, the set of
  * coordinate determines the hitbox of an entity.
  *
  */
-public final class Hitbox {
-    private List<Point2D> c;
+public class Hitbox {
+    private int x;
+    private int y;
 
-    /**
-     * 
-     * @param c
-     *            A collection of points
-     */
-    public Hitbox(final List<Point2D> c) {
-        this.c = c;
+    public Hitbox(int x, int y) {
+        changePosition(x, y);
+
     }
 
-    /*
-     * /**
-     * 
-     * @param x The coordinate x
-     * 
-     * @param y The coordinate y
-     */
-    /*
-     * private void add(final int x, final int y) { c.add(new Point2D(x, y)); }
-     */
-
-    /**
-     * 
-     * @return The Hitbox object itself.
-     */
-    public Collection<Point2D> getCollectionOfPoints() {
-        return c;
+    public void changePosition(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 
-    /**
-     * 
-     * @return The coordinate x of the first point of the Hitbox
-     */
-    public int getOriginX() {
-        return (int) c.get(0).getX();
+    public int getX() {
+        return x;
     }
 
-    /**
-     * 
-     * @return The coordinate y of the first point of the Hitbox
-     */
-    public int getOriginY() {
-        return (int) c.get(0).getY();
+    public int getY() {
+        return y;
     }
 
-    /**
-     * Set the new position of the entire Hitbox, which is moved to the new
-     * location.
-     * 
-     * @param x
-     *            the new coordinates X of the first point.
-     * @param y
-     *            the new coordinates Y of the first point.
-     */
-    public void setOrigin(final double x, final double y) {
-        final double px = x - this.getOriginX();
-        final double py = y - this.getOriginY();
-        final List<Point2D> nc = new ArrayList<Point2D>();
-        c.forEach(t -> {
-            nc.add(t.add(new Point2D(px, py)));
-        });
-        c = nc;
-    }
+    public class HitboxCircle extends Hitbox {
+        private final int radius;
 
-    /**
-     * 
-     * Build an Hitbox.
-     *
-     */
-    public static class Builder {
-        private final List<Point2D> c;
-
-        /**
-         * The Builder's constructor initialize a collection of Point.
-         */
-        public Builder() {
-            c = new ArrayList<Point2D>();
+        public HitboxCircle(int x, int y, int radius) {
+            super(x, y);
+            this.radius = radius;
         }
 
-        /**
-         * 
-         * @param x
-         *            The coordinate x
-         * @param y
-         *            The coordinate y
-         * @return itself.
-         */
-        public Builder add(final double x, final double y) {
-            c.add(new Point2D(x, y));
-            return this;
+        public int getRadius() {
+            return radius;
+        }
+    }
+
+    public class HitboxRectangle extends Hitbox {
+        private final int width;
+        private final int height;
+
+        public HitboxRectangle(int x, int y, int width, int height) {
+            super(x, y);
+            this.width = width;
+            this.height = height;
         }
 
-        /**
-         * 
-         * @return The Hitbox object itself.
-         */
-        public Hitbox build() {
-            return new Hitbox(c);
+        public int getWidth() {
+            return width;
+        }
+
+        public int getHeight() {
+            return height;
         }
     }
 }
