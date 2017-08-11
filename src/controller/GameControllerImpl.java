@@ -1,5 +1,13 @@
 package controller;
 
+import java.util.Arrays;
+import java.util.TreeSet;
+
+import com.sun.javafx.geom.Point2D;
+
+import view.GameView;
+import view.GameViewImpl;
+
 import util.Log;
 
 /**
@@ -9,13 +17,14 @@ public class GameControllerImpl implements GameController, Runnable {
 
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
-    private long lastLoop = System.nanoTime();
     private static final int TARGET_FPS = 60;
+    private long lastLoop = System.nanoTime();
     private final int optimalTime = SECONDNANO / TARGET_FPS;
     private int lastFpsCounter;
     private int fps;
     private boolean running;
     private Thread thread;
+    private final Point2D ugo = new Point2D(100, 100);
 
     @Override
     public void save() {
@@ -63,14 +72,24 @@ public class GameControllerImpl implements GameController, Runnable {
                 fps = 0;
             }
 
+            System.out.println(Arrays.asList(InputHandlerImpl.getInputs()));
             // update(delta);
+            render();
 
             try {
                 Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
             } catch (Exception e) {
-                Log.getLog().write("GameController: " + e.getMessage());
+                Log.getLog().write("Exception GameController ThreadSleep: " + e.getMessage());
             }
         }
+
+    }
+
+    private void render() {
+
+        final GameView ivan = new GameViewImpl();
+
+        ivan.setStaticCollection(new TreeSet<Point2D>(Arrays.asList(ugo)));
 
     }
 
