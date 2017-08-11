@@ -18,7 +18,7 @@ public class Map {
         generate();
     }
 
-    public void changeRoomByDoor(CardinalDirection c) {
+    public void changeRoomByDoor(final CardinalDirection c) {
         currentRoom = map.get(currentRoom).getConnection(c);
     }
 
