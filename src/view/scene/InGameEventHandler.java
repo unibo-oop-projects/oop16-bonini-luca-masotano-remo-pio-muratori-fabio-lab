@@ -59,9 +59,7 @@ public class InGameEventHandler {
                 new EventHandler<ActionEvent>() {
                     @Override
                     public void handle(final ActionEvent arg0) {
-                        for (KeyCode elem : kset) {
-                            MainGUI.getInputHandler().viewObserver(elem);
-                        }
+                        MainGUI.getInputHandler().viewObserver(kset);
                     }
                 });
 

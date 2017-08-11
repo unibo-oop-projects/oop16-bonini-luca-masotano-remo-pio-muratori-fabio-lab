@@ -6,6 +6,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
@@ -20,6 +21,7 @@ public final class PauseScene extends Scene {
     private PauseScene() {
         super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
 
+        this.getStylesheets().add("style.css");
         super.setOnKeyPressed(e-> {
 
             if (e.getCode() == KeyCode.ESCAPE) {
@@ -32,12 +34,16 @@ public final class PauseScene extends Scene {
     private static Parent getParent() {
         VBox hb = new VBox();
 
-        Button main = new Button("Main menu");
+        Label title = new Label("Like a BULLET");
 
-        hb.getChildren().add(main);
+        Label pauseText = new Label("Pause");
+        pauseText.setId("sottoTitle");
+        Button main = new Button("Main menu");
+        hb.getChildren().addAll(title, pauseText, main);
+
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                //aggiornare controller
+                MainGUI.getInputHandler().viewObserver("stop");
                 MainGUI.getStage().setScene(InitMenuScene.getScene());
             }
         });
