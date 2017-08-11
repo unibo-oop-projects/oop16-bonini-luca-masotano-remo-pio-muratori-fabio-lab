@@ -16,7 +16,7 @@ public final class GameInit {
      * Launches the game.
      * 
      * @param args
-     *            useless
+     *            not used
      */
     public static void main(final String[] args) {
 

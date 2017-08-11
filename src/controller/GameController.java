@@ -19,4 +19,5 @@ public interface GameController {
      * Pauses the loop.
      */
     void stop();
+
 }
