@@ -7,7 +7,7 @@ package model;
  */
 public abstract class MovableEntity<T extends Hitbox> extends RoomEntity<T> implements Movable {
 
-    private double steps;
+    private int steps;
 
     /**
      * Perform the movement of an object.
@@ -15,7 +15,7 @@ public abstract class MovableEntity<T extends Hitbox> extends RoomEntity<T> impl
      */
     public abstract void move();
 
-    public double getSteps() {
+    public int getSteps() {
         return steps;
     }
 
@@ -24,7 +24,7 @@ public abstract class MovableEntity<T extends Hitbox> extends RoomEntity<T> impl
      * @param steps
      *            The number of steps performed during a movement
      */
-    protected void setSteps(final double steps) {
+    protected void setSteps(final int steps) {
         this.steps = steps;
     }
 
