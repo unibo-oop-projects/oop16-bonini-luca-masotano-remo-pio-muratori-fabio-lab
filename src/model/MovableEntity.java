@@ -5,7 +5,7 @@ package model;
  * Base abstract class that defines the method move for all subclasses.
  *
  */
-public abstract class MovableEntity extends RoomEntity implements Movable {
+public abstract class MovableEntity<T extends Hitbox> extends RoomEntity<T> implements Movable {
 
     private double steps;
 
