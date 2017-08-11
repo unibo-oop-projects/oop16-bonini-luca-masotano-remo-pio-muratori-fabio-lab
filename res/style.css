@@ -1,0 +1,18 @@
+.root {
+	-fx-background-color: #34f7e7;
+	-fx-alignment: center;
+}
+.label {
+	-fx-font-size: 30pt;
+}
+.button {
+	-fx-background-color: transparent;
+	-fx-font-weight: bold;
+	-fx-pref-width: 100pt;
+}
+.button:hover {
+	-fx-background-color: #48b984;
+}
+#sottoTitle {
+	-fx-font-size: 15pt;
+}
