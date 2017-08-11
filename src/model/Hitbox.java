@@ -27,36 +27,4 @@ public class Hitbox {
     public int getY() {
         return y;
     }
-
-    public class HitboxCircle extends Hitbox {
-        private final int radius;
-
-        public HitboxCircle(int x, int y, int radius) {
-            super(x, y);
-            this.radius = radius;
-        }
-
-        public int getRadius() {
-            return radius;
-        }
-    }
-
-    public class HitboxRectangle extends Hitbox {
-        private final int width;
-        private final int height;
-
-        public HitboxRectangle(int x, int y, int width, int height) {
-            super(x, y);
-            this.width = width;
-            this.height = height;
-        }
-
-        public int getWidth() {
-            return width;
-        }
-
-        public int getHeight() {
-            return height;
-        }
-    }
 }
