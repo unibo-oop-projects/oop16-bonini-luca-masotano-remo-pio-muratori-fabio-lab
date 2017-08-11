@@ -9,14 +9,16 @@ public class Controller {
 
     private final GameController gamecontrollerimpl = new GameControllerImpl();
 
-    /*@return gameloop*/
-
+    /**
+     * @return the gameloop
+     */
     public GameController getGameLoop() {
         return gamecontrollerimpl;
     }
 
-    /*@return controller*/
-
+    /**
+     * @return the controller
+     */
     public static Controller get() {
         return c;
     }

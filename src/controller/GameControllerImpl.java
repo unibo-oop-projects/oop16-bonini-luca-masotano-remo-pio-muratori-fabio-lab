@@ -48,7 +48,7 @@ public class GameControllerImpl implements GameController, Runnable {
             try {
                 thread.join();
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                Log.getLog().write("Exception GameController ThreadJoin" + e.getMessage());
             }
         }
     }
