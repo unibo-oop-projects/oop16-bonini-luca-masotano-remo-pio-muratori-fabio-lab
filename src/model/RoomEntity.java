@@ -5,21 +5,21 @@ package model;
  * Base abstract class that defines the basic methods for all subclasses.
  *
  */
-public abstract class RoomEntity implements Entity {
+public abstract class RoomEntity<T extends Hitbox> implements Entity {
 
     /*private int x;
     private int y;*/
     private double direction;
-    private Hitbox h;
+    private T h;
 
     @Override
     public int getX() {
-        return h.getOriginX();
+        return h.getX();
     }
 
     @Override
     public int getY() {
-        return h.getOriginY();
+        return h.getY();
     }
 
     @Override
@@ -69,7 +69,7 @@ public abstract class RoomEntity implements Entity {
      * @param h
      *            The new Hitbox of this entity.
      */
-    protected void setHitbox(final Hitbox h) {
+    protected void setHitbox(final T h) {
         this.h = h;
     }
 }
