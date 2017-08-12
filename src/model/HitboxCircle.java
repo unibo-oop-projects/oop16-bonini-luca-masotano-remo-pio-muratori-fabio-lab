@@ -1,6 +1,6 @@
 package model;
 
-public final class HitboxCircle extends Hitbox {
+public class HitboxCircle extends Hitbox {
     private final double radius;
 
     public HitboxCircle(double x, double y, double radius) {
