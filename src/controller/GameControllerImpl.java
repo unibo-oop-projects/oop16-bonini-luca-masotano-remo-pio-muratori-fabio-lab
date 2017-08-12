@@ -5,6 +5,9 @@ import java.util.TreeSet;
 
 import com.sun.javafx.geom.Point2D;
 
+import model.Entity;
+import model.GameModel;
+import model.Player;
 import view.GameView;
 import view.GameViewImpl;
 
@@ -25,6 +28,7 @@ public class GameControllerImpl implements GameController, Runnable {
     private boolean running;
     private Thread thread;
     private final Point2D ugo = new Point2D(100, 100);
+    private GameModel gm = new GameModel();
 
     @Override
     public void save() {
@@ -73,7 +77,7 @@ public class GameControllerImpl implements GameController, Runnable {
             }
 
             System.out.println(Arrays.asList(InputHandlerImpl.getInputs()));
-            // update(delta);
+            update();
             render();
 
             try {
@@ -85,11 +89,16 @@ public class GameControllerImpl implements GameController, Runnable {
 
     }
 
+    private void update() {
+
+        gm.update(InputHandlerImpl.getInputs(), false);
+    }
+
     private void render() {
 
         final GameView ivan = new GameViewImpl();
 
-        ivan.setStaticCollection(new TreeSet<Point2D>(Arrays.asList(ugo)));
+        ivan.setStaticCollection(new TreeSet<Entity>(Arrays.asList(gm.getPlayer())));
 
     }
 
