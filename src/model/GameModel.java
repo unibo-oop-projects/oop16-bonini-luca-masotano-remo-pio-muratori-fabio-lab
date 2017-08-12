@@ -14,7 +14,7 @@ public class GameModel {
     }
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
-        p.update(pmove);
+        p.setInputs(pmove);
     }
 
     public Player<HitboxCircle> getPlayer() {
@@ -23,10 +23,6 @@ public class GameModel {
     
     public Map getMap() {
         return m;
-    }
-
-    public static boolean checkCollision() {
-        return false;
     }
 
     private boolean checkCollision(final Hitbox a, final Hitbox b) {
