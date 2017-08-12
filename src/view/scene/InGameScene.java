@@ -62,13 +62,15 @@ public final class InGameScene extends Scene {
 
         GraphicsContext gc = c.getGraphicsContext2D();
 
-        gc.setFill(new Color(Math.random(), Math.random(), Math.random(), Math.random()));
+        gc.setFill(Color.AQUA);
         gc.fillRect(0, 0, c.getWidth(), c.getHeight());
 
         gc.setFill(Color.RED);
         double scale = MainGUI.getWidth() / 1600;
         for (MovableEntity<HitboxCircle> elem : staticObjects) {
-            gc.fillOval(elem.getX() * scale, MainGUI.getHeight() - elem.getY() * scale, elem.getHitbox().getRadius() * scale, elem.getHitbox().getRadius()* scale);
+           /* double centerX = elem.getX() - elem.getHitbox().getRadius();
+            double centerY = elem.getY() - elem.getHitbox().getRadius();*/
+            gc.fillOval(elem.getX() * scale, c.getHeight() - elem.getY() * scale, elem.getHitbox().getRadius() * scale , elem.getHitbox().getRadius()* scale);
         }
         for (MovableEntity<HitboxCircle> elem : dynamicObjects) {
             //gc.fillRect(arg0, arg1, arg2, arg3);
