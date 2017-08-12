@@ -20,6 +20,7 @@ public class GameModel {
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
         p.setInputs(pmove);
+        p.move();
     }
 
     public Player<HitboxCircle> getPlayer() {
