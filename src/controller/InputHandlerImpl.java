@@ -4,6 +4,7 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import javafx.scene.input.KeyCode;
+import model.Player;
 
 import java.util.HashSet;
 
@@ -12,7 +13,7 @@ import java.util.HashSet;
  */
 public class InputHandlerImpl implements InputHandler {
 
-    private static Set<Input> inputs = new HashSet<>();
+    private static Set<Player.Direction> inputs = new HashSet<>();
 
     @Override
     public void viewObserver(final Set<KeyCode> k) {
@@ -21,18 +22,18 @@ public class InputHandlerImpl implements InputHandler {
             default:
                 break;
             case W:
-                inputs.add(Input.MOVE_UP);
+                inputs.add(Player.Direction.UP);
                 break;
             case A:
-                inputs.add(Input.MOVE_LEFT);
+                inputs.add(Player.Direction.LEFT);
                 break;
             case S:
-                inputs.add(Input.MOVE_DOWN);
+                inputs.add(Player.Direction.DOWN);
                 break;
             case D:
-                inputs.add(Input.MOVE_RIGHT);
+                inputs.add(Player.Direction.RIGHT);
                 break;
-            case UP:
+            /*case UP:
                 inputs.add(Input.SHOOT_UP);
                 break;
             case LEFT:
@@ -43,7 +44,7 @@ public class InputHandlerImpl implements InputHandler {
                 break;
             case RIGHT:
                 inputs.add(Input.SHOOT_RIGHT);
-                break;
+                break;*/
             }
         }
     }
@@ -51,8 +52,8 @@ public class InputHandlerImpl implements InputHandler {
     /**
      * @return a collection of stored inputs
      */
-    public static Set<Input> getInputs() {
-        Set<Input> n = new TreeSet<>(inputs);
+    public static Set<Player.Direction> getInputs() {
+        Set<Player.Direction> n = new TreeSet<>(inputs);
         inputs.clear();
         return n;
     }
