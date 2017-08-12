@@ -8,7 +8,7 @@ public class GameModel {
     private Player<HitboxCircle> p;
     private Collection<Player.Direction> pmove;
 
-    GameModel() {
+    public GameModel() {
         m = new Map();
         p = new Player<HitboxCircle>(new HitboxCircle(0, 0, 30), 5);
     }
@@ -19,6 +19,10 @@ public class GameModel {
 
     public Player<HitboxCircle> getPlayer() {
         return p;
+    }
+    
+    public Map getMap() {
+        return m;
     }
 
     public static boolean checkCollision() {
