@@ -28,6 +28,10 @@ public class MainGUI extends Application {
 
         MainGUI.stage.setScene(InitMenuScene.getScene());
 
+        MainGUI.stage.setOnCloseRequest(e -> {
+            ih.viewObserver("exit");
+        });
+        
         MainGUI.stage.show();
     }
 
