@@ -7,24 +7,24 @@ package model;
  *
  */
 public class Hitbox {
-    private int x;
-    private int y;
+    private double x;
+    private double y;
 
-    public Hitbox(int x, int y) {
+    public Hitbox(double x, double y) {
         changePosition(x, y);
 
     }
 
-    public void changePosition(int x, int y) {
+    public void changePosition(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
-    public int getX() {
+    public double getX() {
         return x;
     }
 
-    public int getY() {
+    public double getY() {
         return y;
     }
 }

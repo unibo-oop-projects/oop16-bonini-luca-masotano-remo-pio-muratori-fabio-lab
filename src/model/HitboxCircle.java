@@ -1,14 +1,14 @@
 package model;
 
 public final class HitboxCircle extends Hitbox {
-    private final int radius;
+    private final double radius;
 
-    public HitboxCircle(int x, int y, int radius) {
+    public HitboxCircle(double x, double y, double radius) {
         super(x, y);
         this.radius = radius;
     }
 
-    public int getRadius() {
+    public double getRadius() {
         return radius;
     }
 }

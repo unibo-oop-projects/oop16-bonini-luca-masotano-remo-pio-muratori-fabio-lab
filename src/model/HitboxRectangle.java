@@ -1,20 +1,20 @@
 package model;
 
 public class HitboxRectangle extends Hitbox {
-    private final int width;
-    private final int height;
+    private final double width;
+    private final double height;
 
-    public HitboxRectangle(final int x, final int y, final int width, final int height) {
+    public HitboxRectangle(final double x, final double y, final double width, final double height) {
         super(x, y);
         this.width = width;
         this.height = height;
     }
 
-    public int getWidth() {
+    public double getWidth() {
         return width;
     }
 
-    public int getHeight() {
+    public double getHeight() {
         return height;
     }
 }

@@ -13,12 +13,12 @@ public abstract class RoomEntity<T extends Hitbox> implements Entity {
     private T h;
 
     @Override
-    public int getX() {
+    public double getX() {
         return h.getX();
     }
 
     @Override
-    public int getY() {
+    public double getY() {
         return h.getY();
     }
 

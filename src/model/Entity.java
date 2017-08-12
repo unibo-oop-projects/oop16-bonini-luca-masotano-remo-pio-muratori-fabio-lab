@@ -11,13 +11,13 @@ public interface Entity {
      * 
      * @return The coordinate X of the entity
      */
-    int getX();
+    double getX();
 
     /**
      * 
      * @return The coordinate Y of the entity
      */
-    int getY();
+    double getY();
 
     /**
      * 
