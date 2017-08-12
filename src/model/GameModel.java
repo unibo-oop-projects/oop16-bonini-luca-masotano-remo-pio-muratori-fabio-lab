@@ -2,6 +2,11 @@ package model;
 
 import java.util.Collection;
 
+/**
+ * 
+ * Contains all the model entities and performs all the needed operation.
+ *
+ */
 public class GameModel {
 
     private Map m;
@@ -20,7 +25,7 @@ public class GameModel {
     public Player<HitboxCircle> getPlayer() {
         return p;
     }
-    
+
     public Map getMap() {
         return m;
     }
