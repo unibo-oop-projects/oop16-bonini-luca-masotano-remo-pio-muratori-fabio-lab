@@ -7,6 +7,8 @@ import java.util.Arrays;
 
 import org.junit.Test;
 
+import model.GameModel;
+import model.HitboxCircle;
 import model.Player;
 import model.Player.Direction;
 
@@ -17,15 +19,15 @@ public class TestPlayer {
      */
     @Test
     public void testMovement() {
-        Player p = new Player(0, 0, 50, 50, 5);
-        p.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)));
-        assertEquals(5, p.getHitbox().getOriginY());
-        p.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)));
-        assertEquals(5, p.getHitbox().getOriginX());
-        p = new Player(0, 0, 50, 50, 5);
-        p.update(new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT)));
-        assertEquals(5, p.getHitbox().getOriginY());
-        assertEquals(5, p.getHitbox().getOriginX());
+        GameModel gm = new GameModel();
+        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), false);
+        assertEquals(35, gm.getPlayer().getHitbox().getY(), 0.001);
+        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)), false);
+        assertEquals(35, gm.getPlayer().getHitbox().getX(), 0.001);
+        gm = new GameModel();
+        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT)), false);
+        assertEquals(35, gm.getPlayer().getHitbox().getY(), 0.001);
+        assertEquals(35, gm.getPlayer().getHitbox().getX(), 0.001);
 
         /*
          * p.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)));
