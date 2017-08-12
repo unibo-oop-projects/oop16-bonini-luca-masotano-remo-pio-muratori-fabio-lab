@@ -36,16 +36,16 @@ public class Player<T extends Hitbox> extends Character<T> {
     /*Aggiungere Considere that RIGHT and LEFT can be pressed together.*/
     @Override
     public void move() {
-        if (c.contains(Direction.RIGHT)) {
+        if (c.contains(Direction.RIGHT) && this.getX() < StandardRoom.getWidth()) {
             super.getHitbox().changePosition(super.getX() + super.getSteps(), super.getY());
         } 
-        if (c.contains(Direction.LEFT)) {
+        if (c.contains(Direction.LEFT) && this.getX() > 0) {
             super.getHitbox().changePosition(super.getX() - super.getSteps(), super.getY());
         }
-        if (c.contains(Direction.UP)) {
+        if (c.contains(Direction.UP) && this.getY() > StandardRoom.getHeight()) {
             super.getHitbox().changePosition(super.getX(), super.getY() + super.getSteps());
         }
-        if (c.contains(Direction.DOWN)) {
+        if (c.contains(Direction.DOWN) && this.getY() > 0) {
             super.getHitbox().changePosition(super.getX(), super.getY() - super.getSteps());
         }
     }
