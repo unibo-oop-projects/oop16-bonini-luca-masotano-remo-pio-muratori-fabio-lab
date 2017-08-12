@@ -1,13 +1,10 @@
 package controller;
 
 import java.util.Arrays;
-import java.util.TreeSet;
-
-import com.sun.javafx.geom.Point2D;
+import java.util.HashSet;
 
 import model.Entity;
 import model.GameModel;
-import model.Player;
 import view.GameView;
 import view.GameViewImpl;
 
@@ -27,7 +24,6 @@ public class GameControllerImpl implements GameController, Runnable {
     private int fps;
     private boolean running;
     private Thread thread;
-    private final Point2D ugo = new Point2D(100, 100);
     private GameModel gm = new GameModel();
 
     @Override
@@ -98,7 +94,7 @@ public class GameControllerImpl implements GameController, Runnable {
 
         final GameView ivan = new GameViewImpl();
 
-        ivan.setStaticCollection(new TreeSet<Entity>(Arrays.asList(gm.getPlayer())));
+        ivan.setStaticCollection(new HashSet<Entity>(Arrays.asList(gm.getPlayer())));
 
     }
 
