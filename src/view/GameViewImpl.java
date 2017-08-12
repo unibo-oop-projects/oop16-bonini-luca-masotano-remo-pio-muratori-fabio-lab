@@ -1,7 +1,10 @@
 package view;
 
+import java.util.HashSet;
 import java.util.Set;
 
+import model.HitboxCircle;
+import model.MovableEntity;
 import view.scene.InGameScene;
 
 /**
@@ -10,16 +13,16 @@ import view.scene.InGameScene;
  */
 public class GameViewImpl implements GameView {
 
-    private Set<Object> staticObjects;
-    private Set<Object> dynamicObjects;
+    private Set<MovableEntity<HitboxCircle>> staticObjects = new HashSet<>();
+    private Set<MovableEntity<HitboxCircle>> dynamicObjects = new HashSet<>();
 
     @Override
-    public void setDynamicCollection(final Set collection) {
+    public void setDynamicCollection(final Set<MovableEntity<HitboxCircle>> collection) {
         this.dynamicObjects = collection;
     }
 
     @Override
-    public void setStaticCollection(final Set collection) {
+    public void setStaticCollection(final Set<MovableEntity<HitboxCircle>> collection) {
         this.staticObjects = collection;
     }
 

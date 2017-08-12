@@ -5,6 +5,8 @@ import java.util.HashSet;
 
 import model.Entity;
 import model.GameModel;
+import model.HitboxCircle;
+import model.MovableEntity;
 import view.GameView;
 import view.GameViewImpl;
 
@@ -67,12 +69,11 @@ public class GameControllerImpl implements GameController, Runnable {
             fps++;
 
             if (lastFpsCounter >= SECONDNANO) {
-                System.out.println("fps: " + fps);
+                //System.out.println("fps: " + fps);
                 lastFpsCounter = 0;
                 fps = 0;
             }
 
-            System.out.println(Arrays.asList(InputHandlerImpl.getInputs()));
             update();
             render();
 
@@ -94,7 +95,8 @@ public class GameControllerImpl implements GameController, Runnable {
 
         final GameView ivan = new GameViewImpl();
 
-        ivan.setStaticCollection(new HashSet<Entity>(Arrays.asList(gm.getPlayer())));
+        ivan.setStaticCollection(new HashSet<MovableEntity<HitboxCircle>>(Arrays.asList(gm.getPlayer())));
+        ivan.renderObjects();
 
     }
 

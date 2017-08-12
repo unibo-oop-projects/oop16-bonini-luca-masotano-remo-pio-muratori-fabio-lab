@@ -9,6 +9,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import model.Entity;
+import model.HitboxCircle;
+import model.MovableEntity;
 import view.MainGUI;
 
 /**
@@ -17,6 +20,7 @@ import view.MainGUI;
 public final class InGameScene extends Scene {
 
     private static InGameScene igs = new InGameScene();
+    private static Canvas c;
 
     private InGameScene() {
         super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
@@ -27,11 +31,11 @@ public final class InGameScene extends Scene {
     private static Parent getParent() {
         Pane root = new Pane();
 
-        Canvas c = new Canvas(MainGUI.getWidth(), MainGUI.getHeight());
+        c = new Canvas(MainGUI.getWidth(), MainGUI.getHeight());
         GraphicsContext gc = c.getGraphicsContext2D();
         gc.setFill(Color.BISQUE);
         gc.fillRect(0, 0, MainGUI.getWidth(), MainGUI.getHeight());
-
+        gc.setFill(Color.RED);
         root.getChildren().add(c);
 
         return root;
@@ -49,17 +53,24 @@ public final class InGameScene extends Scene {
      * Method used to draw elements on a canvas;
      * called ideally at least 1 time per game loop.
      * 
-     * @param a
+     * @param staticObjects
      *          a set of object that will be rendered
-     * @param b
+     * @param dynamicObjects
      *          a set of objects that will be rendered
      */
-    public void draw(final Set<Object> a, final Set<Object> b) {
-        System.out.println(a + " " + b);
-        for (Object elem : a) {
-            //gc.fillRect(arg0, arg1, arg2, arg3);
+    public void draw(final Set<MovableEntity<HitboxCircle>> staticObjects, final Set<MovableEntity<HitboxCircle>> dynamicObjects) {
+
+        GraphicsContext gc = c.getGraphicsContext2D();
+
+        gc.setFill(new Color(Math.random(), Math.random(), Math.random(), Math.random()));
+        gc.fillRect(0, 0, c.getWidth(), c.getHeight());
+
+        gc.setFill(Color.RED);
+        double scale = MainGUI.getWidth() / 1600;
+        for (MovableEntity<HitboxCircle> elem : staticObjects) {
+            gc.fillOval(elem.getX() * scale, MainGUI.getHeight() - elem.getY() * scale, elem.getHitbox().getRadius() * scale, elem.getHitbox().getRadius()* scale);
         }
-        for (Object elem : b) {
+        for (MovableEntity<HitboxCircle> elem : dynamicObjects) {
             //gc.fillRect(arg0, arg1, arg2, arg3);
         }
     }
