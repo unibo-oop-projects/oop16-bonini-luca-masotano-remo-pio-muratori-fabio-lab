@@ -1,16 +1,24 @@
 package model;
 
+import java.util.Collection;
+
 public class GameModel {
-    
-    Map m;
-    Player p;
-    
-    GameModel(){
+
+    private Map m;
+    private Player<HitboxCircle> p;
+    private Collection<Player.Direction> pmove;
+
+    GameModel() {
         m = new Map();
+        p = new Player<HitboxCircle>(new HitboxCircle(0, 0, 30), 5);
     }
 
-    public void update() {
+    public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
+        p.update(pmove);
+    }
 
+    public Player<HitboxCircle> getPlayer() {
+        return p;
     }
 
     public static boolean checkCollision() {
