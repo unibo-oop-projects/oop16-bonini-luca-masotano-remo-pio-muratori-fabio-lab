@@ -28,7 +28,7 @@ public abstract class RoomEntity<T extends Hitbox> implements Entity {
     }
 
     @Override
-    public Hitbox getHitbox() {
+    public T getHitbox() {
         // TODO Auto-generated method stub
         return h;
     }
