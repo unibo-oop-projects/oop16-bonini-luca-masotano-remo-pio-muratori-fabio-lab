@@ -42,7 +42,7 @@ public class Player<T extends HitboxCircle> extends Character<T> {
         if (c.contains(Direction.LEFT) && this.getX() - this.getHitbox().getRadius() > 0) {
             super.getHitbox().changePosition(super.getX() - super.getSteps(), super.getY());
         }
-        if (c.contains(Direction.UP) && this.getY() + this.getHitbox().getRadius() > StandardRoom.getHeight()) {
+        if (c.contains(Direction.UP) && this.getY() + this.getHitbox().getRadius() < StandardRoom.getHeight()) {
             super.getHitbox().changePosition(super.getX(), super.getY() + super.getSteps());
         }
         if (c.contains(Direction.DOWN) && this.getY() - this.getHitbox().getRadius() > 0) {
