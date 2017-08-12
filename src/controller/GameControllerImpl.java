@@ -3,7 +3,6 @@ package controller;
 import java.util.Arrays;
 import java.util.HashSet;
 
-import model.Entity;
 import model.GameModel;
 import model.HitboxCircle;
 import model.MovableEntity;
@@ -69,7 +68,7 @@ public class GameControllerImpl implements GameController, Runnable {
             fps++;
 
             if (lastFpsCounter >= SECONDNANO) {
-                //System.out.println("fps: " + fps);
+                System.out.println("fps: " + fps);
                 lastFpsCounter = 0;
                 fps = 0;
             }
