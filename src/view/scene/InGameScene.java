@@ -58,7 +58,7 @@ public final class InGameScene extends Scene {
      * @param dynamicObjects
      *          a set of objects that will be rendered
      */
-    public void draw(final Set<MovableEntity<HitboxCircle>> staticObjects, final Set<MovableEntity<HitboxCircle>> dynamicObjects) {
+    public void draw(final Set<MovableEntity> staticObjects, final Set<MovableEntity> dynamicObjects) {
 
         GraphicsContext gc = c.getGraphicsContext2D();
 
@@ -67,12 +67,12 @@ public final class InGameScene extends Scene {
 
         gc.setFill(Color.RED);
         double scale = MainGUI.getWidth() / 1600;
-        for (MovableEntity<HitboxCircle> elem : staticObjects) {
+        for (MovableEntity elem : staticObjects) {
            /* double centerX = elem.getX() - elem.getHitbox().getRadius();
             double centerY = elem.getY() - elem.getHitbox().getRadius();*/
-            gc.fillOval(elem.getX() * scale, c.getHeight() - elem.getY() * scale, elem.getHitbox().getRadius() * scale , elem.getHitbox().getRadius()* scale);
+            gc.fillOval(elem.getHitbox().getX() * scale, c.getHeight() - elem.getHitbox().getY()* scale, elem.getHitbox().getRadius() * scale , elem.getHitbox().getRadius()* scale);
         }
-        for (MovableEntity<HitboxCircle> elem : dynamicObjects) {
+        for (MovableEntity elem : dynamicObjects) {
             //gc.fillRect(arg0, arg1, arg2, arg3);
         }
     }

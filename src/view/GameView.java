@@ -17,7 +17,7 @@ public interface GameView {
      * @param collection 
      *          the Set of model objects adapted to be displayed
      */
-    void setDynamicCollection(Set<MovableEntity<HitboxCircle>> collection);
+    void setDynamicCollection(Set<MovableEntity> collection);
 
     /**
      * Set the list of objects modified during specific times of the game.
@@ -25,7 +25,7 @@ public interface GameView {
      * @param collection 
      *          the Set of model objects adapted to be displayed
      */
-    void setStaticCollection(Set<MovableEntity<HitboxCircle>> collection);
+    void setStaticCollection(Set<MovableEntity> collection);
 
     /**
      * Each object stored in both addModifiableObject and addUnmodifiableObject need to be rendered.

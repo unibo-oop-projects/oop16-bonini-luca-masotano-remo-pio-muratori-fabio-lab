@@ -13,16 +13,16 @@ import view.scene.InGameScene;
  */
 public class GameViewImpl implements GameView {
 
-    private Set<MovableEntity<HitboxCircle>> staticObjects = new HashSet<>();
-    private Set<MovableEntity<HitboxCircle>> dynamicObjects = new HashSet<>();
+    private Set<MovableEntity> staticObjects = new HashSet<>();
+    private Set<MovableEntity> dynamicObjects = new HashSet<>();
 
     @Override
-    public void setDynamicCollection(final Set<MovableEntity<HitboxCircle>> collection) {
+    public void setDynamicCollection(final Set<MovableEntity> collection) {
         this.dynamicObjects = collection;
     }
 
     @Override
-    public void setStaticCollection(final Set<MovableEntity<HitboxCircle>> collection) {
+    public void setStaticCollection(final Set<MovableEntity> collection) {
         this.staticObjects = collection;
     }
 
