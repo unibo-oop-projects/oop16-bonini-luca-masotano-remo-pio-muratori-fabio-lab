@@ -1,6 +1,9 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Collection;
+
+import model.Player.Direction;
 
 /**
  * 
@@ -19,8 +22,9 @@ public class GameModel {
     }
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
-        if(!checkBoundaryCollision(p)){
-            p.setInputs(pmove);
+        final Collection<Player.Direction> d = checkBoundaryCollision(p);
+        if (d.isEmpty()) {
+            p.setInputs(d);
             p.move();
         }
     }
@@ -33,20 +37,21 @@ public class GameModel {
         return m;
     }
 
-    private boolean checkBoundaryCollision(final MovableEntity a) {
+    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
+        final Collection<Player.Direction> d = new ArrayList();
         // North
         if (c.getY() + c.getRadius() >= room.getHeight()) {
-            return true;
+            d.add(Direction.UP);
         } else if (c.getY() - c.getRadius() <= room.getY()) {
-            return true;
+            d.add(Direction.DOWN);
         } else if (c.getX() + c.getRadius() >= room.getWidth()) {
-            return true;
+            d.add(Direction.RIGHT);
         } else if (c.getX() - c.getRadius() <= room.getX()) {
-            return true;
+            d.add(Direction.LEFT);
         }
-        return false;
+        return d;
     }
 
 }
