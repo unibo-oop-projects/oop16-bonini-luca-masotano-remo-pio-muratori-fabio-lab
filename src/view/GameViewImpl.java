@@ -1,5 +1,6 @@
 package view;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,7 +14,7 @@ import view.scene.InGameScene;
  */
 public class GameViewImpl implements GameView {
 
-    private Set<MovableEntity> staticObjects = new HashSet<>();
+    private static Set<MovableEntity> staticObjects = new HashSet<>();
     private Set<MovableEntity> dynamicObjects = new HashSet<>();
 
     @Override
@@ -28,7 +29,11 @@ public class GameViewImpl implements GameView {
 
     @Override
     public void renderObjects() {
-        ((InGameScene) InGameScene.getScene()).draw(staticObjects, dynamicObjects);
+        //((InGameScene) InGameScene.getScene()).draw(staticObjects, dynamicObjects);
+    }
+
+    public static Set<MovableEntity> getObjects() {
+        return staticObjects;
     }
 
 }
