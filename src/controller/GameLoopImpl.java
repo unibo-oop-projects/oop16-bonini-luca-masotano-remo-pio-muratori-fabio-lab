@@ -88,7 +88,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
         final GameView ivan = new GameViewImpl();
 
-        ivan.setStaticCollection(new HashSet<MovableEntity<HitboxCircle>>(Arrays.asList(gm.getPlayer())));
+        ivan.setStaticCollection(new HashSet<MovableEntity>(Arrays.asList(gm.getPlayer())));
         ivan.renderObjects();
 
     }
