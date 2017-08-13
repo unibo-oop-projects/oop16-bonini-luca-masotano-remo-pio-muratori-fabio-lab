@@ -65,13 +65,13 @@ public class InputHandlerImpl implements InputHandler {
         default:
             break;
         case "start":
-            Controller.get().getGameLoop().start();
+            ControllerImpl.get().getGameLoop().start();
             break;
         case "stop":
-            Controller.get().getGameLoop().stop();
+            ControllerImpl.get().getGameLoop().stop();
             break;
         case "exit":
-            Controller.get().getGameLoop().stop();
+            ControllerImpl.get().getGameLoop().stop();
             break;
 
         }

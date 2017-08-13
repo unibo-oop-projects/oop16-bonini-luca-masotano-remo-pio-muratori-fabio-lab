@@ -14,7 +14,7 @@ import util.Log;
 /**
  * Implements interface GameController.
  */
-public class GameControllerImpl implements GameController, Runnable {
+public class GameLoopImpl implements GameLoop, Runnable {
 
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
@@ -26,12 +26,6 @@ public class GameControllerImpl implements GameController, Runnable {
     private boolean running;
     private Thread thread;
     private GameModel gm = new GameModel();
-
-    @Override
-    public void save() {
-        // TODO Auto-generated method stub
-
-    }
 
     @Override
     public synchronized void start() {

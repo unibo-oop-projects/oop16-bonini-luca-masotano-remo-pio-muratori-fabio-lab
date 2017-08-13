@@ -1,26 +1,40 @@
 package controller;
 
+import view.GameView;
+
 /**
- * Starts GameController and returns it.
+ * Starts GameController and returns it. Also handles game saves.
  */
-public class Controller {
+public interface Controller {
 
-    private static Controller c = new Controller();
-
-    private final GameController gamecontrollerimpl = new GameControllerImpl();
+    /**
+     * Handles the saves.
+     */
+    void save();
 
     /**
      * @return the gameloop
      */
-    public GameController getGameLoop() {
-        return gamecontrollerimpl;
-    }
+    GameLoop getGameLoop();
 
     /**
-     * @return the controller
+     * Starts the game loop.
      */
-    public static Controller get() {
-        return c;
-    }
+    void startGameLoop();
+
+    /**
+     * Pauses the loop.
+     */
+    void stopGameLoop();
+
+    /**
+     * Starts gameView.
+     */
+    void initView();
+
+    /**
+     * @return the gameView
+     */
+    GameView getGameView();
 
 }
