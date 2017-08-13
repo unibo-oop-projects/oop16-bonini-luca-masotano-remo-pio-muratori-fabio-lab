@@ -9,6 +9,9 @@ import java.util.Collection;
  */
 public abstract class Character extends MovableEntity {
 
+    private double life;
+    private double damage;
+
     /**
      * Create a bullet shoot by this character.
      * 
@@ -21,5 +24,20 @@ public abstract class Character extends MovableEntity {
         super.update();
         shoot();
     }
+    
+    public double getLife(){
+        return life;
+    }
+    
+    public double getDamage(){
+        return damage;
+    }
 
+    protected void setDamage(final double damage) {
+        this.damage = damage;
+    }
+
+    protected void setLife(final double life) {
+        this.life = life;
+    }
 }
