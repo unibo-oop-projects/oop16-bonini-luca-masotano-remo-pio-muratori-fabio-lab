@@ -11,7 +11,6 @@ import java.util.Collection;
 public class Player extends Character {
 
     private Collection<Direction> c;
-    private final HitboxCircle h;
 
     /**
      * 
@@ -23,7 +22,7 @@ public class Player extends Character {
     public Player(final HitboxCircle h, final double steps, final double damage, final double life) {
         super();
         c = new ArrayList<Direction>();
-        this.h = h;
+        super.setHitbox(h);
         super.setSteps(steps);
         super.setLife(life);
         super.setDamage(damage);
@@ -38,17 +37,18 @@ public class Player extends Character {
     /* Aggiungere Considere that RIGHT and LEFT can be pressed together. */
     @Override
     public void move() {
+        HitboxCircle h = super.getHitbox();
         if (c.contains(Direction.RIGHT)) {
-            this.h.changePosition(this.h.getX() + super.getSteps(), this.h.getY());
+            h.changePosition(h.getX() + super.getSteps(), h.getY());
         }
         if (c.contains(Direction.LEFT)) {
-            this.h.changePosition(this.h.getX() - super.getSteps(), this.h.getY());
+            h.changePosition(h.getX() - super.getSteps(), h.getY());
         }
         if (c.contains(Direction.UP)) {
-            this.h.changePosition(this.h.getX(), this.h.getY() + super.getSteps());
+            h.changePosition(h.getX(), h.getY() + super.getSteps());
         }
         if (c.contains(Direction.DOWN)) {
-            this.h.changePosition(this.h.getX(), this.h.getY() - super.getSteps());
+            h.changePosition(h.getX(), h.getY() - super.getSteps());
         }
     }
 
@@ -69,11 +69,4 @@ public class Player extends Character {
          */
         RIGHT, LEFT, UP, DOWN;
     }
-
-    @Override
-    public HitboxCircle getHitbox() {
-        // TODO Auto-generated method stub
-        return h;
-    }
-
 }

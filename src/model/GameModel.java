@@ -1,6 +1,9 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Collection;
+
+import model.Player.Direction;
 
 /**
  * 
@@ -19,8 +22,9 @@ public class GameModel {
     }
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
-        if(!checkBoundaryCollision(p)){
-            p.setInputs(pmove);
+        final Collection<Player.Direction> d = checkBoundaryCollision(p, pmove);
+        if (!d.isEmpty()) {
+            p.setInputs(d);
             p.move();
         }
     }
@@ -33,20 +37,32 @@ public class GameModel {
         return m;
     }
 
-    private boolean checkBoundaryCollision(final MovableEntity a) {
+    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a, Collection<Player.Direction> move) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
+        final Collection<Player.Direction> d = new ArrayList();
         // North
-        if (c.getY() + c.getRadius() >= room.getHeight()) {
-            return true;
-        } else if (c.getY() - c.getRadius() <= room.getY()) {
-            return true;
-        } else if (c.getX() + c.getRadius() >= room.getWidth()) {
-            return true;
-        } else if (c.getX() - c.getRadius() <= room.getX()) {
-            return true;
+        if (c.getY() + c.getRadius() < room.getHeight()) {
+            if(move.contains(Direction.UP)){
+                d.add(Direction.UP);
+            }
         }
-        return false;
+        if (c.getY() - c.getRadius() > room.getY()) {
+            if(move.contains(Direction.DOWN)){
+                d.add(Direction.DOWN);
+            }
+        }
+        if (c.getX() + c.getRadius() < room.getWidth()) {
+            if(move.contains(Direction.RIGHT)){
+                d.add(Direction.RIGHT);
+            }
+        }
+        if (c.getX() - c.getRadius() > room.getX()) {
+            if(move.contains(Direction.LEFT)){
+                d.add(Direction.LEFT);
+            }
+        }
+        return d;
     }
 
 }
