@@ -20,11 +20,13 @@ public class Player extends Character {
      * @param steps
      *            Number of "steps" performed during a movement.
      */
-    public Player(final HitboxCircle h, final int steps) {
+    public Player(final HitboxCircle h, final double steps, final double damage, final double life) {
         super();
         c = new ArrayList<Direction>();
         this.h = h;
         super.setSteps(steps);
+        super.setLife(life);
+        super.setDamage(damage);
     }
 
     @Override
@@ -33,12 +35,12 @@ public class Player extends Character {
         return null;
     }
 
-    /*Aggiungere Considere that RIGHT and LEFT can be pressed together.*/
+    /* Aggiungere Considere that RIGHT and LEFT can be pressed together. */
     @Override
     public void move() {
         if (c.contains(Direction.RIGHT)) {
             this.h.changePosition(this.h.getX() + super.getSteps(), this.h.getY());
-        } 
+        }
         if (c.contains(Direction.LEFT)) {
             this.h.changePosition(this.h.getX() - super.getSteps(), this.h.getY());
         }

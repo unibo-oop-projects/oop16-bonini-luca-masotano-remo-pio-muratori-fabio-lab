@@ -15,7 +15,7 @@ public class GameModel {
 
     public GameModel() {
         m = new Map();
-        p = new Player(new HitboxCircle(30, 30, 10), 5);
+        p = new Player(new HitboxCircle(30, 30, 10), 5, 20, 100);
     }
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
