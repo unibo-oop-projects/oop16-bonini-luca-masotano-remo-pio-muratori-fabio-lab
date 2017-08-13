@@ -8,26 +8,8 @@ package model;
 public interface Entity {
 
     /**
-     * 
-     * @return The coordinate X of the entity
+     * @param <T> The type returned. it can be everything that extends Hitbox.
+     * @return The type of Hitbox used by this class.
      */
-    double getX();
-
-    /**
-     * 
-     * @return The coordinate Y of the entity
-     */
-    double getY();
-
-    /**
-     * 
-     * @return The direction of an Entity, that is to say its inclination.
-     */
-    double getDirection();
-
-    /**
-     * 
-     * @return The hitbox of an Entity.
-     */
-    Hitbox getHitbox();
+    <T extends Hitbox> T getHitbox();
 }
