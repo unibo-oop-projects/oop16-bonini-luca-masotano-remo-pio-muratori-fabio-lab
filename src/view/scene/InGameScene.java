@@ -13,17 +13,17 @@ import model.Entity;
 import model.HitboxCircle;
 import model.MovableEntity;
 import view.MainGUI;
+import view.render.CanvasDrawer;
 
 /**
  * The scene used by the stage during the game.
  */
 public final class InGameScene extends Scene {
-
-    private static InGameScene igs = new InGameScene();
-    private static Canvas c;
-
-    private InGameScene() {
-        super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
+    private static CanvasDrawer cd;
+    
+    public InGameScene() {
+        
+        super(getParent(), MainGUI.get().getWidth(), MainGUI.get().getHeight());
 
         new InGameEventHandler(this);
     }
@@ -31,22 +31,14 @@ public final class InGameScene extends Scene {
     private static Parent getParent() {
         Pane root = new Pane();
 
-        c = new Canvas(MainGUI.getWidth(), MainGUI.getHeight());
-        GraphicsContext gc = c.getGraphicsContext2D();
-        gc.setFill(Color.BISQUE);
-        gc.fillRect(0, 0, MainGUI.getWidth(), MainGUI.getHeight());
-        gc.setFill(Color.RED);
+        Canvas c = new Canvas(MainGUI.get().getWidth(), MainGUI.get().getHeight());
+
         root.getChildren().add(c);
 
-        return root;
-    }
+        cd = new CanvasDrawer(c);
+        new Thread(cd).start();
 
-    /**
-     * Part of a SINGLETON pattern.
-     * @return an initialization of this class.
-     */
-    public static Scene getScene() {
-        return igs;
+        return root;
     }
 
     /**
@@ -60,20 +52,10 @@ public final class InGameScene extends Scene {
      */
     public void draw(final Set<MovableEntity> staticObjects, final Set<MovableEntity> dynamicObjects) {
 
-        GraphicsContext gc = c.getGraphicsContext2D();
-
-        gc.setFill(Color.AQUA);
-        gc.fillRect(0, 0, c.getWidth(), c.getHeight());
-
-        gc.setFill(Color.RED);
-        double scale = MainGUI.getWidth() / 1600;
-        for (MovableEntity elem : staticObjects) {
-           /* double centerX = elem.getX() - elem.getHitbox().getRadius();
-            double centerY = elem.getY() - elem.getHitbox().getRadius();*/
-            gc.fillOval(elem.getHitbox().getX() * scale, c.getHeight() - elem.getHitbox().getY()* scale, elem.getHitbox().getRadius() * scale , elem.getHitbox().getRadius()* scale);
-        }
-        for (MovableEntity elem : dynamicObjects) {
-            //gc.fillRect(arg0, arg1, arg2, arg3);
-        }
+    }
+    
+    public static void stopRendering() {
+        System.out.println("asasdasdads");
+        cd.stopRendering();
     }
 }
