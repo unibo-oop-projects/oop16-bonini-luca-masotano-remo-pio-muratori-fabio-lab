@@ -86,10 +86,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
-        final GameView ivan = new GameViewImpl();
-
-        ivan.setStaticCollection(new HashSet<MovableEntity>(Arrays.asList(gm.getPlayer())));
-        ivan.renderObjects();
+        ControllerImpl.get().getGameView().setStaticCollection(new HashSet<MovableEntity>(Arrays.asList(gm.getPlayer())));
+        ControllerImpl.get().getGameView().renderObjects();
 
     }
 
