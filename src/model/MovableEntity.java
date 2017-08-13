@@ -14,6 +14,12 @@ public abstract class MovableEntity implements Movable {
      * 
      */
     public abstract void move();
+    
+    @Override
+    public void update() {
+        move();
+
+    }
 
     public double getSteps() {
         return steps;
@@ -27,11 +33,4 @@ public abstract class MovableEntity implements Movable {
     protected void setSteps(final double steps) {
         this.steps = steps;
     }
-
-    @Override
-    public void update() {
-        move();
-
-    }
-
 }
