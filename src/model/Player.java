@@ -8,9 +8,10 @@ import java.util.Collection;
  * Represents the player.
  *
  */
-public class Player<T extends HitboxCircle> extends Character<T> {
+public class Player extends Character {
 
     private Collection<Direction> c;
+    private final HitboxCircle h;
 
     /**
      * 
@@ -19,12 +20,11 @@ public class Player<T extends HitboxCircle> extends Character<T> {
      * @param steps
      *            Number of "steps" performed during a movement.
      */
-    public Player(final T h, final int steps) {
+    public Player(final HitboxCircle h, final int steps) {
         super();
         c = new ArrayList<Direction>();
-        super.setHitbox(h);
+        this.h = h;
         super.setSteps(steps);
-        super.setDirection(0);
     }
 
     @Override
@@ -36,17 +36,17 @@ public class Player<T extends HitboxCircle> extends Character<T> {
     /*Aggiungere Considere that RIGHT and LEFT can be pressed together.*/
     @Override
     public void move() {
-        if (c.contains(Direction.RIGHT) && this.getX() + this.getHitbox().getRadius() < StandardRoom.getWidth()) {
-            super.getHitbox().changePosition(super.getX() + super.getSteps(), super.getY());
+        if (c.contains(Direction.RIGHT) && this.h.getX() + this.h.getRadius() < StandardRoom.getWidth()) {
+            this.h.changePosition(this.h.getX() + super.getSteps(), this.h.getY());
         } 
-        if (c.contains(Direction.LEFT) && this.getX() - this.getHitbox().getRadius() > 0) {
-            super.getHitbox().changePosition(super.getX() - super.getSteps(), super.getY());
+        if (c.contains(Direction.LEFT) && this.h.getX() - this.h.getRadius() > 0) {
+            this.h.changePosition(this.h.getX() - super.getSteps(), this.h.getY());
         }
-        if (c.contains(Direction.UP) && this.getY() + this.getHitbox().getRadius() < StandardRoom.getHeight()) {
-            super.getHitbox().changePosition(super.getX(), super.getY() + super.getSteps());
+        if (c.contains(Direction.UP) && this.h.getY() + this.h.getRadius() < StandardRoom.getHeight()) {
+            this.h.changePosition(this.h.getX(), this.h.getY() + super.getSteps());
         }
-        if (c.contains(Direction.DOWN) && this.getY() - this.getHitbox().getRadius() > 0) {
-            super.getHitbox().changePosition(super.getX(), super.getY() - super.getSteps());
+        if (c.contains(Direction.DOWN) && this.h.getY() - this.getHitbox().getRadius() > 0) {
+            this.h.changePosition(this.h.getX(), this.h.getY() - super.getSteps());
         }
     }
 
@@ -66,6 +66,12 @@ public class Player<T extends HitboxCircle> extends Character<T> {
          * The directions that a player can follow.
          */
         RIGHT, LEFT, UP, DOWN;
+    }
+
+    @Override
+    public HitboxCircle getHitbox() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }
