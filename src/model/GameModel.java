@@ -22,8 +22,8 @@ public class GameModel {
     }
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
-        final Collection<Player.Direction> d = checkBoundaryCollision(p);
-        if (d.isEmpty()) {
+        final Collection<Player.Direction> d = checkBoundaryCollision(p, pmove);
+        if (!d.isEmpty()) {
             p.setInputs(d);
             p.move();
         }
@@ -37,19 +37,30 @@ public class GameModel {
         return m;
     }
 
-    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a) {
+    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a, Collection<Player.Direction> move) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
         final Collection<Player.Direction> d = new ArrayList();
         // North
-        if (c.getY() + c.getRadius() >= room.getHeight()) {
-            d.add(Direction.UP);
-        } else if (c.getY() - c.getRadius() <= room.getY()) {
-            d.add(Direction.DOWN);
-        } else if (c.getX() + c.getRadius() >= room.getWidth()) {
-            d.add(Direction.RIGHT);
-        } else if (c.getX() - c.getRadius() <= room.getX()) {
-            d.add(Direction.LEFT);
+        if (c.getY() + c.getRadius() < room.getHeight()) {
+            if(move.contains(Direction.UP)){
+                d.add(Direction.UP);
+            }
+        }
+        if (c.getY() - c.getRadius() > room.getY()) {
+            if(move.contains(Direction.DOWN)){
+                d.add(Direction.DOWN);
+            }
+        }
+        if (c.getX() + c.getRadius() < room.getWidth()) {
+            if(move.contains(Direction.RIGHT)){
+                d.add(Direction.RIGHT);
+            }
+        }
+        if (c.getX() - c.getRadius() > room.getX()) {
+            if(move.contains(Direction.LEFT)){
+                d.add(Direction.LEFT);
+            }
         }
         return d;
     }
