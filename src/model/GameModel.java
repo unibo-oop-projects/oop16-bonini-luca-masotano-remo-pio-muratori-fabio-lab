@@ -10,12 +10,12 @@ import java.util.Collection;
 public class GameModel {
 
     private Map m;
-    private Player<HitboxCircle> p;
+    private Player p;
     private Collection<Player.Direction> pmove;
 
     public GameModel() {
         m = new Map();
-        p = new Player<HitboxCircle>(new HitboxCircle(30, 30, 10), 5);
+        p = new Player(new HitboxCircle(30, 30, 10), 5);
     }
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
@@ -23,7 +23,7 @@ public class GameModel {
         p.move();
     }
 
-    public Player<HitboxCircle> getPlayer() {
+    public Player getPlayer() {
         return p;
     }
 
