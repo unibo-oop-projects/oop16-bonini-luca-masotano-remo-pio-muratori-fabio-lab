@@ -71,7 +71,7 @@ public class Player extends Character {
     @Override
     public HitboxCircle getHitbox() {
         // TODO Auto-generated method stub
-        return null;
+        return h;
     }
 
 }
