@@ -33,8 +33,10 @@ public class InGameEventHandler {
                 kset.add(e.getCode());
             } else {
                 if (e.getCode().equals(KeyCode.ESCAPE)) {
-                        MainGUI.getInputHandler().viewObserver("stop");
-                    MainGUI.getStage().setScene(PauseScene.getScene());
+                    MainGUI.get().setInGame(false);
+                    MainGUI.get().getInputHandler().viewObserver("stop");
+                    MainGUI.get().getStage().setScene(new PauseScene());
+                    InGameScene.stopRendering();
                 }
             }
         });
@@ -59,7 +61,7 @@ public class InGameEventHandler {
                 new EventHandler<ActionEvent>() {
                     @Override
                     public void handle(final ActionEvent arg0) {
-                        MainGUI.getInputHandler().viewObserver(kset);
+                        MainGUI.get().getInputHandler().viewObserver(kset);
                     }
                 });
 

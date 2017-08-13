@@ -16,17 +16,17 @@ import view.MainGUI;
  * The scene used by the stage when the game is stopped.
  */
 public final class PauseScene extends Scene {
-    private static PauseScene ps = new PauseScene();
 
-    private PauseScene() {
-        super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
+    public PauseScene() {
+        super(getParent(), MainGUI.get().getWidth(), MainGUI.get().getHeight());
 
         this.getStylesheets().add("style.css");
         super.setOnKeyPressed(e-> {
 
             if (e.getCode() == KeyCode.ESCAPE) {
-                MainGUI.getStage().setScene(InGameScene.getScene());
-                MainGUI.getInputHandler().viewObserver("start");
+                MainGUI.get().setInGame(true);
+                MainGUI.get().getStage().setScene(new InGameScene());
+                MainGUI.get().getInputHandler().viewObserver("start");
             }
         });
     }
@@ -43,8 +43,8 @@ public final class PauseScene extends Scene {
 
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                MainGUI.getInputHandler().viewObserver("stop");
-                MainGUI.getStage().setScene(InitMenuScene.getScene());
+                MainGUI.get().getInputHandler().viewObserver("stop");
+                MainGUI.get().getStage().setScene(new InitMenuScene());
             }
         });
 
@@ -55,11 +55,4 @@ public final class PauseScene extends Scene {
         return bp;
     }
 
-    /**
-     * Part of a SINGLETON pattern.
-     * @return an initialization of this class.
-     */
-    public static Scene getScene() {
-        return ps;
-    }
 }

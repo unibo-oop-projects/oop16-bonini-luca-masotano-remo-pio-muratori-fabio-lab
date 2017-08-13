@@ -16,15 +16,13 @@ import view.MainGUI;
  */
 public final class InitMenuScene extends Scene {
 
-    private static InitMenuScene ims = new InitMenuScene();
-
-    private InitMenuScene() {
-        super(getParent(), MainGUI.getWidth(), MainGUI.getHeight());
+    public InitMenuScene() {
+        super(getParent(), MainGUI.get().getWidth(), MainGUI.get().getHeight());
 
         this.getStylesheets().add("style.css");
     }
 
-    private static Parent getParent() {
+    public static Parent getParent() {
 
         VBox hb = new VBox();
 
@@ -42,8 +40,9 @@ public final class InitMenuScene extends Scene {
 
         newGame.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                MainGUI.getInputHandler().viewObserver("start");
-                MainGUI.getStage().setScene(InGameScene.getScene());
+                MainGUI.get().setInGame(true);
+                MainGUI.get().getInputHandler().viewObserver("start");
+                MainGUI.get().getStage().setScene(new InGameScene());
             }
         });
 
@@ -53,13 +52,4 @@ public final class InitMenuScene extends Scene {
         bp.setCenter(hb);
         return bp;
     }
-
-    /**
-     * Part of a SINGLETON pattern.
-     * @return an initialization of this class.
-     */
-    public static Scene getScene() {
-        return ims;
-    }
-
 }
