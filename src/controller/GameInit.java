@@ -1,8 +1,5 @@
 package controller;
 
-import javafx.application.Application;
-import view.MainGUI;
-
 /**
  * Main class where the game is launched.
  */
@@ -20,7 +17,7 @@ public final class GameInit {
      */
     public static void main(final String[] args) {
 
-        Application.launch(MainGUI.class, args);
+        ControllerImpl.get().initView();
     }
 
 }

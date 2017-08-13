@@ -3,12 +3,7 @@ package controller;
 /**
  * Handles the GameLoop and the game's saves.
  */
-public interface GameController {
-
-    /**
-     * Handles the saves.
-     */
-    void save();
+public interface GameLoop {
 
     /**
      * Starts the game loop.
