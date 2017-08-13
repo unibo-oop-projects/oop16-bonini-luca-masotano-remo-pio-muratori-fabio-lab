@@ -8,13 +8,14 @@ package model;
 public abstract class MovableEntity implements Movable {
 
     private double steps;
+    private HitboxCircle h;
 
     /**
      * Perform the movement of an object.
      * 
      */
     public abstract void move();
-    
+
     @Override
     public void update() {
         move();
@@ -23,6 +24,15 @@ public abstract class MovableEntity implements Movable {
 
     public double getSteps() {
         return steps;
+    }
+
+    @Override
+    public HitboxCircle getHitbox() {
+        return h;
+    }
+
+    protected void setHitbox(final HitboxCircle h) {
+        this.h = h;
     }
 
     /**
