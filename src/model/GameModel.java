@@ -19,8 +19,10 @@ public class GameModel {
     }
 
     public void update(Collection<Player.Direction> pmove, boolean playerShoot) {
-        p.setInputs(pmove);
-        p.move();
+        if(!checkBoundaryCollision(p)){
+            p.setInputs(pmove);
+            p.move();
+        }
     }
 
     public Player getPlayer() {
@@ -31,7 +33,19 @@ public class GameModel {
         return m;
     }
 
-    private boolean checkCollision(final Hitbox a, final Hitbox b) {
+    private boolean checkBoundaryCollision(final MovableEntity a) {
+        final HitboxCircle c = a.getHitbox();
+        final HitboxRectangle room = StandardRoom.getRoomSpace();
+        // North
+        if (c.getY() + c.getRadius() >= room.getHeight()) {
+            return true;
+        } else if (c.getY() - c.getRadius() <= room.getY()) {
+            return true;
+        } else if (c.getX() + c.getRadius() >= room.getWidth()) {
+            return true;
+        } else if (c.getX() - c.getRadius() <= room.getX()) {
+            return true;
+        }
         return false;
     }
 

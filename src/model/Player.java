@@ -36,16 +36,16 @@ public class Player extends Character {
     /*Aggiungere Considere that RIGHT and LEFT can be pressed together.*/
     @Override
     public void move() {
-        if (c.contains(Direction.RIGHT) && this.h.getX() + this.h.getRadius() < StandardRoom.getWidth()) {
+        if (c.contains(Direction.RIGHT)) {
             this.h.changePosition(this.h.getX() + super.getSteps(), this.h.getY());
         } 
-        if (c.contains(Direction.LEFT) && this.h.getX() - this.h.getRadius() > 0) {
+        if (c.contains(Direction.LEFT)) {
             this.h.changePosition(this.h.getX() - super.getSteps(), this.h.getY());
         }
-        if (c.contains(Direction.UP) && this.h.getY() + this.h.getRadius() < StandardRoom.getHeight()) {
+        if (c.contains(Direction.UP)) {
             this.h.changePosition(this.h.getX(), this.h.getY() + super.getSteps());
         }
-        if (c.contains(Direction.DOWN) && this.h.getY() - this.getHitbox().getRadius() > 0) {
+        if (c.contains(Direction.DOWN)) {
             this.h.changePosition(this.h.getX(), this.h.getY() - super.getSteps());
         }
     }
