@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Optional;
 
 import org.junit.Test;
 
@@ -20,22 +21,42 @@ public class TestPlayer {
     @Test
     public void testMovement() {
         GameModel gm = new GameModel();
-        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), false);
-        assertEquals(35, gm.getPlayer().getHitbox().getY(), 0.001);
-        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)), false);
-        assertEquals(35, gm.getPlayer().getHitbox().getX(), 0.001);
+        gm.getPlayer().getHitbox().getX();
+        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), Optional.empty());
+        assertEquals(105, gm.getPlayer().getHitbox().getY(), 0.001);
+        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)), Optional.empty());
+        assertEquals(105, gm.getPlayer().getHitbox().getX(), 0.001);
         gm = new GameModel();
-        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT)), false);
-        assertEquals(35, gm.getPlayer().getHitbox().getY(), 0.001);
-        assertEquals(35, gm.getPlayer().getHitbox().getX(), 0.001);
-
-        /*
-         * p.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)));
-         * p.update(new ArrayList<Direction>(Arrays.asList(Direction.DOWN)));
-         * p.update(new ArrayList<Direction>(Arrays.asList(Direction.LEFT)));
-         */
-
+        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT)), Optional.empty());
+        assertEquals(105, gm.getPlayer().getHitbox().getY(), 0.001);
+        assertEquals(105, gm.getPlayer().getHitbox().getX(), 0.001);
+        gm = new GameModel();
+        gm.update(
+                new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT, Direction.DOWN, Direction.LEFT)),
+                Optional.empty());
+        assertEquals(100, gm.getPlayer().getHitbox().getY(), 0.001);
+        assertEquals(100, gm.getPlayer().getHitbox().getX(), 0.001);
         // fail("Not yet implemented");
+    }
+
+    /**
+     * Test the behavior of the Player class when it's moving in the space.
+     */
+    @Test
+    public void testBoundaryCollision() {
+        GameModel gm = new GameModel();
+        Player p = gm.getPlayer();
+        boolean go = true;
+        double lastY = 0;
+
+        while (go) {
+            gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), Optional.empty());
+            if (lastY >= 860) {
+                assertEquals(lastY, gm.getPlayer().getHitbox().getY(), 0.001);
+                go = false;
+            }
+            lastY = p.getHitbox().getY();
+        }
     }
 
 }
