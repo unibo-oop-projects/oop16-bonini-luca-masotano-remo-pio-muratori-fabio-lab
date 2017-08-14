@@ -17,7 +17,7 @@ import java.util.Optional;
 public class InputHandlerImpl implements InputHandler {
 
     private static Set<Player.Direction> movements = new HashSet<>();
-    private static Optional<Player.Direction> shoots;
+    private static Optional<Player.Direction> shoots = Optional.empty();
 
     @Override
     public void viewObserver(final Set<KeyCode> k) {
