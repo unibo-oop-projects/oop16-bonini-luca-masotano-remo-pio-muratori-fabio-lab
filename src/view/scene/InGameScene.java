@@ -34,9 +34,8 @@ public final class InGameScene extends Scene {
         Canvas c = new Canvas(MainGUI.get().getWidth(), MainGUI.get().getHeight());
 
         root.getChildren().add(c);
-
+        
         cd = new CanvasDrawer(c);
-        new Thread(cd).start();
 
         return root;
     }
