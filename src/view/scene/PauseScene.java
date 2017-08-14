@@ -24,9 +24,8 @@ public final class PauseScene extends Scene {
         super.setOnKeyPressed(e-> {
 
             if (e.getCode() == KeyCode.ESCAPE) {
-                MainGUI.get().setInGame(true);
                 MainGUI.get().getStage().setScene(new InGameScene());
-                MainGUI.get().getInputHandler().viewObserver("start");
+                MainGUI.get().sendAction("start");
             }
         });
     }
@@ -43,7 +42,7 @@ public final class PauseScene extends Scene {
 
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                MainGUI.get().getInputHandler().viewObserver("stop");
+                MainGUI.get().sendAction("stop");
                 MainGUI.get().getStage().setScene(new InitMenuScene());
             }
         });

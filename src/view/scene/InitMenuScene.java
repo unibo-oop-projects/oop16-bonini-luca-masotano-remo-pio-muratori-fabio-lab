@@ -27,7 +27,7 @@ public final class InitMenuScene extends Scene {
         VBox hb = new VBox();
 
         Label title = new Label("Like a BULLET");
-        
+
         Button newGame = new Button("New Game");
         Button continueGame = new Button("Continue");
         continueGame.setDisable(true);
@@ -40,8 +40,7 @@ public final class InitMenuScene extends Scene {
 
         newGame.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                MainGUI.get().setInGame(true);
-                MainGUI.get().getInputHandler().viewObserver("start");
+                MainGUI.get().sendAction("start");
                 MainGUI.get().getStage().setScene(new InGameScene());
             }
         });
