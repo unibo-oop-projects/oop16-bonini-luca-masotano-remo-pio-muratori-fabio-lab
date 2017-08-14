@@ -1,13 +1,14 @@
 package view.render;
 
 import controller.ModelWrapper;
+import javafx.animation.AnimationTimer;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import view.GameViewImpl;
 import view.MainGUI;
 
-public class CanvasDrawer implements Runnable {
+public class CanvasDrawer{
 
     private Canvas c;
     private boolean running = true;
@@ -15,42 +16,43 @@ public class CanvasDrawer implements Runnable {
 
     public CanvasDrawer(final Canvas c) {
         this.c = c;
+
+        new AnimationTimer()
+        {
+            int fpsCount = 0;
+            long time = System.currentTimeMillis();
+            GraphicsContext gc = c.getGraphicsContext2D();
+            double scale = MainGUI.get().getWidth() / 1600;
+
+            public void handle(long currentNanoTime)
+            {
+                fpsCount++;
+
+                gc.setFill(Color.AQUA);
+                gc.fillRect(0, 0, c.getWidth(), c.getHeight());
+                gc.setFill(Color.RED);
+
+                for (ModelWrapper elem : GameViewImpl.getObjects()) {
+                    gc.fillOval(elem.getX() * scale, c.getHeight() - elem.getY() * scale, elem.getSprite() * scale, elem.getSprite() * scale);
+                }
+
+                try {
+
+                    Thread.sleep(SLEEP);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                if (System.currentTimeMillis() - time > 1000) {
+                    System.out.println("True FPS:" + fpsCount);
+                    fpsCount = 0;
+                    time = System.currentTimeMillis();
+                }
+            }
+        }.start();
+
     }
 
-    @Override
-    public void run() {
-        int fpsCount = 0;
-        long time = System.currentTimeMillis();
-        GraphicsContext gc = c.getGraphicsContext2D();
-        double scale = MainGUI.get().getWidth() / 1600;
-        while (running) {
-
-            fpsCount++;
-
-            gc.setFill(Color.AQUA);
-            gc.fillRect(0, 0, c.getWidth(), c.getHeight());
-            gc.setFill(Color.RED);
-
-            for (ModelWrapper elem : GameViewImpl.getObjects()) {
-                gc.fillOval(elem.getX() * scale, c.getHeight() - elem.getY() * scale, elem.getSprite() * scale, elem.getSprite() * scale);
-            }
-
-            try {
-
-                Thread.sleep(SLEEP);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-
-            if (System.currentTimeMillis() - time > 1000) {
-                System.out.println("True FPS:" + fpsCount);
-                fpsCount = 0;
-                time = System.currentTimeMillis();
-            }
-        }
-
-
-    }
 
     public void startRendering() {
         running = true;
