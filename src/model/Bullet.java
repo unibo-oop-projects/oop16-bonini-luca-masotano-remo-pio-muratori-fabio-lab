@@ -13,6 +13,7 @@ public class Bullet extends MovableEntity {
 
     @Override
     public void move() {
-        ms.movement(super.getHitbox(), super.getSteps(), this.angle);
+        Hitbox x = ms.movement(super.getHitbox(), super.getSteps(), this.angle);
+        super.getHitbox().changePosition(x.getX(), x.getY());
     }
 }
