@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
+import model.Bullet;
 import model.GameModel;
 import model.HitboxCircle;
 import model.MovableEntity;
@@ -93,8 +94,11 @@ public class GameLoopImpl implements GameLoop, Runnable {
         mwdynamic.clear();
         mwdynamic.add(new ModelWrapperImpl(gm.getPlayer()));
 
-        ControllerImpl.get().getGameView()
-                .setDynamicCollection(mwdynamic);
+        for (Bullet elem : gm.getBullets()) {
+            mwdynamic.add(new ModelWrapperImpl(elem));
+        }
+
+        ControllerImpl.get().getGameView().setDynamicCollection(mwdynamic);
     }
 
 }
