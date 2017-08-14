@@ -37,7 +37,7 @@ public class GameModel {
         return m;
     }
 
-    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a, Collection<Player.Direction> move) {
+    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a, final Collection<Player.Direction> move) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
         final Collection<Player.Direction> d = new ArrayList();

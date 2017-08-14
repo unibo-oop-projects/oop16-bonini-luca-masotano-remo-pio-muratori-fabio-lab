@@ -10,7 +10,7 @@ public class MyRoom {
 
     private List<Enemy> e;
     List<CardinalDirection> d;
-    private final List<Hitbox> doors;
+    private final List<HitboxRectangle> doors;
     private final List<Integer> connections;
     private final StandardRoom sr;
 
@@ -25,16 +25,16 @@ public class MyRoom {
     public List<Enemy> getEnemies() {
         return null;
     }
-    
-    public int getConnection(CardinalDirection cd){
+
+    public int getConnection(CardinalDirection cd) {
         return connections.get(d.indexOf(cd));
     }
 
-    public List<Hitbox> getDoors() {
+    public List<HitboxRectangle> getDoors() {
         return doors;
     }
 
-    public List<Hitbox> getWalls() {
+    public List<HitboxRectangle> getWalls() {
         return sr.getWalls();
     }
 
