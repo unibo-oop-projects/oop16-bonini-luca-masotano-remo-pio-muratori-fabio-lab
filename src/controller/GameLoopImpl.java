@@ -27,7 +27,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private boolean running;
     private Thread thread;
     private GameModel gm = new GameModel();
-    private HashSet<ModelWrapper> mwdinamic = new HashSet<>();
+    private HashSet<ModelWrapper> mwdynamic = new HashSet<>();
     private HashSet<ModelWrapper> mwstatic = new HashSet<>();
 
     @Override
@@ -89,8 +89,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
-        mwdinamic.clear();
-        mwdinamic.add(new ModelWrapperImpl(gm.getPlayer()));
+        mwdynamic.clear();
+        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer()));
 
         ControllerImpl.get().getGameView()
                 .setDinamicCollection(mwdinamic);
