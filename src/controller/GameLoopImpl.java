@@ -2,6 +2,7 @@ package controller;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import model.GameModel;
@@ -84,7 +85,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void update() {
 
-        gm.update(InputHandlerImpl.getInputs(), false);
+        gm.update(InputHandlerImpl.getMovements(), InputHandlerImpl.getShoots());
     }
 
     private void render() {
