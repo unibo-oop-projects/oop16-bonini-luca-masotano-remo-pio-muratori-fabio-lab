@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Objects;
+import java.util.Optional;
 
 /**
  * 
@@ -10,7 +12,8 @@ import java.util.Collection;
  */
 public class Player extends Character {
 
-    private Collection<Direction> c;
+    private Collection<Direction> moveDirection;
+    private Optional<Direction> shootDirection;
 
     /**
      * 
@@ -21,7 +24,7 @@ public class Player extends Character {
      */
     public Player(final HitboxCircle h, final double steps, final double damage, final double life) {
         super();
-        c = new ArrayList<Direction>();
+        moveDirection = new ArrayList<Direction>();
         super.setHitbox(h);
         super.setSteps(steps);
         super.setLife(life);
@@ -30,31 +33,48 @@ public class Player extends Character {
 
     @Override
     public Collection<Bullet> shoot() {
-        // TODO Auto-generated method stub
-        return null;
+        Collection<Bullet> cb = new ArrayList();
+        HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
+        if (shootDirection.isPresent()) {
+            if (shootDirection.get().equals(Direction.RIGHT)) {
+                cb.add(new Bullet(c, 5, 0));
+            }
+            if (shootDirection.get().equals(Direction.LEFT)) {
+                cb.add(new Bullet(c, 5, 180));
+            }
+            if (shootDirection.get().equals(Direction.UP)) {
+                cb.add(new Bullet(c, 5, 90));
+            }
+            if (shootDirection.get().equals(Direction.DOWN)) {
+                cb.add(new Bullet(c, 5, 270));
+            }
+        }
+
+        return cb;
     }
 
     /* Aggiungere Considere that RIGHT and LEFT can be pressed together. */
     @Override
     public void move() {
         HitboxCircle h = super.getHitbox();
-        if (c.contains(Direction.RIGHT)) {
+        if (moveDirection.contains(Direction.RIGHT)) {
             h.changePosition(h.getX() + super.getSteps(), h.getY());
         }
-        if (c.contains(Direction.LEFT)) {
+        if (moveDirection.contains(Direction.LEFT)) {
             h.changePosition(h.getX() - super.getSteps(), h.getY());
         }
-        if (c.contains(Direction.UP)) {
+        if (moveDirection.contains(Direction.UP)) {
             h.changePosition(h.getX(), h.getY() + super.getSteps());
         }
-        if (c.contains(Direction.DOWN)) {
+        if (moveDirection.contains(Direction.DOWN)) {
             h.changePosition(h.getX(), h.getY() - super.getSteps());
         }
     }
 
-    public void setInputs(Collection<Direction> c) {
+    public void setInputs(Collection<Direction> c, Optional<Direction> shoot) {
         // TODO Auto-generated method stub
-        this.c = c;
+        this.moveDirection = c;
+        this.shootDirection = shoot;
     }
 
     /**
