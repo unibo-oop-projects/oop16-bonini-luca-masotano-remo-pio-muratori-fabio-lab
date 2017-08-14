@@ -93,7 +93,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         mwdynamic.add(new ModelWrapperImpl(gm.getPlayer()));
 
         ControllerImpl.get().getGameView()
-                .setDinamicCollection(mwdynamic);
+                .setDynamicCollection(mwdynamic);
     }
 
 }
