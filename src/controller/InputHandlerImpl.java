@@ -3,6 +3,8 @@ package controller;
 import java.util.Set;
 import java.util.TreeSet;
 
+import com.sun.media.jfxmedia.events.PlayerStateEvent.PlayerState;
+
 import javafx.scene.input.KeyCode;
 import model.Player;
 
@@ -13,7 +15,8 @@ import java.util.HashSet;
  */
 public class InputHandlerImpl implements InputHandler {
 
-    private static Set<Player.Direction> inputs = new HashSet<>();
+    private static Set<Player.Direction> movements = new HashSet<>();
+    private static Set<Player.Direction> shoots = new HashSet<>();
 
     @Override
     public void viewObserver(final Set<KeyCode> k) {
@@ -22,29 +25,29 @@ public class InputHandlerImpl implements InputHandler {
             default:
                 break;
             case W:
-                inputs.add(Player.Direction.UP);
+                movements.add(Player.Direction.UP);
                 break;
             case A:
-                inputs.add(Player.Direction.LEFT);
+                movements.add(Player.Direction.LEFT);
                 break;
             case S:
-                inputs.add(Player.Direction.DOWN);
+                movements.add(Player.Direction.DOWN);
                 break;
             case D:
-                inputs.add(Player.Direction.RIGHT);
+                movements.add(Player.Direction.RIGHT);
                 break;
-            /*case UP:
-                inputs.add(Input.SHOOT_UP);
+            case UP:
+                shoots.add(Player.Direction.UP);
                 break;
             case LEFT:
-                inputs.add(Input.SHOOT_LEFT);
+                shoots.add(Player.Direction.LEFT);
                 break;
             case DOWN:
-                inputs.add(Input.SHOOT_DOWN);
+                shoots.add(Player.Direction.DOWN);
                 break;
             case RIGHT:
-                inputs.add(Input.SHOOT_RIGHT);
-                break;*/
+                shoots.add(Player.Direction.RIGHT);
+                break;
             }
         }
     }
@@ -53,8 +56,8 @@ public class InputHandlerImpl implements InputHandler {
      * @return a collection of stored inputs
      */
     public static Set<Player.Direction> getInputs() {
-        Set<Player.Direction> n = new TreeSet<>(inputs);
-        inputs.clear();
+        Set<Player.Direction> n = new TreeSet<>(movements);
+        movements.clear();
         return n;
     }
 
