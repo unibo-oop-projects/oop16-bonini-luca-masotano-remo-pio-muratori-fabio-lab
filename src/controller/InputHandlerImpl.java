@@ -67,7 +67,7 @@ public class InputHandlerImpl implements InputHandler {
      */
     public static Optional<Player.Direction> getShoots() {
         Optional<Player.Direction> n = shoots;
-        //shoots.clear();
+        shoots = Optional.empty();
         return n;
     }
 
