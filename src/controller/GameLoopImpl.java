@@ -2,6 +2,7 @@ package controller;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Set;
 
 import model.GameModel;
 import model.HitboxCircle;
@@ -26,6 +27,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private boolean running;
     private Thread thread;
     private GameModel gm = new GameModel();
+    private HashSet<ModelWrapper> mwdynamic = new HashSet<>();
+    private HashSet<ModelWrapper> mwstatic = new HashSet<>();
 
     @Override
     public synchronized void start() {
@@ -62,7 +65,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             fps++;
 
             if (lastFpsCounter >= SECONDNANO) {
-                System.out.println("fps: " + fps);
+                System.out.println("updates/s: " + fps);
                 lastFpsCounter = 0;
                 fps = 0;
             }
@@ -86,9 +89,11 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
-        ControllerImpl.get().getGameView().setStaticCollection(new HashSet<MovableEntity>(Arrays.asList(gm.getPlayer())));
-        ControllerImpl.get().getGameView().renderObjects();
+        mwdynamic.clear();
+        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer()));
 
+        ControllerImpl.get().getGameView()
+                .setDynamicCollection(mwdynamic);
     }
 
 }
