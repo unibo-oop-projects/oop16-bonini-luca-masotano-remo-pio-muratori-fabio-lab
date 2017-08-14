@@ -93,7 +93,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         mwdinamic.add(new ModelWrapperImpl(gm.getPlayer()));
 
         ControllerImpl.get().getGameView()
-                .setDinamicCollection(new HashSet<MovableEntity>(Arrays.asList(gm.getPlayer())));
+                .setDinamicCollection(mwdinamic);
     }
 
 }
