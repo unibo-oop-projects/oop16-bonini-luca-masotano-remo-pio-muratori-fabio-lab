@@ -8,16 +8,16 @@ public interface ModelWrapper {
     /**
      * @return the X position
      */
-    int getX();
+    double getX();
 
     /**
      * @return the Y position
      */
-    int getY();
+    double getY();
 
     /**
-     * Returns the object's sprite.
+     * @return the object's sprite.
      */
-    void getSprite();
+    double getSprite();
 
 }
