@@ -17,7 +17,6 @@ public class GameModel {
 
     private Map m;
     private Player p;
-    private Collection<Player.Direction> pmove;
     private Collection<Bullet> bullets;
 
     public GameModel() {
@@ -27,9 +26,12 @@ public class GameModel {
     }
 
     public void update(Collection<Player.Direction> pmove, Optional<Direction> playerShoot) {
-        final Collection<Player.Direction> d = checkBoundaryCollision(p, pmove);
-        p.setInputs(d, playerShoot);
+        final Collection<Player.Direction> d = checkBoundaryCollision(p);
         if (!d.isEmpty()) {
+            pmove.removeAll(d);
+        }
+        p.setInputs(pmove, playerShoot);
+        if (!pmove.isEmpty()) {
             p.move();
         }
         bullets.addAll(p.shoot());
@@ -39,7 +41,7 @@ public class GameModel {
     public Player getPlayer() {
         return p;
     }
-    
+
     public Collection<Bullet> getBullets() {
         return bullets;
     }
@@ -48,30 +50,27 @@ public class GameModel {
         return m;
     }
 
-    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a, final Collection<Player.Direction> move) {
+    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
         final Collection<Player.Direction> d = new ArrayList();
-        // North
-        if (c.getY() + c.getRadius() < room.getHeight()) {
-            if(move.contains(Direction.UP)){
-                d.add(Direction.UP);
-            }
+
+        // North, restituire una collection contenente le direzione in cui NON
+        // posso andare
+        if (c.getY() + c.getRadius() >= room.getHeight()) {
+            d.add(Direction.UP);
         }
-        if (c.getY() - c.getRadius() > room.getY()) {
-            if(move.contains(Direction.DOWN)){
-                d.add(Direction.DOWN);
-            }
+
+        if (c.getY() - c.getRadius() <= room.getY()) {
+            d.add(Direction.DOWN);
         }
-        if (c.getX() + c.getRadius() < room.getWidth()) {
-            if(move.contains(Direction.RIGHT)){
-                d.add(Direction.RIGHT);
-            }
+
+        if (c.getX() + c.getRadius() >= room.getWidth()) {
+            d.add(Direction.RIGHT);
         }
-        if (c.getX() - c.getRadius() > room.getX()) {
-            if(move.contains(Direction.LEFT)){
-                d.add(Direction.LEFT);
-            }
+
+        if (c.getX() - c.getRadius() <= room.getX()) {
+            d.add(Direction.LEFT);
         }
         return d;
     }
