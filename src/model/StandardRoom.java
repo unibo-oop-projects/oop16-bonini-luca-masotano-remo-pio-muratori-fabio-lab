@@ -60,7 +60,7 @@ public final class StandardRoom {
         return new HitboxRectangle(WALL_THICKNESS, WALL_THICKNESS, WIDTH - WALL_THICKNESS, HEIGHT - WALL_THICKNESS);
     }
 
-    public Hitbox getDoor(CardinalDirection d) {
+    public HitboxRectangle getDoor(CardinalDirection d) {
         switch (d) {
         case NORTH:
             return doors.get(0);
@@ -75,7 +75,7 @@ public final class StandardRoom {
         throw new IllegalArgumentException();
     }
 
-    public List<Hitbox> getWalls() {
+    public List<HitboxRectangle> getWalls() {
         return Collections.unmodifiableCollection(walls).stream().collect(Collectors.toList());
     }
 
