@@ -2,8 +2,7 @@ package view;
 
 import java.util.Set;
 
-import model.HitboxCircle;
-import model.MovableEntity;
+import controller.ModelWrapper;
 
 /**
  * Manage the game view adding modifiable and unmodifiable objects and then render them.
@@ -17,7 +16,7 @@ public interface GameView {
      * @param collection 
      *          the Set of model objects adapted to be displayed
      */
-    void setDynamicCollection(Set<MovableEntity> collection);
+    void setDynamicCollection(Set<ModelWrapper> collection);
 
     /**
      * Set the list of objects modified during specific times of the game.
@@ -25,12 +24,5 @@ public interface GameView {
      * @param collection 
      *          the Set of model objects adapted to be displayed
      */
-    void setStaticCollection(Set<MovableEntity> collection);
-
-    /**
-     * Each object stored in both addModifiableObject and addUnmodifiableObject need to be rendered.
-     * renderObjects() is called by the Controller to communicate the need to render those objects. 
-     */
-    void renderObjects();
-
+    void setStaticCollection(Set<ModelWrapper> collection);
 }

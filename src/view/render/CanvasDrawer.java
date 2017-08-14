@@ -1,10 +1,9 @@
 package view.render;
 
-import javafx.geometry.HPos;
+import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import model.MovableEntity;
 import view.GameViewImpl;
 import view.MainGUI;
 
@@ -32,8 +31,8 @@ public class CanvasDrawer implements Runnable {
             gc.fillRect(0, 0, c.getWidth(), c.getHeight());
             gc.setFill(Color.RED);
 
-            for (MovableEntity elem : GameViewImpl.getObjects()) {
-                gc.fillOval(elem.getHitbox().getX() * scale, c.getHeight() - elem.getHitbox().getY() * scale, elem.getHitbox().getRadius() * scale, elem.getHitbox().getRadius() * scale);
+            for (ModelWrapper elem : GameViewImpl.getObjects()) {
+                gc.fillOval(elem.getX() * scale, c.getHeight() - elem.getY() * scale, elem.getSprite() * scale, elem.getSprite() * scale);
             }
 
             try {

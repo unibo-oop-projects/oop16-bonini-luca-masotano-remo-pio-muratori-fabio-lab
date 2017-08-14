@@ -1,8 +1,11 @@
 package view;
 
+import java.util.Set;
+
 import controller.InputHandler;
 import controller.InputHandlerImpl;
 import javafx.application.Application;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import view.scene.InGameScene;
 import view.scene.InitMenuScene;
@@ -19,7 +22,7 @@ public class MainGUI extends Application {
     private static final double HEIGHT = WIDTH * 9 / 16;
 
     private static Stage stage;
-    private boolean playing = false;
+    private GameViewState state;
 
     private static InputHandler ih = new InputHandlerImpl();
 
@@ -34,10 +37,6 @@ public class MainGUI extends Application {
         stage.setScene(new InitMenuScene());
 
         stage.setOnCloseRequest(e -> {
-            System.out.println(playing);
-            if (playing) {
-                InGameScene.stopRendering();
-            }
             ih.viewObserver("exit");
         });
 
@@ -65,18 +64,15 @@ public class MainGUI extends Application {
         return HEIGHT;
     }
 
-    /**
-     * @return the input handler managed by controller.
-     */
-    public InputHandler getInputHandler() {
-        return ih;
-    }
-
-    public static MainGUI get() {
-        return singleton;
+    public void sendAction(String action) {
+        ih.viewObserver(action);
     }
     
-    public void setInGame(boolean value) {
-        this.playing = value;
+    public void sendKeys(Set<KeyCode> keySet) {
+        ih.viewObserver(keySet);
+    }
+    
+    public static MainGUI get() {
+        return singleton;
     }
 }

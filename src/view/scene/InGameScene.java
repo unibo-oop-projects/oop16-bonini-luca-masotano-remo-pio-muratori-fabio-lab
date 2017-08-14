@@ -40,19 +40,6 @@ public final class InGameScene extends Scene {
 
         return root;
     }
-
-    /**
-     * Method used to draw elements on a canvas;
-     * called ideally at least 1 time per game loop.
-     * 
-     * @param staticObjects
-     *          a set of object that will be rendered
-     * @param dynamicObjects
-     *          a set of objects that will be rendered
-     */
-    public void draw(final Set<MovableEntity> staticObjects, final Set<MovableEntity> dynamicObjects) {
-
-    }
     
     public static void stopRendering() {
         System.out.println("asasdasdads");
