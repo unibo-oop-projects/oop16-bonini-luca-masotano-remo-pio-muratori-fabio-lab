@@ -54,7 +54,7 @@ public class InputHandlerImpl implements InputHandler {
     }
 
     /**
-     * @return a collection of stored movements inputs
+     * @return a collection of stored movement inputs
      */
     public static Set<Player.Direction> getMovements() {
         Set<Player.Direction> n = new TreeSet<>(movements);
@@ -63,7 +63,7 @@ public class InputHandlerImpl implements InputHandler {
     }
 
     /**
-     * @return a collection of stored shoots inputs
+     * @return a collection of stored shoot inputs
      */
     public static Optional<Player.Direction> getShoots() {
         Optional<Player.Direction> n = shoots;
