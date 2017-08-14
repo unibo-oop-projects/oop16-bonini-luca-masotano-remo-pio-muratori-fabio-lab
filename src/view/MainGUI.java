@@ -17,7 +17,7 @@ public class MainGUI extends Application {
 
     private static MainGUI singleton = new MainGUI();
 
-    private static final int SCALE = 5;
+    private static final int SCALE = 3;
     private static final double WIDTH = 300 * SCALE;
     private static final double HEIGHT = WIDTH * 9 / 16;
 
