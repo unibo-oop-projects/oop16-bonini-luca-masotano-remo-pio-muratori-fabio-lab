@@ -39,6 +39,10 @@ public class GameModel {
     public Player getPlayer() {
         return p;
     }
+    
+    public Collection<Bullet> getBullets() {
+        return bullets;
+    }
 
     public Map getMap() {
         return m;
