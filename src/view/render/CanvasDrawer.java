@@ -14,6 +14,7 @@ public class CanvasDrawer {
     private static final int MODEL_WIDTH = 1600;
     private static final double SCALE = MainGUI.get().getWidth() / MODEL_WIDTH;
     private static GraphicsContext gc;
+    private static final int STROKE_WIDTH = 5;
     /**
      * View needs to draw on canvas using different speed from controller's game loop.
      * 
@@ -28,18 +29,20 @@ public class CanvasDrawer {
      * Each frame calls GameViewImpl to get the collection of objects to be rendered.
      */
     public static void draw() {
-        gc.setFill(Color.ORANGE);
+        gc.setFill(Color.WHITE);
         gc.fillRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
-        gc.setFill(Color.LIME);
+        gc.setStroke(Color.LIME);
+
+        gc.setLineWidth(STROKE_WIDTH);
         for (final ModelWrapper elem : GameViewImpl.getDynamicCollection()) {
-            gc.fillOval(
+            gc.strokeOval(
                     (elem.getX() - elem.getWidth() / 2) * SCALE, 
                     (elem.getY() - elem.getHeight() / 2) * SCALE, 
                     elem.getWidth() * SCALE, 
                     elem.getHeight() * SCALE);
         }
         for (final ModelWrapper elem : GameViewImpl.getStaticCollection()) {
-            gc.fillRect(
+            gc.strokeRect(
                     elem.getX() * SCALE, 
                     elem.getY() * SCALE, 
                     elem.getWidth() * SCALE, 
