@@ -37,16 +37,16 @@ public class Player extends Character {
         HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
         if (shootDirection.isPresent()) {
             if (shootDirection.get().equals(Direction.RIGHT)) {
-                cb.add(new Bullet(c, 5, 0));
-            }
-            if (shootDirection.get().equals(Direction.LEFT)) {
-                cb.add(new Bullet(c, 5, 180));
-            }
-            if (shootDirection.get().equals(Direction.UP)) {
                 cb.add(new Bullet(c, 5, 90));
             }
-            if (shootDirection.get().equals(Direction.DOWN)) {
+            if (shootDirection.get().equals(Direction.LEFT)) {
                 cb.add(new Bullet(c, 5, 270));
+            }
+            if (shootDirection.get().equals(Direction.UP)) {
+                cb.add(new Bullet(c, 5, 0));
+            }
+            if (shootDirection.get().equals(Direction.DOWN)) {
+                cb.add(new Bullet(c, 5, 180));
             }
         }
 
