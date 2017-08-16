@@ -64,10 +64,10 @@ public class Player extends Character {
             h.changePosition(h.getX() - super.getSteps(), h.getY());
         }
         if (moveDirection.contains(Direction.UP)) {
-            h.changePosition(h.getX(), h.getY() + super.getSteps());
+            h.changePosition(h.getX(), h.getY() - super.getSteps());
         }
         if (moveDirection.contains(Direction.DOWN)) {
-            h.changePosition(h.getX(), h.getY() - super.getSteps());
+            h.changePosition(h.getX(), h.getY() + super.getSteps());
         }
     }
 
