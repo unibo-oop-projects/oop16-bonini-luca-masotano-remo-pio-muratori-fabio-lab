@@ -23,13 +23,15 @@ public class TestPlayer {
         GameModel gm = new GameModel();
         gm.getPlayer().getHitbox().getX();
         gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), Optional.empty());
-        assertEquals(105, gm.getPlayer().getHitbox().getY(), 0.001);
+        assertEquals(95, gm.getPlayer().getHitbox().getY(), 0.001);
         gm.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)), Optional.empty());
         assertEquals(105, gm.getPlayer().getHitbox().getX(), 0.001);
         gm = new GameModel();
         gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT)), Optional.empty());
-        assertEquals(105, gm.getPlayer().getHitbox().getY(), 0.001);
+        assertEquals(95, gm.getPlayer().getHitbox().getY(), 0.001);
         assertEquals(105, gm.getPlayer().getHitbox().getX(), 0.001);
+        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), Optional.empty());
+        assertEquals(90, gm.getPlayer().getHitbox().getY(), 0.001);
         gm = new GameModel();
         gm.update(
                 new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT, Direction.DOWN, Direction.LEFT)),
@@ -47,11 +49,11 @@ public class TestPlayer {
         GameModel gm = new GameModel();
         Player p = gm.getPlayer();
         boolean go = true;
-        double lastY = 0;
+        double lastY = 1000;
 
         while (go) {
             gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), Optional.empty());
-            if (lastY >= 860) {
+            if (lastY <= 40) {
                 assertEquals(lastY, gm.getPlayer().getHitbox().getY(), 0.001);
                 go = false;
             }
