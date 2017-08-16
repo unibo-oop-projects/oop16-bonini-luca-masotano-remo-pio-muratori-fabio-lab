@@ -4,7 +4,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import controller.ModelWrapper;
-import model.MovableEntity;
 
 /**
  * Implementation of GameView Interface;
@@ -25,6 +24,11 @@ public class GameViewImpl implements GameView {
         this.staticObjects = collection;
     }
 
+    /**
+     * Provides a collection objects with only the necessary to be displayed. 
+     * @return 
+     *          a collection made of both staticObjects and dynamicObjects.
+     */
     public static Set<ModelWrapper> getObjects() {
         return dynamicObjects;
     }

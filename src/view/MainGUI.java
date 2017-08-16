@@ -7,7 +7,6 @@ import controller.InputHandlerImpl;
 import javafx.application.Application;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
-import view.scene.InGameScene;
 import view.scene.InitMenuScene;
 
 /**
@@ -22,7 +21,7 @@ public class MainGUI extends Application {
     private static final double HEIGHT = WIDTH * 9 / 16;
 
     private static Stage stage;
-    private GameViewState state;
+    //private GameViewState state;
 
     private static InputHandler ih = new InputHandlerImpl();
 
@@ -68,8 +67,12 @@ public class MainGUI extends Application {
         ih.viewObserver(action);
     }
     
-    public void sendKeys(Set<KeyCode> keySet) {
-        ih.viewObserver(keySet);
+    public void addKey(KeyCode key) {
+        ih.addKey(key);
+    }
+    
+    public void removeKey(KeyCode key) {
+        ih.removeKey(key);
     }
     
     public static MainGUI get() {
