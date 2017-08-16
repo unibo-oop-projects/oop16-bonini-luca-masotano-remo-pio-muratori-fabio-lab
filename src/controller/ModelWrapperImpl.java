@@ -23,8 +23,8 @@ public class ModelWrapperImpl implements ModelWrapper {
 
         this.x = circle.getX();
         this.y = circle.getY();
-        this.width = circle.getRadius();
-        this.height = circle.getRadius();
+        this.width = circle.getRadius() * 2;
+        this.height = circle.getRadius() * 2;
         this.circle = true;
     }
 
