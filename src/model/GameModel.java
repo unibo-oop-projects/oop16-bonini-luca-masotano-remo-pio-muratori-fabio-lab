@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.sun.media.jfxmedia.events.PlayerStateListener;
 
@@ -34,6 +35,7 @@ public class GameModel {
         if (!pmove.isEmpty()) {
             p.move();
         }
+        bullets.removeAll(bullets.stream().filter(t -> !this.checkBoundaryCollision(t).isEmpty()).collect(Collectors.toList()));
         bullets.addAll(p.shoot());
         bullets.forEach(b -> b.update());
     }
