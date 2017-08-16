@@ -1,7 +1,5 @@
 package view;
 
-import java.util.Set;
-
 import controller.InputHandler;
 import controller.InputHandlerImpl;
 import javafx.application.Application;
