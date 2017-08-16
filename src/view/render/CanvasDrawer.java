@@ -33,7 +33,11 @@ public class CanvasDrawer{
                 gc.setFill(Color.RED);
 
                 for (ModelWrapper elem : GameViewImpl.getObjects()) {
-                    gc.fillOval(elem.getX() * scale, c.getHeight() - elem.getY() * scale, elem.getSprite() * scale, elem.getSprite() * scale);
+                    gc.fillOval(
+                            (elem.getX() - elem.getSprite()) * scale, 
+                            (elem.getY() - elem.getSprite()) * scale, 
+                            elem.getSprite() * scale, 
+                            elem.getSprite() * scale);
                 }
 
                 try {
