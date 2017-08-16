@@ -1,7 +1,5 @@
 package controller;
 
-import java.util.Set;
-
 import javafx.scene.input.KeyCode;
 
 /**
@@ -10,15 +8,21 @@ import javafx.scene.input.KeyCode;
 public interface InputHandler {
 
     /**
-     * @param k
-     *            Key pressed
-     */
-    void viewObserver(Set<KeyCode> k);
-
-    /**
      * @param string
      *            needed to start, stop the gameloop
      */
     void viewObserver(String string);
+
+    /**
+     * @param key
+     *            to be added
+     */
+    void addKey(KeyCode key);
+
+    /**
+     * @param key
+     *            to be removed
+     */
+    void removeKey(KeyCode key);
 
 }
