@@ -32,11 +32,11 @@ public class GameViewImpl implements GameView {
      * @return 
      *          a collection made of both staticObjects and dynamicObjects.
      */
-    public static Set<ModelWrapper> getObjects() {
-        Set<ModelWrapper> temp = new HashSet<>();
-        temp.addAll(staticObjects);
-        temp.addAll(dynamicObjects);
-        return temp;
+    public static Set<ModelWrapper> getStaticCollection() {
+        return staticObjects;
+    }
+    public static Set<ModelWrapper> getDynamicCollection() {
+        return dynamicObjects;
     }
 
 }

@@ -28,24 +28,22 @@ public class CanvasDrawer {
      * Each frame calls GameViewImpl to get the collection of objects to be rendered.
      */
     public static void draw() {
-        gc.setFill(Color.MAGENTA);
+        gc.setFill(Color.ORANGE);
         gc.fillRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
         gc.setFill(Color.LIME);
-        for (final ModelWrapper elem : GameViewImpl.getObjects()) {
-            if (elem.isCircle()) {
-                gc.fillOval(
-                        (elem.getX() - elem.getWidth() / 2) * SCALE, 
-                        (elem.getY() - elem.getHeight() / 2) * SCALE, 
-                        elem.getWidth() * SCALE, 
-                        elem.getHeight() * SCALE);
-            } else {
-                gc.fillRect(
-                        elem.getX() * SCALE, 
-                        elem.getY() * SCALE, 
-                        elem.getWidth() * SCALE, 
-                        elem.getHeight() * SCALE);
-            }
+        for (final ModelWrapper elem : GameViewImpl.getDynamicCollection()) {
+            gc.fillOval(
+                    (elem.getX() - elem.getWidth() / 2) * SCALE, 
+                    (elem.getY() - elem.getHeight() / 2) * SCALE, 
+                    elem.getWidth() * SCALE, 
+                    elem.getHeight() * SCALE);
         }
-
+        for (final ModelWrapper elem : GameViewImpl.getStaticCollection()) {
+            gc.fillRect(
+                    elem.getX() * SCALE, 
+                    elem.getY() * SCALE, 
+                    elem.getWidth() * SCALE, 
+                    elem.getHeight() * SCALE);
+        }
     }
 }
