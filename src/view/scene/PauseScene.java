@@ -17,6 +17,9 @@ import view.MainGUI;
  */
 public final class PauseScene extends Scene {
 
+    /**
+     * The constructor of the pause scene.
+     */
     public PauseScene() {
         super(getParent(), MainGUI.get().getWidth(), MainGUI.get().getHeight());
 

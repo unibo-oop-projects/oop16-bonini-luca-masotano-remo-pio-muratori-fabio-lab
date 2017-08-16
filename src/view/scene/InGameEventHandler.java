@@ -1,16 +1,7 @@
 package view.scene;
 
-import java.util.Arrays;
-import java.util.Set;
-import java.util.TreeSet;
-
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
-import javafx.util.Duration;
 import view.MainGUI;
 
 /**
@@ -18,9 +9,6 @@ import view.MainGUI;
  * View side of the View-Controller Observer.
  */
 public class InGameEventHandler {
-    private static final double TIMESTEP = 0.017;
-
-    private Set<KeyCode> kset = new TreeSet<>();
 
     /**
      * Initialize the object and provide key input handling.
@@ -29,41 +17,16 @@ public class InGameEventHandler {
      */
     public InGameEventHandler(final Scene scene) {
         scene.setOnKeyPressed(e-> {
-            if (!kset.contains(e.getCode()) && e.getCode() != KeyCode.ESCAPE) {
-                kset.add(e.getCode());
+            if (e.getCode() != KeyCode.ESCAPE) {
+                MainGUI.get().addKey(e.getCode());
             } else {
-                if (e.getCode().equals(KeyCode.ESCAPE)) {
-                    MainGUI.get().sendAction("stop");
-                    MainGUI.get().getStage().setScene(new PauseScene());
-                }
+                MainGUI.get().sendAction("stop");
+                MainGUI.get().getStage().setScene(new PauseScene());
             }
         });
         scene.setOnKeyReleased(e-> {
-            if (kset.contains(e.getCode())) {
-                kset.remove(e.getCode());
-            }
+            MainGUI.get().removeKey(e.getCode());
+
         });
-
-        setKeySender();
-    }
-
-    /**
-     * Send input periodically to the controller observer 
-     */
-    private void setKeySender() {
-        Timeline gameLoop = new Timeline();
-        gameLoop.setCycleCount(Timeline.INDEFINITE);
-
-        KeyFrame kf = new KeyFrame(
-                Duration.seconds(TIMESTEP),
-                new EventHandler<ActionEvent>() {
-                    @Override
-                    public void handle(final ActionEvent arg0) {
-                        MainGUI.get().sendKeys(kset);
-                    }
-                });
-
-        gameLoop.getKeyFrames().add(kf);
-        gameLoop.play();
     }
 }

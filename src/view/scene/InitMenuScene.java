@@ -16,13 +16,16 @@ import view.MainGUI;
  */
 public final class InitMenuScene extends Scene {
 
+    /**
+     * The constructor of the main menu scene.
+     */
     public InitMenuScene() {
         super(getParent(), MainGUI.get().getWidth(), MainGUI.get().getHeight());
 
         this.getStylesheets().add("style.css");
     }
 
-    public static Parent getParent() {
+    private static Parent getParent() {
 
         VBox hb = new VBox();
 
@@ -36,7 +39,7 @@ public final class InitMenuScene extends Scene {
         Button credits = new Button("Credits");
         credits.setDisable(true);
 
-        hb.getChildren().addAll(title, newGame, continueGame,options,credits);
+        hb.getChildren().addAll(title, newGame, continueGame, options, credits);
 
         newGame.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
