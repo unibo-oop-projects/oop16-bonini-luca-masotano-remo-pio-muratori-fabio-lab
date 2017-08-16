@@ -85,6 +85,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void render() {
 
         mwdynamic.clear();
+        mwstatic.clear();
         mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox()));
 
         for (Bullet elem : gm.getBullets()) {
