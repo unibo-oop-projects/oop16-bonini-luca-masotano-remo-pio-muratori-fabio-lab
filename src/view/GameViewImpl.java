@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import controller.ModelWrapper;
+import view.render.CanvasDrawer;
 
 /**
  * Implementation of GameView Interface;
@@ -17,6 +18,8 @@ public class GameViewImpl implements GameView {
     @Override
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
         this.dynamicObjects = collection;
+        //TEMP
+        CanvasDrawer.draw();
     }
 
     @Override
