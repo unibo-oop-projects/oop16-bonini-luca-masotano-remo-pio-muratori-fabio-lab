@@ -1,17 +1,9 @@
 package controller;
 
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
 
 import model.Bullet;
 import model.GameModel;
-import model.HitboxCircle;
-import model.MovableEntity;
-import view.GameView;
-import view.GameViewImpl;
-
 import util.Log;
 
 /**

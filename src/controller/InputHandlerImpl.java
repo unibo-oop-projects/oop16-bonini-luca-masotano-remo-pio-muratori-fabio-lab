@@ -1,13 +1,11 @@
 package controller;
 
+import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
-import java.util.TreeSet;
 
 import javafx.scene.input.KeyCode;
 import model.Player;
-
-import java.util.HashSet;
-import java.util.Optional;
 
 /**
  * Implements interface InputHandler.
