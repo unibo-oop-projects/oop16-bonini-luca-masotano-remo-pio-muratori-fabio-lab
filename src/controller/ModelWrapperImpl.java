@@ -1,26 +1,44 @@
 package controller;
 
-import model.MovableEntity;
+import model.HitboxCircle;
+import model.HitboxRectangle;
 
 /**
  * 
  */
 public class ModelWrapperImpl implements ModelWrapper {
 
-    private double x;
-    private double y;
+    private final double x;
+    private final double y;
+    private final double width;
+    private final double height;
     private double sprite;
+    private final boolean circle;
 
     /**
-     * @param me
-     *            represents a MovableEntity
+     * @param circle
+     *            object
      */
-    public ModelWrapperImpl(final MovableEntity me) {
+    public ModelWrapperImpl(final HitboxCircle circle) {
 
-        this.x = me.getHitbox().getX();
-        this.y = me.getHitbox().getY();
-        this.sprite = me.getHitbox().getRadius();
+        this.x = circle.getX();
+        this.y = circle.getY();
+        this.width = circle.getRadius();
+        this.height = circle.getRadius();
+        this.circle = true;
+    }
 
+    /**
+     * @param rectangle
+     *            object
+     */
+    public ModelWrapperImpl(final HitboxRectangle rectangle) {
+
+        this.x = rectangle.getX();
+        this.y = rectangle.getY();
+        this.width = rectangle.getWidth();
+        this.height = rectangle.getHeight();
+        this.circle = false;
     }
 
     @Override
@@ -39,6 +57,24 @@ public class ModelWrapperImpl implements ModelWrapper {
     public double getSprite() {
 
         return sprite;
+    }
+
+    @Override
+    public boolean isCircle() {
+
+        return circle;
+    }
+
+    @Override
+    public double getHeight() {
+
+        return height;
+    }
+
+    @Override
+    public double getWidth() {
+
+        return width;
     }
 
 }

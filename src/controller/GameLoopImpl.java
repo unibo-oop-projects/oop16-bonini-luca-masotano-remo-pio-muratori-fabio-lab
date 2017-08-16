@@ -4,6 +4,7 @@ import java.util.HashSet;
 
 import model.Bullet;
 import model.GameModel;
+import model.HitboxRectangle;
 import util.Log;
 
 /**
@@ -84,11 +85,21 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void render() {
 
         mwdynamic.clear();
-        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer()));
+        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox()));
 
         for (Bullet elem : gm.getBullets()) {
-            mwdynamic.add(new ModelWrapperImpl(elem));
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox()));
         }
+
+        for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getDoors()) {
+            mwstatic.add(new ModelWrapperImpl(elem));
+        }
+
+        for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
+            mwstatic.add(new ModelWrapperImpl(elem));
+        }
+
+        ControllerImpl.get().getGameView().setStaticCollection(mwstatic);
 
         ControllerImpl.get().getGameView().setDynamicCollection(mwdynamic);
     }

@@ -6,12 +6,12 @@ package controller;
 public interface ModelWrapper {
 
     /**
-     * @return the X position
+     * @return the object's X position
      */
     double getX();
 
     /**
-     * @return the Y position
+     * @return the object's Y position
      */
     double getY();
 
@@ -19,5 +19,20 @@ public interface ModelWrapper {
      * @return the object's sprite.
      */
     double getSprite();
+
+    /**
+     * @return if the object is a circle
+     */
+    boolean isCircle();
+
+    /**
+     * @return the object's height
+     */
+    double getHeight();
+
+    /**
+     * @return the object's width
+     */
+    double getWidth();
 
 }
