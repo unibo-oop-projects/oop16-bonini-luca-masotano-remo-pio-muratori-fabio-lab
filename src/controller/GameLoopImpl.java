@@ -59,11 +59,11 @@ public class GameLoopImpl implements GameLoop, Runnable {
             lastFpsCounter += updateLength;
             fps++;
 
-            if (lastFpsCounter >= SECONDNANO) {
+            /*if (lastFpsCounter >= SECONDNANO) {
                 System.out.println("updates/s: " + fps);
                 lastFpsCounter = 0;
                 fps = 0;
-            }
+            }*/
 
             update();
             render();

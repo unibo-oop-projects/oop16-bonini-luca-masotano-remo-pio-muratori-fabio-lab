@@ -13,7 +13,7 @@ import model.Player;
 public class InputHandlerImpl implements InputHandler {
 
     private static Set<Player.Direction> movements = new HashSet<>();
-    private static Optional<Player.Direction> shoots = Optional.empty();
+    private static Set<Player.Direction> shoots = new HashSet<>();
 
     /**
      * @return a collection of stored movement inputs
@@ -27,8 +27,10 @@ public class InputHandlerImpl implements InputHandler {
      * @return a collection of stored shoot inputs
      */
     public static Optional<Player.Direction> getShoots() {
-
-        return shoots;
+        if (!shoots.isEmpty()) { 
+            return Optional.of(shoots.iterator().next());
+        }
+        return Optional.empty();
     }
 
     @Override
@@ -70,16 +72,16 @@ public class InputHandlerImpl implements InputHandler {
             movements.add(Player.Direction.RIGHT);
             break;
         case UP:
-            shoots = Optional.of(Player.Direction.UP);
+            shoots.add(Player.Direction.UP);
             break;
         case LEFT:
-            shoots = Optional.of(Player.Direction.LEFT);
+            shoots.add(Player.Direction.LEFT);
             break;
         case DOWN:
-            shoots = Optional.of(Player.Direction.DOWN);
+            shoots.add(Player.Direction.DOWN);
             break;
         case RIGHT:
-            shoots = Optional.of(Player.Direction.RIGHT);
+            shoots.add(Player.Direction.RIGHT);
             break;
         }
 
@@ -104,16 +106,16 @@ public class InputHandlerImpl implements InputHandler {
             movements.remove(Player.Direction.RIGHT);
             break;
         case UP:
-            shoots = Optional.empty();
+            shoots.remove(Player.Direction.UP);
             break;
         case LEFT:
-            shoots = Optional.empty();
+            shoots.remove(Player.Direction.LEFT);
             break;
         case DOWN:
-            shoots = Optional.empty();
+            shoots.remove(Player.Direction.DOWN);
             break;
         case RIGHT:
-            shoots = Optional.empty();
+            shoots.remove(Player.Direction.RIGHT);
             break;
         }
 
