@@ -64,6 +64,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void newGame() {
         gameloop = new GameLoopImpl();
+        resumeGameLoop();
 
     }
 
