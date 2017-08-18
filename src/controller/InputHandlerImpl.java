@@ -27,7 +27,7 @@ public class InputHandlerImpl implements InputHandler {
      * @return a collection of stored shoot inputs
      */
     public static Optional<Player.Direction> getShoots() {
-        if (!shoots.isEmpty()) { 
+        if (!shoots.isEmpty()) {
             return Optional.of(shoots.iterator().next());
         }
         return Optional.empty();
@@ -121,6 +121,13 @@ public class InputHandlerImpl implements InputHandler {
             shoots.remove(Player.Direction.RIGHT);
             break;
         }
+
+    }
+
+    @Override
+    public void cleanKeys() {
+        movements.clear();
+        shoots.clear();
 
     }
 }
