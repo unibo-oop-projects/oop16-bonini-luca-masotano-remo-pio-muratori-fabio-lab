@@ -1,27 +1,30 @@
 package view;
 
+import java.util.Objects;
+
 import controller.InputHandler;
 import controller.InputHandlerImpl;
 import javafx.application.Application;
+import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-import view.scene.InitMenuScene;
+import view.scene.MenuState;
+import view.scene.ViewState;
 
 /**
  * Used to initialize the view, providing useful methods to over view classes.
  */
 public class MainGUI extends Application {
 
-    private static MainGUI singleton = new MainGUI();
-
     private static final int SCALE = 3;
     private static final double WIDTH = 300 * SCALE;
     private static final double HEIGHT = WIDTH * 9 / 16;
 
-    private static Stage stage;
-    //private GameViewState state;
+    private Stage stage;
+    private ViewState state;
 
-    private static InputHandler ih = new InputHandlerImpl();
+    private InputHandler ih = new InputHandlerImpl();
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
@@ -31,20 +34,36 @@ public class MainGUI extends Application {
         stage.sizeToScene();
         stage.setResizable(false);
 
-        stage.setScene(new InitMenuScene());
 
         stage.setOnCloseRequest(e -> {
             ih.viewObserver("exit");
         });
 
+        this.changeState(new MenuState(this));
+
         stage.show();
     }
 
-    /**
-     * @return the stage in which is set the scene
-     */
-    public Stage getStage() {
-        return stage;
+    public void changeState(ViewState state) {
+
+        this.state = state;
+
+        this.modifyParent();
+        this.setEventsListener();
+    }
+
+    private void modifyParent() {
+        if (Objects.isNull(stage.getScene())) {
+            Scene scene = new Scene(state.getRoot());
+            scene.getStylesheets().add("style.css");
+            stage.setScene(scene);
+        } else {
+            this.stage.getScene().setRoot(state.getRoot());
+        }
+    }
+
+    private void setEventsListener() {
+        this.stage.getScene().addEventHandler(KeyEvent.ANY, e -> state.handleKey(e));
     }
 
     /**
@@ -64,16 +83,12 @@ public class MainGUI extends Application {
     public void sendAction(String action) {
         ih.viewObserver(action);
     }
-    
+
     public void addKey(KeyCode key) {
         ih.addKey(key);
     }
-    
+
     public void removeKey(KeyCode key) {
         ih.removeKey(key);
-    }
-    
-    public static MainGUI get() {
-        return singleton;
     }
 }
