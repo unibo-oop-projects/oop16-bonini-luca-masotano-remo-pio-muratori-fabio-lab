@@ -32,7 +32,7 @@ public class PauseState implements ViewState {
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
                 manager.sendAction("stop");
-                manager.changeState(new InitialMenu(manager));
+                manager.changeState(new MenuState(manager));
             }
         });
 
@@ -53,7 +53,7 @@ public class PauseState implements ViewState {
             manager.sendAction("start");
             System.out.println(e.getCode() + "asdasd");
 
-            manager.changeState(new InGameScene(manager));
+            manager.changeState(new GameState(manager));
         }
     }
 }
