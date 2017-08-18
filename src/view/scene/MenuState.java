@@ -4,9 +4,9 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import view.MainGUI;
@@ -14,21 +14,20 @@ import view.MainGUI;
 /**
  * The first scene used by the stage.
  */
-public final class InitMenuScene extends Scene {
+public final class MenuState implements ViewState {
+
+    private BorderPane bp;
 
     /**
-     * The constructor of the main menu scene.
+     * Set the parent contents.
+     * 
+     * @param manager
+     *          the MainGUI object. 
      */
-    public InitMenuScene() {
-        super(getParent(), MainGUI.get().getWidth(), MainGUI.get().getHeight());
-
-        this.getStylesheets().add("style.css");
-    }
-
-    private static Parent getParent() {
+    public MenuState(final MainGUI manager) {
 
         VBox hb = new VBox();
-
+        hb.setPrefSize(manager.getWidth(), manager.getHeight());
         Label title = new Label("Like a BULLET");
 
         Button newGame = new Button("New Game");
@@ -43,15 +42,24 @@ public final class InitMenuScene extends Scene {
 
         newGame.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                MainGUI.get().sendAction("start");
-                MainGUI.get().getStage().setScene(new InGameScene());
+                manager.sendAction("start");
+                manager.changeState(new GameState(manager));
             }
         });
 
         hb.setAlignment(Pos.CENTER);
 
-        BorderPane bp = new BorderPane();
+        this.bp = new BorderPane();
         bp.setCenter(hb);
+    }
+
+    @Override
+    public void handleKey(final KeyEvent e) {
+
+    }
+
+    @Override
+    public Parent getRoot() {
         return bp;
     }
 }
