@@ -25,4 +25,9 @@ public interface InputHandler {
      */
     void removeKey(KeyCode key);
 
+    /**
+     * Removes every element of movements and shoots.
+     */
+    void cleanKeys();
+
 }
