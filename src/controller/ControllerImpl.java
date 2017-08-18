@@ -10,7 +10,7 @@ import view.GameViewImpl;
  */
 public final class ControllerImpl implements Controller {
 
-    private final GameLoop gameloop = new GameLoopImpl();
+    private GameLoop gameloop;
 
     private final GameView gui;
 
@@ -31,13 +31,6 @@ public final class ControllerImpl implements Controller {
         return singleton;
     }
 
-    /**
-     * @return the gameloop
-     */
-    public GameLoop getGameLoop() {
-        return gameloop;
-    }
-
     @Override
     public void save() {
         // TODO Auto-generated method stub
@@ -45,7 +38,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGameLoop() {
+    public void resumeGameLoop() {
         gameloop.start();
 
     }
@@ -66,6 +59,20 @@ public final class ControllerImpl implements Controller {
     public GameView getGameView() {
 
         return gui;
+    }
+
+    @Override
+    public void newGame() {
+        gameloop = new GameLoopImpl();
+
+    }
+
+    @Override
+    public void exit() {
+        gameloop.stop();
+
+        // fai cose
+
     }
 
 }

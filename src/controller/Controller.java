@@ -13,19 +13,24 @@ public interface Controller {
     void save();
 
     /**
-     * @return the gameloop
+     * Resumes the game loop.
      */
-    GameLoop getGameLoop();
-
-    /**
-     * Starts the game loop.
-     */
-    void startGameLoop();
+    void resumeGameLoop();
 
     /**
      * Pauses the loop.
      */
     void stopGameLoop();
+
+    /**
+     * Starts a new game.
+     */
+    void newGame();
+
+    /**
+     * Closes the application.
+     */
+    void exit();
 
     /**
      * Starts gameView.
