@@ -20,10 +20,18 @@ public interface ViewState {
     Parent getRoot();
 
     /**
-     * Provide the Key Event Handler of the current scene.
+     * Provide the specific implementation of what to do when a key is released.
      * 
      * @param e
      *          the specific KeyEvent to manage.
      */
-    void handleKey(KeyEvent e);
+    void handleKeyRelease(KeyEvent e);
+
+    /**
+     * Provide the specific implementation of what to do when a key is pressed.
+     * 
+     * @param e
+     *          the specific KeyEvent to manage.
+     */
+    void handleKeyPress(KeyEvent e);
 }

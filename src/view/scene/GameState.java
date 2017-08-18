@@ -1,8 +1,6 @@
 package view.scene;
 
-import java.util.Random;
-
-import javafx.animation.AnimationTimer;
+import controller.Input;
 import javafx.scene.Parent;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.KeyCode;
@@ -42,30 +40,16 @@ public final class GameState implements ViewState {
     }
 
     @Override
-    public void handleKey(final KeyEvent e) {
-        
-        
-        final long startNanoTime = System.nanoTime();
-        Random r = new Random();
-        new AnimationTimer()
-        {
-            public void handle(long currentNanoTime)
-            {
-                
-                
-                if (e.getCode().equals(KeyCode.P) && e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-                    manager.sendAction("stop");
-                    manager.changeState(new PauseState(manager));
-                } else {
-                    if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-                        manager.addKey(e.getCode());
-                    } else {
-                        manager.removeKey(e.getCode());
-                    }
-                }
-            }
-        }.start();
-        
-        
+    public void handleKeyRelease(final KeyEvent e) {
+        if (e.getCode().equals(KeyCode.ESCAPE)) {
+            manager.sendAction(Input.STOP);
+            manager.changeState(new PauseState(manager));
+        }
+        manager.removeKey(e.getCode());
+    }
+
+    @Override
+    public void handleKeyPress(final KeyEvent e) {
+        manager.addKey(e.getCode());
     }
 }

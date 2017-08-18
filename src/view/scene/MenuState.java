@@ -1,5 +1,6 @@
 package view.scene;
 
+import controller.Input;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -43,7 +44,8 @@ public final class MenuState implements ViewState {
         newGame.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
                 manager.changeState(new GameState(manager));
-                manager.sendAction("start");
+
+                manager.sendAction(Input.NEW_GAME);
             }
         });
 
@@ -54,12 +56,17 @@ public final class MenuState implements ViewState {
     }
 
     @Override
-    public void handleKey(final KeyEvent e) {
+    public Parent getRoot() {
+        return bp;
+    }
+
+    @Override
+    public void handleKeyRelease(final KeyEvent e) {
 
     }
 
     @Override
-    public Parent getRoot() {
-        return bp;
+    public void handleKeyPress(final KeyEvent e) {
+
     }
 }

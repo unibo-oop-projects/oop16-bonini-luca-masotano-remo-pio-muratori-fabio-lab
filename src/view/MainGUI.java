@@ -2,12 +2,12 @@ package view;
 
 import java.util.Objects;
 
+import controller.Input;
 import controller.InputHandler;
 import controller.InputHandlerImpl;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import view.scene.MenuState;
 import view.scene.ViewState;
@@ -36,7 +36,7 @@ public class MainGUI extends Application {
 
 
         stage.setOnCloseRequest(e -> {
-            ih.viewObserver("exit");
+            ih.viewObserver(Input.EXIT);
         });
 
         this.changeState(new MenuState(this));
@@ -68,7 +68,8 @@ public class MainGUI extends Application {
     }
 
     private void setEventsListener() {
-        this.stage.getScene().addEventHandler(KeyEvent.ANY, e -> state.handleKey(e));
+        this.stage.getScene().setOnKeyPressed(e -> state.handleKeyPress(e));
+        this.stage.getScene().setOnKeyReleased(e -> state.handleKeyRelease(e));
     }
 
     /**
@@ -85,7 +86,13 @@ public class MainGUI extends Application {
         return HEIGHT;
     }
 
-    public void sendAction(String action) {
+    /**
+     * Send a controller action to the observer.
+     * 
+     * @param action
+     *          the action to manage in the controller.
+     */
+    public void sendAction(final Input action) {
         ih.viewObserver(action);
     }
 

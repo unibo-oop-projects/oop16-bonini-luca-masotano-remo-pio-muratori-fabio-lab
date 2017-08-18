@@ -1,5 +1,6 @@
 package view.scene;
 
+import controller.Input;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -41,7 +42,7 @@ public class PauseState implements ViewState {
 
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                manager.sendAction("stop");
+                manager.sendAction(Input.STOP);
                 manager.changeState(new MenuState(manager));
             }
         });
@@ -58,12 +59,15 @@ public class PauseState implements ViewState {
     }
 
     @Override
-    public void handleKey(final KeyEvent e) {
-        if (e.getCode().equals(KeyCode.ESCAPE) && e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-            manager.sendAction("start");
-            System.out.println(e.getCode() + "asdasd");
-
+    public void handleKeyRelease(final KeyEvent e) {
+        if (e.getCode().equals(KeyCode.ESCAPE)) {
+            manager.sendAction(Input.RESUME);
             manager.changeState(new GameState(manager));
         }
+    }
+
+    @Override
+    public void handleKeyPress(final KeyEvent e) {
+
     }
 }
