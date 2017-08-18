@@ -6,42 +6,27 @@ package controller;
 public enum Input {
 
     /**
-     * Moves the player up.
+     * Resumes the game.
      */
-    MOVE_UP,
+    RESUME,
 
     /**
-     * Moves the player left.
+     * Pauses the game.
      */
-    MOVE_LEFT,
+    STOP,
 
     /**
-     * Moves the player down.
+     * Closes the application.
      */
-    MOVE_DOWN,
+    EXIT,
 
     /**
-     * Moves the player right.
+     * Loads a previous game.
      */
-    MOVE_RIGHT,
+    LOAD,
 
     /**
-     * Shoots up.
+     * Starts a new game.
      */
-    SHOOT_UP,
-
-    /**
-     * Shoots down.
-     */
-    SHOOT_DOWN,
-
-    /**
-     * Shoots right.
-     */
-    SHOOT_RIGHT,
-
-    /**
-     * Shoots left.
-     */
-    SHOOT_LEFT,
+    NEW_GAME,
 }

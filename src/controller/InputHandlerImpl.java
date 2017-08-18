@@ -34,19 +34,22 @@ public class InputHandlerImpl implements InputHandler {
     }
 
     @Override
-    public void viewObserver(final String string) {
+    public void viewObserver(final Input in) {
 
-        switch (string) {
+        switch (in) {
         default:
             break;
-        case "start":
-            ControllerImpl.get().getGameLoop().start();
+        case RESUME:
+            ControllerImpl.get().resumeGameLoop();
             break;
-        case "stop":
-            ControllerImpl.get().getGameLoop().stop();
+        case STOP:
+            ControllerImpl.get().stopGameLoop();
             break;
-        case "exit":
-            ControllerImpl.get().getGameLoop().stop();
+        case EXIT:
+            ControllerImpl.get().exit();
+            break;
+        case NEW_GAME:
+            ControllerImpl.get().newGame();
             break;
 
         }
