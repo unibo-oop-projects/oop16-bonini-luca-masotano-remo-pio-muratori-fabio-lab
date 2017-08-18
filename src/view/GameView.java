@@ -25,4 +25,9 @@ public interface GameView {
      *          the Set of model objects adapted to be displayed
      */
     void setStaticCollection(Set<ModelWrapper> collection);
+
+    /**
+     * Initialize the view.
+     */
+    void init();
 }

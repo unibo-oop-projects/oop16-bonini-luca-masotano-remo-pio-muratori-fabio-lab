@@ -61,7 +61,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initView() {
-        GUI.init();
+        gui.init();
 
     }
 

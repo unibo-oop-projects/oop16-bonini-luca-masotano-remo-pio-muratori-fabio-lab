@@ -42,8 +42,8 @@ public final class MenuState implements ViewState {
 
         newGame.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                manager.sendAction("start");
                 manager.changeState(new GameState(manager));
+                manager.sendAction("start");
             }
         });
 

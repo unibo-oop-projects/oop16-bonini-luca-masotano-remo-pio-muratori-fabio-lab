@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import controller.ModelWrapper;
+import javafx.application.Application;
 import view.render.CanvasDrawer;
 
 /**
@@ -37,6 +38,11 @@ public class GameViewImpl implements GameView {
     }
     public static Set<ModelWrapper> getDynamicCollection() {
         return dynamicObjects;
+    }
+
+    @Override
+    public void init() {
+        Application.launch(MainGUI.class);
     }
 
 }
