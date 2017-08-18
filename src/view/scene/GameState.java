@@ -16,7 +16,13 @@ public final class GameState implements ViewState {
     private Pane root;
     private MainGUI manager;
 
-    public GameState(MainGUI manager) {
+    /**
+     * Set the parent contents.
+     * 
+     * @param manager
+     *          the MainGUI object. 
+     */
+    public GameState(final MainGUI manager) {
         this.manager = manager;
         this.root = new Pane();
 
@@ -45,24 +51,4 @@ public final class GameState implements ViewState {
             }
         }
     }
-
-    /*
-    public InGameScene() {
-
-        super(getParent(), MainGUI.get().getWidth(), MainGUI.get().getHeight());
-
-        new InGameEventHandler(this);
-    }
-
-    private static Parent getParent() {
-        Pane root = new Pane();
-
-        Canvas c = new Canvas(MainGUI.get().getWidth(), MainGUI.get().getHeight());
-
-        root.getChildren().add(c);
-
-        new CanvasDrawer(c);
-
-        return root;
-    }*/
 }

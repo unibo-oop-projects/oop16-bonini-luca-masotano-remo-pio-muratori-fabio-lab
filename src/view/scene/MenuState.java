@@ -18,7 +18,13 @@ public final class MenuState implements ViewState {
 
     private BorderPane bp;
 
-    public MenuState(MainGUI manager) {
+    /**
+     * Set the parent contents.
+     * 
+     * @param manager
+     *          the MainGUI object. 
+     */
+    public MenuState(final MainGUI manager) {
 
         VBox hb = new VBox();
         hb.setPrefSize(manager.getWidth(), manager.getHeight());

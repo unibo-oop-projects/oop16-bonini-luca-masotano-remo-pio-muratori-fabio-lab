@@ -44,8 +44,13 @@ public class MainGUI extends Application {
         stage.show();
     }
 
-    public void changeState(ViewState state) {
-
+    /**
+     * Manage  change of the scene.
+     * 
+     * @param state
+     *          where the new scene node tree and event listener is maintained.
+     */
+    public void changeState(final ViewState state) {
         this.state = state;
 
         this.modifyParent();
@@ -84,11 +89,21 @@ public class MainGUI extends Application {
         ih.viewObserver(action);
     }
 
-    public void addKey(KeyCode key) {
+    /**
+     * Send to the controller observer the key pressed.
+     * @param key
+     *          the key pressed.
+     */
+    public void addKey(final KeyCode key) {
         ih.addKey(key);
     }
 
-    public void removeKey(KeyCode key) {
+    /**
+     * Send to the controller observer the key released.
+     * @param key
+     *          the key released.
+     */
+    public void removeKey(final KeyCode key) {
         ih.removeKey(key);
     }
 }

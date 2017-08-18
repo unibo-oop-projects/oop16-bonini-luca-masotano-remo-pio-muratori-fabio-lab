@@ -12,12 +12,22 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import view.MainGUI;
 
+/**
+ * Contains the behavior of the pause scene.
+ *
+ */
 public class PauseState implements ViewState {
 
     private MainGUI manager;
     private BorderPane root;
 
-    public PauseState(MainGUI manager) {
+    /**
+     * Set the parent contents.
+     * 
+     * @param manager
+     *          the MainGUI object. 
+     */
+    public PauseState(final MainGUI manager) {
         this.manager = manager;
 
         VBox hb = new VBox();
