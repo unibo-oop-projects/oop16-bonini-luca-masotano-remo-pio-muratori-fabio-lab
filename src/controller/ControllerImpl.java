@@ -2,11 +2,8 @@ package controller;
 
 import java.util.Objects;
 
-import javafx.application.Application;
-import util.Log;
 import view.GameView;
 import view.GameViewImpl;
-import view.MainGUI;
 
 /**
  * 
@@ -15,7 +12,7 @@ public final class ControllerImpl implements Controller {
 
     private final GameLoop gameloop = new GameLoopImpl();
 
-    private GameView gui;
+    private final GameView gui;
 
     private static ControllerImpl singleton;
 
