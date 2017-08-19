@@ -12,7 +12,8 @@ import java.util.Optional;
  */
 public class Player extends Character {
 
-    private Collection<Direction> moveDirection;
+    // private Collection<Direction> moveDirection;
+    private double angle;
     private Optional<Direction> shootDirection;
 
     /**
@@ -24,7 +25,8 @@ public class Player extends Character {
      */
     public Player(final HitboxCircle h, final double steps, final double damage, final double life) {
         super();
-        moveDirection = new ArrayList<Direction>();
+        // moveDirection = new ArrayList<Direction>();
+        this.angle = 0;
         super.setHitbox(h);
         super.setSteps(steps);
         super.setLife(life);
@@ -56,24 +58,29 @@ public class Player extends Character {
     /* Aggiungere Considere that RIGHT and LEFT can be pressed together. */
     @Override
     public void move() {
-        HitboxCircle h = super.getHitbox();
-        if (moveDirection.contains(Direction.RIGHT)) {
-            h.changePosition(h.getX() + super.getSteps(), h.getY());
-        }
-        if (moveDirection.contains(Direction.LEFT)) {
-            h.changePosition(h.getX() - super.getSteps(), h.getY());
-        }
-        if (moveDirection.contains(Direction.UP)) {
-            h.changePosition(h.getX(), h.getY() - super.getSteps());
-        }
-        if (moveDirection.contains(Direction.DOWN)) {
-            h.changePosition(h.getX(), h.getY() + super.getSteps());
-        }
+        final double stepsx = super.getSteps() * Math.sin(angle * Math.PI / 180);
+        final double stepsy = -super.getSteps() * Math.cos(angle * Math.PI / 180);
+
+        super.getHitbox().changePosition(super.getHitbox().getX() + stepsx, super.getHitbox().getY() + stepsy);
     }
 
     public void setInputs(Collection<Direction> c, Optional<Direction> shoot) {
         // TODO Auto-generated method stub
-        this.moveDirection = c;
+        // this.moveDirection = c;
+        angle = 0;
+        if (c.contains(Direction.RIGHT)) {
+            angle += 90;
+        }
+        if (c.contains(Direction.LEFT)) {
+            angle += 270;
+        }
+        if (c.contains(Direction.UP)) {
+            angle += 0;
+        }
+        if (c.contains(Direction.DOWN)) {
+            angle += 180;
+        }
+        angle = c.size() > 1 ? angle/2 : angle;
         this.shootDirection = shoot;
     }
 
