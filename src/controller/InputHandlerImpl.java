@@ -43,6 +43,7 @@ public class InputHandlerImpl implements InputHandler {
             ControllerImpl.get().resumeGameLoop();
             break;
         case STOP:
+            this.cleanKeys();
             ControllerImpl.get().stopGameLoop();
             break;
         case EXIT:
