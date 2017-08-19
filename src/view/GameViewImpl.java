@@ -5,6 +5,7 @@ import java.util.Set;
 
 import controller.ModelWrapper;
 import javafx.application.Application;
+import javafx.application.Platform;
 import view.render.CanvasDrawer;
 
 /**
@@ -20,7 +21,7 @@ public class GameViewImpl implements GameView {
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
         this.dynamicObjects = collection;
         //TEMP
-        CanvasDrawer.draw();
+        Platform.runLater(() -> CanvasDrawer.draw());
     }
 
     @Override
