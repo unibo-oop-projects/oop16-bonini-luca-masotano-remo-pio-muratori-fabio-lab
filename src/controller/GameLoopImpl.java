@@ -3,8 +3,10 @@ package controller;
 import java.util.HashSet;
 
 import model.Bullet;
+import model.Direction;
 import model.GameModel;
 import model.HitboxRectangle;
+import model.StandardRoom;
 import util.Log;
 
 /**
@@ -79,7 +81,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void update() {
 
-        gm.update(InputHandlerImpl.getMovements(), InputHandlerImpl.getShoots());
+        gm.update(ControllerImpl.get().getObserverMovements(), ControllerImpl.get().getObserverShoot());
     }
 
     private void render() {
@@ -92,8 +94,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox()));
         }
 
-        for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getDoors()) {
-            mwstatic.add(new ModelWrapperImpl(elem));
+        for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
+            mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem)));
         }
 
         for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {

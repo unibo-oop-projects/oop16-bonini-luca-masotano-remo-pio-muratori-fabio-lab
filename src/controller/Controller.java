@@ -1,5 +1,9 @@
 package controller;
 
+import java.util.Optional;
+import java.util.Set;
+
+import model.Direction;
 import view.GameView;
 
 /**
@@ -41,5 +45,15 @@ public interface Controller {
      * @return the gameView
      */
     GameView getGameView();
+
+    /**
+     * @return a set of player's movement directions
+     */
+    Set<Direction> getObserverMovements();
+
+    /**
+     * @return a direction where the bullet will go or an optional.empty
+     */
+    Set<Direction> getObserverShoot();
 
 }
