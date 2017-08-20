@@ -61,11 +61,10 @@ public class GameLoopImpl implements GameLoop, Runnable {
             lastFpsCounter += updateLength;
             fps++;
 
-            /*if (lastFpsCounter >= SECONDNANO) {
-                System.out.println("updates/s: " + fps);
-                lastFpsCounter = 0;
-                fps = 0;
-            }*/
+            /*
+             * if (lastFpsCounter >= SECONDNANO) { System.out.println("updates/s: " + fps);
+             * lastFpsCounter = 0; fps = 0; }
+             */
 
             update();
             render();
@@ -92,6 +91,11 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
         for (Bullet elem : gm.getBullets()) {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox()));
+        }
+
+        if ((gm.getMap().getCurrentRoom().getEnemies().size() > 0)) {
+            mwdynamic
+                    .add(new ModelWrapperImpl(gm.getMap().getCurrentRoom().getEnemies().iterator().next().getHitbox()));
         }
 
         for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
