@@ -12,16 +12,17 @@ public class MyRoom {
     private final List<Integer> connections;
     private final StandardRoom sr;
 
-    public MyRoom(final List<Direction> d, final List<Integer> c) {
+    public MyRoom(final List<Direction> d, final List<Integer> c, final List<Enemy> e) {
         sr = StandardRoom.getStandardRoom();
         connections = c;
         //doors = new ArrayList<>();
         this.d = d;
+        this.e = e;
         //generate(this.d);
     }
 
     public List<Enemy> getEnemies() {
-        return null;
+        return e;
     }
 
     public int getConnection(Direction cd) {
