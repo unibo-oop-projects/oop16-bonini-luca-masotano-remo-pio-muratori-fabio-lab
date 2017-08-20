@@ -1,7 +1,9 @@
 package controller;
 
 import java.util.Objects;
+import java.util.Set;
 
+import model.Direction;
 import view.GameView;
 import view.GameViewImpl;
 
@@ -14,10 +16,13 @@ public final class ControllerImpl implements Controller {
 
     private final GameView gui;
 
+    private final InputHandler observer;
+
     private static ControllerImpl singleton;
 
     private ControllerImpl() {
-        gui = new GameViewImpl();
+        gui = GameViewImpl.get();
+        observer = new InputHandlerImpl();
 
     }
 
@@ -51,13 +56,12 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initView() {
-        gui.init();
+        gui.init(observer);
 
     }
 
     @Override
     public GameView getGameView() {
-
         return gui;
     }
 
@@ -74,6 +78,16 @@ public final class ControllerImpl implements Controller {
 
         // fai cose
 
+    }
+
+    @Override
+    public Set<Direction> getObserverMovements() {
+        return observer.getMovements();
+    }
+
+    @Override
+    public Set<Direction> getObserverShoot() {
+        return observer.getShoots();
     }
 
 }
