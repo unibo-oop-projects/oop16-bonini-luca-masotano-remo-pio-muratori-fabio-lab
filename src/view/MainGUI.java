@@ -24,7 +24,11 @@ public class MainGUI extends Application {
     private Stage stage;
     private ViewState state;
 
-    private InputHandler ih = new InputHandlerImpl();
+    private static InputHandler ih;
+    
+    public static void setObserver(InputHandler observer) {
+        ih = observer;
+    }
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
