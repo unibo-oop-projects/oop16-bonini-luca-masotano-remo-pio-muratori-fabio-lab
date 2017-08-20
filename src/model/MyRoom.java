@@ -4,17 +4,15 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import model.StandardRoom.CardinalDirection;
-
 public class MyRoom {
 
     private List<Enemy> e;
-    private final List<CardinalDirection> d;
+    private final List<Direction> d;
     //private final List<HitboxRectangle> doors;
     private final List<Integer> connections;
     private final StandardRoom sr;
 
-    public MyRoom(final List<CardinalDirection> d, final List<Integer> c) {
+    public MyRoom(final List<Direction> d, final List<Integer> c) {
         sr = StandardRoom.getStandardRoom();
         connections = c;
         //doors = new ArrayList<>();
@@ -26,11 +24,11 @@ public class MyRoom {
         return null;
     }
 
-    public int getConnection(CardinalDirection cd) {
+    public int getConnection(Direction cd) {
         return connections.get(d.indexOf(cd));
     }
 
-    public List<CardinalDirection> getDoors() {
+    public List<Direction> getDoors() {
         return d;
     }
 

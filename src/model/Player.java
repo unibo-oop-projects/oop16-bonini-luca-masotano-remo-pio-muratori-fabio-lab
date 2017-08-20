@@ -83,17 +83,4 @@ public class Player extends Character {
         angle = c.size() > 1 ? angle/2 : angle;
         this.shootDirection = shoot;
     }
-
-    /**
-     * 
-     * Represents all possible direction that a playable character can follow
-     * with the user's input.
-     *
-     */
-    public enum Direction {
-        /**
-         * The directions that a player can follow.
-         */
-        RIGHT, LEFT, UP, DOWN;
-    }
 }

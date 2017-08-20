@@ -8,9 +8,6 @@ import java.util.stream.Collectors;
 
 import com.sun.media.jfxmedia.events.PlayerStateListener;
 
-import model.Player.Direction;
-import model.StandardRoom.CardinalDirection;
-
 /**
  * 
  * Contains all the model entities and performs all the needed operation.
@@ -30,8 +27,8 @@ public class GameModel {
         doorCollision = false;
     }
 
-    public void update(Collection<Player.Direction> pmove, Optional<Direction> playerShoot) {
-        final Collection<Player.Direction> d = checkBoundaryCollision(p);
+    public void update(Collection<Direction> pmove, Optional<Direction> playerShoot) {
+        final Collection<Direction> d = checkBoundaryCollision(p);
         if (!d.isEmpty()) {
             pmove.removeAll(d);
         }
@@ -57,6 +54,10 @@ public class GameModel {
         return m;
     }
 
+    public boolean roomChanged() {
+        return doorCollision;
+    }
+
     private boolean checkInside(final MovableEntity a, HitboxRectangle b) {
 
         return a.getHitbox().getX() >= b.getX() && a.getHitbox().getX() <= b.getX() + b.getWidth()
@@ -64,11 +65,11 @@ public class GameModel {
 
     }
 
-    private Collection<Player.Direction> checkBoundaryCollision(final MovableEntity a) {
+    private Collection<Direction> checkBoundaryCollision(final MovableEntity a) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
-        final Collection<Player.Direction> d = new ArrayList<>();
-        final List<StandardRoom.CardinalDirection> doors = m.getCurrentRoom().getDoors();
+        final Collection<Direction> d = new ArrayList<>();
+        final List<Direction> doors = m.getCurrentRoom().getDoors();
 
         // North, restituire una collection contenente le direzione in cui NON
         // posso andare
@@ -90,28 +91,29 @@ public class GameModel {
             }
         }
 
-        if (doors.contains(CardinalDirection.NORTH) && checkInside(a, StandardRoom.getDoor(CardinalDirection.NORTH))) {
+        if (doors.contains(Direction.UP) && checkInside(a, StandardRoom.getDoor(Direction.UP))) {
             d.remove(Direction.UP);
-            changeRoom(CardinalDirection.NORTH);
+            changeRoom(Direction.UP);
         }
-        if (doors.contains(CardinalDirection.SOUTH) && checkInside(a, StandardRoom.getDoor(CardinalDirection.SOUTH))) {
+        if (doors.contains(Direction.DOWN) && checkInside(a, StandardRoom.getDoor(Direction.DOWN))) {
             d.remove(Direction.DOWN);
-            changeRoom(CardinalDirection.SOUTH);
+            changeRoom(Direction.DOWN);
         }
-        if (doors.contains(CardinalDirection.WEST) && checkInside(a, StandardRoom.getDoor(CardinalDirection.WEST))) {
+        if (doors.contains(Direction.LEFT) && checkInside(a, StandardRoom.getDoor(Direction.LEFT))) {
             d.remove(Direction.LEFT);
-            changeRoom(CardinalDirection.WEST);
+            changeRoom(Direction.LEFT);
         }
-        if (doors.contains(CardinalDirection.EAST) && checkInside(a, StandardRoom.getDoor(CardinalDirection.EAST))) {
+        if (doors.contains(Direction.RIGHT) && checkInside(a, StandardRoom.getDoor(Direction.RIGHT))) {
             d.remove(Direction.RIGHT);
-            changeRoom(CardinalDirection.EAST);
+            changeRoom(Direction.RIGHT);
         }
         return d;
     }
 
-    private void changeRoom(final CardinalDirection cd) {
+    private void changeRoom(final Direction cd) {
         m.changeRoomByDoor(cd);
         p.getHitbox().changePosition(100, 100);
+        doorCollision = true;
     }
 
     /*
