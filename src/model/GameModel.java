@@ -13,26 +13,28 @@ import com.sun.media.jfxmedia.events.PlayerStateListener;
  * Contains all the model entities and performs all the needed operation.
  *
  */
-public class GameModel {
+public final class GameModel {
 
     private Map m;
     private Player p;
     private Collection<Bullet> bullets;
     private boolean doorCollision;
+    private static final GameModel GM = new GameModel();
 
-    public GameModel() {
-        m = new Map();
-        p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 100);
-        bullets = new ArrayList<>();
-        doorCollision = false;
+    private GameModel() {
+        reset();
     }
 
-    public void update(Collection<Direction> pmove, Optional<Direction> playerShoot) {
+    public void update(Collection<Direction> pmove, Collection<Direction> playerShoot) {
         final Collection<Direction> d = checkBoundaryCollision(p);
+        Optional<Direction> o = Optional.empty();
         if (!d.isEmpty()) {
             pmove.removeAll(d);
         }
-        p.setInputs(pmove, playerShoot);
+        if (playerShoot.iterator().hasNext()) {
+            o = Optional.of(playerShoot.iterator().next());
+        }
+        p.setInputs(pmove, o);
         if (!pmove.isEmpty()) {
             p.move();
         }
@@ -54,10 +56,21 @@ public class GameModel {
         return m;
     }
 
+    public static GameModel getGameModel() {
+        return GM;
+    }
+
     public boolean roomChanged() {
         final boolean result = doorCollision;
         doorCollision = false;
         return result;
+    }
+
+    public void reset() {
+        m = new Map();
+        p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 100);
+        bullets = new ArrayList<>();
+        doorCollision = false;
     }
 
     private boolean checkInside(final MovableEntity a, HitboxRectangle b) {
