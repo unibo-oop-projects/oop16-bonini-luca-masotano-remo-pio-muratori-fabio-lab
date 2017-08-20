@@ -12,7 +12,7 @@ import model.GameModel;
 import model.HitboxCircle;
 import model.Player;
 import model.StandardRoom;
-import model.Player.Direction;
+import model.Direction;
 
 public class TestPlayer {
 
@@ -60,7 +60,7 @@ public class TestPlayer {
 
         while (go) {
             gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), Optional.empty());
-            if (lastY <= StandardRoom.getRoomSpace().getX() + p.getHitbox().getRadius()) {
+            if (lastY <= StandardRoom.getRoomSpace().getY() - p.getSteps()) {
                 assertEquals(lastY, gm.getPlayer().getHitbox().getY(), 0.001);
                 go = false;
             }

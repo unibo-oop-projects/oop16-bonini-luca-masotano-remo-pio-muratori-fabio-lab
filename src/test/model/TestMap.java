@@ -11,7 +11,7 @@ import org.junit.Test;
 import model.GameModel;
 import model.MyRoom;
 import model.StandardRoom;
-import model.Player.Direction;
+import model.Direction;
 
 public class TestMap {
 
