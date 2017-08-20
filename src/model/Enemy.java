@@ -21,7 +21,7 @@ public class Enemy extends Character {
     @Override
     public Collection<Bullet> shoot() {
         final HitboxCircle c = GameModel.getGameModel().getPlayer().getHitbox();
-        final double angle = Math.atan2(super.getHitbox().getY() - c.getY(), super.getHitbox().getX() - c.getX());
+        final double angle = Math.toDegrees(Math.atan2(c.getX() - super.getHitbox().getX(),-( c.getY() - super.getHitbox().getY())));
         return new ArrayList<>(Arrays.asList(
                 new Bullet(new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10), 5, angle)));
     }
