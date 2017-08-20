@@ -56,7 +56,7 @@ public final class StandardRoom {
     }
 
     public static HitboxRectangle getRoomSpace() {
-        return new HitboxRectangle(WALL_THICKNESS, WALL_THICKNESS, WIDTH - WALL_THICKNESS, HEIGHT - WALL_THICKNESS);
+        return new HitboxRectangle(WALL_THICKNESS, WALL_THICKNESS, WIDTH - WALL_THICKNESS*2, HEIGHT - WALL_THICKNESS*2);
     }
 
     public static HitboxRectangle getDoor(Direction d) {
