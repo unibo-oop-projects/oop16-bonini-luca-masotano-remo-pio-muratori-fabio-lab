@@ -2,6 +2,7 @@ package view;
 
 import java.util.Set;
 
+import controller.InputHandler;
 import controller.ModelWrapper;
 
 /**
@@ -28,6 +29,9 @@ public interface GameView {
 
     /**
      * Initialize the view.
+     * 
+     * @param observer
+     *          the view to controller comunication is managed by the
      */
-    void init();
+    void init(InputHandler observer);
 }

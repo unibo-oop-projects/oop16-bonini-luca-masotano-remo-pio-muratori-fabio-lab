@@ -1,8 +1,10 @@
 package view;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
+import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -12,10 +14,25 @@ import view.render.CanvasDrawer;
  * Implementation of GameView Interface;
  * provides some useful methods to handle objects and render them.
  */
-public class GameViewImpl implements GameView {
+public final class GameViewImpl implements GameView {
 
     private static Set<ModelWrapper> staticObjects = new HashSet<>();
     private static Set<ModelWrapper> dynamicObjects = new HashSet<>();
+    private static GameView singleton;
+
+    private GameViewImpl() { }
+
+    /**
+     * Provides the lazy singleton of this class.
+     * @return
+     *          the singleton of this class
+     */
+    public static GameView get() {
+        if (Objects.isNull(singleton)) {
+            singleton = new GameViewImpl();
+        }
+        return singleton;
+    }
 
     @Override
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
@@ -42,7 +59,8 @@ public class GameViewImpl implements GameView {
     }
 
     @Override
-    public void init() {
+    public void init(final InputHandler observer) {
+        MainGUI.setObserver(observer);
         Application.launch(MainGUI.class);
     }
 
