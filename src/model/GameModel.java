@@ -27,6 +27,7 @@ public final class GameModel {
 
     public void update(Collection<Direction> pmove, Collection<Direction> playerShoot) {
         final Collection<Direction> d = checkBoundaryCollision(p);
+        d.removeAll(checkDoorCollision(p));
         Optional<Direction> o = Optional.empty();
         if (!d.isEmpty()) {
             pmove.removeAll(d);
@@ -81,6 +82,30 @@ public final class GameModel {
 
     }
 
+    private Collection<Direction> checkDoorCollision(final MovableEntity a) {
+        final HitboxCircle c = a.getHitbox();
+        final Collection<Direction> d = new ArrayList<>();
+        final List<Direction> doors = m.getCurrentRoom().getDoors();
+
+        if (doors.contains(Direction.UP) && checkInside(a, StandardRoom.getDoor(Direction.UP))) {
+            d.add(Direction.UP);
+            changeRoom(Direction.UP);
+        }
+        if (doors.contains(Direction.DOWN) && checkInside(a, StandardRoom.getDoor(Direction.DOWN))) {
+            d.add(Direction.DOWN);
+            changeRoom(Direction.DOWN);
+        }
+        if (doors.contains(Direction.LEFT) && checkInside(a, StandardRoom.getDoor(Direction.LEFT))) {
+            d.add(Direction.LEFT);
+            changeRoom(Direction.LEFT);
+        }
+        if (doors.contains(Direction.RIGHT) && checkInside(a, StandardRoom.getDoor(Direction.RIGHT))) {
+            d.add(Direction.RIGHT);
+            changeRoom(Direction.RIGHT);
+        }
+        return d;
+    }
+
     private Collection<Direction> checkBoundaryCollision(final MovableEntity a) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
@@ -107,22 +132,6 @@ public final class GameModel {
             }
         }
 
-        if (doors.contains(Direction.UP) && checkInside(a, StandardRoom.getDoor(Direction.UP))) {
-            d.remove(Direction.UP);
-            changeRoom(Direction.UP);
-        }
-        if (doors.contains(Direction.DOWN) && checkInside(a, StandardRoom.getDoor(Direction.DOWN))) {
-            d.remove(Direction.DOWN);
-            changeRoom(Direction.DOWN);
-        }
-        if (doors.contains(Direction.LEFT) && checkInside(a, StandardRoom.getDoor(Direction.LEFT))) {
-            d.remove(Direction.LEFT);
-            changeRoom(Direction.LEFT);
-        }
-        if (doors.contains(Direction.RIGHT) && checkInside(a, StandardRoom.getDoor(Direction.RIGHT))) {
-            d.remove(Direction.RIGHT);
-            changeRoom(Direction.RIGHT);
-        }
         return d;
     }
 
