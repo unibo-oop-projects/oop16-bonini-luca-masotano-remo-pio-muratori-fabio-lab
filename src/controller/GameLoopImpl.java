@@ -23,7 +23,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private int fps;
     private boolean running;
     private Thread thread;
-    private GameModel gm = new GameModel();
+    private GameModel gm = GameModel.getGameModel();
     private HashSet<ModelWrapper> mwdynamic = new HashSet<>();
     private HashSet<ModelWrapper> mwstatic = new HashSet<>();
 
