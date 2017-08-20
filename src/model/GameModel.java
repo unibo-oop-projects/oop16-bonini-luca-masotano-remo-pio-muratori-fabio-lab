@@ -90,19 +90,19 @@ public final class GameModel {
         // North, restituire una collection contenente le direzione in cui NON
         // posso andare
         if (!checkInside(a, room)) {
-            if (c.getY() + c.getRadius() >= room.getHeight()) {
+            if (c.getY() >= room.getHeight()) {
                 d.add(Direction.DOWN);
             }
 
-            if (c.getY() - c.getRadius() <= room.getY()) {
+            if (c.getY() <= room.getY()) {
                 d.add(Direction.UP);
             }
 
-            if (c.getX() + c.getRadius() >= room.getWidth()) {
+            if (c.getX() >= room.getWidth()) {
                 d.add(Direction.RIGHT);
             }
 
-            if (c.getX() - c.getRadius() <= room.getX()) {
+            if (c.getX() <= room.getX()) {
                 d.add(Direction.LEFT);
             }
         }
