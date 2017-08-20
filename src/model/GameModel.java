@@ -55,7 +55,9 @@ public class GameModel {
     }
 
     public boolean roomChanged() {
-        return doorCollision;
+        final boolean result = doorCollision;
+        doorCollision = false;
+        return result;
     }
 
     private boolean checkInside(final MovableEntity a, HitboxRectangle b) {
