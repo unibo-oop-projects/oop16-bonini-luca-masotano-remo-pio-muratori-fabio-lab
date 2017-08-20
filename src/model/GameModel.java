@@ -41,6 +41,7 @@ public final class GameModel {
         bullets.removeAll(
                 bullets.stream().filter(t -> !this.checkBoundaryCollision(t).isEmpty()).collect(Collectors.toList()));
         bullets.addAll(p.shoot());
+        m.getCurrentRoom().getEnemies().forEach(t -> bullets.addAll(t.shoot()));
         bullets.forEach(b -> b.update());
     }
 
@@ -129,6 +130,7 @@ public final class GameModel {
         m.changeRoomByDoor(cd);
         p.getHitbox().changePosition(100, 100);
         doorCollision = true;
+        bullets.clear();
     }
 
     /*
