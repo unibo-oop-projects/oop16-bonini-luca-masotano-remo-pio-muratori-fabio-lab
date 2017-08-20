@@ -85,6 +85,14 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
+        if (gm.roomChanged()) {
+            try {
+                Thread.sleep(1000);
+            } catch (Exception e) {
+                System.out.println();
+            }
+        }
+
         mwdynamic.clear();
         mwstatic.clear();
         mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox()));
