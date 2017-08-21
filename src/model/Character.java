@@ -11,6 +11,7 @@ public abstract class Character extends MovableEntity {
 
     private double life;
     private double damage;
+    private int rateOfFire;
 
     /**
      * Create a bullet shoot by this character.
@@ -24,13 +25,17 @@ public abstract class Character extends MovableEntity {
         super.update();
         shoot();
     }
-    
-    public double getLife(){
+
+    public double getLife() {
         return life;
     }
-    
-    public double getDamage(){
+
+    public double getDamage() {
         return damage;
+    }
+
+    public int getRateOfFire() {
+        return rateOfFire;
     }
 
     protected void setDamage(final double damage) {
@@ -39,5 +44,9 @@ public abstract class Character extends MovableEntity {
 
     protected void setLife(final double life) {
         this.life = life;
+    }
+
+    protected void setRateOfFire(int rateOfFire) {
+        this.rateOfFire = rateOfFire;
     }
 }

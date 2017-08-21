@@ -12,18 +12,33 @@ import java.util.Collection;
 public class Enemy extends Character {
 
     MovementStrategy ms = new Stactionary();
+    private int limitRateOfFire;
 
-    public Enemy(HitboxCircle c, double steps, double damage, double life) {
+    public Enemy(final HitboxCircle c, final double steps, final double damage, final double life,
+            final int rateOfFire) {
+        super();
         super.setHitbox(c);
         super.setSteps(steps);
+        super.setDamage(damage);
+        super.setLife(life);
+        super.setRateOfFire(rateOfFire);
+        this.limitRateOfFire = rateOfFire;
     }
 
     @Override
     public Collection<Bullet> shoot() {
-        final HitboxCircle c = GameModel.getGameModel().getPlayer().getHitbox();
-        final double angle = Math.toDegrees(Math.atan2(c.getX() - super.getHitbox().getX(),-( c.getY() - super.getHitbox().getY())));
-        return new ArrayList<>(Arrays.asList(
-                new Bullet(new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10), 5, angle)));
+        Collection<Bullet> cb = new ArrayList();
+        this.limitRateOfFire--;
+
+        if (this.limitRateOfFire == 0) {
+            this.limitRateOfFire = super.getRateOfFire();
+            final HitboxCircle c = GameModel.getGameModel().getPlayer().getHitbox();
+
+            final double angle = Math
+                    .toDegrees(Math.atan2(c.getX() - super.getHitbox().getX(), -(c.getY() - super.getHitbox().getY())));
+            cb.add(new Bullet(new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10), 5, angle));
+        }
+        return cb;
     }
 
     @Override

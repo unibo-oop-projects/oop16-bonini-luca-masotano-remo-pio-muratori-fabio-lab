@@ -15,6 +15,7 @@ public class Player extends Character {
     private Collection<Direction> moveDirection;
     private double angle;
     private Optional<Direction> shootDirection;
+    private int limitRateOfFire;
 
     /**
      * 
@@ -23,7 +24,8 @@ public class Player extends Character {
      * @param steps
      *            Number of "steps" performed during a movement.
      */
-    public Player(final HitboxCircle h, final double steps, final double damage, final double life) {
+    public Player(final HitboxCircle h, final double steps, final double damage, final double life,
+            final int rateOfFire) {
         super();
         // moveDirection = new ArrayList<Direction>();
         this.angle = 0;
@@ -31,24 +33,32 @@ public class Player extends Character {
         super.setSteps(steps);
         super.setLife(life);
         super.setDamage(damage);
+        super.setRateOfFire(rateOfFire);
+        this.limitRateOfFire = rateOfFire;
     }
 
     @Override
     public Collection<Bullet> shoot() {
         Collection<Bullet> cb = new ArrayList();
-        HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
-        if (shootDirection.isPresent()) {
-            if (shootDirection.get().equals(Direction.RIGHT)) {
-                cb.add(new Bullet(c, 5, 90));
-            }
-            if (shootDirection.get().equals(Direction.LEFT)) {
-                cb.add(new Bullet(c, 5, 270));
-            }
-            if (shootDirection.get().equals(Direction.UP)) {
-                cb.add(new Bullet(c, 5, 0));
-            }
-            if (shootDirection.get().equals(Direction.DOWN)) {
-                cb.add(new Bullet(c, 5, 180));
+        this.limitRateOfFire--;
+
+        if (this.limitRateOfFire == 0) {
+            this.limitRateOfFire = super.getRateOfFire();
+
+            final HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
+            if (shootDirection.isPresent()) {
+                if (shootDirection.get().equals(Direction.RIGHT)) {
+                    cb.add(new Bullet(c, 5, 90));
+                }
+                if (shootDirection.get().equals(Direction.LEFT)) {
+                    cb.add(new Bullet(c, 5, 270));
+                }
+                if (shootDirection.get().equals(Direction.UP)) {
+                    cb.add(new Bullet(c, 5, 0));
+                }
+                if (shootDirection.get().equals(Direction.DOWN)) {
+                    cb.add(new Bullet(c, 5, 180));
+                }
             }
         }
 
