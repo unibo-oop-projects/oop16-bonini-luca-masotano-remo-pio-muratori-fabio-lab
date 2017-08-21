@@ -25,7 +25,7 @@ public class Map {
     }
 
     private void generate() {
-        map.add(new MyRoom(new ArrayList<>(Arrays.asList(Direction.UP)), new ArrayList<>(Arrays.asList(1)), new ArrayList<>(Arrays.asList(new Enemy(new HitboxCircle(800, 450, 30), 5, 10, 100)))));
+        map.add(new MyRoom(new ArrayList<>(Arrays.asList(Direction.UP)), new ArrayList<>(Arrays.asList(1)), new ArrayList<>(Arrays.asList(new Enemy(new HitboxCircle(800, 450, 30), 5, 10, 100, 10)))));
         map.add(new MyRoom(new ArrayList<>(Arrays.asList(Direction.LEFT, Direction.DOWN)),
                 new ArrayList<>(Arrays.asList(2, 0)), new ArrayList<>()));
         map.add(new MyRoom(new ArrayList<>(Arrays.asList(Direction.RIGHT)), new ArrayList<>(Arrays.asList(1)), new ArrayList<>()));

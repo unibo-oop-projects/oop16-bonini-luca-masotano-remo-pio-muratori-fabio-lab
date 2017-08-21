@@ -36,9 +36,7 @@ public final class GameModel {
             o = Optional.of(playerShoot.iterator().next());
         }
         p.setInputs(pmove, o);
-        if (!pmove.isEmpty()) {
-            p.move();
-        }
+        p.move();
         bullets.removeAll(
                 bullets.stream().filter(t -> !this.checkBoundaryCollision(t).isEmpty()).collect(Collectors.toList()));
         bullets.addAll(p.shoot());
@@ -70,7 +68,7 @@ public final class GameModel {
 
     public void reset() {
         m = new Map();
-        p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 100);
+        p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 100, 5);
         bullets = new ArrayList<>();
         doorCollision = false;
     }
