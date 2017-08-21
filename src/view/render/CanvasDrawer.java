@@ -48,9 +48,9 @@ public class CanvasDrawer {
                     elem.getHeight() * scale);
         }
         for (final ModelWrapper elem : GameViewImpl.getStaticCollection()) {
-            gc.setStroke(elem.getSprite());
-            
-            gc.strokeRect(
+            gc.setFill(Color.DARKTURQUOISE);
+
+            gc.fillRect(
                     elem.getX() * scale, 
                     elem.getY() * scale, 
                     elem.getWidth() * scale, 

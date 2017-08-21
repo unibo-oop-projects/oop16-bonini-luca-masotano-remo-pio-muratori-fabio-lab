@@ -9,6 +9,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import view.scene.MenuState;
 import view.scene.ViewState;
 
@@ -37,8 +38,7 @@ public class MainGUI extends Application {
         stage.centerOnScreen();
         stage.sizeToScene();
         stage.setResizable(false);
-
-
+        //stage.initStyle(StageStyle.UNDECORATED);
         stage.setOnCloseRequest(e -> {
             ih.viewObserver(Input.EXIT);
         });
