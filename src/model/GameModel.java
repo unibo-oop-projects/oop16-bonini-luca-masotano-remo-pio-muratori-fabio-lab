@@ -139,38 +139,4 @@ public final class GameModel {
         doorCollision = true;
         bullets.clear();
     }
-
-    /*
-     * private Collection<Player.Direction> checkBoundaryCollision(final
-     * MovableEntity a) { final HitboxCircle c = a.getHitbox(); final
-     * HitboxRectangle room = StandardRoom.getRoomSpace(); final
-     * Collection<Player.Direction> d = new ArrayList<>();
-     * List<StandardRoom.CardinalDirection> doors =
-     * m.getCurrentRoom().getDoors();
-     * 
-     * doors.forEach(t -> { if(c.getY() + c.getRadius()) });
-     * 
-     * // North, restituire una collection contenente le direzione in cui NON //
-     * posso andare if (c.getY() + c.getRadius() >= room.getHeight() &&
-     * doors.contains(CardinalDirection.NORTH) && c.getX() >=
-     * StandardRoom.getDoor(CardinalDirection.NORTH).getX() && c.getX() <=
-     * StandardRoom.getDoor(CardinalDirection.NORTH).getWidth()) {
-     * d.add(Direction.DOWN); }
-     * 
-     * if (c.getY() - c.getRadius() <= room.getY() &&
-     * doors.contains(CardinalDirection.SOUTH) && c.getX() >=
-     * StandardRoom.getDoor(CardinalDirection.SOUTH).getX() && c.getX() <=
-     * StandardRoom.getDoor(CardinalDirection.SOUTH).getWidth()) {
-     * d.add(Direction.UP); }
-     * 
-     * if (c.getX() + c.getRadius() >= room.getWidth() &&
-     * doors.contains(CardinalDirection.EAST) && c.getY() >=
-     * StandardRoom.getDoor(CardinalDirection.SOUTH).getY() && c.getX() <=
-     * StandardRoom.getDoor(CardinalDirection.SOUTH).getWidth()) {
-     * d.add(Direction.RIGHT); }
-     * 
-     * if (c.getX() - c.getRadius() <= room.getX()) { d.add(Direction.LEFT); }
-     * return d; }
-     */
-
 }
