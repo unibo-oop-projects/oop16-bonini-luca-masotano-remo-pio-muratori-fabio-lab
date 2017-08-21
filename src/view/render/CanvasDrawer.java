@@ -1,5 +1,7 @@
 package view.render;
 
+import java.util.Objects;
+
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -12,24 +14,26 @@ import view.MainGUI;
  */
 public class CanvasDrawer {
     private static final int MODEL_WIDTH = 1600;
-    private static double scale;
-    private static Canvas canvas;
     private static final int STROKE_WIDTH = 5;
+    
+    private double scale;
+    private Canvas canvas;
+    
+    private static CanvasDrawer singleton;
+    
+    
     /**
      * View needs to draw on canvas using different speed from controller's game loop.
      * 
      * @param c
      *          the canvas where to draw contents provided from controller.
      */
-    public CanvasDrawer(final Canvas c) {
-        canvas = c;
-        scale = c.getWidth() / MODEL_WIDTH;
-    }
+    private CanvasDrawer() {}
 
     /**
      * Each frame calls GameViewImpl to get the collection of objects to be rendered.
      */
-    public static void draw() {
+    public void draw() {
 
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
@@ -50,5 +54,17 @@ public class CanvasDrawer {
                     elem.getWidth() * scale, 
                     elem.getHeight() * scale);
         }
+    }
+
+    public static CanvasDrawer getSingleton() {
+        if (Objects.isNull(singleton)) {
+            singleton = new CanvasDrawer();
+        } 
+        return singleton;
+    }
+
+    public void setCanvas(final Canvas c) {
+        this.canvas = c;
+        this.scale = c.getWidth() / 1600;
     }
 }

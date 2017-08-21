@@ -16,6 +16,7 @@ public final class GameState implements ViewState {
 
     private Pane root;
     private MainGUI manager;
+    private CanvasDrawer drawer;
 
     /**
      * Set the parent contents.
@@ -31,7 +32,8 @@ public final class GameState implements ViewState {
 
         root.getChildren().add(c);
 
-        new CanvasDrawer(c);
+        this.drawer = CanvasDrawer.getSingleton();
+        this.drawer.setCanvas(c);
     }
 
     @Override

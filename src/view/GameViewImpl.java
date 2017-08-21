@@ -38,7 +38,7 @@ public final class GameViewImpl implements GameView {
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
         this.dynamicObjects = collection;
         //TEMP
-        Platform.runLater(() -> CanvasDrawer.draw());
+        Platform.runLater(() -> CanvasDrawer.getSingleton().draw());
     }
 
     @Override
