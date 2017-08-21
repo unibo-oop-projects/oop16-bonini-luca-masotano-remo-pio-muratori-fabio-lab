@@ -37,10 +37,10 @@ public class CanvasDrawer {
 
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
-        gc.setStroke(Color.ORANGE);
 
         gc.setLineWidth(STROKE_WIDTH);
         for (final ModelWrapper elem : GameViewImpl.getDynamicCollection()) {
+            gc.setStroke(elem.getSprite());
             gc.strokeOval(
                     (elem.getX() - elem.getWidth() / 2) * scale, 
                     (elem.getY() - elem.getHeight() / 2) * scale, 
@@ -48,6 +48,8 @@ public class CanvasDrawer {
                     elem.getHeight() * scale);
         }
         for (final ModelWrapper elem : GameViewImpl.getStaticCollection()) {
+            gc.setStroke(elem.getSprite());
+            
             gc.strokeRect(
                     elem.getX() * scale, 
                     elem.getY() * scale, 
