@@ -12,7 +12,7 @@ import java.util.Optional;
  */
 public class Player extends Character {
 
-    // private Collection<Direction> moveDirection;
+    private Collection<Direction> moveDirection;
     private double angle;
     private Optional<Direction> shootDirection;
 
@@ -58,29 +58,33 @@ public class Player extends Character {
     /* Aggiungere Considere that RIGHT and LEFT can be pressed together. */
     @Override
     public void move() {
-        final double stepsx = super.getSteps() * Math.sin(angle * Math.PI / 180);
-        final double stepsy = -super.getSteps() * Math.cos(angle * Math.PI / 180);
+        if (!moveDirection.isEmpty() && moveDirection.size() != 4) {
+            double x = 0;
+            double y = 0;
+            if (moveDirection.contains(Direction.RIGHT)) {
+                x += 1;
+            }
+            if (moveDirection.contains(Direction.LEFT)) {
+                x -= 1;
+            }
+            if (moveDirection.contains(Direction.UP)) {
+                y -= 1;
+            }
+            if (moveDirection.contains(Direction.DOWN)) {
+                y += 1;
+            }
 
-        super.getHitbox().changePosition(super.getHitbox().getX() + stepsx, super.getHitbox().getY() + stepsy);
+            angle = Math.toDegrees(Math.atan2(x, -y));
+
+            final double stepsx = super.getSteps() * Math.sin(angle * Math.PI / 180);
+            final double stepsy = -super.getSteps() * Math.cos(angle * Math.PI / 180);
+
+            super.getHitbox().changePosition(super.getHitbox().getX() + stepsx, super.getHitbox().getY() + stepsy);
+        }
     }
 
     public void setInputs(Collection<Direction> c, Optional<Direction> shoot) {
-        // TODO Auto-generated method stub
-        // this.moveDirection = c;
-        angle = 0;
-        if (c.contains(Direction.RIGHT)) {
-            angle += 90;
-        }
-        if (c.contains(Direction.LEFT)) {
-            angle += 270;
-        }
-        if (c.contains(Direction.UP)) {
-            angle += 0;
-        }
-        if (c.contains(Direction.DOWN)) {
-            angle += 180;
-        }
-        angle = c.size() > 1 ? angle/2 : angle;
+        this.moveDirection = c;
         this.shootDirection = shoot;
     }
 }
