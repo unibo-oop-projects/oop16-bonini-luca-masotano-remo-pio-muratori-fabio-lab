@@ -6,8 +6,7 @@ import controller.InputHandler;
 import controller.ModelWrapper;
 
 /**
- * Manage the game view adding modifiable and unmodifiable objects and then render them.
- * Those objects contains only the strict necessary to render a Model object.
+ * Manage the game view providing methods used by the controller.
  */
 public interface GameView {
 
@@ -31,7 +30,7 @@ public interface GameView {
      * Initialize the view.
      * 
      * @param observer
-     *          the view to controller comunication is managed by the
+     *          the view to controller communication is managed by this object
      */
     void init(InputHandler observer);
 }

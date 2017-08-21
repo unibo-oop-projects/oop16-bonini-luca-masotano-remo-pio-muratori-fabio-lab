@@ -8,7 +8,7 @@ import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
-import view.render.CanvasDrawer;
+import view.render.CanvasDrawerImpl;
 
 /**
  * Implementation of GameView Interface;
@@ -16,8 +16,8 @@ import view.render.CanvasDrawer;
  */
 public final class GameViewImpl implements GameView {
 
-    private static Set<ModelWrapper> staticObjects = new HashSet<>();
-    private static Set<ModelWrapper> dynamicObjects = new HashSet<>();
+    private Set<ModelWrapper> staticObjects = new HashSet<>();
+    private Set<ModelWrapper> dynamicObjects = new HashSet<>();
     private static GameView singleton;
 
     private GameViewImpl() { }
@@ -38,7 +38,7 @@ public final class GameViewImpl implements GameView {
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
         this.dynamicObjects = collection;
         //TEMP
-        Platform.runLater(() -> CanvasDrawer.getSingleton().draw());
+        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(getStaticCollection(), getDynamicCollection()));
     }
 
     @Override
@@ -46,15 +46,11 @@ public final class GameViewImpl implements GameView {
         this.staticObjects = collection;
     }
 
-    /**
-     * Provides a collection objects with only the necessary to be displayed. 
-     * @return 
-     *          a collection made of both staticObjects and dynamicObjects.
-     */
-    public static Set<ModelWrapper> getStaticCollection() {
+    private Set<ModelWrapper> getStaticCollection() {
         return staticObjects;
     }
-    public static Set<ModelWrapper> getDynamicCollection() {
+
+    private Set<ModelWrapper> getDynamicCollection() {
         return dynamicObjects;
     }
 
