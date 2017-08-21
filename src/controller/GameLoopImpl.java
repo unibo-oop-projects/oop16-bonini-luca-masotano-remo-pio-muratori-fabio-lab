@@ -96,6 +96,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if (gm.roomChanged()) {
             try {
                 Thread.sleep(1000);
+                lastLoop = System.nanoTime();
             } catch (Exception e) {
                 System.out.println();
             }
@@ -115,11 +116,11 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
 
         for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
-            mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem)));
+            mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
         }
 
         for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
-            mwstatic.add(new ModelWrapperImpl(elem));
+            mwstatic.add(new ModelWrapperImpl(elem, Color.GREY));
         }
 
         ControllerImpl.get().getGameView().setStaticCollection(mwstatic);

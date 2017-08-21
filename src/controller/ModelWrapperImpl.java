@@ -35,14 +35,17 @@ public class ModelWrapperImpl implements ModelWrapper {
     /**
      * @param rectangle
      *            object
+     * @param cl
+     *            object's color
      */
-    public ModelWrapperImpl(final HitboxRectangle rectangle) {
+    public ModelWrapperImpl(final HitboxRectangle rectangle, final Color cl) {
 
         this.x = rectangle.getX();
         this.y = rectangle.getY();
         this.width = rectangle.getWidth();
         this.height = rectangle.getHeight();
         this.circle = false;
+        this.sprite = cl;
     }
 
     @Override
