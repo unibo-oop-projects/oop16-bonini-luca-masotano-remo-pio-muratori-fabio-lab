@@ -2,6 +2,7 @@ package controller;
 
 import java.util.HashSet;
 
+import javafx.scene.paint.Color;
 import model.Bullet;
 import model.Direction;
 import model.GameModel;
@@ -26,6 +27,13 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private GameModel gm = GameModel.getGameModel();
     private HashSet<ModelWrapper> mwdynamic = new HashSet<>();
     private HashSet<ModelWrapper> mwstatic = new HashSet<>();
+
+    /**
+     * Resets GameModel.
+     */
+    public GameLoopImpl() {
+        gm.reset();
+    }
 
     @Override
     public synchronized void start() {
@@ -95,15 +103,15 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
         mwdynamic.clear();
         mwstatic.clear();
-        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox()));
+        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), Color.FORESTGREEN));
 
         for (Bullet elem : gm.getBullets()) {
-            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox()));
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), Color.CORNFLOWERBLUE));
         }
 
         if ((gm.getMap().getCurrentRoom().getEnemies().size() > 0)) {
-            mwdynamic
-                    .add(new ModelWrapperImpl(gm.getMap().getCurrentRoom().getEnemies().iterator().next().getHitbox()));
+            mwdynamic.add(new ModelWrapperImpl(gm.getMap().getCurrentRoom().getEnemies().iterator().next().getHitbox(),
+                    Color.RED));
         }
 
         for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
