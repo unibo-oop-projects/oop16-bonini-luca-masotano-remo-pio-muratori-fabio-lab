@@ -39,8 +39,10 @@ public final class GameModel {
         p.setInputs(pmove, o);
         p.move();
 
-        this.update(bulletsPlayer, p, bulletsEnemy);
-        m.getCurrentRoom().getEnemies().forEach(t -> update(bulletsEnemy, t, bulletsPlayer));
+        this.update(bulletsPlayer);
+        this.shoot(bulletsPlayer, p);
+        this.update(bulletsEnemy);
+        m.getCurrentRoom().getEnemies().forEach(t -> this.shoot(bulletsEnemy, t));
 
         /* Removing bullets that have collided with other bullets */
         /*
@@ -51,18 +53,34 @@ public final class GameModel {
          * return !cb.isEmpty(); }).collect(Collectors.toList()));
          */
 
-        bulletsPlayer.removeAll(bulletsPlayer.stream()
-                .filter(t -> m.getCurrentRoom().getEnemies().stream().anyMatch(t2 -> this.entityCollision(t, t2)))
-                .collect(Collectors.toList()));
-        bulletsEnemy
-                .removeAll(bulletsEnemy.stream().filter(t -> this.entityCollision(p, t)).collect(Collectors.toList()));
+        bulletsPlayer
+                .removeAll(bulletsPlayer.stream().filter(t -> m.getCurrentRoom().getEnemies().stream().anyMatch(t2 -> {
+                    if (this.entityCollision(t, t2)) {
+                        t2.takeDamage(t.getContactDamage());
+                        return true;
+                    }
+                    return false;
+                })).collect(Collectors.toList()));
+        bulletsEnemy.removeAll(bulletsEnemy.stream().filter(t -> {
+            if (this.entityCollision(p, t)) {
+                p.takeDamage(t.getContactDamage());
+                return true;
+            }
+            return false;
+        }).collect(Collectors.toList()));
+
+        m.getCurrentRoom().getEnemies().removeAll(
+                m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
 
     }
 
-    private void update(final Collection<Bullet> bullets, Character a, final Collection<Bullet> enemyBullets) {
+    private void shoot(final Collection<Bullet> bullets, final Character a) {
+        bullets.addAll(a.shoot());
+    }
+
+    private void update(final Collection<Bullet> bullets) {
         bullets.removeAll(
                 bullets.stream().filter(t -> !this.checkBoundaryCollision(t).isEmpty()).collect(Collectors.toList()));
-        bullets.addAll(a.shoot());
         bullets.forEach(b -> b.update());
     }
 
@@ -93,7 +111,7 @@ public final class GameModel {
 
     public void reset() {
         m = new Map();
-        p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 100, 5);
+        p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 3, 25);
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
         doorCollision = false;
