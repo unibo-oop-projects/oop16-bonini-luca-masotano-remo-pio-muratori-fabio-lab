@@ -6,12 +6,12 @@ import java.util.Set;
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import model.Map;
 
 /**
  * An implementation of the interface CanvasDrawer.
  */
 public final class CanvasDrawerImpl implements CanvasDrawer {
-    private double playerLife;
 
     private static final int STROKE_WIDTH = 5;
 
@@ -23,8 +23,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private CanvasDrawerImpl() { }
 
     @Override
-    public void draw(final Set<ModelWrapper> staticCollection, final Set<ModelWrapper> dynamicCollection) {
-        System.out.println(scale + " " + canvas);
+    public void draw(final Set<ModelWrapper> staticCollection, final Set<ModelWrapper> dynamicCollection, final double playerLife, final Map world) {
+
         final GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
 
@@ -55,11 +55,6 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     @Override
     public void setScale(final double width, final double height) {
         this.scale = canvas.getWidth() / width;
-    }
-
-    @Override
-    public void setLifeBar(final double life) {
-        this.playerLife = life;
     }
 
     /**

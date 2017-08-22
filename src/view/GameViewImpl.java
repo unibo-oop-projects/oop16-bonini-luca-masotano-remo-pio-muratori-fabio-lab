@@ -9,7 +9,6 @@ import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
 import model.Map;
-import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
 
 /**
@@ -20,6 +19,8 @@ public final class GameViewImpl implements GameView {
 
     private Set<ModelWrapper> staticObjects = new HashSet<>();
     private Set<ModelWrapper> dynamicObjects = new HashSet<>();
+    private double playerLife;
+    private Map worldMap;
 
     private static GameView singleton;
 
@@ -41,7 +42,7 @@ public final class GameViewImpl implements GameView {
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
         this.dynamicObjects = collection;
         //TEMP
-        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects));
+        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects, playerLife, worldMap));
     }
 
     @Override
@@ -62,12 +63,12 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public void setPlayerLife(final double life) {
-        CanvasDrawerImpl.getSingleton().setLifeBar(life);
+        this.playerLife = life;
     }
 
     @Override
-    public void setMap(Map world) {
-        
+    public void setMap(final Map world) {
+        this.worldMap = world;
     }
 
 }

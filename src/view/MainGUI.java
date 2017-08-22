@@ -58,7 +58,7 @@ public class MainGUI extends Application {
     private void modifyParent() {
         if (Objects.isNull(stage.getScene())) {
             Scene scene = new Scene(state.getRoot());
-            scene.getStylesheets().add("style.css");
+           // scene.getStylesheets().add("style.css");
             stage.setScene(scene);
         } else {
             this.stage.getScene().setRoot(state.getRoot());
