@@ -8,6 +8,8 @@ import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
+import model.Map;
+import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
 
 /**
@@ -18,6 +20,9 @@ public final class GameViewImpl implements GameView {
 
     private Set<ModelWrapper> staticObjects = new HashSet<>();
     private Set<ModelWrapper> dynamicObjects = new HashSet<>();
+    
+    private CanvasDrawer DRAWER;
+    
     private static GameView singleton;
 
     private GameViewImpl() { }
@@ -58,6 +63,24 @@ public final class GameViewImpl implements GameView {
     public void init(final InputHandler observer) {
         MainGUI.setObserver(observer);
         Application.launch(MainGUI.class);
+    }
+
+    @Override
+    public void setModelSizes(double width, double height) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void setPlayerLife(double life) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void setMap(int currentRoom, Map world) {
+        // TODO Auto-generated method stub
+        
     }
 
 }
