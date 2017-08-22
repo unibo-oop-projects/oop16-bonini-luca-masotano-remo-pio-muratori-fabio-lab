@@ -8,6 +8,7 @@ import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.collections.ObservableList;
 import model.Map;
 import view.render.CanvasDrawerImpl;
 
