@@ -3,7 +3,7 @@ package model;
 public class Bullet extends MovableEntity {
     
     private double angle;
-    MovementStrategy ms = new BulletMovement();
+    private MovementStrategy ms = new BulletMovement();
 
     public Bullet(final HitboxCircle h, final double steps, final double angle) {
         super.setHitbox(h);
