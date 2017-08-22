@@ -17,7 +17,8 @@ public final class GameModel {
 
     private Map m;
     private Player p;
-    private Collection<Bullet> bullets;
+    private Collection<Bullet> bulletsEnemy;
+    private Collection<Bullet> bulletsPlayer;
     private boolean doorCollision;
     private static final GameModel GM = new GameModel();
 
@@ -37,10 +38,31 @@ public final class GameModel {
         }
         p.setInputs(pmove, o);
         p.move();
+
+        this.update(bulletsPlayer, p, bulletsEnemy);
+        m.getCurrentRoom().getEnemies().forEach(t -> update(bulletsEnemy, t, bulletsPlayer));
+
+        /* Removing bullets that have collided with other bullets */
+        /*
+         * bulletsPlayer.removeAll(bulletsPlayer.stream().filter(t -> { final
+         * Collection<Bullet> cb = new ArrayList<>();
+         * cb.addAll(bulletsEnemy.stream().filter(t2 -> this.entityCollision(t,
+         * t2)).collect(Collectors.toList())); bulletsEnemy.removeAll(cb);
+         * return !cb.isEmpty(); }).collect(Collectors.toList()));
+         */
+
+        bulletsPlayer.removeAll(bulletsPlayer.stream()
+                .filter(t -> m.getCurrentRoom().getEnemies().stream().anyMatch(t2 -> this.entityCollision(t, t2)))
+                .collect(Collectors.toList()));
+        bulletsEnemy
+                .removeAll(bulletsEnemy.stream().filter(t -> this.entityCollision(p, t)).collect(Collectors.toList()));
+
+    }
+
+    private void update(final Collection<Bullet> bullets, Character a, final Collection<Bullet> enemyBullets) {
         bullets.removeAll(
                 bullets.stream().filter(t -> !this.checkBoundaryCollision(t).isEmpty()).collect(Collectors.toList()));
-        bullets.addAll(p.shoot());
-        m.getCurrentRoom().getEnemies().forEach(t -> bullets.addAll(t.shoot()));
+        bullets.addAll(a.shoot());
         bullets.forEach(b -> b.update());
     }
 
@@ -49,7 +71,10 @@ public final class GameModel {
     }
 
     public Collection<Bullet> getBullets() {
-        return bullets;
+        final Collection<Bullet> cb = new ArrayList<>();
+        cb.addAll(bulletsEnemy);
+        cb.addAll(bulletsPlayer);
+        return cb;
     }
 
     public Map getMap() {
@@ -69,8 +94,20 @@ public final class GameModel {
     public void reset() {
         m = new Map();
         p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 100, 5);
-        bullets = new ArrayList<>();
+        bulletsEnemy = new ArrayList<>();
+        bulletsPlayer = new ArrayList<>();
         doorCollision = false;
+    }
+
+    private boolean entityCollision(final MovableEntity a, final MovableEntity b) {
+        HitboxCircle c1 = a.getHitbox();
+        HitboxCircle c2 = b.getHitbox();
+
+        double dx = c1.getX() - c2.getX();
+        double dy = c1.getY() - c2.getY();
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        return distance < c1.getRadius() + c2.getRadius();
     }
 
     private boolean checkInside(final MovableEntity a, HitboxRectangle b) {
@@ -138,6 +175,7 @@ public final class GameModel {
         m.changeRoomByDoor(cd);
         p.getHitbox().changePosition(h.getX(), h.getY());
         doorCollision = true;
-        bullets.clear();
+        bulletsEnemy.clear();
+        bulletsPlayer.clear();
     }
 }
