@@ -19,10 +19,10 @@ public class Enemy extends Character {
         super();
         super.setHitbox(c);
         super.setSteps(steps);
-        super.setDamage(damage);
+        super.setContactDamage(damage);
         super.setLife(life);
         super.setRateOfFire(rateOfFire);
-        this.limitRateOfFire = rateOfFire;
+        this.limitRateOfFire = 1;
     }
 
     @Override
@@ -36,7 +36,7 @@ public class Enemy extends Character {
 
             final double angle = Math
                     .toDegrees(Math.atan2(c.getX() - super.getHitbox().getX(), -(c.getY() - super.getHitbox().getY())));
-            cb.add(new Bullet(new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10), 5, angle));
+            cb.add(new Bullet(new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10), 8, angle, 1));
         }
         return cb;
     }

@@ -32,9 +32,9 @@ public class Player extends Character {
         super.setHitbox(h);
         super.setSteps(steps);
         super.setLife(life);
-        super.setDamage(damage);
+        super.setContactDamage(damage);
         super.setRateOfFire(rateOfFire);
-        this.limitRateOfFire = rateOfFire;
+        this.limitRateOfFire = 1;
     }
 
     @Override
@@ -48,16 +48,16 @@ public class Player extends Character {
             final HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
             if (shootDirection.isPresent()) {
                 if (shootDirection.get().equals(Direction.RIGHT)) {
-                    cb.add(new Bullet(c, 5, 90));
+                    cb.add(new Bullet(c, 8, 90, 1));
                 }
                 if (shootDirection.get().equals(Direction.LEFT)) {
-                    cb.add(new Bullet(c, 5, 270));
+                    cb.add(new Bullet(c, 8, 270, 1));
                 }
                 if (shootDirection.get().equals(Direction.UP)) {
-                    cb.add(new Bullet(c, 5, 0));
+                    cb.add(new Bullet(c, 8, 0, 1));
                 }
                 if (shootDirection.get().equals(Direction.DOWN)) {
-                    cb.add(new Bullet(c, 5, 180));
+                    cb.add(new Bullet(c, 8, 180, 1));
                 }
             }
         }
