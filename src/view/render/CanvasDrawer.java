@@ -4,6 +4,7 @@ import java.util.Set;
 
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
+import model.Map;
 
 /**
  * 
@@ -11,20 +12,35 @@ import javafx.scene.canvas.Canvas;
 public interface CanvasDrawer {
 
     /**
-     * Each frame calls GameViewImpl to get the collection of objects to be rendered.
+     * Send to CanvasDrawer all the necessary to display the game.
      * 
      * @param staticCollection
      *          the first collection which objects must be rendered
-     *
      * @param dynamicCollection
      *          the second collection which objects must be rendered
+     * @param playerLife
+     *          the current player life to be displayer
+     * @param worldMap
+     *          the full map containing rooms
      */
-    void draw(Set<ModelWrapper> staticCollection, Set<ModelWrapper> dynamicCollection);
+    void draw(Set<ModelWrapper> staticCollection, Set<ModelWrapper> dynamicCollection, double playerLife, Map worldMap);
 
     /**
      * Set the working canvas displayed in the Scene.
+     * 
      * @param canvas
-     *          the canvas used by the scene and needs to be modified each game loop
+     *          the canvas used by the scene that needs to be modified each game loop
      */
     void setCanvas(Canvas canvas);
+
+    /**
+     * Provides the canvas the model room dimensions to scale rendered objects properly.
+     * 
+     * @param width
+     *          the model room width
+     * @param height
+     *          the model room height
+     */
+    void setScale(double width, double height);
+
 }

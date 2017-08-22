@@ -115,17 +115,22 @@ public class GameLoopImpl implements GameLoop, Runnable {
                     Color.RED));
         }
 
-        for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
-            mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
-        }
+        if (gm.roomChanged()) {
 
-        for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
-            mwstatic.add(new ModelWrapperImpl(elem, Color.GREY));
+            for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
+                mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
+            }
+
+            for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
+                mwstatic.add(new ModelWrapperImpl(elem, Color.GREY));
+            }
         }
 
         ControllerImpl.get().getGameView().setStaticCollection(mwstatic);
 
         ControllerImpl.get().getGameView().setDynamicCollection(mwdynamic);
+
+        ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife());
     }
 
 }

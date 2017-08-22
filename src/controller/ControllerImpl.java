@@ -4,6 +4,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import model.Direction;
+import model.GameModel;
 import view.GameView;
 import view.GameViewImpl;
 
@@ -45,7 +46,6 @@ public final class ControllerImpl implements Controller {
     @Override
     public void resumeGameLoop() {
         gameloop.start();
-
     }
 
     @Override
@@ -68,6 +68,8 @@ public final class ControllerImpl implements Controller {
     @Override
     public void newGame() {
         gameloop = new GameLoopImpl();
+        gui.setMap(GameModel.getGameModel().getMap());
+        gui.setModelSizes(1600, 900);
         resumeGameLoop();
 
     }

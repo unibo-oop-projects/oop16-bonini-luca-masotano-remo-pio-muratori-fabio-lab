@@ -8,6 +8,8 @@ import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.collections.ObservableList;
+import model.Map;
 import view.render.CanvasDrawerImpl;
 
 /**
@@ -18,6 +20,9 @@ public final class GameViewImpl implements GameView {
 
     private Set<ModelWrapper> staticObjects = new HashSet<>();
     private Set<ModelWrapper> dynamicObjects = new HashSet<>();
+    private double playerLife;
+    private Map worldMap;
+
     private static GameView singleton;
 
     private GameViewImpl() { }
@@ -38,7 +43,7 @@ public final class GameViewImpl implements GameView {
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
         this.dynamicObjects = collection;
         //TEMP
-        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(getStaticCollection(), getDynamicCollection()));
+        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects, playerLife, worldMap));
     }
 
     @Override
@@ -46,18 +51,25 @@ public final class GameViewImpl implements GameView {
         this.staticObjects = collection;
     }
 
-    private Set<ModelWrapper> getStaticCollection() {
-        return staticObjects;
-    }
-
-    private Set<ModelWrapper> getDynamicCollection() {
-        return dynamicObjects;
-    }
-
     @Override
     public void init(final InputHandler observer) {
         MainGUI.setObserver(observer);
         Application.launch(MainGUI.class);
+    }
+
+    @Override
+    public void setModelSizes(final double width, final double height) {
+        CanvasDrawerImpl.getSingleton().setScale(width, height);
+    }
+
+    @Override
+    public void setPlayerLife(final double life) {
+        this.playerLife = life;
+    }
+
+    @Override
+    public void setMap(final Map world) {
+        this.worldMap = world;
     }
 
 }
