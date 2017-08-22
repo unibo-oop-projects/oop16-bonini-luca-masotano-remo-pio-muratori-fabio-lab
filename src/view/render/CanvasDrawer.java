@@ -24,7 +24,26 @@ public interface CanvasDrawer {
     /**
      * Set the working canvas displayed in the Scene.
      * @param canvas
-     *          the canvas used by the scene and needs to be modified each game loop
+     *          the canvas used by the scene that needs to be modified each game loop
      */
     void setCanvas(Canvas canvas);
+
+    /**
+     * Provides the canvas the model room dimensions to scale rendered objects properly.
+     * 
+     * @param width
+     *          the model room width
+     * @param height
+     *          the model room height
+     */
+    void setScale(double width, double height);
+
+    /**
+     * Provides to the canvas the player life.
+     * 
+     * @param life
+     *          the numeric value representing player current life 
+     */
+    void setLifeBar(double life);
+
 }

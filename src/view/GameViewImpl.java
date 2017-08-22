@@ -20,9 +20,7 @@ public final class GameViewImpl implements GameView {
 
     private Set<ModelWrapper> staticObjects = new HashSet<>();
     private Set<ModelWrapper> dynamicObjects = new HashSet<>();
-    
-    private CanvasDrawer DRAWER;
-    
+
     private static GameView singleton;
 
     private GameViewImpl() { }
@@ -43,20 +41,12 @@ public final class GameViewImpl implements GameView {
     public void setDynamicCollection(final Set<ModelWrapper> collection) {
         this.dynamicObjects = collection;
         //TEMP
-        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(getStaticCollection(), getDynamicCollection()));
+        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects));
     }
 
     @Override
     public void setStaticCollection(final Set<ModelWrapper> collection) {
         this.staticObjects = collection;
-    }
-
-    private Set<ModelWrapper> getStaticCollection() {
-        return staticObjects;
-    }
-
-    private Set<ModelWrapper> getDynamicCollection() {
-        return dynamicObjects;
     }
 
     @Override
@@ -66,20 +56,17 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void setModelSizes(double width, double height) {
-        // TODO Auto-generated method stub
-        
+    public void setModelSizes(final double width, final double height) {
+        CanvasDrawerImpl.getSingleton().setScale(width, height);
     }
 
     @Override
-    public void setPlayerLife(double life) {
-        // TODO Auto-generated method stub
-        
+    public void setPlayerLife(final double life) {
+        CanvasDrawerImpl.getSingleton().setLifeBar(life);
     }
 
     @Override
-    public void setMap(int currentRoom, Map world) {
-        // TODO Auto-generated method stub
+    public void setMap(Map world) {
         
     }
 

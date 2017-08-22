@@ -52,14 +52,12 @@ public interface GameView {
      *          the player life
      */
     void setPlayerLife(double life);
-    
+
     /**
      * Provides to the view the entire map; required to display a map in game.
      * 
-     * @param currentRoom
-     *          specify the current room in which the player is
      * @param world
      *          an object containing all the rooms of this floor
      */
-    void setMap(int currentRoom, Map world);
+    void setMap(Map world);
 }

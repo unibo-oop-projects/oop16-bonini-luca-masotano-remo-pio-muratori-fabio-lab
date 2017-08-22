@@ -11,10 +11,11 @@ import javafx.scene.canvas.GraphicsContext;
  * An implementation of the interface CanvasDrawer.
  */
 public final class CanvasDrawerImpl implements CanvasDrawer {
-    private static final int MODEL_WIDTH = 1600;
+    private double playerLife;
+
     private static final int STROKE_WIDTH = 5;
 
-    private double scale;
+    private double scale = 2;
     private Canvas canvas;
 
     private static CanvasDrawerImpl singleton;
@@ -23,7 +24,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     @Override
     public void draw(final Set<ModelWrapper> staticCollection, final Set<ModelWrapper> dynamicCollection) {
-
+        System.out.println(scale + " " + canvas);
         final GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
 
@@ -49,7 +50,16 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     @Override
     public void setCanvas(final Canvas canvas) {
         this.canvas = canvas;
-        this.scale = canvas.getWidth() / MODEL_WIDTH;
+    } 
+
+    @Override
+    public void setScale(final double width, final double height) {
+        this.scale = canvas.getWidth() / width;
+    }
+
+    @Override
+    public void setLifeBar(final double life) {
+        this.playerLife = life;
     }
 
     /**
