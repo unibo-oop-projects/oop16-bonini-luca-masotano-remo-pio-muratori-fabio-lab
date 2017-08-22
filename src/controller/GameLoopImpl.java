@@ -1,6 +1,7 @@
 package controller;
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 
 import javafx.scene.paint.Color;
 import model.Bullet;
@@ -25,8 +26,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private boolean running;
     private Thread thread;
     private GameModel gm = GameModel.getGameModel();
-    private HashSet<ModelWrapper> mwdynamic = new HashSet<>();
-    private HashSet<ModelWrapper> mwstatic = new HashSet<>();
+    private List<ModelWrapper> mwdynamic = new ArrayList<>();
+    private List<ModelWrapper> mwstatic = new ArrayList<>();
 
     /**
      * Resets GameModel.
@@ -98,12 +99,12 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
                 mwstatic.clear();
 
-                for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
-                    mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
-                }
-
                 for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
                     mwstatic.add(new ModelWrapperImpl(elem, Color.GREY));
+                }
+
+                for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
+                    mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
                 }
 
                 Thread.sleep(1000);
