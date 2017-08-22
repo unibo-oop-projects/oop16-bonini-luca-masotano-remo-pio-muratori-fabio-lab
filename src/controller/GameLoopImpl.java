@@ -127,8 +127,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
         ControllerImpl.get().getGameView().setDynamicCollection(mwdynamic);
 
-        ControllerImpl.get().getGameView().setMap(gm.getMap());
-
         ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife());
     }
 
