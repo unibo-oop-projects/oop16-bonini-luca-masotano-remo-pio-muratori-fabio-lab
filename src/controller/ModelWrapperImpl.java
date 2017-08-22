@@ -13,7 +13,7 @@ public class ModelWrapperImpl implements ModelWrapper {
     private final double y;
     private final double width;
     private final double height;
-    private Color sprite;
+    private final Color sprite;
     private final boolean circle;
 
     /**
