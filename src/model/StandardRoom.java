@@ -56,7 +56,8 @@ public final class StandardRoom {
     }
 
     public static HitboxRectangle getRoomSpace() {
-        return new HitboxRectangle(WALL_THICKNESS, WALL_THICKNESS, WIDTH - WALL_THICKNESS*2, HEIGHT - WALL_THICKNESS*2);
+        return new HitboxRectangle(WALL_THICKNESS, WALL_THICKNESS, WIDTH - WALL_THICKNESS * 2,
+                HEIGHT - WALL_THICKNESS * 2);
     }
 
     public static HitboxRectangle getDoor(Direction d) {
@@ -69,6 +70,28 @@ public final class StandardRoom {
             return DOORS.get(2);
         case RIGHT:
             return DOORS.get(3);
+        }
+
+        throw new IllegalArgumentException();
+    }
+
+    protected static Hitbox getExitCoordinate(Direction d) {
+        HitboxRectangle h;
+        short sign = 1;
+        boolean divideHeight = false;
+        switch (d) {
+        case UP:
+            h = getDoor(Direction.DOWN);
+            return new Hitbox(h.getX() + (h.getWidth() / 2), h.getY() - h.getHeight());
+        case DOWN:
+            h = getDoor(Direction.UP);
+            return new Hitbox(h.getX() + (h.getWidth()) / 2, h.getY() + 2 * h.getHeight());
+        case LEFT:
+            h = getDoor(Direction.RIGHT);
+            return new Hitbox(h.getX() - h.getWidth(), h.getY() + (h.getHeight()) / 2);
+        case RIGHT:
+            h = getDoor(Direction.LEFT);
+            return new Hitbox(h.getX() + 2 * h.getWidth(), h.getY() + (h.getHeight()) / 2);
         }
 
         throw new IllegalArgumentException();

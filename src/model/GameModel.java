@@ -134,8 +134,9 @@ public final class GameModel {
     }
 
     private void changeRoom(final Direction cd) {
+        final Hitbox h = StandardRoom.getExitCoordinate(cd);
         m.changeRoomByDoor(cd);
-        p.getHitbox().changePosition(100, 100);
+        p.getHitbox().changePosition(h.getX(), h.getY());
         doorCollision = true;
         bullets.clear();
     }
