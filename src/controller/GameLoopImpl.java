@@ -95,6 +95,17 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
         if (gm.roomChanged()) {
             try {
+
+                mwstatic.clear();
+
+                for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
+                    mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
+                }
+
+                for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
+                    mwstatic.add(new ModelWrapperImpl(elem, Color.GREY));
+                }
+
                 Thread.sleep(1000);
                 lastLoop = System.nanoTime();
             } catch (Exception e) {
@@ -103,7 +114,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
 
         mwdynamic.clear();
-        mwstatic.clear();
         mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), Color.FORESTGREEN));
 
         for (Bullet elem : gm.getBullets()) {
@@ -113,17 +123,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if ((gm.getMap().getCurrentRoom().getEnemies().size() > 0)) {
             mwdynamic.add(new ModelWrapperImpl(gm.getMap().getCurrentRoom().getEnemies().iterator().next().getHitbox(),
                     Color.RED));
-        }
-
-        if (gm.roomChanged()) {
-
-            for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
-                mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
-            }
-
-            for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
-                mwstatic.add(new ModelWrapperImpl(elem, Color.GREY));
-            }
         }
 
         ControllerImpl.get().getGameView().setStaticCollection(mwstatic);
