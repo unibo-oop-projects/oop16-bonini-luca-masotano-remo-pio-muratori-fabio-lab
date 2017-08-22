@@ -107,6 +107,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
                     mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
                 }
 
+                ControllerImpl.get().getGameView().setStaticCollection(mwstatic);
+
                 Thread.sleep(1000);
                 lastLoop = System.nanoTime();
             } catch (Exception e) {
@@ -125,8 +127,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
             mwdynamic.add(new ModelWrapperImpl(gm.getMap().getCurrentRoom().getEnemies().iterator().next().getHitbox(),
                     Color.RED));
         }
-
-        ControllerImpl.get().getGameView().setStaticCollection(mwstatic);
 
         ControllerImpl.get().getGameView().setDynamicCollection(mwdynamic);
 
