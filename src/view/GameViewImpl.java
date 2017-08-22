@@ -1,13 +1,14 @@
 package view;
 
-import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import model.Map;
 import view.render.CanvasDrawerImpl;
@@ -18,14 +19,34 @@ import view.render.CanvasDrawerImpl;
  */
 public final class GameViewImpl implements GameView {
 
-    private Set<ModelWrapper> staticObjects = new HashSet<>();
-    private Set<ModelWrapper> dynamicObjects = new HashSet<>();
     private double playerLife;
     private Map worldMap;
 
+    private ObservableList<ModelWrapper> staticObsObj = FXCollections.observableArrayList();
+    private ObservableList<ModelWrapper> dynamicObsObj = FXCollections.observableArrayList();
+
     private static GameView singleton;
 
-    private GameViewImpl() { }
+    private GameViewImpl() { 
+        this.staticObsObj.addListener(new ListChangeListener<ModelWrapper>() {
+            @Override
+            public void onChanged(final Change<? extends ModelWrapper> c) {
+                if (staticObsObj.size() != 0) {
+                    System.out.println("Changing room");
+                    //Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects, playerLife, worldMap));
+                }
+            }
+        });
+
+        this.dynamicObsObj.addListener(new ListChangeListener<ModelWrapper>() {
+            @Override
+            public void onChanged(final Change<? extends ModelWrapper> c) {
+                if (dynamicObsObj.size() != 0) {
+                    Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObsObj, dynamicObsObj, playerLife, worldMap));
+                }
+            }
+        });
+    }
 
     /**
      * Provides the lazy singleton of this class.
@@ -40,15 +61,15 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void setDynamicCollection(final Set<ModelWrapper> collection) {
-        this.dynamicObjects = collection;
-        //TEMP
-        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects, playerLife, worldMap));
+    public void setDynamicCollection(final List<ModelWrapper> collection) {
+        this.dynamicObsObj.clear();
+        this.dynamicObsObj.addAll(collection);
     }
 
     @Override
-    public void setStaticCollection(final Set<ModelWrapper> collection) {
-        this.staticObjects = collection;
+    public void setStaticCollection(final List<ModelWrapper> collection) {
+        this.staticObsObj.clear();
+        this.staticObsObj.addAll(collection);
     }
 
     @Override
@@ -71,5 +92,4 @@ public final class GameViewImpl implements GameView {
     public void setMap(final Map world) {
         this.worldMap = world;
     }
-
 }

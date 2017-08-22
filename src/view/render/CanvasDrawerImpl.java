@@ -1,7 +1,7 @@
 package view.render;
 
+import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
@@ -23,7 +23,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private CanvasDrawerImpl() { }
 
     @Override
-    public void draw(final Set<ModelWrapper> staticCollection, final Set<ModelWrapper> dynamicCollection, final double playerLife, final Map world) {
+    public void draw(final List<ModelWrapper> staticCollection, final List<ModelWrapper> dynamicCollection, final double playerLife, final Map world) {
 
         final GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());

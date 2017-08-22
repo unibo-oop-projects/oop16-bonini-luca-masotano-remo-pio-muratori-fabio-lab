@@ -1,6 +1,6 @@
 package view.render;
 
-import java.util.Set;
+import java.util.List;
 
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
@@ -23,7 +23,7 @@ public interface CanvasDrawer {
      * @param worldMap
      *          the full map containing rooms
      */
-    void draw(Set<ModelWrapper> staticCollection, Set<ModelWrapper> dynamicCollection, double playerLife, Map worldMap);
+    void draw(List<ModelWrapper> staticCollection, List<ModelWrapper> dynamicCollection, double playerLife, Map worldMap);
 
     /**
      * Set the working canvas displayed in the Scene.

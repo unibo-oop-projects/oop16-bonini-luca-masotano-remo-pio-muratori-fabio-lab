@@ -1,6 +1,6 @@
 package view;
 
-import java.util.Set;
+import java.util.List;
 
 import controller.InputHandler;
 import controller.ModelWrapper;
@@ -15,17 +15,17 @@ public interface GameView {
      * Set the list of objects modified each frame.
      *
      * @param collection 
-     *          the Set of model objects adapted to be displayed
+     *          the List of model objects adapted to be displayed
      */
-    void setDynamicCollection(Set<ModelWrapper> collection);
+    void setDynamicCollection(List<ModelWrapper> collection);
 
     /**
      * Set the list of objects modified during specific times of the game.
      *
      * @param collection 
-     *          the Set of model objects adapted to be displayed
+     *          the List of model objects adapted to be displayed
      */
-    void setStaticCollection(Set<ModelWrapper> collection);
+    void setStaticCollection(List<ModelWrapper> collection);
 
     /**
      * Initialize the view.
