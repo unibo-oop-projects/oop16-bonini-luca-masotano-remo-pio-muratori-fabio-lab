@@ -9,6 +9,7 @@ public abstract class MovableEntity implements Movable {
 
     private double steps;
     private HitboxCircle h;
+    private double contactDamage;
 
     /**
      * Perform the movement of an object.
@@ -42,5 +43,13 @@ public abstract class MovableEntity implements Movable {
      */
     protected void setSteps(final double steps) {
         this.steps = steps;
+    }
+
+    public double getContactDamage() {
+        return contactDamage;
+    }
+
+    protected void setContactDamage(double contactDamage) {
+        this.contactDamage = contactDamage;
     }
 }

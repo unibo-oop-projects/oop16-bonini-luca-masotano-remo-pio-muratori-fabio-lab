@@ -10,7 +10,6 @@ import java.util.Collection;
 public abstract class Character extends MovableEntity {
 
     private double life;
-    private double damage;
     private int rateOfFire;
 
     /**
@@ -26,20 +25,16 @@ public abstract class Character extends MovableEntity {
         shoot();
     }
 
+    public void takeDamage(double dmg) {
+        setLife(getLife() - dmg);
+    }
+
     public double getLife() {
         return life;
     }
 
-    public double getDamage() {
-        return damage;
-    }
-
     public int getRateOfFire() {
         return rateOfFire;
-    }
-
-    protected void setDamage(final double damage) {
-        this.damage = damage;
     }
 
     protected void setLife(final double life) {
