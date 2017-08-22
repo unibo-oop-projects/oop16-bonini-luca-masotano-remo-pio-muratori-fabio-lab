@@ -6,8 +6,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import com.sun.media.jfxmedia.events.PlayerStateListener;
-
 /**
  * 
  * Contains all the model entities and performs all the needed operation.
@@ -114,7 +112,7 @@ public final class GameModel {
         p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 3, 25);
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
-        doorCollision = false;
+        doorCollision = true;
     }
 
     private boolean entityCollision(final MovableEntity a, final MovableEntity b) {
