@@ -4,12 +4,10 @@ import java.util.Objects;
 
 import controller.Input;
 import controller.InputHandler;
-import controller.InputHandlerImpl;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import view.scene.MenuState;
 import view.scene.ViewState;
 
@@ -26,10 +24,6 @@ public class MainGUI extends Application {
     private ViewState state;
 
     private static InputHandler ih;
-    
-    public static void setObserver(InputHandler observer) {
-        ih = observer;
-    }
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
@@ -77,6 +71,8 @@ public class MainGUI extends Application {
     }
 
     /**
+     * Getter of the preferred width of the screen.
+     * 
      * @return the width of the screen.
      */
     public double getWidth() {
@@ -84,6 +80,8 @@ public class MainGUI extends Application {
     }
 
     /**
+     * Getter of the preferred height of the screen.
+     * 
      * @return the height of the screen.
      */
     public double getHeight() {
@@ -102,6 +100,7 @@ public class MainGUI extends Application {
 
     /**
      * Send to the controller observer the key pressed.
+     * 
      * @param key
      *          the key pressed.
      */
@@ -111,10 +110,21 @@ public class MainGUI extends Application {
 
     /**
      * Send to the controller observer the key released.
+     * 
      * @param key
      *          the key released.
      */
     public void removeKey(final KeyCode key) {
         ih.removeKey(key);
+    }
+
+    /**
+     * Set the view to controller observer.
+     * 
+     * @param observer
+     *          an initialization of the observer
+     */
+    public static void setObserver(final InputHandler observer) {
+        ih = observer;
     }
 }

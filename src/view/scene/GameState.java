@@ -7,7 +7,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import view.MainGUI;
-import view.render.CanvasDrawer;
+import view.render.CanvasDrawerImpl;
 
 /**
  * The scene used by the stage during the game.
@@ -16,7 +16,6 @@ public final class GameState implements ViewState {
 
     private Pane root;
     private MainGUI manager;
-    private CanvasDrawer drawer;
 
     /**
      * Set the parent contents.
@@ -32,8 +31,7 @@ public final class GameState implements ViewState {
 
         root.getChildren().add(c);
 
-        this.drawer = CanvasDrawer.getSingleton();
-        this.drawer.setCanvas(c);
+        CanvasDrawerImpl.getSingleton().setCanvas(c);
     }
 
     @Override
