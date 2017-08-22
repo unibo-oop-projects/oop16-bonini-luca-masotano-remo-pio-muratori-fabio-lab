@@ -4,6 +4,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.Direction;
+import model.Map;
 import view.GameView;
 
 /**

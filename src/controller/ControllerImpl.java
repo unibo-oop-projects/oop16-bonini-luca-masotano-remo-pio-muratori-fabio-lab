@@ -4,6 +4,8 @@ import java.util.Objects;
 import java.util.Set;
 
 import model.Direction;
+import model.GameModel;
+import model.Map;
 import view.GameView;
 import view.GameViewImpl;
 
