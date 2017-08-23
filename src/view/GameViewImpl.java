@@ -32,7 +32,6 @@ public final class GameViewImpl implements GameView {
             @Override
             public void onChanged(final Change<? extends ModelWrapper> c) {
                 if (staticObsObj.size() != 0) {
-                    System.out.println("Changing room");
                     //Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects, playerLife, worldMap));
                 }
             }
@@ -91,5 +90,11 @@ public final class GameViewImpl implements GameView {
     @Override
     public void setMap(final Map world) {
         this.worldMap = world;
+    }
+
+    @Override
+    public void gameOver(boolean victory) {
+        System.out.println("victury: " + victory);
+        
     }
 }
