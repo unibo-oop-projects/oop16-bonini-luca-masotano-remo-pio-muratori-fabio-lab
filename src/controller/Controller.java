@@ -55,4 +55,9 @@ public interface Controller {
      */
     Set<Direction> getObserverShoot();
 
+    /**
+     * Tells the view the game is over.
+     */
+    void gameOver();
+
 }

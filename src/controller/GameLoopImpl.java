@@ -70,13 +70,15 @@ public class GameLoopImpl implements GameLoop, Runnable {
             lastFpsCounter += updateLength;
             fps++;
 
-            /*
-             * if (lastFpsCounter >= SECONDNANO) { System.out.println("updates/s: " + fps);
-             * lastFpsCounter = 0; fps = 0; }
-             */
+            if (lastFpsCounter >= SECONDNANO) {
+                System.out.println("updates/s: " + fps);
+                lastFpsCounter = 0;
+                fps = 0;
+            }
 
-            update();
+            update(delta);
             render();
+            checkEndGame();
 
             try {
                 Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
@@ -87,9 +89,9 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     }
 
-    private void update() {
+    private void update(final double delta) {
+        gm.update(ControllerImpl.get().getObserverMovements(), ControllerImpl.get().getObserverShoot(), delta);
 
-        gm.update(ControllerImpl.get().getObserverMovements(), ControllerImpl.get().getObserverShoot());
     }
 
     private void render() {
@@ -131,6 +133,12 @@ public class GameLoopImpl implements GameLoop, Runnable {
         ControllerImpl.get().getGameView().setDynamicCollection(mwdynamic);
 
         ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife());
+    }
+
+    private void checkEndGame() {
+        if (gm.isGameOver()) {
+            ControllerImpl.get().gameOver();
+        }
     }
 
 }

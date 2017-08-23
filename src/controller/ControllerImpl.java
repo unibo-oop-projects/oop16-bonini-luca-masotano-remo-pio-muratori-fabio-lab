@@ -5,6 +5,7 @@ import java.util.Set;
 
 import model.Direction;
 import model.GameModel;
+import model.StandardRoom;
 import view.GameView;
 import view.GameViewImpl;
 
@@ -69,7 +70,7 @@ public final class ControllerImpl implements Controller {
     public void newGame() {
         gameloop = new GameLoopImpl();
         gui.setMap(GameModel.getGameModel().getMap());
-        gui.setModelSizes(1600, 900);
+        gui.setModelSizes(StandardRoom.getWidth(), StandardRoom.getHeight());
         resumeGameLoop();
 
     }
@@ -77,7 +78,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void exit() {
         gameloop.stop();
-
+        save();
         // fai cose
 
     }
@@ -90,6 +91,12 @@ public final class ControllerImpl implements Controller {
     @Override
     public Set<Direction> getObserverShoot() {
         return observer.getShoots();
+    }
+
+    @Override
+    public void gameOver() {
+        gameloop.stop();
+        gui.gameOver(false);
     }
 
 }
