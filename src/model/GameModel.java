@@ -27,13 +27,19 @@ public final class GameModel {
     public void update(Collection<Direction> pmove, Collection<Direction> playerShoot) {
         final Collection<Direction> d = checkBoundaryCollision(p);
         d.removeAll(checkDoorCollision(p));
+        m.getCurrentRoom().getEnemies().forEach(t -> {
+            d.addAll(this.entityCollision(t, p));
+        });
         Optional<Direction> o = Optional.empty();
+
         if (!d.isEmpty()) {
             pmove.removeAll(d);
         }
+
         if (playerShoot.iterator().hasNext()) {
             o = Optional.of(playerShoot.iterator().next());
         }
+
         p.setInputs(pmove, o);
         p.move();
 
@@ -53,23 +59,32 @@ public final class GameModel {
 
         bulletsPlayer
                 .removeAll(bulletsPlayer.stream().filter(t -> m.getCurrentRoom().getEnemies().stream().anyMatch(t2 -> {
-                    if (this.entityCollision(t, t2)) {
+                    if (!this.entityCollision(t, t2).isEmpty()) {
                         t2.takeDamage(t.getContactDamage());
                         return true;
                     }
                     return false;
                 })).collect(Collectors.toList()));
         bulletsEnemy.removeAll(bulletsEnemy.stream().filter(t -> {
-            if (this.entityCollision(p, t)) {
+            if (!this.entityCollision(p, t).isEmpty()) {
                 p.takeDamage(t.getContactDamage());
                 return true;
             }
             return false;
         }).collect(Collectors.toList()));
 
+        m.getCurrentRoom().getEnemies().forEach(t -> {
+            if (!this.entityCollision(t, p).isEmpty()) {
+                p.takeDamage(t.getContactDamage());
+            }
+
+        });
+
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
-
+        if (p.getLife() <= 0) {
+            reset();
+        }
     }
 
     private void shoot(final Collection<Bullet> bullets, final Character a) {
@@ -109,21 +124,46 @@ public final class GameModel {
 
     public void reset() {
         m = new Map();
-        p = new Player(new HitboxCircle(100, 100, 30), 5, 20, 3, 25);
+        p = new Player(new HitboxCircle(100, 100, 30), 5, 0, 3, 25);
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
         doorCollision = true;
     }
 
-    private boolean entityCollision(final MovableEntity a, final MovableEntity b) {
+    private Collection<Direction> entityCollision(final MovableEntity a, final MovableEntity b) {
         HitboxCircle c1 = a.getHitbox();
         HitboxCircle c2 = b.getHitbox();
+        Collection<Direction> c = new ArrayList();
 
-        double dx = c1.getX() - c2.getX();
-        double dy = c1.getY() - c2.getY();
+        double dx = c2.getX() - c1.getX();
+        double dy = c2.getY() - c1.getY();
         double distance = Math.sqrt(dx * dx + dy * dy);
 
-        return distance < c1.getRadius() + c2.getRadius();
+        if (distance < c1.getRadius() + c2.getRadius()) {
+            double angle = Math.toDegrees(Math.atan2(c2.getX() - c1.getX(), -(c2.getY() - c1.getY())));
+            if (angle == 0) {
+                c.add(Direction.DOWN);
+            } else if (angle > 0 && angle < 90) {
+                c.add(Direction.DOWN);
+                c.add(Direction.LEFT);
+            } else if (angle == 90) {
+                c.add(Direction.LEFT);
+            } else if (angle > 90 && angle < 180) {
+                c.add(Direction.UP);
+                c.add(Direction.LEFT);
+            } else if (angle == 180) {
+                c.add(Direction.UP);
+            } else if (angle > -180 && angle < -90) {
+                c.add(Direction.RIGHT);
+                c.add(Direction.UP);
+            } else if (angle == -90) {
+                c.add(Direction.RIGHT);
+            } else if (angle > -90 && angle < 0) {
+                c.add(Direction.DOWN);
+                c.add(Direction.RIGHT);
+            }
+        }
+        return c;
     }
 
     private boolean checkInside(final MovableEntity a, HitboxRectangle b) {
