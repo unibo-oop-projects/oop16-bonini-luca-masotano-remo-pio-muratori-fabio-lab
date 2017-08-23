@@ -1,5 +1,7 @@
 package view;
 
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
 import java.util.List;
 import java.util.Objects;
 
@@ -95,6 +97,11 @@ public final class GameViewImpl implements GameView {
     @Override
     public void gameOver(boolean victory) {
         System.out.println("victury: " + victory);
+        
+    }
+
+    @Override
+    public void setFPS(int value) {        
         
     }
 }
