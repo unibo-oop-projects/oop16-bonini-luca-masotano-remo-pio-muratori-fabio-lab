@@ -6,6 +6,7 @@ import java.util.Objects;
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
 import model.Map;
 
 /**
@@ -28,6 +29,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         final GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
 
+        
+        
         gc.setLineWidth(STROKE_WIDTH);
         for (final ModelWrapper elem : dynamicCollection) {
             gc.setStroke(elem.getSprite());
@@ -45,6 +48,9 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                     elem.getWidth() * scale, 
                     elem.getHeight() * scale);
         }
+
+        gc.setFill(Color.RED);
+        gc.fillRect(5, 5, playerLife * 50, 18);
     }
 
     @Override
