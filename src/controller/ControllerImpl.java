@@ -95,8 +95,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void gameOver() {
-        gameloop.stop();
         gui.gameOver(false);
+        gameloop.stop();
+
     }
 
 }

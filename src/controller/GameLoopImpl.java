@@ -19,6 +19,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
     private static final int TARGET_FPS = 60;
+    private static final int MSWAIT = 5;
     private long lastLoop = System.nanoTime();
     private final int optimalTime = SECONDNANO / TARGET_FPS;
     private int lastFpsCounter;
@@ -50,7 +51,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if (running) {
             running = false;
             try {
-                thread.join();
+                thread.join(MSWAIT);
             } catch (InterruptedException e) {
                 Log.getLog().write("Exception GameController ThreadJoin" + e.getMessage());
             }
