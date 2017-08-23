@@ -25,7 +25,7 @@ public final class GameModel {
         reset();
     }
 
-    public void update(Collection<Direction> pmove, Collection<Direction> playerShoot) {
+    public void update(Collection<Direction> pmove, Collection<Direction> playerShoot, double delta) {
         final Collection<Direction> d = checkBoundaryCollision(p);
         d.removeAll(checkDoorCollision(p));
         m.getCurrentRoom().getEnemies().forEach(t -> {
@@ -122,8 +122,8 @@ public final class GameModel {
         doorCollision = false;
         return result;
     }
-    
-    public boolean isGameOver(){
+
+    public boolean isGameOver() {
         return gameOver;
     }
 
