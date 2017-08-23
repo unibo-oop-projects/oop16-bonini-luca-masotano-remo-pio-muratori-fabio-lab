@@ -62,4 +62,6 @@ public interface GameView {
     void setMap(Map world);
     
     void gameOver(boolean victory);
+    
+    void setFPS(int value);
 }
