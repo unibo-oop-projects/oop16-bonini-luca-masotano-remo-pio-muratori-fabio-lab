@@ -1,7 +1,5 @@
 package view;
 
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
 import java.util.List;
 import java.util.Objects;
 
@@ -26,6 +24,7 @@ public final class GameViewImpl implements GameView {
 
     private ObservableList<ModelWrapper> staticObsObj = FXCollections.observableArrayList();
     private ObservableList<ModelWrapper> dynamicObsObj = FXCollections.observableArrayList();
+    private MainGUI guiReference;
 
     private static GameView singleton;
 
@@ -95,13 +94,17 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void gameOver(boolean victory) {
-        System.out.println("victury: " + victory);
-        
+    public void gameOver(final boolean victory) {
+        this.guiReference.endGame(victory);
     }
 
     @Override
-    public void setFPS(int value) {        
-        
+    public void setFPS(final int value) {
+        //this.guiReference.showInfo(value);
+    }
+
+    @Override
+    public void setGUIReference(final MainGUI mainGUI) {
+        this.guiReference = mainGUI;
     }
 }

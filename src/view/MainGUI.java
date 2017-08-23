@@ -27,6 +27,9 @@ public class MainGUI extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
+
+        GameViewImpl.get().setGUIReference(this);
+
         stage = primaryStage;
         stage.setTitle("Like A Bullet");
         stage.centerOnScreen();
@@ -58,7 +61,7 @@ public class MainGUI extends Application {
     private void modifyParent() {
         if (Objects.isNull(stage.getScene())) {
             Scene scene = new Scene(state.getRoot());
-           // scene.getStylesheets().add("style.css");
+            // scene.getStylesheets().add("style.css");
             stage.setScene(scene);
         } else {
             this.stage.getScene().setRoot(state.getRoot());
@@ -126,5 +129,15 @@ public class MainGUI extends Application {
      */
     public static void setObserver(final InputHandler observer) {
         ih = observer;
+    }
+
+    /**
+     * Called when the game ends to advise view.
+     * 
+     * @param victory
+     *          the end game result
+     */
+    public void endGame(final boolean victory) {
+        changeState(new MenuState(this));
     }
 }

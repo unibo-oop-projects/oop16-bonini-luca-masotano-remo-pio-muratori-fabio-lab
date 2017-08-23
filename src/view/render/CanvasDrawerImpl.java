@@ -29,8 +29,6 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         final GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
 
-        
-        
         gc.setLineWidth(STROKE_WIDTH);
         for (final ModelWrapper elem : dynamicCollection) {
             gc.setStroke(elem.getSprite());
