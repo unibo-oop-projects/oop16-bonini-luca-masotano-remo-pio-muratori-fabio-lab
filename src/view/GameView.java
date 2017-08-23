@@ -60,4 +60,6 @@ public interface GameView {
      *          an object containing all the rooms of this floor
      */
     void setMap(Map world);
+    
+    void gameOver(boolean victory);
 }
