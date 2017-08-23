@@ -18,6 +18,7 @@ public final class GameModel {
     private Collection<Bullet> bulletsEnemy;
     private Collection<Bullet> bulletsPlayer;
     private boolean doorCollision;
+    private boolean gameOver;
     private static final GameModel GM = new GameModel();
 
     private GameModel() {
@@ -83,7 +84,7 @@ public final class GameModel {
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
         if (p.getLife() <= 0) {
-            reset();
+            gameOver = true;
         }
     }
 
@@ -120,6 +121,10 @@ public final class GameModel {
         final boolean result = doorCollision;
         doorCollision = false;
         return result;
+    }
+    
+    public boolean isGameOver(){
+        return gameOver;
     }
 
     public void reset() {
@@ -231,6 +236,7 @@ public final class GameModel {
         m.changeRoomByDoor(cd);
         p.getHitbox().changePosition(h.getX(), h.getY());
         doorCollision = true;
+        gameOver = false;
         bulletsEnemy.clear();
         bulletsPlayer.clear();
     }
