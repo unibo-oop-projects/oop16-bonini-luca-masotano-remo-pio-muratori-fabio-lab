@@ -77,9 +77,11 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void exit() {
-        gameloop.stop();
-        save();
-        // fai cose
+        if (!Objects.isNull(gameloop)) {
+            gameloop.stop();
+            save();
+            // fai cose
+        }
 
     }
 
