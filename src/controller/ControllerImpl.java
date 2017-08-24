@@ -46,7 +46,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void resumeGameLoop() {
-        gameloop.start();
+        if (!Objects.isNull(gameloop)) {
+            gameloop.start();
+        }
     }
 
     @Override
