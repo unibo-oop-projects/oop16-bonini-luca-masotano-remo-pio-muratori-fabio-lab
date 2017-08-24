@@ -1,10 +1,17 @@
 package view.scene;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
 import controller.Input;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import view.MainGUI;
 import view.render.CanvasDrawerImpl;
@@ -14,7 +21,7 @@ import view.render.CanvasDrawerImpl;
  */
 public final class GameState implements ViewState {
 
-    private Pane root;
+    private Parent root;
     private MainGUI manager;
 
     /**
@@ -23,7 +30,7 @@ public final class GameState implements ViewState {
      * @param manager
      *          the MainGUI object. 
      */
-    public GameState(final MainGUI manager) {
+    public GameState(final MainGUI manager) {/*
         this.manager = manager;
         this.root = new Pane();
 
@@ -31,7 +38,27 @@ public final class GameState implements ViewState {
 
         root.getChildren().add(c);
 
-        CanvasDrawerImpl.getSingleton().setCanvas(c);
+        CanvasDrawerImpl.getSingleton().setCanvas(c);*/
+        this.manager = manager;
+        
+        final FXMLLoader loader = new FXMLLoader();
+        final String fxmlDocPath = "res/view/game/gameFXML.fxml";
+        FileInputStream fxmlStream = null;
+        try {
+            fxmlStream = new FileInputStream(fxmlDocPath);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            this.root = (AnchorPane) loader.load(fxmlStream);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        final GameStateController controller = 
+                loader.<GameStateController>getController();
+        controller.initData(manager);
     }
 
     @Override

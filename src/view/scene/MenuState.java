@@ -1,15 +1,13 @@
 package view.scene;
 
-import controller.Input;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.geometry.Pos;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 import view.MainGUI;
 
 /**
@@ -17,7 +15,7 @@ import view.MainGUI;
  */
 public final class MenuState implements ViewState {
 
-    private BorderPane bp;
+    private BorderPane root;
 
     /**
      * Set the parent contents.
@@ -27,7 +25,28 @@ public final class MenuState implements ViewState {
      */
     public MenuState(final MainGUI manager) {
 
-        VBox hb = new VBox();
+        final FXMLLoader loader = new FXMLLoader();
+        final String fxmlDocPath = "res/view/mainMenu/mainMenuFXML.fxml";
+        FileInputStream fxmlStream = null;
+        try {
+            fxmlStream = new FileInputStream(fxmlDocPath);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            this.root = (BorderPane) loader.load(fxmlStream);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        final MenuStateController controller = 
+                loader.<MenuStateController>getController();
+        controller.initData(manager);
+
+
+
+        /* VBox hb = new VBox();
         hb.setPrefSize(manager.getWidth(), manager.getHeight());
         Label title = new Label("Like a BULLET");
 
@@ -51,13 +70,13 @@ public final class MenuState implements ViewState {
 
         hb.setAlignment(Pos.CENTER);
 
-        this.bp = new BorderPane();
-        bp.setCenter(hb);
+        this.root = new BorderPane();
+        root.setCenter(hb);*/
     }
 
     @Override
     public Parent getRoot() {
-        return bp;
+        return root;
     }
 
     @Override

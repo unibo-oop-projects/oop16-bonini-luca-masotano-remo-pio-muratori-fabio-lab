@@ -60,8 +60,28 @@ public interface GameView {
      *          an object containing all the rooms of this floor
      */
     void setMap(Map world);
-    
+
+    /**
+     * Whenever the game end, view must change scene.
+     * 
+     * @param victory
+     *          based on this boolean, the state manager can show different senes.
+     */
     void gameOver(boolean victory);
-    
+
+    /**
+     * Periodically send the current fps value to be displayed somehow.
+     * 
+     * @param value
+     *          the frames per second at which the game loop is working
+     */
     void setFPS(int value);
+
+    /**
+     * Provides a MainGUI variable.
+     * 
+     * @param mainGUI
+     *          the javaFX Application initialized
+     */
+    void setGUIReference(MainGUI mainGUI);
 }

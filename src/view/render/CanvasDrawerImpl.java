@@ -6,6 +6,7 @@ import java.util.Objects;
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.paint.Color;
 import model.Map;
 
@@ -17,7 +18,9 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private static final int STROKE_WIDTH = 5;
 
     private double scale = 2;
-    private Canvas canvas;
+    private Canvas roomCanvas;
+    private Canvas mapCanvas;
+    private ProgressBar playerLifeBar;
 
     private static CanvasDrawerImpl singleton;
 
@@ -26,11 +29,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     @Override
     public void draw(final List<ModelWrapper> staticCollection, final List<ModelWrapper> dynamicCollection, final double playerLife, final Map world) {
 
-        final GraphicsContext gc = canvas.getGraphicsContext2D();
+        //room contents
+        final GraphicsContext gc = roomCanvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
 
-        
-        
         gc.setLineWidth(STROKE_WIDTH);
         for (final ModelWrapper elem : dynamicCollection) {
             gc.setStroke(elem.getSprite());
@@ -49,18 +51,27 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                     elem.getHeight() * scale);
         }
 
-        gc.setFill(Color.RED);
-        gc.fillRect(5, 5, playerLife * 50, 18);
+        // player life bar
+        playerLifeBar.setProgress(playerLife / 3);
+
+        //map contents
+        final GraphicsContext gc2 = mapCanvas.getGraphicsContext2D();
+        gc2.setFill(Color.BLACK);
+        gc2.fillRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
+
+
     }
 
     @Override
-    public void setCanvas(final Canvas canvas) {
-        this.canvas = canvas;
+    public void setContents(final Canvas roomCanvas, final Canvas mapCanvas, final ProgressBar playerLifeBar) {
+        this.roomCanvas = roomCanvas;
+        this.mapCanvas = mapCanvas;
+        this.playerLifeBar = playerLifeBar;
     } 
 
     @Override
     public void setScale(final double width, final double height) {
-        this.scale = canvas.getWidth() / width;
+        this.scale = roomCanvas.getWidth() / width;
     }
 
     /**

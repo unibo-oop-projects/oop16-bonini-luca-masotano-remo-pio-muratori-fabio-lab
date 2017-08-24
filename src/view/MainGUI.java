@@ -5,6 +5,7 @@ import java.util.Objects;
 import controller.Input;
 import controller.InputHandler;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
@@ -16,9 +17,14 @@ import view.scene.ViewState;
  */
 public class MainGUI extends Application {
 
+    /*
     private static final int SCALE = 3;
     private static final double WIDTH = 300 * SCALE;
     private static final double HEIGHT = WIDTH * 9 / 16;
+    */
+    private static final double WIDTH = 800;
+    private static final double HEIGHT = 450;
+
 
     private Stage stage;
     private ViewState state;
@@ -27,6 +33,9 @@ public class MainGUI extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
+
+        GameViewImpl.get().setGUIReference(this);
+
         stage = primaryStage;
         stage.setTitle("Like A Bullet");
         stage.centerOnScreen();
@@ -34,7 +43,8 @@ public class MainGUI extends Application {
         stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
         stage.setOnCloseRequest(e -> {
-            ih.viewObserver(Input.EXIT);
+            System.out.println(ih);
+            Platform.runLater(() -> ih.viewObserver(Input.EXIT));
         });
 
         this.changeState(new MenuState(this));
@@ -58,7 +68,7 @@ public class MainGUI extends Application {
     private void modifyParent() {
         if (Objects.isNull(stage.getScene())) {
             Scene scene = new Scene(state.getRoot());
-           // scene.getStylesheets().add("style.css");
+            scene.getStylesheets().add("style.css");
             stage.setScene(scene);
         } else {
             this.stage.getScene().setRoot(state.getRoot());
