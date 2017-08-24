@@ -11,7 +11,7 @@ import java.util.Collection;
  */
 public class Enemy extends Character {
 
-    MovementStrategy ms = new Stactionary();
+    private MovementStrategy ms = new Stactionary();
     private int limitRateOfFire;
 
     public Enemy(final HitboxCircle c, final double steps, final double damage, final double life,
