@@ -40,7 +40,7 @@ public final class GameState implements ViewState {
 
         CanvasDrawerImpl.getSingleton().setCanvas(c);*/
         this.manager = manager;
-        
+
         final FXMLLoader loader = new FXMLLoader();
         final String fxmlDocPath = "res/view/game/gameFXML.fxml";
         FileInputStream fxmlStream = null;

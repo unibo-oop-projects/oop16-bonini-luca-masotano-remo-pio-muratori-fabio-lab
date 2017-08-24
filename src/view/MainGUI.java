@@ -43,7 +43,6 @@ public class MainGUI extends Application {
         stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
         stage.setOnCloseRequest(e -> {
-            System.out.println(ih);
             Platform.runLater(() -> ih.viewObserver(Input.EXIT));
         });
 

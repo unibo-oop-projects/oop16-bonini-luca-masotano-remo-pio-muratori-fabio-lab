@@ -76,7 +76,6 @@ public final class GameViewImpl implements GameView {
     @Override
     public void init(final InputHandler observer) {
         MainGUI.setObserver(observer);
-        System.out.println("done");
         Application.launch(MainGUI.class);
     }
 
