@@ -68,6 +68,11 @@ public interface GameView {
      *          based on this boolean, the state manager can show different senes.
      */
     void gameOver(boolean victory);
+    
+    /**
+     * Whenever the game start, view must change scene.
+     */
+    void gameStarted();
 
     /**
      * Periodically send the current fps value to be displayed somehow.

@@ -30,15 +30,7 @@ public final class GameState implements ViewState {
      * @param manager
      *          the MainGUI object. 
      */
-    public GameState(final MainGUI manager) {/*
-        this.manager = manager;
-        this.root = new Pane();
-
-        Canvas c = new Canvas(manager.getWidth(), manager.getHeight());
-
-        root.getChildren().add(c);
-
-        CanvasDrawerImpl.getSingleton().setCanvas(c);*/
+    public GameState(final MainGUI manager) {
         this.manager = manager;
 
         final FXMLLoader loader = new FXMLLoader();

@@ -49,7 +49,9 @@ public class MenuStateController {
 
     @FXML
     void continueGamePressed(final ActionEvent event) {
+        guiManager.changeState(new GameState(guiManager));
 
+        guiManager.sendAction(Input.RESUME);
     }
 
     @FXML

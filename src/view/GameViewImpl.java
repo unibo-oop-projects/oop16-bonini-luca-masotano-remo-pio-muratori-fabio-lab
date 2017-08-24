@@ -108,4 +108,9 @@ public final class GameViewImpl implements GameView {
     public void setGUIReference(final MainGUI mainGUI) {
         this.guiReference = mainGUI;
     }
+
+    @Override
+    public void gameStarted() {
+        //CODE
+    }
 }
