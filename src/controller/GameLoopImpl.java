@@ -35,6 +35,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
      */
     public GameLoopImpl() {
         gm.reset();
+        ControllerImpl.get().getGameView().gameStarted();
     }
 
     @Override
