@@ -96,7 +96,7 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public void gameOver(final boolean victory) {
-        this.guiReference.changeState(new MenuState(guiReference));
+        this.guiReference.setGameState("gameover");
     }
 
     @Override
