@@ -25,7 +25,16 @@ public final class GameModel {
         reset();
     }
 
-    public void update(Collection<Direction> pmove, Collection<Direction> playerShoot, double delta) {
+    /**
+     * 
+     * @param pmove
+     *            Represents the direction where the player have to move.
+     * @param playerShoot
+     *            Represents the direction where the player have to shoot.
+     * @param delta
+     *            The delta of time.
+     */
+    public void update(final Collection<Direction> pmove, final Collection<Direction> playerShoot, final double delta) {
         final Collection<Direction> d = checkBoundaryCollision(p);
         d.removeAll(checkDoorCollision(p));
         m.getCurrentRoom().getEnemies().forEach(t -> {
@@ -98,10 +107,18 @@ public final class GameModel {
         bullets.forEach(b -> b.update());
     }
 
+    /**
+     * 
+     * @return The instance of the player.
+     */
     public Player getPlayer() {
         return p;
     }
 
+    /**
+     * 
+     * @return The collection of bullets shot by entities.
+     */
     public Collection<Bullet> getBullets() {
         final Collection<Bullet> cb = new ArrayList<>();
         cb.addAll(bulletsEnemy);
@@ -109,24 +126,43 @@ public final class GameModel {
         return cb;
     }
 
+    /**
+     * 
+     * @return The map of the game.
+     */
     public Map getMap() {
         return m;
     }
 
+    /**
+     * 
+     * @return The instance of this class.
+     */
     public static GameModel getGameModel() {
         return GM;
     }
 
+    /**
+     * 
+     * @return True if the player has changed room, false otherwise.
+     */
     public boolean roomChanged() {
         final boolean result = doorCollision;
         doorCollision = false;
         return result;
     }
 
+    /**
+     * 
+     * @return True if the game is over, false otherwise.
+     */
     public boolean isGameOver() {
         return gameOver;
     }
 
+    /**
+     * Reset the entire game with all its variables.
+     */
     public void reset() {
         m = new Map();
         p = new Player(new HitboxCircle(100, 100, 30), 5, 0, 3, 25);
