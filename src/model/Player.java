@@ -40,13 +40,13 @@ public class Player extends Character {
     @Override
     public Collection<Bullet> shoot() {
         Collection<Bullet> cb = new ArrayList();
-        this.limitRateOfFire--;
+        this.limitRateOfFire = this.limitRateOfFire <= 0 ? this.limitRateOfFire : this.limitRateOfFire - 1;
 
         if (this.limitRateOfFire == 0) {
-            this.limitRateOfFire = super.getRateOfFire();
 
             final HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
             if (shootDirection.isPresent()) {
+                this.limitRateOfFire = super.getRateOfFire();
                 if (shootDirection.get().equals(Direction.RIGHT)) {
                     cb.add(new Bullet(c, 8, 90, 1));
                 }
