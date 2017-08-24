@@ -133,6 +133,7 @@ public final class GameModel {
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
         doorCollision = true;
+        gameOver = false;
     }
 
     private Collection<Direction> entityCollision(final MovableEntity a, final MovableEntity b) {
