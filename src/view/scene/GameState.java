@@ -4,6 +4,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import com.sun.media.sound.SimpleInstrument;
+
 import controller.Input;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -31,7 +33,9 @@ public final class GameState implements ViewState {
      *          the MainGUI object. 
      */
     public GameState(final MainGUI manager) {
+
         this.manager = manager;
+        this.manager.setGameRunning(true);
 
         final FXMLLoader loader = new FXMLLoader();
         final String fxmlDocPath = "res/view/game/gameFXML.fxml";
@@ -70,5 +74,16 @@ public final class GameState implements ViewState {
     @Override
     public void handleKeyPress(final KeyEvent e) {
         manager.addKey(e.getCode());
+    }
+
+    @Override
+    public void handleGameEvent(final String string) {
+        if (string.equals("go")) {
+            manager.setGameRunning(false);
+            manager.changeState(new MenuState(manager));
+        } else if (string.equals("rc")) {
+            System.out.println("animation");
+            //manager.changeState(new GameState(manager));
+        }
     }
 }

@@ -16,6 +16,7 @@ import view.MainGUI;
 public final class MenuState implements ViewState {
 
     private BorderPane root;
+    private MainGUI manager;
 
     /**
      * Set the parent contents.
@@ -25,6 +26,8 @@ public final class MenuState implements ViewState {
      */
     public MenuState(final MainGUI manager) {
 
+        this.manager = manager;
+        
         final FXMLLoader loader = new FXMLLoader();
         final String fxmlDocPath = "res/view/mainMenu/mainMenuFXML.fxml";
         FileInputStream fxmlStream = null;
@@ -58,5 +61,14 @@ public final class MenuState implements ViewState {
     @Override
     public void handleKeyPress(final KeyEvent e) {
 
+    }
+
+    @Override
+    public void handleGameEvent(final String string) {
+        if (string.equals("gs")) {
+            manager.changeState(new GameState(manager));
+        } else if (string.equals("r")) {
+            manager.changeState(new GameState(manager));
+        }
     }
 }

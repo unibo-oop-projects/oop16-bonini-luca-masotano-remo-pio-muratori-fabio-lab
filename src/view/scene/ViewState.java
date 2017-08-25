@@ -34,4 +34,6 @@ public interface ViewState {
      *          the specific KeyEvent to manage.
      */
     void handleKeyPress(KeyEvent e);
+
+    void handleGameEvent(String string);
 }

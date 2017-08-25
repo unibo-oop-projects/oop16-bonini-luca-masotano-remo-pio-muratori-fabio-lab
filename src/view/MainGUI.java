@@ -139,18 +139,18 @@ public class MainGUI extends Application {
         ih = observer;
     }
 
-    public void setGameState(String string) {
-
-        if (string.equals("gameover")) {
-            gameRunning = false;
-            changeState(new MenuState(this));
-        } else if (string.equals("started")) {
-            gameRunning = true;
-        }
-
-    }
-
     public boolean getGameState() {
         return gameRunning;
+    }
+
+    public void receiveGameEvent(String string) {
+        this.state.handleGameEvent(string);
+    }
+    
+    public boolean getGameRunning() {
+        return gameRunning;
+    }
+    public void setGameRunning(boolean value) {
+        gameRunning = value;
     }
 }

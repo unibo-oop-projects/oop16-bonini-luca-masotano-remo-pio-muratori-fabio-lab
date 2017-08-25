@@ -113,9 +113,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
                 }
 
                 ControllerImpl.get().getGameView().setStaticCollection(mwstatic);
+                ControllerImpl.get().getGameView().roomChanging();
 
-                Thread.sleep(1000);
-                lastLoop = System.nanoTime();
             } catch (Exception e) {
                 System.out.println();
             }
