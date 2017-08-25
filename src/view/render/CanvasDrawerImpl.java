@@ -30,7 +30,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private ProgressBar playerLifeBar;
 
     private Map world;
-    private java.util.Map<Pair<Integer, Integer>, String> temp = new HashMap<>();
+    private java.util.Map<Pair<Integer, Integer>, Color> temp = new HashMap<>();
 
 
     private static CanvasDrawerImpl singleton;
@@ -78,26 +78,22 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         gc2.setFill(Color.BLACK);
         gc2.fillRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
 
-        for (Entry<Pair<Integer, Integer>, String> elem : temp.entrySet()) {
+        for (Entry<Pair<Integer, Integer>, Color> elem : temp.entrySet()) {
             System.out.println(elem.getKey().getX() + " " + elem.getKey().getY());
-            if (elem.getValue().equals("unsafe")) {
-                gc2.setFill(Color.GREY);
-            }
-            if (elem.getValue().equals("safe")) {
-                gc2.setFill(Color.WHITE);
-            }
-
-            gc2.fillRect(elem.getKey().getX() * MAP_ROOM_WIDTH + xof, elem.getKey().getY() * MAP_ROOM_WIDTH + yof, MAP_ROOM_WIDTH, MAP_ROOM_WIDTH);
+            gc2.setFill(elem.getValue());
+            gc2.fillRect(elem.getKey().getX() * MAP_ROOM_WIDTH + xof + 2, elem.getKey().getY() * MAP_ROOM_WIDTH + yof + 2, MAP_ROOM_WIDTH - 4, MAP_ROOM_WIDTH - 4);
         }
 
         temp.clear();
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
-        if (currRoom.getEnemies().size() == 0) {
-            temp.put(new Pair<Integer, Integer>(x, y), "safe");
+        if (currRoom.equals(world.getCurrentRoom())) {
+            temp.put(new Pair<Integer, Integer>(x, y), Color.YELLOW);
+        } else if  (currRoom.getEnemies().size() == 0) {
+            temp.put(new Pair<Integer, Integer>(x, y), Color.GREEN);
         } else {
-            temp.put(new Pair<Integer, Integer>(x, y), "unsafe");
+            temp.put(new Pair<Integer, Integer>(x, y), Color.RED);
         }
         if (currRoom.getDoors().size() == 1 && x != 0 && y != 0) {
             return;
@@ -106,10 +102,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                 if (elem != dir) {
                     switch (elem) {
                     case UP:
-                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.UP)), Direction.DOWN, x, y + 1);
+                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.UP)), Direction.DOWN, x, y - 1);
                         break;
                     case DOWN:
-                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.DOWN)), Direction.UP, x, y - 1);
+                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.DOWN)), Direction.UP, x, y + 1);
                         break;
                     case LEFT:
                         recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.LEFT)), Direction.RIGHT, x - 1, y);

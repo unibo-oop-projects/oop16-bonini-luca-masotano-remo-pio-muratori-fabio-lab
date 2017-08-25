@@ -35,5 +35,9 @@ public interface ViewState {
      */
     void handleKeyPress(KeyEvent e);
 
+    /**
+     * Provides a game event handling implementation.
+     * @param string
+     */
     void handleGameEvent(String string);
 }

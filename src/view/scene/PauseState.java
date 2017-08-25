@@ -72,8 +72,7 @@ public class PauseState implements ViewState {
     }
 
     @Override
-    public void handleGameEvent(String string) {
-        
-        
+    public void handleGameEvent(final String string) {
+
     }
 }
