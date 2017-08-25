@@ -83,7 +83,6 @@ public final class GameState implements ViewState {
             manager.changeState(new MenuState(manager));
         } else if (string.equals("rc")) {
             System.out.println("animation");
-            //manager.changeState(new GameState(manager));
         }
     }
 }

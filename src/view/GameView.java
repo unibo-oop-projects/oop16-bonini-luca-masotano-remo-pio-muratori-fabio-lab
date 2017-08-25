@@ -70,19 +70,9 @@ public interface GameView {
     void gameOver(boolean victory);
 
     /**
-     * Whenever the game start, view must change scene.
-     */
-    void gameStarted();
-    
-    /**
      * When controller detect a romm chianging in model.
      */
     void roomChanging();
-    
-    /**
-     * When controller detect a romm chianging in model.
-     */
-    void gameResumed();
 
     /**
      * Periodically send the current fps value to be displayed somehow.

@@ -21,6 +21,7 @@ public final class Log {
      */
     public static Log getLog() {
         return SINGLETON;
+
     }
 
     /**

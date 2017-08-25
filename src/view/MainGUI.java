@@ -138,11 +138,6 @@ public class MainGUI extends Application {
     public static void setObserver(final InputHandler observer) {
         ih = observer;
     }
-
-    public boolean getGameState() {
-        return gameRunning;
-    }
-
     public void receiveGameEvent(String string) {
         this.state.handleGameEvent(string);
     }
