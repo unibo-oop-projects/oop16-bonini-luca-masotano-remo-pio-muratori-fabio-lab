@@ -100,6 +100,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void gameOver() {
         gui.gameOver(false);
+        observer.cleanKeys();
         gameloop.stop();
 
     }
