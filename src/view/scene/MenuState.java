@@ -41,7 +41,6 @@ public final class MenuState implements ViewState {
 
         final MenuStateController controller = 
                 loader.<MenuStateController>getController();
-        System.out.println(manager);
         controller.initData(manager);
     }
 

@@ -16,20 +16,9 @@ import view.scene.ViewState;
  * Used to initialize the view, providing useful methods to over view classes.
  */
 public class MainGUI extends Application {
-
-    /*
-    private static final int SCALE = 3;
-    private static final double WIDTH = 300 * SCALE;
-    private static final double HEIGHT = WIDTH * 9 / 16;
-     */
-    private static final double WIDTH = 800;
-    private static final double HEIGHT = 450;
-
-
-    private Stage stage;
-    private ViewState state;
-
     private static InputHandler ih;
+    private ViewState state;
+    private Stage stage;
 
     private boolean gameRunning;
 
@@ -82,24 +71,6 @@ public class MainGUI extends Application {
     }
 
     /**
-     * Getter of the preferred width of the screen.
-     * 
-     * @return the width of the screen.
-     */
-    public double getWidth() {
-        return WIDTH;
-    }
-
-    /**
-     * Getter of the preferred height of the screen.
-     * 
-     * @return the height of the screen.
-     */
-    public double getHeight() {
-        return HEIGHT;
-    }
-
-    /**
      * Send a controller action to the observer.
      * 
      * @param action
@@ -138,14 +109,34 @@ public class MainGUI extends Application {
     public static void setObserver(final InputHandler observer) {
         ih = observer;
     }
-    public void receiveGameEvent(String string) {
+
+    /**
+     * Used to receive calls from GameView to manage specific events of the game like "game over" or "room change".
+     * 
+     * @param string
+     *          the specific event identifier
+     */
+    public void receiveGameEvent(final String string) {
         this.state.handleGameEvent(string);
     }
-    
+
+    /**
+     * Getter of gameRunning.
+     * 
+     * @return
+     *          true if there's a game "on hold"
+     */
     public boolean getGameRunning() {
         return gameRunning;
     }
-    public void setGameRunning(boolean value) {
+
+    /**
+     * Setter of gameRunning.
+     * 
+     * @param value
+     *          the value to set
+     */
+    public void setGameRunning(final boolean value) {
         gameRunning = value;
     }
 }
