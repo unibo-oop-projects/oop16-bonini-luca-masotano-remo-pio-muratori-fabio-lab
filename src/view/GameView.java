@@ -78,6 +78,11 @@ public interface GameView {
      * When controller detect a romm chianging in model.
      */
     void roomChanging();
+    
+    /**
+     * When controller detect a romm chianging in model.
+     */
+    void gameResumed();
 
     /**
      * Periodically send the current fps value to be displayed somehow.

@@ -95,11 +95,6 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void gameOver(final boolean victory) {
-        this.guiReference.setGameState("gameover");
-    }
-
-    @Override
     public void setFPS(final int value) {
         //this.guiReference.showInfo(value);
     }
@@ -111,6 +106,21 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public void gameStarted() {
-        //CODE
+        guiReference.receiveGameEvent("gs");
+    }
+
+    @Override
+    public void roomChanging() {
+        guiReference.receiveGameEvent("rc");
+    }
+
+    @Override
+    public void gameOver(final boolean victory) {
+        guiReference.receiveGameEvent("go");
+    }
+
+    @Override
+    public void gameResumed() {
+        guiReference.receiveGameEvent("r");
     }
 }

@@ -70,4 +70,10 @@ public class PauseState implements ViewState {
     public void handleKeyPress(final KeyEvent e) {
 
     }
+
+    @Override
+    public void handleGameEvent(String string) {
+
+
+    }
 }

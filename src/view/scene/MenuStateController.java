@@ -49,10 +49,8 @@ public class MenuStateController {
 
     @FXML
     void continueGamePressed(final ActionEvent event) {
-        if (guiManager.getGameState()) {
-        guiManager.changeState(new GameState(guiManager));
-
-        guiManager.sendAction(Input.RESUME);
+        if (guiManager.getGameRunning()) {
+            guiManager.sendAction(Input.RESUME);
         } else {
             System.out.println("No game to continue");
         }
@@ -85,9 +83,6 @@ public class MenuStateController {
 
     @FXML
     void newGamePressed(final ActionEvent event) {
-        guiManager.setGameState("started");
-        guiManager.changeState(new GameState(guiManager));
-
         guiManager.sendAction(Input.NEW_GAME);
     }
 
