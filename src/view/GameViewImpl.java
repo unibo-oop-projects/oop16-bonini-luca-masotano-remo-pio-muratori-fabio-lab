@@ -105,11 +105,6 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void gameStarted() {
-        guiReference.receiveGameEvent("gs");
-    }
-
-    @Override
     public void roomChanging() {
         guiReference.receiveGameEvent("rc");
     }
@@ -117,10 +112,5 @@ public final class GameViewImpl implements GameView {
     @Override
     public void gameOver(final boolean victory) {
         guiReference.receiveGameEvent("go");
-    }
-
-    @Override
-    public void gameResumed() {
-        guiReference.receiveGameEvent("r");
     }
 }
