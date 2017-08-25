@@ -8,40 +8,57 @@ public class MyRoom {
 
     private List<Enemy> e;
     private final List<Direction> d;
-    //private final List<HitboxRectangle> doors;
+    // private final List<HitboxRectangle> doors;
     private final List<Integer> connections;
     private final StandardRoom sr;
 
     public MyRoom(final List<Direction> d, final List<Integer> c, final List<Enemy> e) {
         sr = StandardRoom.getStandardRoom();
         connections = c;
-        //doors = new ArrayList<>();
+        // doors = new ArrayList<>();
         this.d = d;
         this.e = e;
-        //generate(this.d);
+        // generate(this.d);
+    }
+
+    public MyRoom() {
+        this(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
     }
 
     public List<Enemy> getEnemies() {
-        return e;
+        return this.e;
     }
 
     public int getConnection(Direction cd) {
-        return connections.get(d.indexOf(cd));
+        return this.connections.get(d.indexOf(cd));
+    }
+
+    public void addConnection(int i) {
+        this.connections.add(i);
+    }
+
+    public void addDoors(Direction d) {
+        this.d.add(d);
+    }
+
+    public void addEnemies(final List<Enemy> e) {
+        this.e.addAll(e);
+    }
+
+    public void addAllDoors(List<Direction> d) {
+        this.d.addAll(d);
     }
 
     public List<Direction> getDoors() {
-        return d;
+        return this.d;
     }
 
     public List<HitboxRectangle> getWalls() {
         return sr.getWalls();
     }
 
-    /*private void generate(Collection<CardinalDirection> d) {
-        d.forEach(t -> {
-            doors.add(sr.getDoor(t));
-        });
-        e = null;
-    }*/
-
+    /*
+     * private void generate(Collection<CardinalDirection> d) { d.forEach(t -> {
+     * doors.add(sr.getDoor(t)); }); e = null; }
+     */
 }
