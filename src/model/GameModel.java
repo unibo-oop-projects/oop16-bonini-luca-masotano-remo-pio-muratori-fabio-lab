@@ -22,7 +22,7 @@ public final class GameModel {
     private static final GameModel GM = new GameModel();
 
     private GameModel() {
-        reset();
+        //reset();
     }
 
     /**
@@ -92,9 +92,9 @@ public final class GameModel {
 
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
-        if (p.getLife() <= 0) {
+        /*if (p.getLife() <= 0) {
             gameOver = true;
-        }
+        }*/
     }
 
     private void shoot(final Collection<Bullet> bullets, final Character a) {
