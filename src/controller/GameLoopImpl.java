@@ -6,6 +6,7 @@ import java.util.List;
 import javafx.scene.paint.Color;
 import model.Bullet;
 import model.Direction;
+import model.Enemy;
 import model.GameModel;
 import model.HitboxRectangle;
 import model.StandardRoom;
@@ -127,8 +128,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), Color.CORNFLOWERBLUE));
         }
 
-        if ((gm.getMap().getCurrentRoom().getEnemies().size() > 0)) {
-            mwdynamic.add(new ModelWrapperImpl(gm.getMap().getCurrentRoom().getEnemies().iterator().next().getHitbox(),
+        for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(),
                     Color.RED));
         }
 
