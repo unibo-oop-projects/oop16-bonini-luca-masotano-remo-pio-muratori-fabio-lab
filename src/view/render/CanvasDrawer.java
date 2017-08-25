@@ -21,10 +21,8 @@ public interface CanvasDrawer {
      *          the second collection which objects must be rendered
      * @param playerLife
      *          the current player life to be displayer
-     * @param worldMap
-     *          the full map containing rooms
      */
-    void draw(List<ModelWrapper> staticCollection, List<ModelWrapper> dynamicCollection, double playerLife, Map worldMap);
+    void drawRoom(List<ModelWrapper> staticCollection, List<ModelWrapper> dynamicCollection, double playerLife);
 
     /**
      * Set the working canvas displayed in the Scene.
@@ -47,5 +45,13 @@ public interface CanvasDrawer {
      *          the model room height
      */
     void setScale(double width, double height);
+
+    /**
+     * Set the game map.
+     * 
+     * @param world
+     *          the model map
+     */
+    void drawMap(Map world);
 
 }

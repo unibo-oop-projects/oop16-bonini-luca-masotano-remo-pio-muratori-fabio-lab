@@ -12,7 +12,6 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import model.Map;
 import view.render.CanvasDrawerImpl;
-import view.scene.MenuState;
 
 /**
  * Implementation of GameView Interface;
@@ -33,9 +32,7 @@ public final class GameViewImpl implements GameView {
         this.staticObsObj.addListener(new ListChangeListener<ModelWrapper>() {
             @Override
             public void onChanged(final Change<? extends ModelWrapper> c) {
-                if (staticObsObj.size() != 0) {
-                    //Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObjects, dynamicObjects, playerLife, worldMap));
-                }
+                    Platform.runLater(() -> CanvasDrawerImpl.getSingleton().drawMap(worldMap));
             }
         });
 
@@ -43,7 +40,7 @@ public final class GameViewImpl implements GameView {
             @Override
             public void onChanged(final Change<? extends ModelWrapper> c) {
                 if (dynamicObsObj.size() != 0) {
-                    Platform.runLater(() -> CanvasDrawerImpl.getSingleton().draw(staticObsObj, dynamicObsObj, playerLife, worldMap));
+                    Platform.runLater(() -> CanvasDrawerImpl.getSingleton().drawRoom(staticObsObj, dynamicObsObj, playerLife));
                 }
             }
         });

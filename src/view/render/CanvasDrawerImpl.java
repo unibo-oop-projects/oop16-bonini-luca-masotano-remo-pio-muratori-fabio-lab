@@ -1,6 +1,9 @@
 package view.render;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map.Entry;
 import java.util.Objects;
 
 import controller.ModelWrapper;
@@ -8,7 +11,10 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.paint.Color;
+import model.Direction;
 import model.Map;
+import model.MyRoom;
+import util.Pair;
 
 /**
  * An implementation of the interface CanvasDrawer.
@@ -16,19 +22,23 @@ import model.Map;
 public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private static final int STROKE_WIDTH = 5;
+    private static final int MAP_ROOM_WIDTH = 20;
 
     private double scale = 2;
     private Canvas roomCanvas;
     private Canvas mapCanvas;
     private ProgressBar playerLifeBar;
 
+    private Map world;
+    private java.util.Map<Pair<Integer, Integer>, String> temp = new HashMap<>();
+
+
     private static CanvasDrawerImpl singleton;
 
     private CanvasDrawerImpl() { }
 
     @Override
-    public void draw(final List<ModelWrapper> staticCollection, final List<ModelWrapper> dynamicCollection, final double playerLife, final Map world) {
-
+    public void drawRoom(final List<ModelWrapper> staticCollection, final List<ModelWrapper> dynamicCollection, final double playerLife) {
         //room contents
         final GraphicsContext gc = roomCanvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
@@ -53,13 +63,66 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
         // player life bar
         playerLifeBar.setProgress(playerLife / 3);
+    }
+
+    @Override
+    public void drawMap(final Map world) {
+        this.world = world;
+        double xof = mapCanvas.getWidth() / 2 - MAP_ROOM_WIDTH / 2;
+        double yof = mapCanvas.getHeight() / 2 - MAP_ROOM_WIDTH / 2;
+
+        recursiveExplore(world.getAllRooms().get(0), null, 0, 0);
 
         //map contents
         final GraphicsContext gc2 = mapCanvas.getGraphicsContext2D();
         gc2.setFill(Color.BLACK);
         gc2.fillRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
 
+        for (Entry<Pair<Integer, Integer>, String> elem : temp.entrySet()) {
+            System.out.println(elem.getKey().getX() + " " + elem.getKey().getY());
+            if (elem.getValue().equals("unsafe")) {
+                gc2.setFill(Color.GREY);
+            }
+            if (elem.getValue().equals("safe")) {
+                gc2.setFill(Color.WHITE);
+            }
 
+            gc2.fillRect(elem.getKey().getX() * MAP_ROOM_WIDTH + xof, elem.getKey().getY() * MAP_ROOM_WIDTH + yof, MAP_ROOM_WIDTH, MAP_ROOM_WIDTH);
+        }
+
+        temp.clear();
+    }
+
+    private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
+        if (currRoom.getEnemies().size() == 0) {
+            temp.put(new Pair<Integer, Integer>(x, y), "safe");
+        } else {
+            temp.put(new Pair<Integer, Integer>(x, y), "unsafe");
+        }
+        if (currRoom.getDoors().size() == 1 && x != 0 && y != 0) {
+            return;
+        } else {
+            for (Direction elem : currRoom.getDoors()) {
+                if (elem != dir) {
+                    switch (elem) {
+                    case UP:
+                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.UP)), Direction.DOWN, x, y + 1);
+                        break;
+                    case DOWN:
+                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.DOWN)), Direction.UP, x, y - 1);
+                        break;
+                    case LEFT:
+                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.LEFT)), Direction.RIGHT, x - 1, y);
+                        break;
+                    case RIGHT:
+                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.RIGHT)), Direction.LEFT, x + 1, y);
+                        break;
+                    default:
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     @Override
