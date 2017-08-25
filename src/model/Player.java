@@ -65,25 +65,25 @@ public class Player extends Character {
         return cb;
     }
 
-    /* Aggiungere Considere that RIGHT and LEFT can be pressed together. */
+    
     @Override
     public void move() {
-        if (!moveDirection.isEmpty() && moveDirection.size() != 4) {
-            double x = 0;
-            double y = 0;
-            if (moveDirection.contains(Direction.RIGHT)) {
-                x += 1;
-            }
-            if (moveDirection.contains(Direction.LEFT)) {
-                x -= 1;
-            }
-            if (moveDirection.contains(Direction.UP)) {
-                y -= 1;
-            }
-            if (moveDirection.contains(Direction.DOWN)) {
-                y += 1;
-            }
+        double x = 0;
+        double y = 0;
+        if (moveDirection.contains(Direction.RIGHT)) {
+            x += 1;
+        }
+        if (moveDirection.contains(Direction.LEFT)) {
+            x -= 1;
+        }
+        if (moveDirection.contains(Direction.UP)) {
+            y -= 1;
+        }
+        if (moveDirection.contains(Direction.DOWN)) {
+            y += 1;
+        }
 
+        if (x != 0 || y != 0) {
             angle = Math.toDegrees(Math.atan2(x, -y));
 
             final double stepsx = super.getSteps() * Math.sin(angle * Math.PI / 180);

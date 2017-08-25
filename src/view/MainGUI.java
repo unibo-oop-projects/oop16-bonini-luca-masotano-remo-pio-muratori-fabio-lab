@@ -21,7 +21,7 @@ public class MainGUI extends Application {
     private static final int SCALE = 3;
     private static final double WIDTH = 300 * SCALE;
     private static final double HEIGHT = WIDTH * 9 / 16;
-    */
+     */
     private static final double WIDTH = 800;
     private static final double HEIGHT = 450;
 
@@ -30,6 +30,8 @@ public class MainGUI extends Application {
     private ViewState state;
 
     private static InputHandler ih;
+
+    private boolean gameRunning;
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
@@ -135,5 +137,20 @@ public class MainGUI extends Application {
      */
     public static void setObserver(final InputHandler observer) {
         ih = observer;
+    }
+
+    public void setGameState(String string) {
+
+        if (string.equals("gameover")) {
+            gameRunning = false;
+            changeState(new MenuState(this));
+        } else if (string.equals("started")) {
+            gameRunning = true;
+        }
+
+    }
+
+    public boolean getGameState() {
+        return gameRunning;
     }
 }
