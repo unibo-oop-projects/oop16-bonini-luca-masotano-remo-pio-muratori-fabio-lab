@@ -75,8 +75,8 @@ public class Map {
                 // d).getX() + "," + positionOf(h, d).getY() + "? " +
                 // position.contains(positionOf(h, d)));
                 // System.out.println("Elements in position :" + position);
-                if (!doors.contains(d) && !position.contains(positionOf(h, d)) && max <= limit) {
-                    doors.add(d);
+                if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && max <= limit) {
+                    m.addDoors(d);
                     position.add(positionOf(h, d));
                     m2.addDoors(Direction.getOpposite(d));
                     m2.addConnection(map.indexOf(m));
@@ -88,18 +88,20 @@ public class Map {
                 } else if (!doors.contains(d) && position.contains(positionOf(h, d))) {
                     m2 = map.get(position.indexOf(positionOf(h, d)));
                     m.addDoors(d);
-                    m.addConnection(position.indexOf(positionOf(h, d)));
+                    m.addConnection(map.indexOf(m2));
                     m2.addDoors(Direction.getOpposite(d));
                     m2.addConnection(map.indexOf(m));
                 }
             }
-            m.addAllDoors(doors);
+            //m.addAllDoors(doors);
             m.addEnemies(e);
 
             doors.clear();
             e.clear();
 
         }
+        
+        position.clear();
         /*
          * map.add(new MyRoom(new ArrayList<>(Arrays.asList(Direction.UP)), new
          * ArrayList<>(Arrays.asList(1)), new ArrayList<>(Arrays.asList(new
