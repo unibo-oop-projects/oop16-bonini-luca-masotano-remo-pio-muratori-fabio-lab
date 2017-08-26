@@ -9,6 +9,8 @@ import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import util.Pair;
 import view.scene.MenuState;
 import view.scene.ViewState;
 
@@ -31,15 +33,16 @@ public class MainGUI extends Application {
         stage.setTitle("Like A Bullet");
         stage.centerOnScreen();
         stage.sizeToScene();
-        stage.setResizable(false);
+        //stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
-        stage.setOnCloseRequest(e -> {
-            Platform.runLater(() -> ih.viewObserver(Input.EXIT));
-        });
 
         this.changeState(new MenuState(this));
 
         stage.show();
+
+        stage.setOnCloseRequest(e -> {
+            Platform.runLater(() -> ih.viewObserver(Input.EXIT));
+        });
     }
 
     /**

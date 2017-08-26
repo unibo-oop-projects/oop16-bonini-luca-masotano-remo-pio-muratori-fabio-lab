@@ -1,5 +1,6 @@
 package view;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -32,7 +33,7 @@ public final class GameViewImpl implements GameView {
         this.staticObsObj.addListener(new ListChangeListener<ModelWrapper>() {
             @Override
             public void onChanged(final Change<? extends ModelWrapper> c) {
-                    Platform.runLater(() -> CanvasDrawerImpl.getSingleton().drawMap(worldMap));
+                    CanvasDrawerImpl.getSingleton().drawMap(worldMap);
             }
         });
 
@@ -40,7 +41,8 @@ public final class GameViewImpl implements GameView {
             @Override
             public void onChanged(final Change<? extends ModelWrapper> c) {
                 if (dynamicObsObj.size() != 0) {
-                    Platform.runLater(() -> CanvasDrawerImpl.getSingleton().drawRoom(staticObsObj, dynamicObsObj, playerLife));
+                    CanvasDrawerImpl.getSingleton().drawRoom(Collections.synchronizedList(staticObsObj), 
+                            Collections.synchronizedList(dynamicObsObj), playerLife);
                 }
             }
         });

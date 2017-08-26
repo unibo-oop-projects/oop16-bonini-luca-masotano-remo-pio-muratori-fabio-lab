@@ -81,8 +81,7 @@ public final class GameState implements ViewState {
         if (string.equals("go")) {
             manager.setGameRunning(false);
             manager.changeState(new MenuState(manager));
-        } else if (string.equals("rc")) {
-            System.out.println("animation");
-        }
+        } /*else if (string.equals("rc")) {
+        }*/
     }
 }

@@ -22,7 +22,7 @@ import util.Pair;
 public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private static final int STROKE_WIDTH = 5;
-    private static final int MAP_ROOM_WIDTH = 20;
+    private static final int MAP_ROOM_WIDTH = 40;
 
     private double scale = 2;
     private Canvas roomCanvas;
@@ -71,7 +71,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         double xof = mapCanvas.getWidth() / 2 - MAP_ROOM_WIDTH / 2;
         double yof = mapCanvas.getHeight() / 2 - MAP_ROOM_WIDTH / 2;
 
-        recursiveExplore(world.getAllRooms().get(0), null, 0, 0);
+        recursiveExplore(world.getCurrentRoom(), null, 0, 0);
 
         //map contents
         final GraphicsContext gc2 = mapCanvas.getGraphicsContext2D();
@@ -79,7 +79,6 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         gc2.fillRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
 
         for (Entry<Pair<Integer, Integer>, Color> elem : temp.entrySet()) {
-            System.out.println(elem.getKey().getX() + " " + elem.getKey().getY());
             gc2.setFill(elem.getValue());
             gc2.fillRect(elem.getKey().getX() * MAP_ROOM_WIDTH + xof + 2, elem.getKey().getY() * MAP_ROOM_WIDTH + yof + 2, MAP_ROOM_WIDTH - 4, MAP_ROOM_WIDTH - 4);
         }
@@ -104,15 +103,19 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                     case UP:
                         recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.UP)), Direction.DOWN, x, y - 1);
                         break;
+
                     case DOWN:
                         recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.DOWN)), Direction.UP, x, y + 1);
                         break;
+
                     case LEFT:
                         recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.LEFT)), Direction.RIGHT, x - 1, y);
                         break;
+
                     case RIGHT:
                         recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.RIGHT)), Direction.LEFT, x + 1, y);
                         break;
+
                     default:
                         break;
                     }

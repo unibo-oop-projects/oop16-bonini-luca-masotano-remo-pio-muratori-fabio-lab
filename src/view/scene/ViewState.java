@@ -37,7 +37,9 @@ public interface ViewState {
 
     /**
      * Provides a game event handling implementation.
+     * 
      * @param string
+     *          the specific game event
      */
     void handleGameEvent(String string);
 }
