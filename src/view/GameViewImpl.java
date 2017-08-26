@@ -41,8 +41,8 @@ public final class GameViewImpl implements GameView {
             @Override
             public void onChanged(final Change<? extends ModelWrapper> c) {
                 if (dynamicObsObj.size() != 0) {
-                    CanvasDrawerImpl.getSingleton().drawRoom(Collections.synchronizedList(staticObsObj), 
-                            Collections.synchronizedList(dynamicObsObj), playerLife);
+                    CanvasDrawerImpl.getSingleton().drawRoom(Collections.unmodifiableList(staticObsObj), 
+                            Collections.unmodifiableList(dynamicObsObj), playerLife);
                 }
             }
         });

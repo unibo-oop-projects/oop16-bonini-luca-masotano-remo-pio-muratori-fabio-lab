@@ -1,6 +1,5 @@
 package view.render;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map.Entry;
@@ -62,7 +61,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         }
 
         // player life bar
-        playerLifeBar.setProgress(playerLife / 3);
+        //playerLifeBar.setProgress(playerLife / 3);
     }
 
     @Override
@@ -87,6 +86,14 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
+        //check the presence of the same room in the temp map (basic loop avoidance)
+        for (Pair<Integer, Integer> elem : temp.keySet()) {
+            if (elem.equals(new Pair<Integer, Integer>(x, y))) {
+                return;
+            }
+        }
+
+        //assign a different color to a room based on differen parameters
         if (currRoom.equals(world.getCurrentRoom())) {
             temp.put(new Pair<Integer, Integer>(x, y), Color.YELLOW);
         } else if  (currRoom.getEnemies().size() == 0) {
@@ -94,31 +101,25 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         } else {
             temp.put(new Pair<Integer, Integer>(x, y), Color.RED);
         }
-        if (currRoom.getDoors().size() == 1 && x != 0 && y != 0) {
-            return;
-        } else {
-            for (Direction elem : currRoom.getDoors()) {
-                if (elem != dir) {
-                    switch (elem) {
-                    case UP:
-                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.UP)), Direction.DOWN, x, y - 1);
-                        break;
 
-                    case DOWN:
-                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.DOWN)), Direction.UP, x, y + 1);
-                        break;
-
-                    case LEFT:
-                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.LEFT)), Direction.RIGHT, x - 1, y);
-                        break;
-
-                    case RIGHT:
-                        recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.RIGHT)), Direction.LEFT, x + 1, y);
-                        break;
-
-                    default:
-                        break;
-                    }
+        //recursion (prevent entering the room of origin, optimization); rooms with a single door are therefore ignored.
+        for (Direction elem : currRoom.getDoors()) {
+            if (elem != dir) {
+                switch (elem) {
+                case UP:
+                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.UP)), Direction.DOWN, x, y - 1);
+                    break;
+                case DOWN:
+                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.DOWN)), Direction.UP, x, y + 1);
+                    break;
+                case LEFT:
+                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.LEFT)), Direction.RIGHT, x - 1, y);
+                    break;
+                case RIGHT:
+                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.RIGHT)), Direction.LEFT, x + 1, y);
+                    break; 
+                default:
+                    break;
                 }
             }
         }
