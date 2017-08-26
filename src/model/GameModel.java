@@ -273,7 +273,6 @@ public final class GameModel {
         m.changeRoomByDoor(cd);
         p.getHitbox().changePosition(h.getX(), h.getY());
         doorCollision = true;
-        gameOver = false;
         bulletsEnemy.clear();
         bulletsPlayer.clear();
     }
