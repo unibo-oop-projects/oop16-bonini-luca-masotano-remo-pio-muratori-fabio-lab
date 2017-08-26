@@ -2,12 +2,13 @@ package view.scene;
 
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.AnchorPane;
 import view.MainGUI;
 import view.render.CanvasDrawerImpl;
 
+/**
+ * Dedicated GameState controller which mainly sets the canvas where to draw.
+ */
 public class GameStateController {
 
     @FXML
@@ -19,15 +20,6 @@ public class GameStateController {
     @FXML
     private Canvas mapCanvas;
 
-    @FXML
-    private Label secondaryInfoLabel;
-
-    @FXML
-    private Label mainInfoLabel;
-
-    @FXML
-    private ProgressBar playerLifeBar;
-
     /**
      * Initialize the necessary to display the game.
      * 
@@ -35,7 +27,7 @@ public class GameStateController {
      *          the class who manage the view
      */
     public void initData(final MainGUI manager) {
-        CanvasDrawerImpl.getSingleton().setContents(roomCanvas, mapCanvas, playerLifeBar);
+        CanvasDrawerImpl.getSingleton().setContents(roomCanvas, mapCanvas);
     }
 
 }

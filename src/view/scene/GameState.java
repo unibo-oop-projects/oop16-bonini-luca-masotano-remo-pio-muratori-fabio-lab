@@ -4,19 +4,13 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-import com.sun.media.sound.SimpleInstrument;
-
 import controller.Input;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
 import view.MainGUI;
-import view.render.CanvasDrawerImpl;
 
 /**
  * The scene used by the stage during the game.
@@ -81,7 +75,6 @@ public final class GameState implements ViewState {
         if (string.equals("go")) {
             manager.setGameRunning(false);
             manager.changeState(new MenuState(manager));
-        } /*else if (string.equals("rc")) {
-        }*/
+        }
     }
 }
