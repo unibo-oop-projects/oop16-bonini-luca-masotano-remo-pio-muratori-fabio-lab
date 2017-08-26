@@ -7,6 +7,7 @@ import java.util.Objects;
 import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -22,41 +23,24 @@ public final class GameViewImpl implements GameView {
     private double playerLife;
     private Map worldMap;
 
-    private ObservableList<ModelWrapper> staticObsObj = FXCollections.observableArrayList();
-    private ObservableList<ModelWrapper> dynamicObsObj = FXCollections.observableArrayList();
+    private List<ModelWrapper> staticObsObj;
     private MainGUI guiReference;
 
     private static GameView singleton;
 
     private GameViewImpl() { 
-        this.staticObsObj.addListener(new ListChangeListener<ModelWrapper>() {
-            @Override
-            public void onChanged(final Change<? extends ModelWrapper> c) {
-                    CanvasDrawerImpl.getSingleton().drawMap(worldMap);
-            }
-        });
-
-        this.dynamicObsObj.addListener(new ListChangeListener<ModelWrapper>() {
-            @Override
-            public void onChanged(final Change<? extends ModelWrapper> c) {
-                if (dynamicObsObj.size() != 0) {
-                    CanvasDrawerImpl.getSingleton().drawRoom(Collections.unmodifiableList(staticObsObj), 
-                            Collections.unmodifiableList(dynamicObsObj), playerLife);
-                }
-            }
-        });
     }
 
     @Override
     public void setDynamicCollection(final List<ModelWrapper> collection) {
-        this.dynamicObsObj.clear();
-        this.dynamicObsObj.addAll(collection);
+        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().drawRoom(Collections.unmodifiableList(staticObsObj), 
+            Collections.unmodifiableList(collection), playerLife));
     }
 
     @Override
     public void setStaticCollection(final List<ModelWrapper> collection) {
-        this.staticObsObj.clear();
-        this.staticObsObj.addAll(collection);
+        CanvasDrawerImpl.getSingleton().drawMap(worldMap);
+        this.staticObsObj = Collections.unmodifiableList(collection);
     }
 
     @Override

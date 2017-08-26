@@ -19,11 +19,12 @@ import util.Pair;
  */
 public final class CanvasDrawerImpl implements CanvasDrawer {
 
-    private static final int STROKE_WIDTH = 5;
-    private static final int MAP_ROOM_WIDTH = 40;
+    private static final int STROKE_WIDTH = 4;
+    private static final int LIFE_STROKE_WIDTH = 2;
+    private static final int MAP_ROOM_WIDTH = 30;
     private static final int PLAYER_LIFE_RADIOUS = 40;
 
-    private double scale = 2;
+    private double scale = 1;
     private Canvas roomCanvas;
     private Canvas mapCanvas;
 
@@ -58,7 +59,11 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                     elem.getHeight() * scale);
         }
 
+        //player life
         for (int i = 0; i < playerLife; i++) {
+            gc.setStroke(Color.BLACK);
+            gc.setLineWidth(LIFE_STROKE_WIDTH);
+            gc.strokeOval(10  + (PLAYER_LIFE_RADIOUS / 2 + 10) * i, 10, PLAYER_LIFE_RADIOUS / 2, PLAYER_LIFE_RADIOUS / 2);
             gc.setFill(Color.RED);
             gc.fillOval(10  + (PLAYER_LIFE_RADIOUS / 2 + 10) * i, 10, PLAYER_LIFE_RADIOUS / 2, PLAYER_LIFE_RADIOUS / 2);
         }
