@@ -32,60 +32,65 @@ public class Map {
     }
 
     private void generate() {
-        Random r = new Random();
-        Random renemies = new Random();
-        Random rdoors = new Random();
-        ArrayList<Enemy> e = new ArrayList<>();
-        ArrayList<Direction> doors = new ArrayList<>();
-        ArrayList<Hitbox> position = new ArrayList<>();
+        final Random r = new Random();
+        final Random renemies = new Random();
+        final Random rdoors = new Random();
+        final ArrayList<Enemy> e = new ArrayList<>();
+        final ArrayList<Direction> doors = new ArrayList<>();
+        final ArrayList<Hitbox> position = new ArrayList<>();
+        Direction d;
+        int maxEnemies;
 
-        int limit = 10;
+        final int limitmax = 10;
         int max = 1;
+        int min = 3;
 
-        MyRoom room = new MyRoom();
+        MyRoom m = new MyRoom();
         position.add(new Hitbox(0, 0));
-        map.add(room);
+        map.add(m);
 
         for (int i = 0; i < max; i++) {
-            MyRoom m = map.get(i);
+            m = map.get(i);
             System.out.println("Generation of Room " + i);
 
             /* Generation of enemies */
-            int maxEnemies = renemies.nextInt(5);
+            maxEnemies = renemies.nextInt(5);
             for (int j = 0; j < maxEnemies; j++) {
                 e.add(Enemies.getEnemy(EnemyType.getRandomEnemy()));
             }
+
             /* Generation of doors */
-            int maxDoors = 1
-                    + rdoors.nextInt(4); /* Between 0 and 4 (inclusive) */
+            /* Between 0 and 4 (inclusive) */
+            int maxDoors = 1 + rdoors.nextInt(4) + min;
             if (!m.getDoors().isEmpty()) {
                 maxDoors = maxDoors - m.getDoors().size();
             }
+
             for (int j = 0; j < maxDoors; j++) {
-                Direction d = Direction
-                        .getRandomDirection(); /* Can return duplicate values */
+                /* Can return duplicate values */
+                d = Direction.getRandomDirection();
                 System.out.println("Created door " + d);
+
                 Hitbox h = position.get(map.indexOf(m));
-                // System.out.println("New position " + positionOf(h, d).getX()
-                // + "," + positionOf(h, d).getY());
                 MyRoom m2 = new MyRoom();
-                // System.out.println("Door contain " + d + "? " +
-                // doors.contains(d));
-                // System.out.println("Position contain " + positionOf(h,
-                // d).getX() + "," + positionOf(h, d).getY() + "? " +
-                // position.contains(positionOf(h, d)));
-                // System.out.println("Elements in position :" + position);
-                if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && max <= limit) {
+
+                if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && max <= limitmax) {
+                    // The actual room doesn't have this door yet and this
+                    // position is free
                     m.addDoors(d);
                     position.add(positionOf(h, d));
                     m2.addDoors(Direction.getOpposite(d));
                     m2.addConnection(map.indexOf(m));
+                    m2.addEnemies(e);
                     map.add(m2);
                     m.addConnection(map.indexOf(m2));
                     max++;
+                    min = min <= 0 ? min : min - 1;
                     System.out.println("Added Room " + map.indexOf(m2) + " at door " + d);
 
                 } else if (!doors.contains(d) && position.contains(positionOf(h, d))) {
+                    // The actual room doesn't have this door yet and this
+                    // position is not free
                     m2 = map.get(position.indexOf(positionOf(h, d)));
                     m.addDoors(d);
                     m.addConnection(map.indexOf(m2));
@@ -93,14 +98,13 @@ public class Map {
                     m2.addConnection(map.indexOf(m));
                 }
             }
-            //m.addAllDoors(doors);
-            m.addEnemies(e);
+            // m.addEnemies(e);
 
             doors.clear();
             e.clear();
 
         }
-        
+
         position.clear();
         /*
          * map.add(new MyRoom(new ArrayList<>(Arrays.asList(Direction.UP)), new
