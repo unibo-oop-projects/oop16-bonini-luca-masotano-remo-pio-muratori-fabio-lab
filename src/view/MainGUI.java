@@ -9,8 +9,6 @@ import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import util.Pair;
 import view.scene.MenuState;
 import view.scene.ViewState;
 

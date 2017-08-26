@@ -7,7 +7,6 @@ import java.util.Objects;
 import controller.InputHandler;
 import controller.ModelWrapper;
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -46,18 +45,6 @@ public final class GameViewImpl implements GameView {
                 }
             }
         });
-    }
-
-    /**
-     * Provides the lazy singleton of this class.
-     * @return
-     *          the singleton of this class
-     */
-    public static GameView get() {
-        if (Objects.isNull(singleton)) {
-            singleton = new GameViewImpl();
-        }
-        return singleton;
     }
 
     @Override
@@ -111,5 +98,17 @@ public final class GameViewImpl implements GameView {
     @Override
     public void gameOver(final boolean victory) {
         guiReference.receiveGameEvent("go");
+    }
+
+    /**
+     * Provides the lazy singleton of this class.
+     * @return
+     *          the singleton of this class
+     */
+    public static GameView get() {
+        if (Objects.isNull(singleton)) {
+            singleton = new GameViewImpl();
+        }
+        return singleton;
     }
 }
