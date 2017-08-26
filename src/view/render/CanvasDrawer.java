@@ -4,7 +4,6 @@ import java.util.List;
 
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.control.ProgressBar;
 import model.Map;
 
 /**
@@ -31,10 +30,8 @@ public interface CanvasDrawer {
      *          the canvas dedicated to draw the room and room contents
      * @param mapCanvas
      *          the canvas dedicated to draw the map and player room position
-     * @param playerLifeBar
-     *          the progress bar used to display player life
      */
-    void setContents(Canvas roomCanvas, Canvas mapCanvas, ProgressBar playerLifeBar);
+    void setContents(Canvas roomCanvas, Canvas mapCanvas);
 
     /**
      * Provides the canvas the model room dimensions to scale rendered objects properly.

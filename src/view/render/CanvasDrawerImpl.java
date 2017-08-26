@@ -8,7 +8,6 @@ import java.util.Objects;
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.paint.Color;
 import model.Direction;
 import model.Map;
@@ -22,15 +21,14 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private static final int STROKE_WIDTH = 5;
     private static final int MAP_ROOM_WIDTH = 40;
+    private static final int PLAYER_LIFE_RADIOUS = 40;
 
     private double scale = 2;
     private Canvas roomCanvas;
     private Canvas mapCanvas;
-    private ProgressBar playerLifeBar;
 
     private Map world;
     private java.util.Map<Pair<Integer, Integer>, Color> temp = new HashMap<>();
-
 
     private static CanvasDrawerImpl singleton;
 
@@ -60,8 +58,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                     elem.getHeight() * scale);
         }
 
-        // player life bar
-        //playerLifeBar.setProgress(playerLife / 3);
+        for (int i = 0; i < playerLife; i++) {
+            gc.setFill(Color.RED);
+            gc.fillOval(10  + (PLAYER_LIFE_RADIOUS / 2 + 10) * i, 10, PLAYER_LIFE_RADIOUS / 2, PLAYER_LIFE_RADIOUS / 2);
+        }
     }
 
     @Override
@@ -83,6 +83,17 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         }
 
         temp.clear();
+    }
+
+    @Override
+    public void setContents(final Canvas roomCanvas, final Canvas mapCanvas) {
+        this.roomCanvas = roomCanvas;
+        this.mapCanvas = mapCanvas;
+    } 
+
+    @Override
+    public void setScale(final double width, final double height) {
+        this.scale = roomCanvas.getWidth() / width;
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
@@ -123,18 +134,6 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                 }
             }
         }
-    }
-
-    @Override
-    public void setContents(final Canvas roomCanvas, final Canvas mapCanvas, final ProgressBar playerLifeBar) {
-        this.roomCanvas = roomCanvas;
-        this.mapCanvas = mapCanvas;
-        this.playerLifeBar = playerLifeBar;
-    } 
-
-    @Override
-    public void setScale(final double width, final double height) {
-        this.scale = roomCanvas.getWidth() / width;
     }
 
     /**
