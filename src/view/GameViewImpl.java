@@ -33,8 +33,8 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public void setDynamicCollection(final List<ModelWrapper> collection) {
-        Platform.runLater(() -> CanvasDrawerImpl.getSingleton().drawRoom(Collections.unmodifiableList(staticObsObj), 
-            Collections.unmodifiableList(collection), playerLife));
+       CanvasDrawerImpl.getSingleton().drawRoom(staticObsObj, 
+            collection, playerLife);
     }
 
     @Override
