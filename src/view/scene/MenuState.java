@@ -24,17 +24,9 @@ public final class MenuState implements ViewState {
      *          the MainGUI object. 
      */
     public MenuState(final MainGUI manager) {
-        final FXMLLoader loader = new FXMLLoader();
-        final String fxmlDocPath = "res/view/mainMenu/mainMenuFXML.fxml";
-        FileInputStream fxmlStream = null;
+        FXMLLoader loader = new FXMLLoader();
         try {
-            fxmlStream = new FileInputStream(fxmlDocPath);
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            this.root = (BorderPane) loader.load(fxmlStream);
+            root =  loader.load(getClass().getResourceAsStream("/view/mainMenu/mainMenuFXML.fxml"));
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -3,6 +3,7 @@ package view.scene;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.URL;
 
 import controller.Input;
 import javafx.fxml.FXMLLoader;
@@ -30,7 +31,7 @@ public final class GameState implements ViewState {
 
         this.manager = manager;
         this.manager.setGameRunning(true);
-
+        /*
         final FXMLLoader loader = new FXMLLoader();
         final String fxmlDocPath = "res/view/game/gameFXML.fxml";
         FileInputStream fxmlStream = null;
@@ -45,10 +46,31 @@ public final class GameState implements ViewState {
         } catch (IOException e) {
             e.printStackTrace();
         }
+         */
 
+        FXMLLoader loader = new FXMLLoader();
+        try {
+            root =  loader.load(getClass().getResourceAsStream("/view/game/gameFXML.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         final GameStateController controller = 
                 loader.<GameStateController>getController();
         controller.initData(manager);
+
+        /*
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("view/MainLayout.fxml"));
+        AnchorPane personOverview = (AnchorPane) loader.load();
+         */
+        /*
+        FXMLLoader loader=new FXMLLoader(Main.class.getResource("views/MainFrame.fxml"));
+        AnchorPane rootpane=(AnchorPane) loader.load();
+         */
+        /*
+        Pane newLoadedPane = FXMLLoader.load(getClass().getResource("/application/fxml2.fxml"));
+        secPane.getChildren().add(newLoadedPane); 
+         */
     }
 
     @Override
