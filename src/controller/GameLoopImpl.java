@@ -3,6 +3,7 @@ package controller;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.application.Platform;
 import javafx.scene.paint.Color;
 import model.Bullet;
 import model.Direction;
@@ -127,11 +128,10 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
 
         for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
-            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(),
-                    Color.RED));
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), Color.RED));
         }
 
-        ControllerImpl.get().getGameView().setDynamicCollection(mwdynamic);
+        Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));
 
         ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife());
     }
