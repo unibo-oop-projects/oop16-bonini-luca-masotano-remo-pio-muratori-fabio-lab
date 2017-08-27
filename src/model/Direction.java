@@ -1,6 +1,8 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
@@ -16,11 +18,10 @@ public enum Direction {
      */
     RIGHT, LEFT, UP, DOWN;
 
-    private static final List<Direction> VALUES = Collections.unmodifiableList(Arrays.asList(values()));
-    private static final Random RANDOM = new Random();
-
-    public static Direction getRandomDirection() {
-        return VALUES.get(RANDOM.nextInt(VALUES.size()));
+    public static List<Direction> getRandomDirections() {
+        List<Direction> values = new ArrayList<>(Arrays.asList(values()));
+        Collections.shuffle(values);
+        return values;
     }
 
     public static Direction getOpposite(final Direction d) {
@@ -31,7 +32,7 @@ public enum Direction {
             return UP;
         case LEFT:
             return RIGHT;
-        default: /*case RIGHT*/
+        default: /* case RIGHT */
             return LEFT;
 
         }

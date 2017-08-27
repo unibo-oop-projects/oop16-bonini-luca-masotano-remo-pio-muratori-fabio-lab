@@ -36,20 +36,19 @@ public class Map {
         final Random renemies = new Random();
         final Random rdoors = new Random();
         final ArrayList<Enemy> e = new ArrayList<>();
-        final ArrayList<Direction> doors = new ArrayList<>();
+        List<Direction> doors = new ArrayList<>();
         final ArrayList<Hitbox> position = new ArrayList<>();
         Direction d;
         int maxEnemies;
 
-        final int limitmax = 10;
-        int max = 1;
-        int min = 3;
+        final int limitRoom = 10;
+        int roomCreated = 1;
 
         MyRoom m = new MyRoom();
         position.add(new Hitbox(0, 0));
         map.add(m);
 
-        for (int i = 0; i < max; i++) {
+        for (int i = 0; i < roomCreated; i++) {
             m = map.get(i);
             System.out.println("Generation of Room " + i);
 
@@ -60,21 +59,23 @@ public class Map {
             }
 
             /* Generation of doors */
-            /* Between 0 and 4 (inclusive) */
-            int maxDoors = 1 + rdoors.nextInt(4) + min;
-            if (!m.getDoors().isEmpty()) {
-                maxDoors = maxDoors - m.getDoors().size();
-            }
+            /* Between 0 and 3 (inclusive) */
+            int maxDoors = rdoors.nextInt(Integer.MAX_VALUE) % 4;
 
-            for (int j = 0; j < maxDoors; j++) {
+            for (int j = 0; j <= maxDoors; j++) {
                 /* Can return duplicate values */
-                d = Direction.getRandomDirection();
+                doors = Direction.getRandomDirections();
+                doors.removeAll(m.getDoors());
+                if (maxDoors > m.getDoors().size()) {
+                    maxDoors = m.getDoors().size() - 1;
+                }
+                d = doors.get(j);
                 System.out.println("Created door " + d);
 
-                Hitbox h = position.get(map.indexOf(m));
+                final Hitbox h = position.get(map.indexOf(m));
                 MyRoom m2 = new MyRoom();
 
-                if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && max <= limitmax) {
+                if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && roomCreated <= limitRoom) {
                     // The actual room doesn't have this door yet and this
                     // position is free
                     m.addDoors(d);
@@ -84,11 +85,10 @@ public class Map {
                     m2.addEnemies(e);
                     map.add(m2);
                     m.addConnection(map.indexOf(m2));
-                    max++;
-                    min = min <= 0 ? min : min - 1;
+                    roomCreated++;
                     System.out.println("Added Room " + map.indexOf(m2) + " at door " + d);
 
-                } else if (!doors.contains(d) && position.contains(positionOf(h, d))) {
+                } else if (!m.getDoors().contains(d) && position.contains(positionOf(h, d))) {
                     // The actual room doesn't have this door yet and this
                     // position is not free
                     m2 = map.get(position.indexOf(positionOf(h, d)));
@@ -98,24 +98,11 @@ public class Map {
                     m2.addConnection(map.indexOf(m));
                 }
             }
-            // m.addEnemies(e);
-
-            doors.clear();
             e.clear();
 
         }
 
         position.clear();
-        /*
-         * map.add(new MyRoom(new ArrayList<>(Arrays.asList(Direction.UP)), new
-         * ArrayList<>(Arrays.asList(1)), new ArrayList<>(Arrays.asList(new
-         * Enemy(new HitboxCircle(800, 450, 30), 5, 1, 3, 20))))); map.add(new
-         * MyRoom(new ArrayList<>(Arrays.asList(Direction.LEFT,
-         * Direction.DOWN)), new ArrayList<>(Arrays.asList(2, 0)), new
-         * ArrayList<>())); map.add(new MyRoom(new
-         * ArrayList<>(Arrays.asList(Direction.RIGHT)), new
-         * ArrayList<>(Arrays.asList(1)), new ArrayList<>()));
-         */
     }
 
     private Hitbox positionOf(final Hitbox h, final Direction door) {
