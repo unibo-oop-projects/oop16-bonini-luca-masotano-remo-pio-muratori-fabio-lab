@@ -11,6 +11,7 @@ import java.io.IOException;
 public final class Log {
 
     private static final Log SINGLETON = new Log();
+    private static final boolean CN = true;
 
     private Log() {
 
@@ -44,6 +45,17 @@ public final class Log {
         } catch (IOException e) {
             System.err.println(e);
         }
+    }
+
+    /**
+     * @param text
+     *            is what will be written onto console.
+     */
+    public void writeConsole(final String text) {
+        if (CN) {
+            System.out.println(text);
+        }
+
     }
 
 }
