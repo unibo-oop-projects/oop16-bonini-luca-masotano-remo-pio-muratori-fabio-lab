@@ -165,7 +165,7 @@ public final class GameModel {
      */
     public void reset() {
         m = new Map();
-        p = new Player(new HitboxCircle(100, 100, 30), 5, 0, 3, 25);
+        p = new Player(new HitboxCircle(100, 100, 30), 33, 0, 3, 5);
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
         doorCollision = true;
