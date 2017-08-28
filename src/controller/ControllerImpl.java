@@ -1,11 +1,22 @@
 package controller;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutput;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.Objects;
 import java.util.Set;
 
 import model.Direction;
 import model.GameModel;
 import model.StandardRoom;
+import util.Log;
 import view.GameView;
 import view.GameViewImpl;
 
@@ -39,9 +50,20 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void save() {
-        // TODO Auto-generated method stub
-
+    public void save(final GameModel gm) {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        ObjectOutput out = null;
+        try {
+            out = new ObjectOutputStream(bos);
+            out.writeObject(gm);
+            out.flush();
+            byte[] data = bos.toByteArray();
+            Files.write(Paths.get("save.bin"), data, StandardOpenOption.CREATE);
+            bos.close();
+        } catch (IOException e) {
+            Log.getLog().write(e.getMessage());
+            System.err.println(e);
+        }
     }
 
     @Override
@@ -81,8 +103,6 @@ public final class ControllerImpl implements Controller {
     public void exit() {
         if (!Objects.isNull(gameloop)) {
             gameloop.stop();
-            save();
-            // fai cose
         }
 
     }
@@ -102,6 +122,24 @@ public final class ControllerImpl implements Controller {
         gui.gameOver(false);
         observer.cleanKeys();
         gameloop.stop();
+
+    }
+
+    @Override
+    public void loadGame() {
+        try {
+            ByteArrayInputStream bis = new ByteArrayInputStream(Files.readAllBytes(Paths.get("save.bin")));
+            ObjectInput in = null;
+            in = new ObjectInputStream(bis);
+            GameModel gm = (GameModel) in.readObject();
+            gameloop = new GameLoopImpl(gm);
+            gui.setMap(GameModel.getGameModel().getMap());
+            gui.setModelSizes(StandardRoom.getWidth(), StandardRoom.getHeight());
+            resumeGameLoop();
+
+        } catch (Exception e) {
+            System.err.println(e);
+        }
 
     }
 

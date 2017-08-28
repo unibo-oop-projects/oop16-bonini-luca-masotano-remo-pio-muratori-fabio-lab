@@ -23,7 +23,7 @@ public enum Input {
     /**
      * Loads a previous game.
      */
-    LOAD,
+    LOAD_GAME,
 
     /**
      * Starts a new game.

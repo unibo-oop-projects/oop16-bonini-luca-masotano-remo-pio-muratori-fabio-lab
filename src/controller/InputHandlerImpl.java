@@ -43,6 +43,8 @@ public class InputHandlerImpl implements InputHandler {
         case NEW_GAME:
             ControllerImpl.get().newGame();
             break;
+        case LOAD_GAME:
+            ControllerImpl.get().loadGame();
 
         }
 

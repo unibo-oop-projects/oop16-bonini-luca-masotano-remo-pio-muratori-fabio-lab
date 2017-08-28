@@ -28,7 +28,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private int fps;
     private boolean running;
     private Thread thread;
-    private GameModel gm = GameModel.getGameModel();
+    private GameModel gm;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
 
@@ -36,7 +36,17 @@ public class GameLoopImpl implements GameLoop, Runnable {
      * Resets GameModel.
      */
     public GameLoopImpl() {
+        gm = GameModel.getGameModel();
         gm.reset();
+
+    }
+
+    /**
+     * @param gm GameModel
+     */
+    public GameLoopImpl(final GameModel gm) {
+        this.gm = gm;
+
     }
 
     @Override
@@ -74,7 +84,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             fps++;
 
             if (lastFpsCounter >= SECONDNANO) {
-                ControllerImpl.get().getGameView().setFPS(fps);
+                Platform.runLater(() -> ControllerImpl.get().getGameView().setFPS(fps));
                 lastFpsCounter = 0;
                 fps = 0;
             }
@@ -102,6 +112,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if (gm.roomChanged()) {
             try {
 
+                ControllerImpl.get().save(gm);
+
                 mwstatic.clear();
 
                 for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
@@ -112,8 +124,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
                     mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
                 }
 
-                ControllerImpl.get().getGameView().setStaticCollection(mwstatic);
-                ControllerImpl.get().getGameView().roomChanging();
+                Platform.runLater(() -> ControllerImpl.get().getGameView().setStaticCollection(mwstatic));
+                Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
 
             } catch (Exception e) {
                 System.out.println();
@@ -133,7 +145,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
         Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));
 
-        ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife());
+        Platform.runLater(() -> ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife()));
     }
 
     private void checkEndGame() {
