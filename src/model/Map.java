@@ -53,7 +53,7 @@ public class Map {
             System.out.println("Generation of Room " + i);
 
             /* Generation of enemies */
-            maxEnemies = renemies.nextInt(5);
+            maxEnemies = renemies.nextInt(25);
             for (int j = 0; j < maxEnemies; j++) {
                 e.add(Enemies.getEnemy(EnemyType.getRandomEnemy()));
             }
