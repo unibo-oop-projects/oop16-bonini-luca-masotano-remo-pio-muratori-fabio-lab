@@ -137,8 +137,12 @@ public final class ControllerImpl implements Controller {
             gui.setModelSizes(StandardRoom.getWidth(), StandardRoom.getHeight());
             resumeGameLoop();
 
-        } catch (Exception e) {
-            System.err.println(e);
+        } catch (IOException e) {
+            e.printStackTrace();
+
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+
         }
 
     }
