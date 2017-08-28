@@ -80,6 +80,8 @@ public class MenuStateController {
     @FXML
     void loadGamePressed(final ActionEvent event) {
 
+        guiManager.changeState(new GameState(guiManager));
+        guiManager.sendAction(Input.LOAD_GAME);
     }
 
     @FXML
