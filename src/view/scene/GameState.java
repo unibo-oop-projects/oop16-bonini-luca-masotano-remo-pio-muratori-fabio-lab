@@ -12,6 +12,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import view.MainGUI;
+import view.ViewEvent;
+import view.ViewEvent.EventType;
 
 /**
  * The scene used by the stage during the game.
@@ -80,16 +82,16 @@ public final class GameState implements ViewState {
 
     @Override
     public void handleKeyRelease(final KeyEvent e) {
+        manager.sendEvent(new ViewEvent(EventType.KEY_RELEASED, e.getCode().toString().toUpperCase()));
+
         if (e.getCode().equals(KeyCode.ESCAPE)) {
-            manager.sendAction(Input.STOP);
             manager.changeState(new PauseState(manager));
         }
-        manager.removeKey(e.getCode());
     }
 
     @Override
     public void handleKeyPress(final KeyEvent e) {
-        manager.addKey(e.getCode());
+        manager.sendEvent(new ViewEvent(EventType.KEY_PRESSED,  e.getCode().toString().toUpperCase()));
     }
 
     @Override

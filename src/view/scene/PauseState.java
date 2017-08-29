@@ -12,6 +12,8 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import view.MainGUI;
+import view.ViewEvent;
+import view.ViewEvent.EventType;
 
 /**
  * Contains the behavior of the pause scene.
@@ -42,7 +44,7 @@ public class PauseState implements ViewState {
 
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                manager.sendAction(Input.STOP);
+                manager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "stop"));
                 manager.changeState(new MenuState(manager));
             }
         });
@@ -60,15 +62,15 @@ public class PauseState implements ViewState {
 
     @Override
     public void handleKeyRelease(final KeyEvent e) {
-        if (e.getCode().equals(KeyCode.ESCAPE)) {
-            manager.sendAction(Input.RESUME);
-            manager.changeState(new GameState(manager));
-        }
+        manager.sendEvent(new ViewEvent(EventType.KEY_RELEASED, e.getCode().toString().toUpperCase()));
     }
 
     @Override
     public void handleKeyPress(final KeyEvent e) {
-
+        manager.sendEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
+        if (e.getCode().equals(KeyCode.ESCAPE)) {
+            manager.changeState(new GameState(manager));
+        }
     }
 
     @Override
