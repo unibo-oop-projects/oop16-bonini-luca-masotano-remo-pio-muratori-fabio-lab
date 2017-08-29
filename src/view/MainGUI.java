@@ -2,12 +2,10 @@ package view;
 
 import java.util.Objects;
 
-import controller.Input;
-import controller.Observer;
+import controller.ButtonObserver;
+import controller.KeyObserver;
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.scene.Scene;
-import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import view.scene.MenuState;
 import view.scene.ViewState;
@@ -16,7 +14,8 @@ import view.scene.ViewState;
  * Used to initialize the view, providing useful methods to over view classes.
  */
 public class MainGUI extends Application {
-    private static Observer ih;
+
+    private Observable subject;
     private ViewState state;
     private Stage stage;
 
@@ -24,6 +23,7 @@ public class MainGUI extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
+        this.initializeObservable();
 
         GameViewImpl.get().setGUIReference(this);
 
@@ -39,8 +39,14 @@ public class MainGUI extends Application {
         stage.show();
 
         stage.setOnCloseRequest(e -> {
-            Platform.runLater(() -> ih.viewObserver(Input.EXIT));
+
         });
+    }
+
+    private void initializeObservable() {
+        this.subject = new Observable();
+        this.subject.addObserver(new KeyObserver());
+        this.subject.addObserver(new ButtonObserver());
     }
 
     /**
@@ -72,46 +78,6 @@ public class MainGUI extends Application {
     }
 
     /**
-     * Send a controller action to the observer.
-     * 
-     * @param action
-     *          the action to manage in the controller.
-     */
-    public void sendAction(final Input action) {
-        ih.viewObserver(action);
-    }
-
-    /**
-     * Send to the controller observer the key pressed.
-     * 
-     * @param key
-     *          the key pressed.
-     */
-    public void addKey(final KeyCode key) {
-        ih.addKey(key);
-    }
-
-    /**
-     * Send to the controller observer the key released.
-     * 
-     * @param key
-     *          the key released.
-     */
-    public void removeKey(final KeyCode key) {
-        ih.removeKey(key);
-    }
-
-    /**
-     * Set the view to controller observer.
-     * 
-     * @param observer
-     *          an initialization of the observer
-     */
-    public static void setObserver(final Observer observer) {
-        ih = observer;
-    }
-
-    /**
      * Used to receive calls from GameView to manage specific events of the game like "game over" or "room change".
      * 
      * @param string
@@ -139,5 +105,15 @@ public class MainGUI extends Application {
      */
     public void setGameRunning(final boolean value) {
         gameRunning = value;
+    }
+
+    /**
+     * Notify the Observable variable that an event occurred.
+     * 
+     * @param event
+     *          the specific ViewEvent event occurred
+     */
+    public void sendEvent(final ViewEvent event) {
+        subject.notifyAll(event);
     }
 }

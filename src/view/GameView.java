@@ -33,7 +33,7 @@ public interface GameView {
      * @param observer
      *          the view to controller communication is managed by this object
      */
-    void init(Observer observer);
+    void init();
 
     /**
      * Provides room width and height; needed by view to render entities proportionally.
