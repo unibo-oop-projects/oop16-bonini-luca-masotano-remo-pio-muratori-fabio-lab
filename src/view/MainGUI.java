@@ -3,7 +3,7 @@ package view;
 import java.util.Objects;
 
 import controller.Input;
-import controller.InputHandler;
+import controller.Observer;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
@@ -16,7 +16,7 @@ import view.scene.ViewState;
  * Used to initialize the view, providing useful methods to over view classes.
  */
 public class MainGUI extends Application {
-    private static InputHandler ih;
+    private static Observer ih;
     private ViewState state;
     private Stage stage;
 
@@ -107,7 +107,7 @@ public class MainGUI extends Application {
      * @param observer
      *          an initialization of the observer
      */
-    public static void setObserver(final InputHandler observer) {
+    public static void setObserver(final Observer observer) {
         ih = observer;
     }
 

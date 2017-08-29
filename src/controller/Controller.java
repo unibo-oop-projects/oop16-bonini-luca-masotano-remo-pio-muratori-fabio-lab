@@ -14,7 +14,8 @@ public interface Controller {
     /**
      * Handles the saves.
      * 
-     * @param gm GameModel
+     * @param gm
+     *            GameModel
      */
     void save(GameModel gm);
 
@@ -67,5 +68,29 @@ public interface Controller {
      * Tells the view the game is over.
      */
     void gameOver();
+
+    /**
+     * @param d
+     *            input movement key
+     */
+    void addMovements(Direction d);
+
+    /**
+     * @param d
+     *            input shoot key
+     */
+    void addShoots(Direction d);
+
+    /**
+     * @param d
+     *            input movement key
+     */
+    void removeMovements(Direction d);
+
+    /**
+     * @param d
+     *            input shoot key
+     */
+    void removeShoots(Direction d);
 
 }

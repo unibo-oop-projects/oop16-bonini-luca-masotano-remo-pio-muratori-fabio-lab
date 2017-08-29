@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import controller.InputHandler;
+import controller.Observer;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -44,7 +44,7 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void init(final InputHandler observer) {
+    public void init(final Observer observer) {
         MainGUI.setObserver(observer);
         Application.launch(MainGUI.class);
     }

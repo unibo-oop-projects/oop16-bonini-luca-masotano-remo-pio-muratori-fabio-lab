@@ -2,7 +2,7 @@ package view;
 
 import java.util.List;
 
-import controller.InputHandler;
+import controller.Observer;
 import controller.ModelWrapper;
 import model.Map;
 
@@ -33,7 +33,7 @@ public interface GameView {
      * @param observer
      *          the view to controller communication is managed by this object
      */
-    void init(InputHandler observer);
+    void init(Observer observer);
 
     /**
      * Provides room width and height; needed by view to render entities proportionally.

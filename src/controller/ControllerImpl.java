@@ -10,6 +10,7 @@ import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -29,13 +30,13 @@ public final class ControllerImpl implements Controller {
 
     private final GameView gui;
 
-    private final InputHandler observer;
-
     private static ControllerImpl singleton;
+
+    private Set<Direction> movements = new HashSet<>();
+    private Set<Direction> shoots = new HashSet<>();
 
     private ControllerImpl() {
         gui = GameViewImpl.get();
-        observer = new InputHandlerImpl();
 
     }
 
@@ -81,7 +82,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initView() {
-        gui.init(observer);
+        gui.init();
 
     }
 
@@ -109,19 +110,25 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public Set<Direction> getObserverMovements() {
-        return observer.getMovements();
+        return movements;
     }
 
     @Override
     public Set<Direction> getObserverShoot() {
-        return observer.getShoots();
+        return shoots;
     }
 
     @Override
     public void gameOver() {
         gui.gameOver(false);
-        observer.cleanKeys();
+        cleanKeys();
         gameloop.stop();
+
+    }
+
+    private void cleanKeys() {
+        movements.clear();
+        shoots.clear();
 
     }
 
@@ -144,6 +151,30 @@ public final class ControllerImpl implements Controller {
             e.printStackTrace();
 
         }
+
+    }
+
+    @Override
+    public void addMovements(final Direction d) {
+        movements.add(d);
+
+    }
+
+    @Override
+    public void addShoots(final Direction d) {
+        shoots.add(d);
+
+    }
+
+    @Override
+    public void removeMovements(final Direction d) {
+        movements.remove(d);
+
+    }
+
+    @Override
+    public void removeShoots(final Direction d) {
+        shoots.remove(d);
 
     }
 
