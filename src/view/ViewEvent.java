@@ -39,7 +39,23 @@ public class ViewEvent {
         return message;
     }
 
-    private enum EventType {
-        KEY_EVENT, BUTTON_EVENT;
+    /**
+     * Contains every type of Event handled by the controller observer. 
+     */
+    public enum EventType {
+        /**
+         * Key pressed event.
+         */
+        KEY_PRESSED, 
+
+        /**
+         * Key released event.
+         */
+        KEY_RELEASED, 
+
+        /**
+         * Button clicked event.
+         */
+        BUTTON_CLICKED;
     }
 }
