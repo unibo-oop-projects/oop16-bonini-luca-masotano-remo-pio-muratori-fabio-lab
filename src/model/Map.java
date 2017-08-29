@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -8,8 +9,12 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
-public class Map {
+public class Map implements Serializable{
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -4658690721410765112L;
     private final List<MyRoom> map;
     private int currentRoom;
 

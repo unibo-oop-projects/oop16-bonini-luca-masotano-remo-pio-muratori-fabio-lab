@@ -1,6 +1,10 @@
 package model;
 
 public class HitboxRectangle extends Hitbox {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 6356810226686006288L;
     private final double width;
     private final double height;
 

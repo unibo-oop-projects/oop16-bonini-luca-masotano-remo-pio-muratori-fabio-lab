@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -12,7 +13,7 @@ import java.util.Random;
  * Represents the standard four direction.
  *
  */
-public enum Direction {
+public enum Direction implements Serializable {
     /**
      * The four directions.
      */

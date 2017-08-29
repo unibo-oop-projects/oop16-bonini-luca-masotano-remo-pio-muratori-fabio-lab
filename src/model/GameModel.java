@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -11,8 +12,12 @@ import java.util.stream.Collectors;
  * Contains all the model entities and performs all the needed operation.
  *
  */
-public final class GameModel {
+public final class GameModel implements Serializable {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 4683524972145592356L;
     private Map m;
     private Player p;
     private Collection<Bullet> bulletsEnemy;
@@ -22,7 +27,7 @@ public final class GameModel {
     private static final GameModel GM = new GameModel();
 
     private GameModel() {
-        //reset();
+        // reset();
     }
 
     /**
@@ -40,17 +45,12 @@ public final class GameModel {
         m.getCurrentRoom().getEnemies().forEach(t -> {
             d.addAll(this.entityCollision(t, p));
         });
-        Optional<Direction> o = Optional.empty();
 
         if (!d.isEmpty()) {
             pmove.removeAll(d);
         }
 
-        if (playerShoot.iterator().hasNext()) {
-            o = Optional.of(playerShoot.iterator().next());
-        }
-
-        p.setInputs(pmove, o);
+        p.setInputs(pmove, playerShoot);
         p.move();
 
         this.update(bulletsPlayer);
@@ -92,9 +92,9 @@ public final class GameModel {
 
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
-        /*if (p.getLife() <= 0) {
-            gameOver = true;
-        }*/
+        /*
+         * if (p.getLife() <= 0) { gameOver = true; }
+         */
     }
 
     private void shoot(final Collection<Bullet> bullets, final Character a) {

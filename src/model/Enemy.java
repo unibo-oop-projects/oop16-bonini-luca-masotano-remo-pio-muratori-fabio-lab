@@ -11,6 +11,10 @@ import java.util.Collection;
  */
 public class Enemy extends Character {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 7584451913576603917L;
     private MovementStrategy ms = new Stactionary();
     private int limitRateOfFire;
 

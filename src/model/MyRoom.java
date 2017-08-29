@@ -1,11 +1,16 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public class MyRoom {
+public class MyRoom implements Serializable {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -5753259252379074133L;
     private List<Enemy> e;
     private final List<Direction> d;
     // private final List<HitboxRectangle> doors;
