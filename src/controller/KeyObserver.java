@@ -3,6 +3,8 @@ package controller;
 import javafx.event.Event;
 import javafx.scene.input.KeyEvent;
 import model.Direction;
+import view.ViewEvent;
+import view.ViewEvent.EventType;
 
 /**
  * Implements interface InputHandler.
@@ -10,42 +12,49 @@ import model.Direction;
 public class KeyObserver implements Observer {
 
     @Override
-    public void onNotify(final Event e) {
+    public void onNotify(final ViewEvent e) {
+        //da migliorare
+        if (e.getMessage().equals("ESCAPE")) {
+            if (e.getType().equals(EventType.KEY_RELEASED)) {
+                ControllerImpl.get().stopGameLoop();
+            } else if (e.getType().equals(EventType.KEY_PRESSED)) {
+                ControllerImpl.get().resumeGameLoop();
+            }
+        }
+        if (e.getType().equals(EventType.KEY_PRESSED)) {
+            addKey(e.getMessage());
 
-        if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            addKey((KeyEvent) e);
-
-        } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-            removeKey((KeyEvent) e);
+        } else if (e.getType().equals(EventType.KEY_RELEASED)) {
+            removeKey(e.getMessage());
         }
 
     }
 
-    private void addKey(final KeyEvent e) {
+    private void addKey(final String e) {
 
-        switch (e.getCode()) {
-        case W:
+        switch (e) {
+        case "W":
             ControllerImpl.get().addMovements(Direction.UP);
             break;
-        case A:
+        case "A":
             ControllerImpl.get().addMovements(Direction.LEFT);
             break;
-        case S:
+        case "S":
             ControllerImpl.get().addMovements(Direction.DOWN);
             break;
-        case D:
+        case "D":
             ControllerImpl.get().addMovements(Direction.RIGHT);
             break;
-        case UP:
+        case "UP":
             ControllerImpl.get().addShoots(Direction.UP);
             break;
-        case LEFT:
+        case "LEFT":
             ControllerImpl.get().addShoots(Direction.LEFT);
             break;
-        case DOWN:
+        case "DOWN":
             ControllerImpl.get().addShoots(Direction.DOWN);
             break;
-        case RIGHT:
+        case "RIGHT":
             ControllerImpl.get().addShoots(Direction.RIGHT);
             break;
         default:
@@ -53,31 +62,31 @@ public class KeyObserver implements Observer {
         }
     }
 
-    private void removeKey(final KeyEvent e) {
+    private void removeKey(final String e) {
 
-        switch (e.getCode()) {
-        case W:
+        switch (e) {
+        case "W":
             ControllerImpl.get().removeMovements(Direction.UP);
             break;
-        case A:
+        case "A":
             ControllerImpl.get().removeMovements(Direction.LEFT);
             break;
-        case S:
+        case "S":
             ControllerImpl.get().removeMovements(Direction.DOWN);
             break;
-        case D:
+        case "D":
             ControllerImpl.get().removeMovements(Direction.RIGHT);
             break;
-        case UP:
+        case "UP":
             ControllerImpl.get().removeShoots(Direction.UP);
             break;
-        case LEFT:
+        case "LEFT":
             ControllerImpl.get().removeShoots(Direction.LEFT);
             break;
-        case DOWN:
+        case "DOWN":
             ControllerImpl.get().removeShoots(Direction.DOWN);
             break;
-        case RIGHT:
+        case "RIGHT":
             ControllerImpl.get().removeShoots(Direction.RIGHT);
             break;
         default:

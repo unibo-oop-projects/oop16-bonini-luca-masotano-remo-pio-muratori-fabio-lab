@@ -76,6 +76,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void stopGameLoop() {
+        this.cleanKeys();
         gameloop.stop();
 
     }
