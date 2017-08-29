@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 /**
@@ -8,7 +9,11 @@ import java.util.Objects;
  * coordinate determines the hitbox of an entity.
  *
  */
-public class Hitbox {
+public class Hitbox implements Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 4280161680607338579L;
     private double x;
     private double y;
 
@@ -47,7 +52,8 @@ public class Hitbox {
             return false;
         }
         final Hitbox other = (Hitbox) obj;
-        return Double.doubleToLongBits(y) == Double.doubleToLongBits(other.y) && Double.doubleToLongBits(x) == Double.doubleToLongBits(other.x);
+        return Double.doubleToLongBits(y) == Double.doubleToLongBits(other.y)
+                && Double.doubleToLongBits(x) == Double.doubleToLongBits(other.x);
     }
 
     @Override

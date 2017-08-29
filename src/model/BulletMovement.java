@@ -1,8 +1,11 @@
 package model;
 
-import javafx.geometry.Point2D;
-
 public class BulletMovement implements MovementStrategy {
+
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -8343307789873174063L;
 
     @Override
     public Hitbox movement(Hitbox h, double steps, double angle) {

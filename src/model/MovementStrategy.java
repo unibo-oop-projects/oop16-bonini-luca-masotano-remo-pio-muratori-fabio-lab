@@ -1,19 +1,21 @@
 package model;
 
-import javafx.geometry.Point2D;
+import java.io.Serializable;
 
 /**
  * 
- * The logic of Movement. This interface represents a path or movement 
- * followed by movable entities.
+ * The logic of Movement. This interface represents a path or movement followed
+ * by movable entities.
  *
  */
-public interface MovementStrategy {
+public interface MovementStrategy extends Serializable {
 
     /**
      *
-     * @param h the coordinate Hitbox of the entity to be moved
-     * @param steps The steps covered by an entity type
+     * @param h
+     *            the coordinate Hitbox of the entity to be moved
+     * @param steps
+     *            The steps covered by an entity type
      */
     Hitbox movement(Hitbox h, double steps, double angle);
 }

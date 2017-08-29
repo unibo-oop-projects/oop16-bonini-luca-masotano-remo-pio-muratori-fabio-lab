@@ -1,5 +1,7 @@
 package model;
 
+import java.io.Serializable;
+
 /**
  * 
  * Base abstract class that defines the method move for all subclasses.
@@ -7,6 +9,10 @@ package model;
  */
 public abstract class MovableEntity implements Movable {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -1731480086869764267L;
     private double steps;
     private HitboxCircle h;
     private double contactDamage;

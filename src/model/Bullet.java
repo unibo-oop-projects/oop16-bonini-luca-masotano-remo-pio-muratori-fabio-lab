@@ -2,6 +2,10 @@ package model;
 
 public class Bullet extends MovableEntity {
     
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1466705058995317346L;
     private double angle;
     private MovementStrategy ms = new BulletMovement();
 

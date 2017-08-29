@@ -12,9 +12,13 @@ import java.util.Optional;
  */
 public class Player extends Character {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1228468980197930438L;
     private Collection<Direction> moveDirection;
     private double angle;
-    private Optional<Direction> shootDirection;
+    private Collection<Direction> shootDirection;
     private int limitRateOfFire;
 
     /**
@@ -27,7 +31,8 @@ public class Player extends Character {
     public Player(final HitboxCircle h, final double steps, final double damage, final double life,
             final int rateOfFire) {
         super();
-        // moveDirection = new ArrayList<Direction>();
+        moveDirection = new ArrayList<Direction>();
+        shootDirection = new ArrayList<Direction>();
         this.angle = 0;
         super.setHitbox(h);
         super.setSteps(steps);
@@ -39,33 +44,34 @@ public class Player extends Character {
 
     @Override
     public Collection<Bullet> shoot() {
-        Collection<Bullet> cb = new ArrayList();
+        Collection<Bullet> cb = new ArrayList<>();
         this.limitRateOfFire = this.limitRateOfFire <= 0 ? this.limitRateOfFire : this.limitRateOfFire - 1;
 
         if (this.limitRateOfFire == 0) {
 
             final HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
-            if (shootDirection.isPresent()) {
+            int angle = 0;
+            if (!shootDirection.isEmpty()) {
                 this.limitRateOfFire = super.getRateOfFire();
-                if (shootDirection.get().equals(Direction.RIGHT)) {
-                    cb.add(new Bullet(c, 8, 90, 1));
+                if (shootDirection.contains(Direction.RIGHT)) {
+                    angle = 90;
                 }
-                if (shootDirection.get().equals(Direction.LEFT)) {
-                    cb.add(new Bullet(c, 8, 270, 1));
+                if (shootDirection.contains(Direction.LEFT)) {
+                    angle = 270;
                 }
-                if (shootDirection.get().equals(Direction.UP)) {
-                    cb.add(new Bullet(c, 8, 0, 1));
+                if (shootDirection.contains(Direction.UP)) {
+                    angle = 0;
                 }
-                if (shootDirection.get().equals(Direction.DOWN)) {
-                    cb.add(new Bullet(c, 8, 180, 1));
+                if (shootDirection.contains(Direction.DOWN)) {
+                    angle = 180;
                 }
             }
+            cb.add(new Bullet(c, 8, angle, 1));
         }
 
         return cb;
     }
 
-    
     @Override
     public void move() {
         double x = 0;
@@ -93,7 +99,7 @@ public class Player extends Character {
         }
     }
 
-    public void setInputs(Collection<Direction> c, Optional<Direction> shoot) {
+    public void setInputs(Collection<Direction> c, Collection<Direction> shoot) {
         this.moveDirection = c;
         this.shootDirection = shoot;
     }
