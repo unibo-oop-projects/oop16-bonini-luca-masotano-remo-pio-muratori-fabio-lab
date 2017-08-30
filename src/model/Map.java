@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
-public class Map implements Serializable{
+public class Map implements Serializable {
 
     /**
      * 
@@ -65,15 +65,17 @@ public class Map implements Serializable{
 
             /* Generation of doors */
             /* Between 0 and 3 (inclusive) */
-            int maxDoors = rdoors.nextInt(Integer.MAX_VALUE) % 4;
+            int maxDoors = 1 + rdoors.nextInt(Integer.MAX_VALUE) % 4;
+            /* Can return duplicate values */
+            doors = Direction.getRandomDirections();
+            doors.removeAll(m.getDoors());
+            System.out.println("Generation of Room " + i + ", doors: " + doors);
+            if (maxDoors > 4 - m.getDoors().size()) {
+                maxDoors = 4 - m.getDoors().size();
+            }
+            System.out.println("Generation of Room " + i + ", maxdoors: " + maxDoors);
+            for (int j = 0; j < maxDoors; j++) {
 
-            for (int j = 0; j <= maxDoors; j++) {
-                /* Can return duplicate values */
-                doors = Direction.getRandomDirections();
-                doors.removeAll(m.getDoors());
-                if (maxDoors > m.getDoors().size()) {
-                    maxDoors = m.getDoors().size() - 1;
-                }
                 d = doors.get(j);
                 System.out.println("Created door " + d);
 
