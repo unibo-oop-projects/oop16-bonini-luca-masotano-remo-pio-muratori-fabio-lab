@@ -56,6 +56,11 @@ public class ViewEvent {
         /**
          * Button clicked event.
          */
-        BUTTON_CLICKED;
+        BUTTON_CLICKED,
+        
+        /**
+         * Closure detedted event.
+         */
+        CLOSE_REQUEST;
     }
 }
