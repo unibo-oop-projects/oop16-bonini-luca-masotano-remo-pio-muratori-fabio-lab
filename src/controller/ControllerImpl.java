@@ -61,6 +61,7 @@ public final class ControllerImpl implements Controller {
             byte[] data = bos.toByteArray();
             Files.write(Paths.get("save.bin"), data, StandardOpenOption.CREATE);
             bos.close();
+            gui.foundSavedGame(true);
         } catch (IOException e) {
             Log.getLog().write(e.getMessage());
             System.err.println(e);
@@ -84,6 +85,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void initView() {
         gui.init();
+        gui.foundSavedGame(isASavedGame());
 
     }
 
@@ -135,22 +137,25 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void loadGame() {
-        try {
-            ByteArrayInputStream bis = new ByteArrayInputStream(Files.readAllBytes(Paths.get("save.bin")));
-            ObjectInput in = null;
-            in = new ObjectInputStream(bis);
-            GameModel gm = (GameModel) in.readObject();
-            gameloop = new GameLoopImpl(gm);
-            gui.setMap(GameModel.getGameModel().getMap());
-            gui.setModelSizes(StandardRoom.getWidth(), StandardRoom.getHeight());
-            resumeGameLoop();
+        if (isASavedGame()) {
 
-        } catch (IOException e) {
-            e.printStackTrace();
+            try {
+                ByteArrayInputStream bis = new ByteArrayInputStream(Files.readAllBytes(Paths.get("save.bin")));
+                ObjectInput in = null;
+                in = new ObjectInputStream(bis);
+                GameModel gm = (GameModel) in.readObject();
+                gameloop = new GameLoopImpl(gm);
+                gui.setMap(GameModel.getGameModel().getMap());
+                gui.setModelSizes(StandardRoom.getWidth(), StandardRoom.getHeight());
+                resumeGameLoop();
 
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
+            } catch (IOException e) {
+                e.printStackTrace();
 
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
+
+            }
         }
 
     }
@@ -176,6 +181,15 @@ public final class ControllerImpl implements Controller {
     @Override
     public void removeShoots(final Direction d) {
         shoots.remove(d);
+
+    }
+
+    @Override
+    public boolean isASavedGame() {
+        if (Files.exists(Paths.get("save.bin"))) {
+            return true;
+        }
+        return false;
 
     }
 

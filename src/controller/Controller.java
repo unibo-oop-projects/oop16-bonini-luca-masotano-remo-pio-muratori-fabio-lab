@@ -93,4 +93,9 @@ public interface Controller {
      */
     void removeShoots(Direction d);
 
+    /**
+     * @return true if exists a saved game
+     */
+    boolean isASavedGame();
+
 }
