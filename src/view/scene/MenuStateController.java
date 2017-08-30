@@ -46,6 +46,9 @@ public class MenuStateController {
     @FXML
     private Button helpButton;
 
+    @FXML
+    private Button exitGame;
+
     private MainGUI guiManager;
 
     @FXML
@@ -56,6 +59,11 @@ public class MenuStateController {
         } else {
             System.out.println("No game to continue");
         }
+    }
+
+    @FXML
+    void exitGamePressed(final ActionEvent event) {
+        guiManager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "EXIT"));
     }
 
     @FXML

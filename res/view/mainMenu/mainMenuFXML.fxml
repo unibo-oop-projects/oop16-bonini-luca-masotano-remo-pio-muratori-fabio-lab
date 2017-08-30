@@ -21,6 +21,7 @@
             <Button fx:id="newGame" mnemonicParsing="false" onAction="#newGamePressed" text="New" />
             <Button fx:id="loadGame" mnemonicParsing="false" onAction="#loadGamePressed" text="Load" />
             <Button fx:id="continueGame" mnemonicParsing="false" onAction="#continueGamePressed" text="Continue" />
+            <Button fx:id="exitGame" mnemonicParsing="false" onAction="#exitGamePressed" text="Exit" />
          </children>
       </VBox>
    </center>

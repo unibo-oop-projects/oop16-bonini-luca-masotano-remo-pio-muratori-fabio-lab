@@ -7,6 +7,7 @@ import controller.KeyObserver;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import view.ViewEvent.EventType;
 import view.scene.MenuState;
 import view.scene.ViewState;
 
@@ -39,7 +40,7 @@ public class MainGUI extends Application {
         stage.show();
 
         stage.setOnCloseRequest(e -> {
-
+            this.sendEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
         });
     }
 
