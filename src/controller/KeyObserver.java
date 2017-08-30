@@ -1,7 +1,5 @@
 package controller;
 
-import javafx.event.Event;
-import javafx.scene.input.KeyEvent;
 import model.Direction;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
