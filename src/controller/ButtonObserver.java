@@ -21,6 +21,7 @@ public class ButtonObserver implements Observer {
                 break; 
             case "EXIT":
                 ControllerImpl.get().exit(); 
+                Runtime.getRuntime().exit(0);
                 break; 
             case "NEW_GAME":
                 ControllerImpl.get().newGame(); 
