@@ -15,10 +15,8 @@ public class MyRoom implements Serializable {
     private final List<Direction> d;
     // private final List<HitboxRectangle> doors;
     private final List<Integer> connections;
-    private final StandardRoom sr;
 
     public MyRoom(final List<Direction> d, final List<Integer> c, final List<Enemy> e) {
-        sr = StandardRoom.getStandardRoom();
         connections = c;
         // doors = new ArrayList<>();
         this.d = d;
@@ -59,7 +57,7 @@ public class MyRoom implements Serializable {
     }
 
     public List<HitboxRectangle> getWalls() {
-        return sr.getWalls();
+        return StandardRoom.getWalls();
     }
 
     /*

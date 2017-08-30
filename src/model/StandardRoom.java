@@ -15,7 +15,7 @@ public final class StandardRoom {
     private static final double DOOR_WIDTH = 200;
     private static final List<HitboxRectangle> DOORS = new ArrayList<HitboxRectangle>();
     private static final StandardRoom SR = new StandardRoom();
-    private final List<HitboxRectangle> walls;
+    private static List<HitboxRectangle> walls;
 
     private StandardRoom() {
         walls = new ArrayList<HitboxRectangle>();
@@ -97,7 +97,7 @@ public final class StandardRoom {
         throw new IllegalArgumentException();
     }
 
-    public List<HitboxRectangle> getWalls() {
+    public static List<HitboxRectangle> getWalls() {
         return Collections.unmodifiableCollection(walls).stream().collect(Collectors.toList());
     }
 }
