@@ -1,16 +1,11 @@
 package view.scene;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.URL;
 
-import controller.Input;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.AnchorPane;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -82,11 +77,12 @@ public final class GameState implements ViewState {
 
     @Override
     public void handleKeyRelease(final KeyEvent e) {
-        manager.sendEvent(new ViewEvent(EventType.KEY_RELEASED, e.getCode().toString().toUpperCase()));
-
+        String custMessage = e.getCode().toString().toUpperCase();
         if (e.getCode().equals(KeyCode.ESCAPE)) {
             manager.changeState(new PauseState(manager));
+            custMessage += "_GAME";
         }
+        manager.sendEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
     }
 
     @Override

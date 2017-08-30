@@ -1,7 +1,5 @@
 package view.scene;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javafx.fxml.FXMLLoader;

@@ -1,5 +1,7 @@
 package controller;
 
+import javafx.event.Event;
+import javafx.scene.input.KeyEvent;
 import model.Direction;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -11,21 +13,17 @@ public class KeyObserver implements Observer {
 
     @Override
     public void onNotify(final ViewEvent e) {
-        //da migliorare
-        if (e.getMessage().equals("ESCAPE")) {
-            if (e.getType().equals(EventType.KEY_RELEASED)) {
-                ControllerImpl.get().stopGameLoop();
-            } else if (e.getType().equals(EventType.KEY_PRESSED)) {
-                ControllerImpl.get().resumeGameLoop();
+        if (e.getMessage().equals("ESCAPE_GAME")) {
+            ControllerImpl.get().stopGameLoop();
+        } else if (e.getMessage().equals("ESCAPE_PAUSE")) {
+            ControllerImpl.get().resumeGameLoop();
+        } else { 
+            if (e.getType().equals(EventType.KEY_PRESSED)) {
+                addKey(e.getMessage());
+            } else if (e.getType().equals(EventType.KEY_RELEASED)) {
+                removeKey(e.getMessage());
             }
         }
-        if (e.getType().equals(EventType.KEY_PRESSED)) {
-            addKey(e.getMessage());
-
-        } else if (e.getType().equals(EventType.KEY_RELEASED)) {
-            removeKey(e.getMessage());
-        }
-
     }
 
     private void addKey(final String e) {
