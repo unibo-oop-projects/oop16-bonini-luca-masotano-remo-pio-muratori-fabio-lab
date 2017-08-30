@@ -94,4 +94,10 @@ public final class GameViewImpl implements GameView {
         }
         return singleton;
     }
+
+    @Override
+    public void foundSavedGame(boolean value) {
+       System.out.println("Saved game: " + value);
+        
+    }
 }

@@ -89,4 +89,12 @@ public interface GameView {
      *          the javaFX Application initialized
      */
     void setGUIReference(MainGUI mainGUI);
+
+    /**
+     *  If a saved game is found then view must be advised.
+     *
+     * @param value
+     *          true if there is a saved game, false otherwise.
+     */
+    void foundSavedGame(boolean value);
 }
