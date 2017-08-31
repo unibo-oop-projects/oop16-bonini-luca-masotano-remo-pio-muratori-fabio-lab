@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="container" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#keyPressed" onKeyReleased="#keyReleased" prefHeight="450.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.scene.MenuStateController">
+<BorderPane fx:id="container" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.scene.MenuStateController">
    <top>
       <Label contentDisplay="CENTER" rotate="-0.0" text="Like a BULLET" BorderPane.alignment="TOP_CENTER">
          <BorderPane.margin>
@@ -20,7 +20,6 @@
          <children>
             <Button fx:id="newGame" mnemonicParsing="false" onAction="#newGamePressed" text="New" />
             <Button fx:id="loadGame" mnemonicParsing="false" onAction="#loadGamePressed" text="Load" />
-            <Button fx:id="continueGame" mnemonicParsing="false" onAction="#continueGamePressed" text="Continue" />
             <Button fx:id="exitGame" mnemonicParsing="false" onAction="#exitGamePressed" text="Exit" />
          </children>
       </VBox>
@@ -30,12 +29,12 @@
          <right>
             <HBox BorderPane.alignment="CENTER">
                <children>
-                  <Button mnemonicParsing="false" text="Options">
+                  <Button fx:id="optionsButton" mnemonicParsing="false" onAction="#optionsButtonPressed" text="Options">
                      <HBox.margin>
                         <Insets right="10.0" />
                      </HBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" text="Credits" />
+                  <Button fx:id="creditsButton" mnemonicParsing="false" onAction="#creditsButtonPressed" text="Credits" />
                </children>
                <BorderPane.margin>
                   <Insets />
@@ -43,7 +42,7 @@
             </HBox>
          </right>
          <left>
-            <Button mnemonicParsing="false" text="?" BorderPane.alignment="CENTER" />
+            <Button fx:id="helpButton" mnemonicParsing="false" onAction="#helpButtonPressed" text="?" BorderPane.alignment="CENTER" />
          </left>
          <opaqueInsets>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

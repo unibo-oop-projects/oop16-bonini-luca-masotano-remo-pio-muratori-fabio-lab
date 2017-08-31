@@ -14,6 +14,7 @@ import view.MainGUI;
 public final class MenuState implements ViewState {
 
     private BorderPane root;
+    private MenuStateController controller;
 
     /**
      * Set the parent contents.
@@ -29,8 +30,7 @@ public final class MenuState implements ViewState {
             e.printStackTrace();
         }
 
-        final MenuStateController controller = 
-                loader.<MenuStateController>getController();
+        this.controller = loader.<MenuStateController>getController();
         controller.initData(manager);
     }
 
