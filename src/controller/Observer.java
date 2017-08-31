@@ -1,6 +1,5 @@
 package controller;
 
-import javafx.event.Event;
 import view.ViewEvent;
 
 /**
