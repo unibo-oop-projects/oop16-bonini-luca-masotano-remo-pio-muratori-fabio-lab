@@ -64,7 +64,7 @@ public final class ControllerImpl implements Controller {
             gui.foundSavedGame(true);
         } catch (IOException e) {
             Log.getLog().write(e.getMessage());
-            System.err.println(e);
+            e.printStackTrace();
         }
     }
 
@@ -84,8 +84,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initView() {
-        gui.init();
-        gui.foundSavedGame(isASavedGame());
+        gui.init(isASavedGame());
 
     }
 
