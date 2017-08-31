@@ -61,7 +61,6 @@ public final class ControllerImpl implements Controller {
             byte[] data = bos.toByteArray();
             Files.write(Paths.get("save.bin"), data, StandardOpenOption.CREATE);
             bos.close();
-            gui.foundSavedGame(true);
         } catch (IOException e) {
             Log.getLog().write(e.getMessage());
             e.printStackTrace();
@@ -78,6 +77,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void stopGameLoop() {
         this.cleanKeys();
+        gui.foundSavedGame(isASavedGame());
         gameloop.stop();
 
     }
@@ -185,10 +185,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public boolean isASavedGame() {
-        if (Files.exists(Paths.get("save.bin"))) {
-            return true;
-        }
-        return false;
+        return Files.exists(Paths.get("save.bin"));
 
     }
 
