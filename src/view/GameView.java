@@ -30,10 +30,10 @@ public interface GameView {
     /**
      * Initialize the view.
      * 
-     * @param observer
-     *          the view to controller communication is managed by this object
+     * @param savedGame
+     *          true if there is a saved game to load, false otherwise
      */
-    void init();
+    void init(boolean savedGame);
 
     /**
      * Provides room width and height; needed by view to render entities proportionally.

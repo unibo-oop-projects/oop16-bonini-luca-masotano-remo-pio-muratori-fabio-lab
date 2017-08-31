@@ -44,7 +44,7 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void init() {
+    public void init(final boolean savedGame) {
         Application.launch(MainGUI.class);
     }
 
