@@ -84,8 +84,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initView() {
-        gui.init();
-        gui.foundSavedGame(isASavedGame());
+        gui.init(isASavedGame());
 
     }
 
