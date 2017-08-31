@@ -20,22 +20,10 @@ public class MenuStateController {
     private BorderPane rootContainer;
 
     @FXML
-    private VBox centerContainer;
-
-    @FXML
     private Button newGame;
 
     @FXML
     private Button loadGame;
-
-    @FXML
-    private Button continueGame;
-
-    @FXML
-    private BorderPane lowerContainer;
-
-    @FXML
-    private HBox lowerRightContainer;
 
     @FXML
     private Button optionsButton;
@@ -52,37 +40,16 @@ public class MenuStateController {
     private MainGUI guiManager;
 
     @FXML
-    void continueGamePressed(final ActionEvent event) {
-        if (guiManager.getGameRunning()) {
-            guiManager.changeState(new GameState(guiManager));
-            guiManager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "RESUME"));
-        } else {
-            System.out.println("No game to continue");
-        }
-    }
-
-    @FXML
     void exitGamePressed(final ActionEvent event) {
         guiManager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "EXIT"));
     }
 
     @FXML
     void creditsButtonPressed(final ActionEvent event) {
-
     }
 
     @FXML
     void helpButtonPressed(final ActionEvent event) {
-
-    }
-
-    @FXML
-    void keyPressed(final KeyEvent event) {
-
-    }
-
-    @FXML
-    void keyReleased(final KeyEvent event) {
 
     }
 
@@ -103,6 +70,11 @@ public class MenuStateController {
 
     }
 
+    @FXML
+    private void initialize() {
+        
+    }
+
     /**
      * Set the MainGUI reference needed by other methods.
      * 
@@ -111,6 +83,9 @@ public class MenuStateController {
      */
     public void initData(final MainGUI manager) {
         this.guiManager = manager;
+        if (!guiManager.getGameRunning()) {
+            this.loadGame.setDisable(true);
+        }
     }
 
 }

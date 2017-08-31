@@ -96,8 +96,7 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void foundSavedGame(boolean value) {
-       System.out.println("Saved game: " + value);
-        
+    public void foundSavedGame(final boolean value) {
+        this.guiReference.setGameRunning(value);
     }
 }
