@@ -4,13 +4,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import controller.Observer;
 import controller.ModelWrapper;
 import javafx.application.Application;
-import javafx.application.Platform;
-import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
-import javafx.collections.ObservableList;
 import model.Map;
 import view.render.CanvasDrawerImpl;
 
@@ -44,7 +39,8 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void init() {
+    public void init(final boolean savedGame) {
+        this.foundSavedGame(savedGame);
         Application.launch(MainGUI.class);
     }
 
@@ -97,6 +93,6 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public void foundSavedGame(final boolean value) {
-        this.guiReference.setGameRunning(value);
+        MainGUI.setGameRunning(value);
     }
 }

@@ -20,7 +20,7 @@ public class MainGUI extends Application {
     private ViewState state;
     private Stage stage;
 
-    private boolean gameRunning;
+    private static boolean gameRunning;
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
@@ -32,7 +32,7 @@ public class MainGUI extends Application {
         stage.setTitle("Like A Bullet");
         stage.centerOnScreen();
         stage.sizeToScene();
-        //stage.setResizable(false);
+        stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
 
         this.changeState(new MenuState(this));
@@ -104,7 +104,7 @@ public class MainGUI extends Application {
      * @param value
      *          the value to set
      */
-    public void setGameRunning(final boolean value) {
+    public static void setGameRunning(final boolean value) {
         gameRunning = value;
     }
 
