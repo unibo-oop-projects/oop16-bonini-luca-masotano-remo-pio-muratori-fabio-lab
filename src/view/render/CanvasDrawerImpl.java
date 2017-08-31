@@ -21,7 +21,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private static final int STROKE_WIDTH = 4;
     private static final int LIFE_STROKE_WIDTH = 2;
-    private static final int MAP_ROOM_WIDTH = 30;
+    private static final int MAP_ROOM_WIDTH = 20;
     private static final int PLAYER_LIFE_RADIOUS = 40;
 
     private double scale = 1;
@@ -79,7 +79,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
         //map contents
         final GraphicsContext gc2 = mapCanvas.getGraphicsContext2D();
-        gc2.setFill(Color.BLACK);
+        gc2.clearRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
+        gc2.setFill(Color.rgb(50, 50, 50, 0.5));
         gc2.fillRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
 
         for (Entry<Pair<Integer, Integer>, Color> elem : temp.entrySet()) {

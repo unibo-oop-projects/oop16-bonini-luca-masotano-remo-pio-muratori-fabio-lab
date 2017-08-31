@@ -3,6 +3,7 @@ package view;
 import java.util.Objects;
 
 import controller.ButtonObserver;
+import controller.ClosureObserver;
 import controller.KeyObserver;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -48,6 +49,7 @@ public class MainGUI extends Application {
         this.subject = new Observable();
         this.subject.addObserver(new KeyObserver());
         this.subject.addObserver(new ButtonObserver());
+        this.subject.addObserver(new ClosureObserver());
     }
 
     /**

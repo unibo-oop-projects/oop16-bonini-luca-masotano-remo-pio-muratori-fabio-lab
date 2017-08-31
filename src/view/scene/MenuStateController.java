@@ -3,10 +3,7 @@ package view.scene;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -72,7 +69,7 @@ public class MenuStateController {
 
     @FXML
     private void initialize() {
-        
+
     }
 
     /**

@@ -26,7 +26,6 @@ public final class GameState implements ViewState {
      */
     public GameState(final MainGUI manager) {
         this.manager = manager;
-        this.manager.setGameRunning(true);
 
         FXMLLoader loader = new FXMLLoader();
         try {
@@ -62,7 +61,6 @@ public final class GameState implements ViewState {
     @Override
     public void handleGameEvent(final String string) {
         if (string.equals("go")) {
-            manager.setGameRunning(false);
             manager.changeState(new MenuState(manager));
         }
     }
