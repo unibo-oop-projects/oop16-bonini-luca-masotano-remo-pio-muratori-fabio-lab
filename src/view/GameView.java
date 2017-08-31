@@ -2,7 +2,6 @@ package view;
 
 import java.util.List;
 
-import controller.Observer;
 import controller.ModelWrapper;
 import model.Map;
 

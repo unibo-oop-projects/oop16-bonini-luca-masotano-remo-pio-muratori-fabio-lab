@@ -43,7 +43,7 @@ public class PauseState implements ViewState {
 
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                manager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "stop"));
+                manager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "STOP"));
                 manager.changeState(new MenuState(manager));
             }
         });
