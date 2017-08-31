@@ -31,6 +31,18 @@ public final class GameModel implements Serializable {
     }
 
     /**
+     * Reset the entire game with all its variables.
+     */
+    public void reset() {
+        m = new Map();
+        p = new Player(new HitboxCircle(100, 100, 30), 33, 0, 3, 5);
+        bulletsEnemy = new ArrayList<>();
+        bulletsPlayer = new ArrayList<>();
+        doorCollision = true;
+        gameOver = false;
+    }
+
+    /**
      * 
      * @param pmove
      *            Represents the direction where the player have to move.
@@ -160,22 +172,19 @@ public final class GameModel implements Serializable {
         return gameOver;
     }
 
-    /**
-     * Reset the entire game with all its variables.
-     */
-    public void reset() {
-        m = new Map();
-        p = new Player(new HitboxCircle(100, 100, 30), 33, 0, 3, 5);
-        bulletsEnemy = new ArrayList<>();
-        bulletsPlayer = new ArrayList<>();
+    private void changeRoom(final Direction cd) {
+        final Hitbox h = StandardRoom.getExitCoordinate(cd);
+        m.changeRoomByDoor(cd);
+        p.getHitbox().changePosition(h.getX(), h.getY());
         doorCollision = true;
-        gameOver = false;
+        bulletsEnemy.clear();
+        bulletsPlayer.clear();
     }
 
     private Collection<Direction> entityCollision(final MovableEntity a, final MovableEntity b) {
         HitboxCircle c1 = a.getHitbox();
         HitboxCircle c2 = b.getHitbox();
-        Collection<Direction> c = new ArrayList();
+        Collection<Direction> c = new ArrayList<>();
 
         double dx = c2.getX() - c1.getX();
         double dy = c2.getY() - c1.getY();
@@ -208,7 +217,13 @@ public final class GameModel implements Serializable {
         return c;
     }
 
-    private boolean checkInside(final MovableEntity a, HitboxRectangle b) {
+    /*private boolean checkPointInside(double x, double y, HitboxRectangle b) {
+
+        return x >= b.getX() && x <= b.getX() + b.getWidth() && y >= b.getY() && y <= b.getY() + b.getHeight();
+
+    }*/
+
+    private boolean checkEntityInside(final MovableEntity a, HitboxRectangle b) {
 
         return a.getHitbox().getX() >= b.getX() && a.getHitbox().getX() <= b.getX() + b.getWidth()
                 && a.getHitbox().getY() >= b.getY() && a.getHitbox().getY() <= b.getY() + b.getHeight();
@@ -220,19 +235,19 @@ public final class GameModel implements Serializable {
         final Collection<Direction> d = new ArrayList<>();
         final List<Direction> doors = m.getCurrentRoom().getDoors();
 
-        if (doors.contains(Direction.UP) && checkInside(a, StandardRoom.getDoor(Direction.UP))) {
+        if (doors.contains(Direction.UP) && checkEntityInside(a, StandardRoom.getDoor(Direction.UP))) {
             d.add(Direction.UP);
             changeRoom(Direction.UP);
         }
-        if (doors.contains(Direction.DOWN) && checkInside(a, StandardRoom.getDoor(Direction.DOWN))) {
+        if (doors.contains(Direction.DOWN) && checkEntityInside(a, StandardRoom.getDoor(Direction.DOWN))) {
             d.add(Direction.DOWN);
             changeRoom(Direction.DOWN);
         }
-        if (doors.contains(Direction.LEFT) && checkInside(a, StandardRoom.getDoor(Direction.LEFT))) {
+        if (doors.contains(Direction.LEFT) && checkEntityInside(a, StandardRoom.getDoor(Direction.LEFT))) {
             d.add(Direction.LEFT);
             changeRoom(Direction.LEFT);
         }
-        if (doors.contains(Direction.RIGHT) && checkInside(a, StandardRoom.getDoor(Direction.RIGHT))) {
+        if (doors.contains(Direction.RIGHT) && checkEntityInside(a, StandardRoom.getDoor(Direction.RIGHT))) {
             d.add(Direction.RIGHT);
             changeRoom(Direction.RIGHT);
         }
@@ -247,33 +262,28 @@ public final class GameModel implements Serializable {
 
         // North, restituire una collection contenente le direzione in cui NON
         // posso andare
-        if (!checkInside(a, room)) {
-            if (c.getY() >= room.getHeight()) {
+        if (!checkEntityInside(a, room)) {
+            if (c.getY() + c.getRadius() >= room.getHeight()) {
                 d.add(Direction.DOWN);
+                c.changePosition(c.getX(), room.getHeight());
             }
 
             if (c.getY() <= room.getY()) {
                 d.add(Direction.UP);
+                c.changePosition(c.getX(), room.getY());
             }
 
             if (c.getX() >= room.getWidth()) {
                 d.add(Direction.RIGHT);
+                c.changePosition(room.getWidth(), c.getY());
             }
 
             if (c.getX() <= room.getX()) {
                 d.add(Direction.LEFT);
+                c.changePosition(room.getX(), c.getY());
             }
         }
 
         return d;
-    }
-
-    private void changeRoom(final Direction cd) {
-        final Hitbox h = StandardRoom.getExitCoordinate(cd);
-        m.changeRoomByDoor(cd);
-        p.getHitbox().changePosition(h.getX(), h.getY());
-        doorCollision = true;
-        bulletsEnemy.clear();
-        bulletsPlayer.clear();
     }
 }

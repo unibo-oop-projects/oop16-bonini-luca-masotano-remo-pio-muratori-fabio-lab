@@ -9,8 +9,13 @@ import java.util.Collection;
  */
 public abstract class Character extends MovableEntity {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1371676753424457720L;
     private double life;
     private int rateOfFire;
+    private int knockbackDelay;
 
     /**
      * Create a bullet shoot by this character.
@@ -25,6 +30,10 @@ public abstract class Character extends MovableEntity {
         shoot();
     }
 
+    public void setKnockbackDelay(int delay, int angle) {
+        this.knockbackDelay = delay;
+    }
+
     public void takeDamage(double dmg) {
         setLife(getLife() - dmg);
     }
@@ -35,6 +44,10 @@ public abstract class Character extends MovableEntity {
 
     public int getRateOfFire() {
         return rateOfFire;
+    }
+
+    public int getKnockbackDelay() {
+        return knockbackDelay;
     }
 
     protected void setLife(final double life) {
