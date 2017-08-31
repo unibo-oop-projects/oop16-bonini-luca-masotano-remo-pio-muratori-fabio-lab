@@ -103,7 +103,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     }
 
     private void update(final double delta) {
-        gm.update(ControllerImpl.get().getObserverMovements(), ControllerImpl.get().getObserverShoot(), delta);
+        gm.update(new ArrayList<Direction>(ControllerImpl.get().getObserverMovements()), ControllerImpl.get().getObserverShoot(), delta);
 
     }
 
