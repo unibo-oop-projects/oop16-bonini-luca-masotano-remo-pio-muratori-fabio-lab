@@ -57,12 +57,6 @@ public class Map implements Serializable {
             m = map.get(i);
             System.out.println("Generation of Room " + i);
 
-            /* Generation of enemies */
-            maxEnemies = renemies.nextInt(25);
-            for (int j = 0; j < maxEnemies; j++) {
-                e.add(Enemies.getEnemy(EnemyType.getRandomEnemy()));
-            }
-
             /* Generation of doors */
             /* Between 0 and 3 (inclusive) */
             int maxDoors = 1 + rdoors.nextInt(Integer.MAX_VALUE) % 4;
@@ -75,7 +69,6 @@ public class Map implements Serializable {
             }
             System.out.println("Generation of Room " + i + ", maxdoors: " + maxDoors);
             for (int j = 0; j < maxDoors; j++) {
-
                 d = doors.get(j);
                 System.out.println("Created door " + d);
 
@@ -85,6 +78,11 @@ public class Map implements Serializable {
                 if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && roomCreated <= limitRoom) {
                     // The actual room doesn't have this door yet and this
                     // position is free
+                    /* Generation of enemies */
+                    maxEnemies = renemies.nextInt(25);
+                    for (int k = 0; k < maxEnemies; k++) {
+                        e.add(Enemies.getEnemy(EnemyType.getRandomEnemy()));
+                    }
                     m.addDoors(d);
                     position.add(positionOf(h, d));
                     m2.addDoors(Direction.getOpposite(d));
@@ -93,6 +91,7 @@ public class Map implements Serializable {
                     map.add(m2);
                     m.addConnection(map.indexOf(m2));
                     roomCreated++;
+                    e.clear();
                     System.out.println("Added Room " + map.indexOf(m2) + " at door " + d);
 
                 } else if (!m.getDoors().contains(d) && position.contains(positionOf(h, d))) {
@@ -105,7 +104,6 @@ public class Map implements Serializable {
                     m2.addConnection(map.indexOf(m));
                 }
             }
-            e.clear();
 
         }
 
