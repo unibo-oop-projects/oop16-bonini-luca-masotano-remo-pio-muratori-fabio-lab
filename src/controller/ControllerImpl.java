@@ -84,7 +84,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initView() {
-        gui.init(isASavedGame());
+        gui.init(isASavedGame(), StandardRoom.getWidth(), StandardRoom.getHeight());
 
     }
 
@@ -97,7 +97,6 @@ public final class ControllerImpl implements Controller {
     public void newGame() {
         gameloop = new GameLoopImpl();
         gui.setMap(GameModel.getGameModel().getMap());
-        gui.setModelSizes(StandardRoom.getWidth(), StandardRoom.getHeight());
         resumeGameLoop();
 
     }
