@@ -7,6 +7,7 @@ import controller.ModelWrapper;
 import javafx.application.Application;
 import model.Map;
 import view.render.CanvasDrawer;
+import view.render.CanvasDrawerImpl;
 
 /**
  * Implementation of GameView Interface;
@@ -35,7 +36,8 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void init(final boolean savedGame) {
+    public void init(final boolean savedGame, final double width, final double height) {
+        CanvasDrawerImpl.setModelSizes(width, height);
         this.foundSavedGame(savedGame);
         Application.launch(MainGUI.class);
     }
@@ -49,11 +51,6 @@ public final class GameViewImpl implements GameView {
     @Override
     public void setStaticCollection(final List<ModelWrapper> collection) {
         drawerReference.setStaticCollection(collection);
-    }
-
-    @Override
-    public void setModelSizes(final double width, final double height) {
-        drawerReference.setScale(width, height);
     }
 
     @Override

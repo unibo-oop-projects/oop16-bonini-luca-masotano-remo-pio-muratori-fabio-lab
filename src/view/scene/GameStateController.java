@@ -1,7 +1,5 @@
 package view.scene;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.AnchorPane;
@@ -32,19 +30,8 @@ public class GameStateController {
      *          the class who manage the view
      */
     public void initData(final MainGUI manager) {
-        manager.getStage().widthProperty().addListener(new ChangeListener<Number>() {
-            @Override
-            public void changed(final ObservableValue<? extends Number> observableValue, final Number number, final Number number2) {
-                System.out.println(number2);
-            }
-        });
-
-        manager.getStage().heightProperty().addListener(new ChangeListener<Number>() {
-            @Override
-            public void changed(final ObservableValue<? extends Number> observableValue, final Number number, final Number number2) {
-                System.out.println(number2);
-            }
-        });
+        roomCanvas.heightProperty().bind(manager.getStage().getScene().heightProperty());
+        roomCanvas.widthProperty().bind(manager.getStage().getScene().widthProperty());
     }
 
 }

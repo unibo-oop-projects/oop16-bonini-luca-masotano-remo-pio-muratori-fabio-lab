@@ -33,9 +33,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private static final double MAP_HEIGHT = 150.0;
     private static final double MAP_ROOM_WIDTH = 20;
 
-    private double scale;
     private GraphicsContext gc;
 
+    private static double modelWidth;
+    private static double modelHeight;
     private Map world;
     private java.util.Map<Pair<Integer, Integer>, Color> temp = new HashMap<>();
     private Collection<ModelWrapper> staticCollection;
@@ -61,11 +62,6 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         this.drawDynamicRoomContents();
         this.drawPlayerLife();
         this.drawMap();
-    }
-
-    @Override
-    public void setScale(final double width, final double height) {
-        this.scale = gc.getCanvas().getWidth() / width;
     }
 
     @Override
@@ -130,10 +126,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         for (final ModelWrapper elem : staticCollection) {
             gc.setFill(elem.getSprite());
             gc.fillRect(
-                    elem.getX() * scale, 
-                    elem.getY() * scale, 
-                    elem.getWidth() * scale, 
-                    elem.getHeight() * scale);
+                    this.convertModelX(elem.getX()), 
+                    this.convertModelY(elem.getY()), 
+                    this.convertModelX(elem.getWidth()), 
+                    this.convertModelY(elem.getHeight()));
         }
     }
 
@@ -142,10 +138,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         for (final ModelWrapper elem : dynamicCollection) {
             gc.setStroke(elem.getSprite());
             gc.strokeOval(
-                    (elem.getX() - elem.getWidth() / 2) * scale, 
-                    (elem.getY() - elem.getHeight() / 2) * scale, 
-                    elem.getWidth() * scale, 
-                    elem.getHeight() * scale);
+                    this.convertModelX((elem.getX() - elem.getWidth() / 2)), 
+                    this.convertModelY((elem.getY() - elem.getHeight() / 2)), 
+                    this.convertModelX(elem.getWidth()), 
+                    this.convertModelY(elem.getHeight()));
         }
     }
 
@@ -153,30 +149,67 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         for (int i = 0; i < playerLife; i++) {
             gc.setStroke(Color.BLACK);
             gc.setLineWidth(PLAYER_LIFE_STROKE);
-            gc.strokeOval(10  + (PLAYER_LIFE_WIDTH / 2 + 10) * i, 10, PLAYER_LIFE_WIDTH / 2, PLAYER_LIFE_WIDTH / 2);
+            gc.strokeOval(
+                    this.convertViewX(10  + (PLAYER_LIFE_WIDTH / 2 + 10) * i), 
+                    this.convertViewY(10), 
+                    this.convertViewX(PLAYER_LIFE_WIDTH / 2), 
+                    this.convertViewY(PLAYER_LIFE_WIDTH / 2));
             gc.setFill(Color.RED);
-            gc.fillOval(10  + (PLAYER_LIFE_WIDTH / 2 + 10) * i, 10, PLAYER_LIFE_WIDTH / 2, PLAYER_LIFE_WIDTH / 2);
+            gc.fillOval(
+                    this.convertViewX(10  + (PLAYER_LIFE_WIDTH / 2 + 10) * i),
+                    this.convertViewY(10),
+                    this.convertViewX(PLAYER_LIFE_WIDTH / 2),
+                    this.convertViewY(PLAYER_LIFE_WIDTH / 2));
         }
     }
 
     private void drawMap() {
-        double xof = convertToTrueValue(MAP_X + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2);
-        double yof = convertToTrueValue(MAP_Y + MAP_HEIGHT / 2 - MAP_ROOM_WIDTH / 2);
-
         recursiveExplore(world.getCurrentRoom(), null, 0, 0);
 
         gc.setFill(Color.rgb(50, 50, 50, 0.5));
-        gc.fillRect(MAP_X, MAP_Y, MAP_WIDTH, MAP_HEIGHT);
+        gc.fillRect(
+                this.convertViewX(MAP_X), 
+                this.convertViewY(MAP_Y), 
+                this.convertViewX(MAP_WIDTH), 
+                this.convertViewY(MAP_HEIGHT));
 
         for (Entry<Pair<Integer, Integer>, Color> elem : temp.entrySet()) {
             gc.setFill(elem.getValue());
-            gc.fillRect(elem.getKey().getX() * MAP_ROOM_WIDTH + xof + 2, elem.getKey().getY() * MAP_ROOM_WIDTH + yof + 2, MAP_ROOM_WIDTH - 4, MAP_ROOM_WIDTH - 4);
+            gc.fillRect(
+                    this.convertViewX(elem.getKey().getX() * MAP_ROOM_WIDTH + MAP_X + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2 + 2),
+                    this.convertViewY(elem.getKey().getY() * MAP_ROOM_WIDTH + MAP_Y + MAP_HEIGHT / 2 - MAP_ROOM_WIDTH / 2 + 2), 
+                    this.convertViewX(MAP_ROOM_WIDTH - 4),
+                    this.convertViewY(MAP_ROOM_WIDTH - 4));
         }
 
         temp.clear();
     }
 
-    private double convertToTrueValue(final double value) {
-        return value;
+    private double convertModelX(final double value) {
+        return (gc.getCanvas().getWidth() / modelWidth) * value;
+    }
+
+    private double convertModelY(final double value) {
+        return (gc.getCanvas().getHeight() / modelHeight) * value;
+    }
+
+    private double convertViewX(final double value) {
+        return value * this.gc.getCanvas().getWidth() / 800;
+    }
+
+    private double convertViewY(final double value) {
+        return value * this.gc.getCanvas().getHeight() / 450;
+    }
+    /**
+     * Provides the model room dimensions to scale objects properly.
+     * 
+     * @param width
+     *          the width of a model room
+     * @param height
+     *          the height of a model room
+     */
+    public static void setModelSizes(final double width, final double height) {
+        modelWidth = width;
+        modelHeight = height;
     }
 }

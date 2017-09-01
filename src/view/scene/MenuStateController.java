@@ -67,11 +67,6 @@ public class MenuStateController {
 
     }
 
-    @FXML
-    private void initialize() {
-
-    }
-
     /**
      * Set the MainGUI reference needed by other methods.
      * 

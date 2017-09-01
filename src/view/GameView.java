@@ -32,18 +32,12 @@ public interface GameView {
      * 
      * @param savedGame
      *          true if there is a saved game to load, false otherwise
-     */
-    void init(boolean savedGame);
-
-    /**
-     * Provides room width and height; needed by view to render entities proportionally.
-     * 
      * @param width
      *          the width of the generic room
      * @param height
      *          the height of  the generic room
      */
-    void setModelSizes(double width, double height); 
+    void init(boolean savedGame, double width, double height);
 
     /**
      * Provides to the view the numeric value of player life; required to display correctly player life in game.

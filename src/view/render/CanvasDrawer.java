@@ -16,16 +16,6 @@ public interface CanvasDrawer {
     void draw();
 
     /**
-     * Provides the canvas the model room dimensions to scale rendered objects properly.
-     * 
-     * @param width
-     *          the model room width
-     * @param height
-     *          the model room height
-     */
-    void setScale(double width, double height);
-
-    /**
      * Setter of the variable staticCollections; here are contained all the "unmovable" objects of a room like doors and walls.
      * 
      * @param collection
@@ -56,5 +46,4 @@ public interface CanvasDrawer {
      *          the model player life
      */
     void setPlayerLife(double life);
-
 }
