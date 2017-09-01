@@ -43,7 +43,7 @@ public class PauseState implements ViewState {
 
         main.setOnAction(new EventHandler<ActionEvent>() {
             @Override public void handle(final ActionEvent e) {
-                manager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "STOP"));
+                manager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "STOP"));
                 manager.changeState(new MenuState(manager));
             }
         });
@@ -66,12 +66,12 @@ public class PauseState implements ViewState {
             manager.changeState(new GameState(manager));
             custMessage += "_PAUSE";
         }
-        manager.sendEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
+        manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
     }
 
     @Override
     public void handleKeyPress(final KeyEvent e) {
-        manager.sendEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
+        manager.sendViewEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
     }
 
     @Override

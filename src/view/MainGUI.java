@@ -33,7 +33,7 @@ public class MainGUI extends Application {
         stage.setTitle("Like A Bullet");
         stage.centerOnScreen();
         stage.sizeToScene();
-        stage.setResizable(false);
+        //stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
 
         this.changeState(new MenuState(this));
@@ -41,7 +41,7 @@ public class MainGUI extends Application {
         stage.show();
 
         stage.setOnCloseRequest(e -> {
-            this.sendEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
+            this.sendViewEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
         });
     }
 
@@ -81,16 +81,6 @@ public class MainGUI extends Application {
     }
 
     /**
-     * Used to receive calls from GameView to manage specific events of the game like "game over" or "room change".
-     * 
-     * @param string
-     *          the specific event identifier
-     */
-    public void receiveGameEvent(final String string) {
-        this.state.handleGameEvent(string);
-    }
-
-    /**
      * Getter of gameRunning.
      * 
      * @return
@@ -116,7 +106,27 @@ public class MainGUI extends Application {
      * @param event
      *          the specific ViewEvent event occurred
      */
-    public void sendEvent(final ViewEvent event) {
+    public void sendViewEvent(final ViewEvent event) {
         subject.notifyAll(event);
+    }
+
+    /**
+     * Used to receive calls from GameView to manage specific events of the game like "game over" or "room change".
+     * 
+     * @param string
+     *          the specific event identifier
+     */
+    public void receiveGameEvent(final String string) {
+        this.state.handleGameEvent(string);
+    }
+
+    /**
+     * Getter of the variable stage.
+     * 
+     * @return
+     *          the stage used by the application
+     */
+    public Stage getStage() {
+        return stage;
     }
 }

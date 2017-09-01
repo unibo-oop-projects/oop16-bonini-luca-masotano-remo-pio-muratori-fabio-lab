@@ -50,12 +50,12 @@ public final class GameState implements ViewState {
             manager.changeState(new PauseState(manager));
             custMessage += "_GAME";
         }
-        manager.sendEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
+        manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
     }
 
     @Override
     public void handleKeyPress(final KeyEvent e) {
-        manager.sendEvent(new ViewEvent(EventType.KEY_PRESSED,  e.getCode().toString().toUpperCase()));
+        manager.sendViewEvent(new ViewEvent(EventType.KEY_PRESSED,  e.getCode().toString().toUpperCase()));
     }
 
     @Override

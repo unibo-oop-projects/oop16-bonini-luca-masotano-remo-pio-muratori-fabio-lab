@@ -38,7 +38,7 @@ public class MenuStateController {
 
     @FXML
     void exitGamePressed(final ActionEvent event) {
-        guiManager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "EXIT"));
+        guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "EXIT"));
     }
 
     @FXML
@@ -53,13 +53,13 @@ public class MenuStateController {
     @FXML
     void loadGamePressed(final ActionEvent event) {
         guiManager.changeState(new GameState(guiManager));
-        guiManager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "LOAD_GAME"));
+        guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "LOAD_GAME"));
     }
 
     @FXML
     void newGamePressed(final ActionEvent event) {
         guiManager.changeState(new GameState(guiManager));
-        guiManager.sendEvent(new ViewEvent(EventType.BUTTON_CLICKED, "NEW_GAME"));
+        guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "NEW_GAME"));
     }
 
     @FXML

@@ -3,7 +3,6 @@ package view.render;
 import java.util.List;
 
 import controller.ModelWrapper;
-import javafx.scene.canvas.Canvas;
 import model.Map;
 
 /**
@@ -15,16 +14,6 @@ public interface CanvasDrawer {
      * Draw on canvas model contents.
      */
     void draw();
-
-    /**
-     * Set the working canvas displayed in the Scene.
-     * 
-     * @param roomCanvas
-     *          the canvas dedicated to draw the room and room contents
-     * @param mapCanvas
-     *          the canvas dedicated to draw the map and player room position
-     */
-    void setGraphicsContext(Canvas roomCanvas, Canvas mapCanvas);
 
     /**
      * Provides the canvas the model room dimensions to scale rendered objects properly.
