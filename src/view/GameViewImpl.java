@@ -1,13 +1,12 @@
 package view;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 import controller.ModelWrapper;
 import javafx.application.Application;
 import model.Map;
-import view.render.CanvasDrawerImpl;
+import view.render.CanvasDrawer;
 
 /**
  * Implementation of GameView Interface;
@@ -15,27 +14,24 @@ import view.render.CanvasDrawerImpl;
  */
 public final class GameViewImpl implements GameView {
 
-    private double playerLife;
-    private Map worldMap;
-
-    private List<ModelWrapper> staticObsObj;
     private MainGUI guiReference;
+    private CanvasDrawer drawerReference;
 
     private static GameView singleton;
 
     private GameViewImpl() { 
     }
 
-    @Override
-    public void setDynamicCollection(final List<ModelWrapper> collection) {
-       CanvasDrawerImpl.getSingleton().drawRoom(staticObsObj, 
-            collection, playerLife);
-    }
-
-    @Override
-    public void setStaticCollection(final List<ModelWrapper> collection) {
-        CanvasDrawerImpl.getSingleton().drawMap(worldMap);
-        this.staticObsObj = Collections.unmodifiableList(collection);
+    /**
+     * Provides the lazy singleton of this class.
+     * @return
+     *          the singleton of this class
+     */
+    public static GameView get() {
+        if (Objects.isNull(singleton)) {
+            singleton = new GameViewImpl();
+        }
+        return singleton;
     }
 
     @Override
@@ -45,18 +41,29 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
+    public void setDynamicCollection(final List<ModelWrapper> collection) {
+        drawerReference.setDynamicCollection(collection);
+        drawerReference.draw();
+    }
+
+    @Override
+    public void setStaticCollection(final List<ModelWrapper> collection) {
+        drawerReference.setStaticCollection(collection);
+    }
+
+    @Override
     public void setModelSizes(final double width, final double height) {
-        CanvasDrawerImpl.getSingleton().setScale(width, height);
+        drawerReference.setScale(width, height);
     }
 
     @Override
     public void setPlayerLife(final double life) {
-        this.playerLife = life;
+        drawerReference.setPlayerLife(life);
     }
 
     @Override
     public void setMap(final Map world) {
-        this.worldMap = world;
+        drawerReference.setMap(world);
     }
 
     @Override
@@ -70,6 +77,11 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
+    public void setDrawerReference(final CanvasDrawer drawer) {
+        this.drawerReference = drawer;
+    }
+
+    @Override
     public void roomChanging() {
         guiReference.receiveGameEvent("rc");
     }
@@ -77,18 +89,6 @@ public final class GameViewImpl implements GameView {
     @Override
     public void gameOver(final boolean victory) {
         guiReference.receiveGameEvent("go");
-    }
-
-    /**
-     * Provides the lazy singleton of this class.
-     * @return
-     *          the singleton of this class
-     */
-    public static GameView get() {
-        if (Objects.isNull(singleton)) {
-            singleton = new GameViewImpl();
-        }
-        return singleton;
     }
 
     @Override

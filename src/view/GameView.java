@@ -4,6 +4,7 @@ import java.util.List;
 
 import controller.ModelWrapper;
 import model.Map;
+import view.render.CanvasDrawer;
 
 /**
  * Manage the game view providing methods used by the controller.
@@ -88,6 +89,14 @@ public interface GameView {
      *          the javaFX Application initialized
      */
     void setGUIReference(MainGUI mainGUI);
+
+    /**
+     * Set a CanvasDrawer variable.
+     * 
+     * @param drawer
+     *          the object used to draw model objects on canvas.
+     */
+    void setDrawerReference(CanvasDrawer drawer);
 
     /**
      *  If a saved game is found then view must be advised.

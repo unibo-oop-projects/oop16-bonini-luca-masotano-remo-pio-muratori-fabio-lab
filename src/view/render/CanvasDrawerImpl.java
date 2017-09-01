@@ -1,9 +1,9 @@
 package view.render;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map.Entry;
-import java.util.Objects;
 
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
@@ -24,23 +24,52 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private static final int MAP_ROOM_WIDTH = 20;
     private static final int PLAYER_LIFE_RADIOUS = 40;
 
-    private double scale = 1;
-    private Canvas roomCanvas;
-    private Canvas mapCanvas;
+    private double scale;
+    private GraphicsContext gc;
+    private GraphicsContext gc2;
 
     private Map world;
     private java.util.Map<Pair<Integer, Integer>, Color> temp = new HashMap<>();
+    private Collection<ModelWrapper> staticCollection;
+    private Collection<ModelWrapper> dynamicCollection;
+    private int playerLife;
 
-    private static CanvasDrawerImpl singleton;
-
-    private CanvasDrawerImpl() { }
+    /**
+     * Constructor of the class CanvasDrawerImpl.
+     * 
+     * @param roomCanvas
+     *          the main Canvas used in the game scene
+     * @param mapCanvas
+     *          the map Canvas used in the game scene
+     */
+    public CanvasDrawerImpl(final Canvas roomCanvas, final Canvas mapCanvas) {
+        this.gc = roomCanvas.getGraphicsContext2D();
+        this.gc2 = mapCanvas.getGraphicsContext2D();
+    }
 
     @Override
-    public void drawRoom(final List<ModelWrapper> staticCollection, final List<ModelWrapper> dynamicCollection, final double playerLife) {
-        //room contents
-        final GraphicsContext gc = roomCanvas.getGraphicsContext2D();
+    public void draw() {
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
+        gc2.clearRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
 
+        this.drawStaticRoomContents();
+        this.drawDynamicRoomContents();
+        this.drawPlayerLife();
+        this.drawMap();
+    }
+
+    @Override
+    public void setGraphicsContext(final Canvas roomCanvas, final Canvas mapCanvas) {
+        this.gc = roomCanvas.getGraphicsContext2D();
+        this.gc2 = mapCanvas.getGraphicsContext2D();
+    } 
+
+    @Override
+    public void setScale(final double width, final double height) {
+        this.scale = gc.getCanvas().getWidth() / width;
+    }
+
+    private void drawDynamicRoomContents() {
         gc.setLineWidth(STROKE_WIDTH);
         for (final ModelWrapper elem : dynamicCollection) {
             gc.setStroke(elem.getSprite());
@@ -50,16 +79,9 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                     elem.getWidth() * scale, 
                     elem.getHeight() * scale);
         }
-        for (final ModelWrapper elem : staticCollection) {
-            gc.setFill(elem.getSprite());
-            gc.fillRect(
-                    elem.getX() * scale, 
-                    elem.getY() * scale, 
-                    elem.getWidth() * scale, 
-                    elem.getHeight() * scale);
-        }
+    }
 
-        //player life
+    private void drawPlayerLife() {
         for (int i = 0; i < playerLife; i++) {
             gc.setStroke(Color.BLACK);
             gc.setLineWidth(LIFE_STROKE_WIDTH);
@@ -69,17 +91,12 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         }
     }
 
-    @Override
-    public void drawMap(final Map world) {
-        this.world = world;
-        double xof = mapCanvas.getWidth() / 2 - MAP_ROOM_WIDTH / 2;
-        double yof = mapCanvas.getHeight() / 2 - MAP_ROOM_WIDTH / 2;
+    private void drawMap() {
+        double xof = gc2.getCanvas().getWidth() / 2 - MAP_ROOM_WIDTH / 2;
+        double yof = gc2.getCanvas().getHeight() / 2 - MAP_ROOM_WIDTH / 2;
 
         recursiveExplore(world.getCurrentRoom(), null, 0, 0);
 
-        //map contents
-        final GraphicsContext gc2 = mapCanvas.getGraphicsContext2D();
-        gc2.clearRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
         gc2.setFill(Color.rgb(50, 50, 50, 0.5));
         gc2.fillRect(0, 0, gc2.getCanvas().getWidth(), gc2.getCanvas().getHeight());
 
@@ -92,14 +109,23 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     }
 
     @Override
-    public void setContents(final Canvas roomCanvas, final Canvas mapCanvas) {
-        this.roomCanvas = roomCanvas;
-        this.mapCanvas = mapCanvas;
-    } 
+    public void setStaticCollection(final List<ModelWrapper> collection) {
+        this.staticCollection = collection;
+    }
 
     @Override
-    public void setScale(final double width, final double height) {
-        this.scale = roomCanvas.getWidth() / width;
+    public void setDynamicCollection(final List<ModelWrapper> collection) {
+        this.dynamicCollection = collection;
+    }
+
+    @Override
+    public void setMap(final Map world) {
+        this.world = world;
+    }
+
+    @Override
+    public void setPlayerLife(final double life) {
+        this.playerLife = (int) life;
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
@@ -119,7 +145,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
             temp.put(new Pair<Integer, Integer>(x, y), Color.RED);
         }
 
-        //recursion (prevent entering the room of origin, optimization); rooms with a single door are therefore ignored.
+        //recursion (prevent entering the room of origin, optimization); rooms with a single door are also ignored.
         for (Direction elem : currRoom.getDoors()) {
             if (elem != dir) {
                 switch (elem) {
@@ -142,15 +168,14 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         }
     }
 
-    /**
-     * Getter of the singleton of this class.
-     * @return
-     *          the initialized singleton of this class
-     */
-    public static CanvasDrawerImpl getSingleton() {
-        if (Objects.isNull(singleton)) {
-            singleton = new CanvasDrawerImpl();
-        } 
-        return singleton;
+    private void drawStaticRoomContents() {
+        for (final ModelWrapper elem : staticCollection) {
+            gc.setFill(elem.getSprite());
+            gc.fillRect(
+                    elem.getX() * scale, 
+                    elem.getY() * scale, 
+                    elem.getWidth() * scale, 
+                    elem.getHeight() * scale);
+        }
     }
 }

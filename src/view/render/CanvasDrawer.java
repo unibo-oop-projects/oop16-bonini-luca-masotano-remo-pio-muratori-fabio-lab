@@ -12,16 +12,9 @@ import model.Map;
 public interface CanvasDrawer {
 
     /**
-     * Send to CanvasDrawer all the necessary to display the game.
-     * 
-     * @param staticCollection
-     *          the first collection which objects must be rendered
-     * @param dynamicCollection
-     *          the second collection which objects must be rendered
-     * @param playerLife
-     *          the current player life to be displayer
+     * Draw on canvas model contents.
      */
-    void drawRoom(List<ModelWrapper> staticCollection, List<ModelWrapper> dynamicCollection, double playerLife);
+    void draw();
 
     /**
      * Set the working canvas displayed in the Scene.
@@ -31,7 +24,7 @@ public interface CanvasDrawer {
      * @param mapCanvas
      *          the canvas dedicated to draw the map and player room position
      */
-    void setContents(Canvas roomCanvas, Canvas mapCanvas);
+    void setGraphicsContext(Canvas roomCanvas, Canvas mapCanvas);
 
     /**
      * Provides the canvas the model room dimensions to scale rendered objects properly.
@@ -44,11 +37,35 @@ public interface CanvasDrawer {
     void setScale(double width, double height);
 
     /**
-     * Set the game map.
+     * Setter of the variable staticCollections; here are contained all the "unmovable" objects of a room like doors and walls.
+     * 
+     * @param collection
+     *          a collection of ModelWrapper objects
+     */
+    void setStaticCollection(List<ModelWrapper> collection);
+
+    /**
+     * Setter of the variable dynamicCollections; here are contained all the movable objects of a room like player, enemies and bullets.
+     * 
+     * @param collection
+     *          a collection of ModelWrapper objects
+     */
+    void setDynamicCollection(List<ModelWrapper> collection);
+
+    /**
+     * Setter of the model.Map variable needed to render the game map.
      * 
      * @param world
-     *          the model map
+     *          the model map variable
      */
-    void drawMap(Map world);
+    void setMap(Map world);
+
+    /**
+     * Setter of the player life variable.
+     * 
+     * @param life
+     *          the model player life
+     */
+    void setPlayerLife(double life);
 
 }
