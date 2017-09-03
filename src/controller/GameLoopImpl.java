@@ -31,6 +31,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private GameModel gm;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
+    private boolean loadCheck = true;
 
     /**
      * Resets GameModel.
@@ -42,7 +43,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
     }
 
     /**
-     * @param gm GameModel
+     * @param gm
+     *            GameModel
      */
     public GameLoopImpl(final GameModel gm) {
         this.gm = gm;
@@ -103,13 +105,21 @@ public class GameLoopImpl implements GameLoop, Runnable {
     }
 
     private void update(final double delta) {
-        gm.update(new ArrayList<Direction>(ControllerImpl.get().getObserverMovements()), ControllerImpl.get().getObserverShoot(), delta);
+        gm.update(new ArrayList<Direction>(ControllerImpl.get().getObserverMovements()),
+                ControllerImpl.get().getObserverShoot(), delta);
 
     }
 
     private void render() {
 
-        if (gm.roomChanged()) {
+        if (gm.roomChanged() || loadCheck) {
+
+            if (loadCheck) {
+                Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(gm.getMap()));
+            }
+
+            loadCheck = false;
+
             try {
 
                 ControllerImpl.get().save(gm);

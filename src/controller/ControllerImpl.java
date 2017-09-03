@@ -144,7 +144,6 @@ public final class ControllerImpl implements Controller {
                 GameModel gm = (GameModel) in.readObject();
                 gameloop = new GameLoopImpl(gm);
                 gui.setMap(GameModel.getGameModel().getMap());
-                gui.setModelSizes(StandardRoom.getWidth(), StandardRoom.getHeight());
                 resumeGameLoop();
 
             } catch (IOException e) {
