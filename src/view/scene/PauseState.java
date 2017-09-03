@@ -60,22 +60,21 @@ public class PauseState implements ViewState {
     }
 
     @Override
-    public void handleKeyRelease(final KeyEvent e) {
-        String custMessage = e.getCode().toString().toUpperCase();
-        if (e.getCode().equals(KeyCode.ESCAPE)) {
-            manager.changeState(new GameState(manager));
-            custMessage += "_PAUSE";
-        }
-        manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
-    }
-
-    @Override
-    public void handleKeyPress(final KeyEvent e) {
-        manager.sendViewEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
-    }
-
-    @Override
     public void handleGameEvent(final String string) {
 
+    }
+
+    @Override
+    public void handleKeyEvent(final KeyEvent e) {
+        if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
+            manager.sendViewEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
+        } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
+            String custMessage = e.getCode().toString().toUpperCase();
+            if (e.getCode().equals(KeyCode.ESCAPE)) {
+                manager.changeState(new GameState(manager));
+                custMessage += "_PAUSE";
+            }
+            manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
+        }
     }
 }

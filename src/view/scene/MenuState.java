@@ -40,16 +40,12 @@ public final class MenuState implements ViewState {
     }
 
     @Override
-    public void handleKeyRelease(final KeyEvent e) {
-
-    }
-
-    @Override
-    public void handleKeyPress(final KeyEvent e) {
-
-    }
-
-    @Override
     public void handleGameEvent(final String string) {
+
+    }
+
+    @Override
+    public void handleKeyEvent(final KeyEvent e) {
+
     }
 }

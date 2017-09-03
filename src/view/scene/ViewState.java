@@ -25,15 +25,7 @@ public interface ViewState {
      * @param e
      *          the specific KeyEvent to manage.
      */
-    void handleKeyRelease(KeyEvent e);
-
-    /**
-     * Provide the specific implementation of what to do when a key is pressed.
-     * 
-     * @param e
-     *          the specific KeyEvent to manage.
-     */
-    void handleKeyPress(KeyEvent e);
+    void handleKeyEvent(KeyEvent e);
 
     /**
      * Provides a game event handling implementation.

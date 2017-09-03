@@ -59,10 +59,13 @@ public class MainGUI extends Application {
      *          where the new scene node tree and event listener is maintained.
      */
     public void changeState(final ViewState state) {
+
         this.state = state;
 
         this.modifyParent();
-        this.setEventsListener();
+
+        this.stage.getScene().setOnKeyPressed(e -> state.handleKeyEvent(e));
+        this.stage.getScene().setOnKeyReleased(e -> state.handleKeyEvent(e));
     }
 
     private void modifyParent() {
@@ -73,11 +76,6 @@ public class MainGUI extends Application {
         } else {
             this.stage.getScene().setRoot(state.getRoot());
         }
-    }
-
-    private void setEventsListener() {
-        this.stage.getScene().setOnKeyPressed(e -> state.handleKeyPress(e));
-        this.stage.getScene().setOnKeyReleased(e -> state.handleKeyRelease(e));
     }
 
     /**
