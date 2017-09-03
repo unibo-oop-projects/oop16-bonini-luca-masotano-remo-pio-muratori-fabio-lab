@@ -31,7 +31,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private GameModel gm;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
-    private boolean loadCheck = true;
+    private boolean loadCheck;
 
     /**
      * Resets GameModel.
@@ -55,6 +55,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     public synchronized void start() {
         if (!running) {
             running = true;
+            loadCheck = true;
             thread = new Thread(this, "Game Loop");
             thread.start();
         }
