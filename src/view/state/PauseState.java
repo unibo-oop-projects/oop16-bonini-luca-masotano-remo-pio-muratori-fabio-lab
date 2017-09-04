@@ -28,7 +28,7 @@ public class PauseState implements ViewState {
         this.manager = manager;
         FXMLLoader loader = new FXMLLoader();
         try {
-            loader.load(getClass().getResourceAsStream("/view/scene/PauseScreenFXML.fxml"));
+            loader.load(getClass().getResourceAsStream("/view/scene/PauseScreen.fxml"));
         } catch (IOException e) {
             e.printStackTrace();
         }

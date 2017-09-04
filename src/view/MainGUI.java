@@ -1,16 +1,15 @@
 package view;
 
-import java.util.Objects;
-
 import controller.ButtonObserver;
 import controller.ClosureObserver;
 import controller.KeyObserver;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import view.ViewEvent.EventType;
-import view.scene.MenuState;
-import view.scene.ViewState;
+import view.state.MenuState;
+import view.state.ViewState;
 
 /**
  * Used to initialize the view, providing useful methods to over view classes.
@@ -20,6 +19,7 @@ public class MainGUI extends Application {
     private Observable subject;
     private ViewState state;
     private Stage stage;
+    private StackPane root;
 
     private static boolean gameRunning;
 
@@ -35,6 +35,10 @@ public class MainGUI extends Application {
         stage.sizeToScene();
         //stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
+
+        this.root = new StackPane();
+        stage.setScene(new Scene(this.root));
+        //scene.getStylesheets().add("style.css");
 
         this.changeState(new MenuState(this));
 
@@ -53,29 +57,18 @@ public class MainGUI extends Application {
     }
 
     /**
-     * Manage  change of the scene.
+     * Manage change of the scene.
      * 
-     * @param state
+     * @param newState
      *          where the new scene node tree and event listener is maintained.
      */
-    public void changeState(final ViewState state) {
+    public void changeState(final ViewState newState) {
+        this.state = newState;
 
-        this.state = state;
-
-        this.modifyParent();
+        this.state.modifySceneTree();
 
         this.stage.getScene().setOnKeyPressed(e -> state.handleKeyEvent(e));
         this.stage.getScene().setOnKeyReleased(e -> state.handleKeyEvent(e));
-    }
-
-    private void modifyParent() {
-        if (Objects.isNull(stage.getScene())) {
-            Scene scene = new Scene(state.getRoot());
-            scene.getStylesheets().add("style.css");
-            stage.setScene(scene);
-        } else {
-            this.stage.getScene().setRoot(state.getRoot());
-        }
     }
 
     /**
@@ -126,5 +119,14 @@ public class MainGUI extends Application {
      */
     public Stage getStage() {
         return stage;
+    }
+
+    /**
+     * Getter of the variable root.
+     * @return
+     *          the root node of the current scene.
+     */
+    public StackPane getRoot() {
+        return this.root;
     }
 }
