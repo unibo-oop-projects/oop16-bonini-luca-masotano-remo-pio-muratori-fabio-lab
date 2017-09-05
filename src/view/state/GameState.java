@@ -1,14 +1,12 @@
 package view.state;
 
-import java.io.IOException;
-
-import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
 import view.controller.GameStateController;
+import view.util.ViewStaticUtilities;
 
 /**
  * The scene used by the stage during the game.
@@ -27,15 +25,7 @@ public final class GameState implements ViewState {
     public GameState(final MainGUI manager) {
         this.manager = manager;
 
-        FXMLLoader loader = new FXMLLoader();
-        try {
-            loader.load(getClass().getResourceAsStream("/view/scene/gameScreen.fxml"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        controller = 
-                loader.<GameStateController>getController();
-        controller.initController(manager);
+        controller = (GameStateController) ViewStaticUtilities.get().loadFXML("/view/scene/gameScreen.fxml", manager);
     }
 
     @Override

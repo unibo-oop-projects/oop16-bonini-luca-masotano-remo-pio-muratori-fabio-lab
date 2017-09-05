@@ -1,11 +1,9 @@
 package view.state;
 
-import java.io.IOException;
-
-import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyEvent;
 import view.MainGUI;
 import view.controller.MenuStateController;
+import view.util.ViewStaticUtilities;
 
 /**
  * The first scene used by the stage.
@@ -13,7 +11,7 @@ import view.controller.MenuStateController;
 public final class MenuState implements ViewState {
 
     private MainGUI manager;
-    private MenuStateController controller;
+    private MenuStateController controller = null;
 
     /**
      * Set the parent contents.
@@ -23,15 +21,8 @@ public final class MenuState implements ViewState {
      */
     public MenuState(final MainGUI manager) {
         this.manager = manager;
-        FXMLLoader loader = new FXMLLoader();
-        try {
-            loader.load(getClass().getResourceAsStream("/view/scene/menuScreen.fxml"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
-        this.controller = loader.<MenuStateController>getController();
-        controller.initController(manager);
+        controller = (MenuStateController) ViewStaticUtilities.get().loadFXML("/view/scene/menuScreen.fxml", manager);
     }
 
     @Override

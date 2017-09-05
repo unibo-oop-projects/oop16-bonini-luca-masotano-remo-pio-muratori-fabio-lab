@@ -1,11 +1,9 @@
 package view.state;
 
-import java.io.IOException;
-
-import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyEvent;
 import view.MainGUI;
 import view.controller.OptionsController;
+import view.util.ViewStaticUtilities;
 
 public class OptionsState implements ViewState {
 
@@ -14,24 +12,15 @@ public class OptionsState implements ViewState {
 
     public OptionsState(final MainGUI manager) {
         this.manager = manager;
-        FXMLLoader loader = new FXMLLoader();
-        try {
-            loader.load(getClass().getResourceAsStream("/view/scene/optionsScreen.fxml"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        this.controller = loader.<OptionsController>getController();
-        this.controller.initController(manager);
+        controller = (OptionsController) ViewStaticUtilities.get().loadFXML("/view/scene/optionsScreen.fxml", manager);
     }
     @Override
     public void handleKeyEvent(final KeyEvent e) {
-        // TODO Auto-generated method stub
 
     }
 
     @Override
     public void handleGameEvent(final String string) {
-        // TODO Auto-generated method stub
 
     }
 

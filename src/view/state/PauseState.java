@@ -1,14 +1,12 @@
 package view.state;
 
-import java.io.IOException;
-
-import javafx.fxml.FXMLLoader;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
 import view.controller.PauseController;
+import view.util.ViewStaticUtilities;
 
 /**
  * Contains the behavior of the pause scene.
@@ -26,15 +24,8 @@ public class PauseState implements ViewState {
      */
     public PauseState(final MainGUI manager) {
         this.manager = manager;
-        FXMLLoader loader = new FXMLLoader();
-        try {
-            loader.load(getClass().getResourceAsStream("/view/scene/PauseScreen.fxml"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
-        this.controller = loader.<PauseController>getController();
-        this.controller.initController(manager);
+        controller = (PauseController) ViewStaticUtilities.get().loadFXML("/view/scene/PauseScreen.fxml", manager);
     }
 
     @Override
