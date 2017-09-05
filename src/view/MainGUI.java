@@ -38,7 +38,7 @@ public class MainGUI extends Application {
 
         this.root = new StackPane();
         stage.setScene(new Scene(this.root));
-        //scene.getStylesheets().add("style.css");
+        stage.getScene().getStylesheets().add("style.css");
 
         this.changeState(new MenuState(this));
 

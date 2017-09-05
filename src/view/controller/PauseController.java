@@ -4,7 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.FlowPane;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -17,7 +17,7 @@ import view.state.MenuState;
 public class PauseController implements ControllerFXML {
 
     @FXML
-    private AnchorPane pauseRoot;
+    private FlowPane pauseRoot;
 
     @FXML
     private Button continueButton;
