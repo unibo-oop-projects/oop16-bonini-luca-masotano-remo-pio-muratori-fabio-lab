@@ -65,7 +65,7 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public void setFPS(final int value) {
-        //this.guiReference.showInfo(value);
+        drawerReference.setInfo(value);
     }
 
     @Override

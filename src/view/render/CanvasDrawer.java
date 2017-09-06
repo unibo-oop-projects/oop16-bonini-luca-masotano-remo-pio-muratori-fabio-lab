@@ -46,4 +46,12 @@ public interface CanvasDrawer {
      *          the model player life
      */
     void setPlayerLife(double life);
+
+    /**
+     * Display other model/controller info.
+     * 
+     * @param fps
+     *          the number of game loop cicles recorded each second
+     */
+    void setInfo(int fps);
 }

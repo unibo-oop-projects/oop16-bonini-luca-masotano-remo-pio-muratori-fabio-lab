@@ -33,12 +33,12 @@ public class MainGUI extends Application {
         stage.setTitle("Like A Bullet");
         stage.centerOnScreen();
         stage.sizeToScene();
-        //stage.setResizable(false);
+        stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
 
         this.root = new StackPane();
         stage.setScene(new Scene(this.root));
-        stage.getScene().getStylesheets().add("style.css");
+        //stage.getScene().getStylesheets().add("style.css");
 
         this.changeState(new MenuState(this));
 

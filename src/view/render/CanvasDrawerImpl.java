@@ -8,6 +8,7 @@ import java.util.Map.Entry;
 import controller.ModelWrapper;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import model.Direction;
 import model.Map;
@@ -24,15 +25,12 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private static final int CANVAS_STD_HEIGHT = 450;
 
     private static final int LIFE_WIDTH = 40;
-    private static final int LIFE_X = PADDING;
-    private static final int LIFE_Y = PADDING;
 
     private static final double MAP_WIDTH = 120;
     private static final double MAP_ROOM_WIDTH = 20;
-    private static final double MAP_X = CANVAS_STD_WIDTH - MAP_WIDTH - PADDING;
-    private static final double MAP_Y = PADDING;
 
     private GraphicsContext gc;
+    private Label infoLabel;
 
     private static double modelWidth;
     private static double modelHeight;
@@ -47,9 +45,12 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
      * 
      * @param roomCanvas
      *          the main Canvas used in the game scene
+     * @param infoLabel
+     *          the label containing other infos
      */
-    public CanvasDrawerImpl(final Canvas roomCanvas) {
+    public CanvasDrawerImpl(final Canvas roomCanvas, final Label infoLabel) {
         this.gc = roomCanvas.getGraphicsContext2D();
+        this.infoLabel = infoLabel;
     }
 
     @Override
@@ -80,6 +81,11 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     @Override
     public void setPlayerLife(final double life) {
         this.playerLife = (int) life;
+    }
+
+    @Override
+    public void setInfo(final int fps) {
+        this.infoLabel.setText(fps + "");
     }
 
     private void drawStaticRoomContents() {
@@ -118,12 +124,15 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     }
 
     private void drawMap() {
+        double mapX = CANVAS_STD_WIDTH - MAP_WIDTH - PADDING;
+        double mapY = PADDING;
+
         recursiveExplore(world.getCurrentRoom(), null, 0, 0);
 
         gc.setFill(Color.rgb(50, 50, 50, 0.5));
         gc.fillRect(
-                this.convertViewX(MAP_X), 
-                this.convertViewY(MAP_Y), 
+                this.convertViewX(mapX), 
+                this.convertViewY(mapY), 
                 this.convertViewX(MAP_WIDTH), 
                 this.convertViewY(MAP_WIDTH));
 
@@ -132,10 +141,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         for (Entry<Pair<Integer, Integer>, Color> elem : temp.entrySet()) {
             gc.setFill(elem.getValue());
 
-            double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + MAP_X + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
-            double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + MAP_Y + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
+            double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + mapX + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
+            double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + mapY + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
 
-            if (!(xPos < MAP_X  || yPos < MAP_Y || xPos + MAP_ROOM_WIDTH > MAP_X + MAP_WIDTH || yPos + MAP_ROOM_WIDTH > MAP_Y + MAP_WIDTH)) {
+            if (!(xPos < mapX  || yPos < mapY || xPos + MAP_ROOM_WIDTH > mapX + MAP_WIDTH || yPos + MAP_ROOM_WIDTH > mapY + MAP_WIDTH)) {
                 gc.fillRect(this.convertViewX(xPos), this.convertViewY(yPos), roomTrueXLenght, roomTrueYLenght);
             }
         }

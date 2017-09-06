@@ -6,9 +6,9 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
-<FlowPane id="darkGlassPane" fx:id="pauseRoot" alignment="CENTER" stylesheets="style.css" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.PauseController">
+<FlowPane id="darkGlassPane" fx:id="pauseRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.PauseController">
    <children>
-      <BorderPane id="windowPane">
+      <BorderPane id="windowPane" fx:id="contents">
          <center>
             <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                <children>
