@@ -87,7 +87,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
             fps++;
 
             if (lastFpsCounter >= SECONDNANO) {
-                Platform.runLater(() -> ControllerImpl.get().getGameView().setFPS(fps));
+                int temp = fps;
+                Platform.runLater(() -> ControllerImpl.get().getGameView().setFPS(temp));
                 lastFpsCounter = 0;
                 fps = 0;
             }
