@@ -20,10 +20,10 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private static final int SECONDNANO = 1000000000;
     private static final int SECONDMICRO = 1000000;
-    private static final int TARGET_FPS = 60;
+    private int targetFps;
     private static final int MSWAIT = 5;
     private long lastLoop = System.nanoTime();
-    private final int optimalTime = SECONDNANO / TARGET_FPS;
+    private int optimalTime;
     private int lastFpsCounter;
     private int fps;
     private boolean running;
@@ -54,6 +54,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
     @Override
     public synchronized void start() {
         if (!running) {
+            targetFps = ControllerImpl.get().getGameView().getFPSSelected();
+            optimalTime = SECONDNANO / targetFps;
             running = true;
             loadCheck = true;
             thread = new Thread(this, "Game Loop");
