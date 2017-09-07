@@ -120,6 +120,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
             if (loadCheck) {
                 Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(gm.getMap()));
+            } else {
+                Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
             }
 
             loadCheck = false;
@@ -139,7 +141,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
                 }
 
                 Platform.runLater(() -> ControllerImpl.get().getGameView().setStaticCollection(mwstatic));
-                Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
 
             } catch (Exception e) {
                 System.out.println();

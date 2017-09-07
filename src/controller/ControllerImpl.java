@@ -139,8 +139,7 @@ public final class ControllerImpl implements Controller {
 
             try {
                 ByteArrayInputStream bis = new ByteArrayInputStream(Files.readAllBytes(Paths.get("save.bin")));
-                ObjectInput in = null;
-                in = new ObjectInputStream(bis);
+                ObjectInput in = new ObjectInputStream(bis);
                 GameModel gm = (GameModel) in.readObject();
                 gameloop = new GameLoopImpl(gm);
                 gui.setMap(GameModel.getGameModel().getMap());
