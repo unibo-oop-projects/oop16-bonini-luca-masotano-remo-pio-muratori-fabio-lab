@@ -32,6 +32,8 @@ public final class GameState implements ViewState {
     public void handleGameEvent(final String string) {
         if (string.equals("go")) {
             manager.changeState(new MenuState(manager));
+        } else if (string.equals("rc")) {
+            controller.roomChange();
         }
     }
 
@@ -51,7 +53,7 @@ public final class GameState implements ViewState {
 
     @Override
     public void modifySceneTree() {
-        this.manager.getRoot().getChildren().removeAll(this.manager.getRoot().getChildren());
+        ViewStaticUtilities.wipeSceneTree(manager);
         this.manager.getRoot().getChildren().add(controller.getRoot());
     }
 }

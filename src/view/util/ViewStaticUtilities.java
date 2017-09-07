@@ -58,4 +58,11 @@ public final class ViewStaticUtilities {
             r.run();
         });
     }
+
+    public static void wipeSceneTree(MainGUI manager) {
+        int sceneTreeSize = manager.getRoot().getChildren().size();
+        if (sceneTreeSize > 0) {
+            manager.getRoot().getChildren().remove(0, sceneTreeSize);
+        }
+    }
 }

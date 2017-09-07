@@ -35,4 +35,7 @@ public class GameStateController implements ControllerFXML {
         return gameRoot;
     }
 
+    public void roomChange() {
+        System.out.println("mega animation");
+    }
 }

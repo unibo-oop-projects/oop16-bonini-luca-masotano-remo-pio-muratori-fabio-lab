@@ -18,8 +18,10 @@ public class MainGUI extends Application {
 
     private Observable subject;
     private ViewState state;
+    private ViewState previousState;
     private Stage stage;
     private StackPane root;
+    private int fpsSelected;
 
     private static boolean gameRunning;
 
@@ -63,12 +65,17 @@ public class MainGUI extends Application {
      *          where the new scene node tree and event listener is maintained.
      */
     public void changeState(final ViewState newState) {
+        this.previousState = state;
         this.state = newState;
 
         this.state.modifySceneTree();
 
         this.stage.getScene().setOnKeyPressed(e -> state.handleKeyEvent(e));
         this.stage.getScene().setOnKeyReleased(e -> state.handleKeyEvent(e));
+    }
+
+    public void previousState() {
+        this.changeState(previousState);
     }
 
     /**
@@ -128,5 +135,13 @@ public class MainGUI extends Application {
      */
     public StackPane getRoot() {
         return this.root;
+    }
+
+    public int getFPSSelected() {
+        return fpsSelected;
+    }
+
+    public void setFPSSelected(int value) {
+        this.fpsSelected = value;
     }
 }

@@ -56,14 +56,12 @@ public class MenuStateController implements ControllerFXML {
 
     @FXML
     void loadGamePressed(final ActionEvent event) {
-        guiManager.getRoot().getChildren().remove(container);
         guiManager.changeState(new GameState(guiManager));
         guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "LOAD_GAME"));
     }
 
     @FXML
     void newGamePressed(final ActionEvent event) {
-        guiManager.getRoot().getChildren().remove(container);
         guiManager.changeState(new GameState(guiManager));
         guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "NEW_GAME"));
     }

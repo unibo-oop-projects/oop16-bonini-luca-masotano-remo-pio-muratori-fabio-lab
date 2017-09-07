@@ -7,7 +7,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
+import view.GameViewImpl;
 import view.MainGUI;
+import view.state.MenuState;
 import view.util.ViewStaticUtilities;
 
 /**
@@ -22,10 +24,10 @@ public class OptionsController implements ControllerFXML {
     private BorderPane contents;
 
     @FXML
-    private ComboBox<?> resolutionComboBox;
+    private ComboBox<String> resolutionComboBox;
 
     @FXML
-    private ComboBox<?> fpsComboBox;
+    private ComboBox<String> fpsComboBox;
 
     @FXML
     private Button closeButton;
@@ -40,6 +42,8 @@ public class OptionsController implements ControllerFXML {
 
     @FXML
     private void initialize() {
+        fpsComboBox.getSelectionModel().selectFirst();
+        resolutionComboBox.getSelectionModel().selectFirst();
         ViewStaticUtilities.fadeAnimation(ViewStaticUtilities.STD_ANIMATION_DURATION, this.optionsRoot, 0, 1);
         optionsRoot.setOnMouseClicked(e -> {
             if (!temp) {
@@ -63,11 +67,13 @@ public class OptionsController implements ControllerFXML {
     }
 
     private void fadeOut() {
+        GameViewImpl.get().setFPSSelected(Integer.parseInt(fpsComboBox.getValue()));
+
         ViewStaticUtilities.fadeAnimation(
                 ViewStaticUtilities.STD_ANIMATION_DURATION, 
                 this.optionsRoot, 
                 1, 
                 0, 
-                () -> mainReference.getRoot().getChildren().remove(optionsRoot));
+                () -> mainReference.previousState());
     }
 }

@@ -40,8 +40,7 @@ public class PauseState implements ViewState {
         } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
             String custMessage = e.getCode().toString().toUpperCase();
             if (e.getCode().equals(KeyCode.ESCAPE)) {
-                manager.getRoot().getChildren().remove(controller.getRoot());
-                manager.changeState(new GameState(manager));
+                manager.previousState();
                 custMessage += "_PAUSE";
             }
             manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));

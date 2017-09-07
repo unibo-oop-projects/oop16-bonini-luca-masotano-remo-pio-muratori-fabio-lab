@@ -11,7 +11,7 @@ import view.util.ViewStaticUtilities;
 public final class MenuState implements ViewState {
 
     private MainGUI manager;
-    private MenuStateController controller = null;
+    private MenuStateController controller;
 
     /**
      * Set the parent contents.
@@ -37,10 +37,7 @@ public final class MenuState implements ViewState {
 
     @Override
     public void modifySceneTree() {
-        int sceneTreeSize = this.manager.getRoot().getChildren().size();
-        if (sceneTreeSize > 0) {
-            this.manager.getRoot().getChildren().remove(0, sceneTreeSize);
-        }
+        ViewStaticUtilities.wipeSceneTree(manager);
         this.manager.getRoot().getChildren().add(controller.getRoot());
     }
 }

@@ -19,6 +19,9 @@ public final class GameViewImpl implements GameView {
     private CanvasDrawer drawerReference;
 
     private static GameView singleton;
+    
+    private static final int STD_FPS = 60;
+    private int optionFPS;
 
     private GameViewImpl() { 
     }
@@ -91,5 +94,18 @@ public final class GameViewImpl implements GameView {
     @Override
     public void foundSavedGame(final boolean value) {
         MainGUI.setGameRunning(value);
+    }
+
+    @Override
+    public int getFPSSelected() {
+        if (Objects.isNull(this.optionFPS)) {
+            return STD_FPS;
+        }
+        return this.optionFPS;
+    }
+    
+    @Override
+    public void setFPSSelected(int value) {
+        this.optionFPS = value;
     }
 }

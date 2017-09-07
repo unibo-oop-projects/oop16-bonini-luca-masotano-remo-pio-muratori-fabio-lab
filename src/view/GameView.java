@@ -99,4 +99,20 @@ public interface GameView {
      *          true if there is a saved game, false otherwise.
      */
     void foundSavedGame(boolean value);
+
+    /**
+     * Return the FPS selected in the view.
+     * 
+     * @return
+     *          the value at which the game will be rendered
+     */
+    int getFPSSelected();
+
+    /**
+     * Set the value of FPS selected in the option menu.
+     * 
+     * @param value
+     *          the value selected in the ComboBox
+     */
+    void setFPSSelected(int value);
 }
