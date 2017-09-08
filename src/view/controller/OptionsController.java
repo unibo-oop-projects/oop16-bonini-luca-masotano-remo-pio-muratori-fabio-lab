@@ -9,7 +9,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import view.GameViewImpl;
 import view.MainGUI;
-import view.state.MenuState;
 import view.util.ViewStaticUtilities;
 
 /**
@@ -17,43 +16,41 @@ import view.util.ViewStaticUtilities;
  */
 public class OptionsController implements ControllerFXML {
 
-    @FXML
-    private FlowPane optionsRoot;
-
-    @FXML
-    private BorderPane contents;
-
-    @FXML
-    private ComboBox<String> resolutionComboBox;
-
-    @FXML
-    private ComboBox<String> fpsComboBox;
-
-    @FXML
-    private Button closeButton;
-
+    @FXML private FlowPane optionsRoot;
+    @FXML private BorderPane contents;
+    @FXML private ComboBox<String> resolutionComboBox;
+    @FXML private ComboBox<String> fpsComboBox;
+    @FXML private Button applyButton;
+    @FXML private Button exitButton;
     private MainGUI mainReference;
-    private boolean temp = false;
+    @FXML
+    void applyButtonPressed(final ActionEvent event) {
+        GameViewImpl.get().setFPSSelected(Integer.parseInt(fpsComboBox.getValue()));
+
+        if (resolutionComboBox.getValue().equals("800x450")) {
+            this.mainReference.getRoot().setPrefSize(800, 450);
+        } else if (resolutionComboBox.getValue().equals("1280x720")) {
+            this.mainReference.getRoot().setPrefSize(1280, 720);
+        } else if (resolutionComboBox.getValue().equals("1600x900")) {
+            this.mainReference.getRoot().setPrefSize(1600, 900);
+        } 
+        this.mainReference.getStage().sizeToScene();
+        this.mainReference.getStage().centerOnScreen();
+    }
 
     @FXML
-    void closeButtonPressed(final ActionEvent event) {
-        fadeOut();
+    void exitButtonPressed(final ActionEvent event) {
+        ViewStaticUtilities.fadeAnimation(
+                ViewStaticUtilities.STD_ANIMATION_DURATION, 
+                this.optionsRoot, 
+                1, 
+                0, 
+                () -> mainReference.previousState());
     }
 
     @FXML
     private void initialize() {
-        fpsComboBox.getSelectionModel().selectFirst();
-        resolutionComboBox.getSelectionModel().selectFirst();
         ViewStaticUtilities.fadeAnimation(ViewStaticUtilities.STD_ANIMATION_DURATION, this.optionsRoot, 0, 1);
-        optionsRoot.setOnMouseClicked(e -> {
-            if (!temp) {
-                fadeOut();
-            }
-            temp = false;
-        });
-        contents.setOnMouseClicked(e -> {
-            temp = true;
-        });
     }
 
     @Override
@@ -64,16 +61,5 @@ public class OptionsController implements ControllerFXML {
     @Override
     public Parent getRoot() {
         return optionsRoot;
-    }
-
-    private void fadeOut() {
-        GameViewImpl.get().setFPSSelected(Integer.parseInt(fpsComboBox.getValue()));
-
-        ViewStaticUtilities.fadeAnimation(
-                ViewStaticUtilities.STD_ANIMATION_DURATION, 
-                this.optionsRoot, 
-                1, 
-                0, 
-                () -> mainReference.previousState());
     }
 }

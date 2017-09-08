@@ -21,7 +21,6 @@ public final class MenuState implements ViewState {
      */
     public MenuState(final MainGUI manager) {
         this.manager = manager;
-
         controller = (MenuStateController) ViewStaticUtilities.get().loadFXML("/view/scene/menuScreen.fxml", manager);
     }
 

@@ -17,18 +17,10 @@ import view.util.ViewStaticUtilities;
  * Controller of the pauseScreen FXML file.
  */
 public class PauseController implements ControllerFXML {
-
-    @FXML
-    private FlowPane pauseRoot;
-
-    @FXML
-    private BorderPane contents;
-
-    @FXML
-    private Button continueButton;
-
-    @FXML
-    private Button exitButton;
+    @FXML private FlowPane pauseRoot;
+    @FXML private BorderPane contents;
+    @FXML private Button continueButton;
+    @FXML private Button exitButton;
     private MainGUI manager;
 
     @FXML

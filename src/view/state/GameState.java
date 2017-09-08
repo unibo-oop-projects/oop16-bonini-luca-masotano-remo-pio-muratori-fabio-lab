@@ -30,11 +30,11 @@ public final class GameState implements ViewState {
 
     @Override
     public void handleGameEvent(final String string) {
-        if (string.equals("go")) {
+        /*if (string.equals("go")) {
             manager.changeState(new MenuState(manager));
         } else if (string.equals("rc")) {
-            controller.roomChange();
-        }
+
+        }*/
     }
 
     @Override

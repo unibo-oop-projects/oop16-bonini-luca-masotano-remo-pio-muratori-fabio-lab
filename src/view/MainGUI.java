@@ -21,41 +21,32 @@ public class MainGUI extends Application {
     private ViewState previousState;
     private Stage stage;
     private StackPane root;
-    private int fpsSelected;
 
     private static boolean gameRunning;
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
-        this.initializeObservable();
-
-        GameViewImpl.get().setGUIReference(this);
+                        this.subject = new Observable();
+                        this.subject.addObserver(new KeyObserver());
+                        this.subject.addObserver(new ButtonObserver());
+                        this.subject.addObserver(new ClosureObserver());
+                
+                        GameViewImpl.get().setGUIReference(this);
 
         stage = primaryStage;
         stage.setTitle("Like A Bullet");
-        stage.centerOnScreen();
-        stage.sizeToScene();
-        stage.setResizable(false);
-        //stage.initStyle(StageStyle.UNDECORATED);
-
         this.root = new StackPane();
         stage.setScene(new Scene(this.root));
-        //stage.getScene().getStylesheets().add("style.css");
-
         this.changeState(new MenuState(this));
-
+        //stage.setResizable(false);
+        //stage.initStyle(StageStyle.UNDECORATED);
+        //stage.getScene().getStylesheets().add("style.css");
+        stage.centerOnScreen();
+        stage.sizeToScene();
         stage.show();
-
         stage.setOnCloseRequest(e -> {
             this.sendViewEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
         });
-    }
-
-    private void initializeObservable() {
-        this.subject = new Observable();
-        this.subject.addObserver(new KeyObserver());
-        this.subject.addObserver(new ButtonObserver());
-        this.subject.addObserver(new ClosureObserver());
     }
 
     /**
@@ -135,13 +126,5 @@ public class MainGUI extends Application {
      */
     public StackPane getRoot() {
         return this.root;
-    }
-
-    public int getFPSSelected() {
-        return fpsSelected;
-    }
-
-    public void setFPSSelected(int value) {
-        this.fpsSelected = value;
     }
 }
