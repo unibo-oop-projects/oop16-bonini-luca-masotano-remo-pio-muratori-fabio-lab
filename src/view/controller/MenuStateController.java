@@ -64,8 +64,6 @@ public class MenuStateController implements ControllerFXML {
     public void initController(final MainGUI mainReference) {
         if (mainReference.getRoot().getWidth() != 0 && mainReference.getRoot().getHeight() != 0) {
             container.setPrefSize(mainReference.getRoot().getWidth(), mainReference.getRoot().getHeight());
-        } else {
-            container.setPrefSize(800, 450);
         }
         this.guiManager = mainReference;
         if (!guiManager.getGameRunning()) {

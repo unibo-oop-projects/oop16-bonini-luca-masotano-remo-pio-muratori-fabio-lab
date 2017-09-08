@@ -1,5 +1,12 @@
 package view.state;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import controller.ButtonObserver;
+import controller.KeyObserver;
+import controller.Observer;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import view.MainGUI;
@@ -15,6 +22,7 @@ public final class GameState implements ViewState {
 
     private MainGUI manager;
     private GameStateController controller;
+    private List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     /**
      * Set the parent contents.
@@ -52,8 +60,13 @@ public final class GameState implements ViewState {
     }
 
     @Override
-    public void modifySceneTree() {
+    public void modifyScene() {
         ViewStaticUtilities.wipeSceneTree(manager);
         this.manager.getRoot().getChildren().add(controller.getRoot());
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return this.gameObservers;
     }
 }

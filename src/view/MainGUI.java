@@ -1,5 +1,7 @@
 package view;
 
+import java.util.Objects;
+
 import controller.ButtonObserver;
 import controller.ClosureObserver;
 import controller.KeyObserver;
@@ -26,12 +28,10 @@ public class MainGUI extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
-                        this.subject = new Observable();
-                        this.subject.addObserver(new KeyObserver());
-                        this.subject.addObserver(new ButtonObserver());
-                        this.subject.addObserver(new ClosureObserver());
-                
-                        GameViewImpl.get().setGUIReference(this);
+        this.subject = new Observable();
+        this.subject.addObserver(new ClosureObserver());
+
+        GameViewImpl.get().setGUIReference(this);
 
         stage = primaryStage;
         stage.setTitle("Like A Bullet");
@@ -56,15 +56,23 @@ public class MainGUI extends Application {
      *          where the new scene node tree and event listener is maintained.
      */
     public void changeState(final ViewState newState) {
+        if (!Objects.isNull(this.state)) {
+            this.state.getObservers().stream().forEach(e -> this.subject.removeObserver(e));
+        }
+        newState.getObservers().stream().forEach(e -> this.subject.addObserver(e));
+
         this.previousState = state;
         this.state = newState;
 
-        this.state.modifySceneTree();
+        this.state.modifyScene();
 
         this.stage.getScene().setOnKeyPressed(e -> state.handleKeyEvent(e));
         this.stage.getScene().setOnKeyReleased(e -> state.handleKeyEvent(e));
     }
 
+    /**
+     * Change the current state with the previous one.
+     */
     public void previousState() {
         this.changeState(previousState);
     }

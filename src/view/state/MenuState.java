@@ -1,5 +1,12 @@
 package view.state;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import controller.ButtonObserver;
+import controller.KeyObserver;
+import controller.Observer;
 import javafx.scene.input.KeyEvent;
 import view.MainGUI;
 import view.controller.MenuStateController;
@@ -12,6 +19,7 @@ public final class MenuState implements ViewState {
 
     private MainGUI manager;
     private MenuStateController controller;
+    private List<Observer> menuObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     /**
      * Set the parent contents.
@@ -21,6 +29,7 @@ public final class MenuState implements ViewState {
      */
     public MenuState(final MainGUI manager) {
         this.manager = manager;
+
         controller = (MenuStateController) ViewStaticUtilities.get().loadFXML("/view/scene/menuScreen.fxml", manager);
     }
 
@@ -35,8 +44,13 @@ public final class MenuState implements ViewState {
     }
 
     @Override
-    public void modifySceneTree() {
+    public void modifyScene() {
         ViewStaticUtilities.wipeSceneTree(manager);
         this.manager.getRoot().getChildren().add(controller.getRoot());
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return menuObservers;
     }
 }

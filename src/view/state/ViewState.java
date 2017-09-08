@@ -1,5 +1,8 @@
 package view.state;
 
+import java.util.List;
+
+import controller.Observer;
 import javafx.scene.input.KeyEvent;
 
 /**
@@ -30,5 +33,13 @@ public interface ViewState {
     /**
      * Modify the current javafx scene tree to display this state contents properly.
      */
-    void modifySceneTree();
+    void modifyScene();
+
+    /**
+     * Provides a list of initialized observers.
+     * 
+     * @return
+     *          a collection of controller.Observers
+     */
+    List<Observer> getObservers();
 }

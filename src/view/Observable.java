@@ -31,4 +31,14 @@ public class Observable {
     public void notifyAll(final ViewEvent event) {
         observerList.stream().forEach(e -> e.onNotify(event));
     }
+
+    /**
+     * Remove every registered observer.
+     * 
+     * @param obs
+     *          the specific observer to be removed
+     */
+    public void removeObserver(final Observer obs) {
+        this.observerList.remove(obs);
+    }
 }
