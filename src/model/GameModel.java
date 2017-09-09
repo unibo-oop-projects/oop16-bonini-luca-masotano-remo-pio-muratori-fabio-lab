@@ -82,27 +82,24 @@ public final class GameModel implements Serializable {
                         return true;
                     }
                     return false;
-                })).filter(t -> {
-                    if (t.isDead()) {
-                        deadBulletsPlayer.add(t);
-                        return true;
-                    }
-                    return false;
-
-                }).collect(Collectors.toList()));
+                })).collect(Collectors.toList()));
+        bulletsPlayer.removeAll(bulletsPlayer.stream().filter(t -> {
+            if (t.isDead()) {
+                deadBulletsPlayer.add(t);
+                return true;
+            }
+            return false;
+        }).collect(Collectors.toList()));
         bulletsEnemy.removeAll(bulletsEnemy.stream().filter(t -> {
             if (!this.entityCollision(p, t).isEmpty()) {
                 p.takeDamage(t.getContactDamage());
                 return true;
             }
-            return false;
-        }).filter(t -> {
             if (t.isDead()) {
                 deadBulletsEnemy.add(t);
                 return true;
             }
             return false;
-
         }).collect(Collectors.toList()));
 
         m.getCurrentRoom().getEnemies().forEach(t -> {

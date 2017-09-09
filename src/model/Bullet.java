@@ -28,6 +28,6 @@ public class Bullet extends MovableEntity {
     }
 
     public boolean isDead() {
-        return range >= 0;
+        return range <= 0;
     }
 }
