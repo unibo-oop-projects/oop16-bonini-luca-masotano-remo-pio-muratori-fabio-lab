@@ -44,7 +44,7 @@ public class Player extends Character {
 
     @Override
     public Collection<Bullet> shoot() {
-        Collection<Bullet> cb = new ArrayList<>();
+        final Collection<Bullet> cb = new ArrayList<>();
         this.limitRateOfFire = this.limitRateOfFire <= 0 ? this.limitRateOfFire : this.limitRateOfFire - 1;
 
         if (this.limitRateOfFire == 0) {
