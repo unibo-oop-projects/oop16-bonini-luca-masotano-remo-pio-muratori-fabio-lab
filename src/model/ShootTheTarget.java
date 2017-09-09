@@ -20,7 +20,7 @@ public class ShootTheTarget implements ShootingType {
         final Collection<Bullet> cb = new ArrayList<>();
         final double angle = Math.toDegrees(Math.atan2(gm.getPlayer().getHitbox().getX() - from.getX(), -(gm.getPlayer().getHitbox().getY() - from.getY())));
 
-        cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 8, angle, 1));
+        cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 8, angle, 1, new BulletMovement(), 750));
         return cb;
     }
 
