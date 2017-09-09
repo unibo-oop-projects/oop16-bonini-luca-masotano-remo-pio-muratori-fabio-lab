@@ -17,13 +17,11 @@ public class Map implements Serializable {
     private static final long serialVersionUID = -4658690721410765112L;
     private final List<MyRoom> map;
     private int currentRoom;
-    private Enemies enemiesGenerator;
 
     Map(final GameModel gm) {
-        enemiesGenerator = new Enemies(gm);
         map = new ArrayList<>();
         currentRoom = 0;
-        generate();
+        generate(new Enemies(gm));
     }
 
     public void changeRoomByDoor(final Direction c) {
@@ -38,7 +36,7 @@ public class Map implements Serializable {
         return map.get(currentRoom);
     }
 
-    private void generate() {
+    private void generate(final Enemies enemiesGenerator) {
         final Random r = new Random();
         final Random renemies = new Random();
         final Random rdoors = new Random();
