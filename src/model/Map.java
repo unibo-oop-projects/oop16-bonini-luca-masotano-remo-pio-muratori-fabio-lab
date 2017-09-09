@@ -17,8 +17,10 @@ public class Map implements Serializable {
     private static final long serialVersionUID = -4658690721410765112L;
     private final List<MyRoom> map;
     private int currentRoom;
+    private Enemies enemiesGenerator;
 
-    Map() {
+    Map(final GameModel gm) {
+        enemiesGenerator = new Enemies(gm);
         map = new ArrayList<>();
         currentRoom = 0;
         generate();
@@ -81,7 +83,7 @@ public class Map implements Serializable {
                     /* Generation of enemies */
                     maxEnemies = renemies.nextInt(25);
                     for (int k = 0; k < maxEnemies; k++) {
-                        e.add(Enemies.getEnemy(EnemyType.getRandomEnemy()));
+                        e.add(enemiesGenerator.getEnemy(EnemyType.getRandomEnemy()));
                     }
                     m.addDoors(d);
                     position.add(positionOf(h, d));
