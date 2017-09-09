@@ -16,29 +16,14 @@ import view.state.OptionsState;
  */
 public class MenuStateController implements ControllerFXML {
 
-    @FXML
-    private BorderPane container;
-
-    @FXML
-    private Button newGame;
-
-    @FXML
-    private Button loadGame;
-
-    @FXML
-    private Button optionsButton;
-
-    @FXML
-    private Button creditsButton;
-
-    @FXML
-    private Button helpButton;
-
-    @FXML
-    private Button exitGame;
-
+    @FXML private BorderPane container;
+    @FXML private Button newGame;
+    @FXML private Button loadGame;
+    @FXML private Button optionsButton;
+    @FXML private Button creditsButton;
+    @FXML private Button helpButton;
+    @FXML private Button exitGame;
     private MainGUI guiManager;
-
 
     @FXML
     void exitGamePressed(final ActionEvent event) {
@@ -71,8 +56,15 @@ public class MenuStateController implements ControllerFXML {
         guiManager.changeState(new OptionsState(guiManager));
     }
 
+    @FXML
+    private void initialize() {
+    }
+
     @Override
     public void initController(final MainGUI mainReference) {
+        if (mainReference.getRoot().getWidth() != 0 && mainReference.getRoot().getHeight() != 0) {
+            container.setPrefSize(mainReference.getRoot().getWidth(), mainReference.getRoot().getHeight());
+        }
         this.guiManager = mainReference;
         if (!guiManager.getGameRunning()) {
             this.loadGame.setDisable(true);

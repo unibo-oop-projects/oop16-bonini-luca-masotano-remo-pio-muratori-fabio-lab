@@ -1,5 +1,7 @@
 package view;
 
+import java.util.Objects;
+
 import controller.ButtonObserver;
 import controller.ClosureObserver;
 import controller.KeyObserver;
@@ -21,41 +23,30 @@ public class MainGUI extends Application {
     private ViewState previousState;
     private Stage stage;
     private StackPane root;
-    private int fpsSelected;
 
     private static boolean gameRunning;
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
-        this.initializeObservable();
+        this.subject = new Observable();
+        this.subject.addObserver(new ClosureObserver());
 
         GameViewImpl.get().setGUIReference(this);
 
         stage = primaryStage;
         stage.setTitle("Like A Bullet");
-        stage.centerOnScreen();
-        stage.sizeToScene();
-        stage.setResizable(false);
-        //stage.initStyle(StageStyle.UNDECORATED);
-
         this.root = new StackPane();
         stage.setScene(new Scene(this.root));
-        //stage.getScene().getStylesheets().add("style.css");
-
         this.changeState(new MenuState(this));
-
+        //stage.setResizable(false);
+        //stage.initStyle(StageStyle.UNDECORATED);
+        //stage.getScene().getStylesheets().add("style.css");
+        stage.centerOnScreen();
+        stage.sizeToScene();
         stage.show();
-
         stage.setOnCloseRequest(e -> {
             this.sendViewEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
         });
-    }
-
-    private void initializeObservable() {
-        this.subject = new Observable();
-        this.subject.addObserver(new KeyObserver());
-        this.subject.addObserver(new ButtonObserver());
-        this.subject.addObserver(new ClosureObserver());
     }
 
     /**
@@ -65,15 +56,23 @@ public class MainGUI extends Application {
      *          where the new scene node tree and event listener is maintained.
      */
     public void changeState(final ViewState newState) {
+        if (!Objects.isNull(this.state)) {
+            this.state.getObservers().stream().forEach(e -> this.subject.removeObserver(e));
+        }
+        newState.getObservers().stream().forEach(e -> this.subject.addObserver(e));
+
         this.previousState = state;
         this.state = newState;
 
-        this.state.modifySceneTree();
+        this.state.modifyScene();
 
         this.stage.getScene().setOnKeyPressed(e -> state.handleKeyEvent(e));
         this.stage.getScene().setOnKeyReleased(e -> state.handleKeyEvent(e));
     }
 
+    /**
+     * Change the current state with the previous one.
+     */
     public void previousState() {
         this.changeState(previousState);
     }
@@ -135,13 +134,5 @@ public class MainGUI extends Application {
      */
     public StackPane getRoot() {
         return this.root;
-    }
-
-    public int getFPSSelected() {
-        return fpsSelected;
-    }
-
-    public void setFPSSelected(int value) {
-        this.fpsSelected = value;
     }
 }

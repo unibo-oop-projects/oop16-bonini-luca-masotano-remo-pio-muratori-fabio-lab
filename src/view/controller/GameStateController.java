@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.AnchorPane;
 import view.GameViewImpl;
 import view.MainGUI;
 import view.render.CanvasDrawerImpl;
@@ -14,28 +14,19 @@ import view.render.CanvasDrawerImpl;
  */
 public class GameStateController implements ControllerFXML {
 
-    @FXML
-    private Pane gameRoot;
-
-    @FXML
-    private Canvas roomCanvas;
-
-    @FXML
-    private Label infoLabel;
+    @FXML private AnchorPane gameRoot;
+    @FXML private Canvas roomCanvas;
+    @FXML private Label infoLabel;
 
     @Override
     public void initController(final MainGUI mainReference) {
         GameViewImpl.get().setDrawerReference(new CanvasDrawerImpl(roomCanvas, infoLabel));
-        roomCanvas.heightProperty().bind(mainReference.getStage().getScene().heightProperty());
-        roomCanvas.widthProperty().bind(mainReference.getStage().getScene().widthProperty());
+        roomCanvas.heightProperty().bind(mainReference.getRoot().heightProperty());
+        roomCanvas.widthProperty().bind(mainReference.getRoot().widthProperty());
     }
 
     @Override
     public Parent getRoot() {
         return gameRoot;
-    }
-
-    public void roomChange() {
-        System.out.println("mega animation");
     }
 }

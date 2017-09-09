@@ -1,5 +1,12 @@
 package view.state;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import controller.ButtonObserver;
+import controller.KeyObserver;
+import controller.Observer;
 import javafx.scene.input.KeyEvent;
 import view.MainGUI;
 import view.controller.OptionsController;
@@ -9,11 +16,13 @@ public class OptionsState implements ViewState {
 
     private MainGUI manager;
     private OptionsController controller;
+    private List<Observer> optionsObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     public OptionsState(final MainGUI manager) {
         this.manager = manager;
         controller = (OptionsController) ViewStaticUtilities.get().loadFXML("/view/scene/optionsScreen.fxml", manager);
     }
+
     @Override
     public void handleKeyEvent(final KeyEvent e) {
 
@@ -25,8 +34,12 @@ public class OptionsState implements ViewState {
     }
 
     @Override
-    public void modifySceneTree() {
+    public void modifyScene() {
         this.manager.getRoot().getChildren().add(controller.getRoot());
     }
 
+    @Override
+    public List<Observer> getObservers() {
+        return this.optionsObservers;
+    }
 }
