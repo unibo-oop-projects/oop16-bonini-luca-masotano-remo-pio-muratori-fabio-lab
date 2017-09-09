@@ -22,6 +22,8 @@ public final class GameModel implements Serializable {
     private final Player p;
     private final Collection<Bullet> bulletsEnemy;
     private final Collection<Bullet> bulletsPlayer;
+    private final Collection<Bullet> deadBulletsPlayer;
+    private final Collection<Bullet> deadBulletsEnemy;
     private boolean doorCollision;
     private boolean gameOver;
 
@@ -30,6 +32,8 @@ public final class GameModel implements Serializable {
         p = new Player(new HitboxCircle(100, 100, 30), 10, 0, 3, 5);
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
+        deadBulletsEnemy = new ArrayList<>();
+        deadBulletsPlayer = new ArrayList<>();
         doorCollision = true;
         gameOver = false;
     }
@@ -78,13 +82,27 @@ public final class GameModel implements Serializable {
                         return true;
                     }
                     return false;
-                })).collect(Collectors.toList()));
+                })).filter(t -> {
+                    if (t.isDead()) {
+                        deadBulletsPlayer.add(t);
+                        return true;
+                    }
+                    return false;
+
+                }).collect(Collectors.toList()));
         bulletsEnemy.removeAll(bulletsEnemy.stream().filter(t -> {
             if (!this.entityCollision(p, t).isEmpty()) {
                 p.takeDamage(t.getContactDamage());
                 return true;
             }
             return false;
+        }).filter(t -> {
+            if (t.isDead()) {
+                deadBulletsEnemy.add(t);
+                return true;
+            }
+            return false;
+
         }).collect(Collectors.toList()));
 
         m.getCurrentRoom().getEnemies().forEach(t -> {
@@ -112,6 +130,15 @@ public final class GameModel implements Serializable {
      */
     public Player getPlayer() {
         return p;
+    }
+
+    public Collection<Bullet> getDeadBullets() {
+        final Collection<Bullet> c = new ArrayList<>();
+        c.addAll(deadBulletsEnemy);
+        c.addAll(deadBulletsPlayer);
+        deadBulletsEnemy.clear();
+        deadBulletsPlayer.clear();
+        return c;
     }
 
     /**
