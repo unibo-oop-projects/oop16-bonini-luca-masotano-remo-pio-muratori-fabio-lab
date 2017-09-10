@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.application.Platform;
-import javafx.scene.paint.Color;
 import model.Direction;
 import model.GameModel;
 import model.entities.Bullet;
