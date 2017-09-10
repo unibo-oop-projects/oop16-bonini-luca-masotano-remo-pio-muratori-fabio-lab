@@ -1,0 +1,53 @@
+package model.strategies;
+
+import java.util.ArrayList;
+import java.util.Collection;
+
+import model.GameModel;
+import model.entities.Bullet;
+import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
+
+/**
+ * Shoots the target in a cone range.
+ */
+public class ShootCross implements ShootingType {
+
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -4198166860927528270L;
+    private final double fireRate;
+    private double limitfireRate;
+    private static final double RANGE = 750;
+
+    /**
+     * @param fireRate
+     *            Rate of fire
+     */
+    public ShootCross(final double fireRate) {
+        this.fireRate = fireRate;
+        limitfireRate = 1;
+    }
+
+    @Override
+    public Collection<Bullet> shoot(final Hitbox from, final double delta) {
+        final Collection<Bullet> cb = new ArrayList<>();
+
+        if (this.limitfireRate <= 0) {
+            this.limitfireRate = fireRate;
+
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 0, 1, new BulletMovement(), RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 90, 1, new BulletMovement(), RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 180, 1, new BulletMovement(), RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 90 * 3, 1, new BulletMovement(),
+                    RANGE));
+
+        } else {
+            this.limitfireRate -= delta;
+        }
+
+        return cb;
+    }
+
+}
