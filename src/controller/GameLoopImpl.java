@@ -74,7 +74,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             final long now = System.nanoTime();
             final long updateLength = now - lastLoop;
             lastLoop = now;
-            final double delta = updateLength / ((double) optimalTime);
+            final double delta = updateLength / ((double) SECONDNANO / 60);
 
             lastFpsCounter += updateLength;
             fps++;
