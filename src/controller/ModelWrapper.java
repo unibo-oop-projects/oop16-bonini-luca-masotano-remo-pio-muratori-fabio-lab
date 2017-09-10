@@ -1,7 +1,5 @@
 package controller;
 
-import javafx.scene.paint.Color;
-
 /**
  * Wrap an object and turn it into a shape.
  */
@@ -18,9 +16,9 @@ public interface ModelWrapper {
     double getY();
 
     /**
-     * @return the object's sprite.
+     * @return the object's img.
      */
-    Color getSprite();
+    String getImg();
 
     /**
      * @return if the object is a circle
