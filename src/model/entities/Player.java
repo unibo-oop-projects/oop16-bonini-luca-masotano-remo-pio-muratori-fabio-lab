@@ -69,7 +69,7 @@ public class Player extends Character {
                 if (shootDirection.contains(Direction.DOWN)) {
                     angle = 180;
                 }
-                cb.add(new Bullet(c, 8, angle, 1, new BulletMovement(), 700));
+                cb.add(new Bullet(c, 8, 1, new BulletMovement(angle), 700));
             }
 
         } else {
