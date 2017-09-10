@@ -8,6 +8,7 @@ import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import util.ResourceLoader;
 import view.MainGUI;
 import view.controller.MenuStateController;
 import view.util.ViewStaticUtilities;
@@ -29,8 +30,8 @@ public final class MenuState implements ViewState {
      */
     public MenuState(final MainGUI manager) {
         this.manager = manager;
-
-        controller = (MenuStateController) ViewStaticUtilities.get().loadFXML("/view/scene/menuScreen.fxml", manager);
+        controller = (MenuStateController) ResourceLoader.get().loadFXML("/view/scene/menuScreen.fxml");
+        controller.initController(manager);
     }
 
     @Override

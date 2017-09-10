@@ -8,6 +8,7 @@ import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import util.ResourceLoader;
 import view.MainGUI;
 import view.controller.OptionsController;
 import view.util.ViewStaticUtilities;
@@ -20,7 +21,8 @@ public class OptionsState implements ViewState {
 
     public OptionsState(final MainGUI manager) {
         this.manager = manager;
-        controller = (OptionsController) ViewStaticUtilities.get().loadFXML("/view/scene/optionsScreen.fxml", manager);
+        controller = (OptionsController) ResourceLoader.get().loadFXML("/view/scene/optionsScreen.fxml");
+        controller.initController(manager);
     }
 
     @Override

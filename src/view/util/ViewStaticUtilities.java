@@ -1,46 +1,14 @@
 package view.util;
 
-import java.io.IOException;
-import java.util.Objects;
-import java.util.function.Consumer;
-
-import javafx.animation.*;
-import javafx.fxml.FXMLLoader;
+import javafx.animation.FadeTransition;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.util.Duration;
 import view.MainGUI;
-import view.controller.ControllerFXML;
 
 public final class ViewStaticUtilities {
 
     public static final double STD_ANIMATION_DURATION = 300;
-    private static ViewStaticUtilities singleton;
     private static FadeTransition transition;
-
-
-    private ViewStaticUtilities() { }
-
-    public static ViewStaticUtilities get() {
-        if (Objects.isNull(singleton)) {
-            singleton = new ViewStaticUtilities();
-        }
-        return singleton;
-    }
-
-    public ControllerFXML loadFXML(String path, MainGUI manager) {
-        ControllerFXML controller;
-        final FXMLLoader loader = new FXMLLoader();
-        try {
-            loader.load(getClass().getResourceAsStream(path));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        controller = loader.getController();
-        controller.initController(manager);
-        return controller;
-    }
 
     public static void fadeAnimation(double stdAnimationDuration, Node target, double from, double to) {
         transition = new FadeTransition();
