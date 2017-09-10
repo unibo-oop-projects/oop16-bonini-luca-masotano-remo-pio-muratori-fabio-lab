@@ -1,10 +1,14 @@
-package model;
+package model.map;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
+
+import model.Direction;
+import model.hitbox.Hitbox;
+import model.hitbox.HitboxRectangle;
 
 public final class StandardRoom {
 
@@ -75,7 +79,7 @@ public final class StandardRoom {
         throw new IllegalArgumentException();
     }
 
-    protected static Hitbox getExitCoordinate(Direction d) {
+    public static Hitbox getExitCoordinate(Direction d) {
         HitboxRectangle h;
         short sign = 1;
         boolean divideHeight = false;

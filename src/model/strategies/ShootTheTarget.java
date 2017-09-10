@@ -1,7 +1,12 @@
-package model;
+package model.strategies;
 
 import java.util.ArrayList;
 import java.util.Collection;
+
+import model.GameModel;
+import model.entities.Bullet;
+import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
 
 public class ShootTheTarget implements ShootingType {
 

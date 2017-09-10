@@ -5,7 +5,7 @@ import java.util.Objects;
 
 import controller.ModelWrapper;
 import javafx.application.Application;
-import model.Map;
+import model.map.Map;
 import view.controller.OptionsController;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;

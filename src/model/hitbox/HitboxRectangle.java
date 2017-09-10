@@ -1,4 +1,4 @@
-package model;
+package model.hitbox;
 
 public class HitboxRectangle extends Hitbox {
     /**

@@ -1,7 +1,10 @@
-package model;
+package model.strategies;
 
 import java.io.Serializable;
 import java.util.Collection;
+
+import model.entities.Bullet;
+import model.hitbox.Hitbox;
 
 /**
  * 

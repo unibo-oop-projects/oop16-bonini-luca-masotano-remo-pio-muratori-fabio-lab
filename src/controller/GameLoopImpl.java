@@ -5,12 +5,12 @@ import java.util.List;
 
 import javafx.application.Platform;
 import javafx.scene.paint.Color;
-import model.Bullet;
 import model.Direction;
-import model.Enemy;
 import model.GameModel;
-import model.HitboxRectangle;
-import model.StandardRoom;
+import model.entities.Bullet;
+import model.entities.Enemy;
+import model.hitbox.HitboxRectangle;
+import model.map.StandardRoom;
 import util.Log;
 
 /**

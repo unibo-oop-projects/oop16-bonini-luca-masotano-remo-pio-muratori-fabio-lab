@@ -1,4 +1,4 @@
-package model;
+package model.hitbox;
 
 import java.io.Serializable;
 import java.util.Objects;

@@ -1,4 +1,4 @@
-package model;
+package model.map;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -9,6 +9,13 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
+import model.Direction;
+import model.GameModel;
+import model.entities.Enemies;
+import model.entities.Enemy;
+import model.entities.EnemyType;
+import model.hitbox.Hitbox;
+
 public class Map implements Serializable {
 
     /**
@@ -18,7 +25,7 @@ public class Map implements Serializable {
     private final List<MyRoom> map;
     private int currentRoom;
 
-    Map(final GameModel gm) {
+    public Map(final GameModel gm) {
         map = new ArrayList<>();
         currentRoom = 0;
         generate(gm);

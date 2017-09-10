@@ -1,4 +1,6 @@
-package model;
+package model.strategies;
+
+import model.hitbox.Hitbox;
 
 public class Stactionary implements MovementStrategy {
 

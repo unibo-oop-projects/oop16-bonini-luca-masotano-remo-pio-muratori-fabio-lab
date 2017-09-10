@@ -3,7 +3,7 @@ package view;
 import java.util.List;
 
 import controller.ModelWrapper;
-import model.Map;
+import model.map.Map;
 import view.render.CanvasDrawer;
 
 /**

@@ -1,8 +1,12 @@
-package model;
+package model.entities;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+
+import model.hitbox.HitboxCircle;
+import model.strategies.MovementStrategy;
+import model.strategies.ShootingType;
 
 /**
  * 

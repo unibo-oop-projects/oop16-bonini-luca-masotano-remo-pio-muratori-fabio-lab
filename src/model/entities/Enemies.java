@@ -1,7 +1,16 @@
-package model;
+package model.entities;
 
 import java.util.HashMap;
 import java.util.Random;
+
+import model.GameModel;
+import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
+import model.hitbox.HitboxRectangle;
+import model.map.StandardRoom;
+import model.strategies.ShootTheTarget;
+import model.strategies.Stactionary;
+
 import java.util.Map;
 
 /**

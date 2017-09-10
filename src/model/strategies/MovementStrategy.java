@@ -1,6 +1,8 @@
-package model;
+package model.strategies;
 
 import java.io.Serializable;
+
+import model.hitbox.Hitbox;
 
 /**
  * 

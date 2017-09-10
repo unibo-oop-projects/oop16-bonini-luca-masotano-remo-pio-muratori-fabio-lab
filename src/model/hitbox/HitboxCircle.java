@@ -1,4 +1,4 @@
-package model;
+package model.hitbox;
 
 public class HitboxCircle extends Hitbox {
     /**

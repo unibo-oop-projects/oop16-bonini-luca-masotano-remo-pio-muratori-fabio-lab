@@ -1,4 +1,8 @@
-package model;
+package model.entities;
+
+import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
+import model.strategies.MovementStrategy;
 
 public class Bullet extends MovableEntity {
 

@@ -16,7 +16,7 @@ import java.util.Set;
 
 import model.Direction;
 import model.GameModel;
-import model.StandardRoom;
+import model.map.StandardRoom;
 import util.Log;
 import view.GameView;
 import view.GameViewImpl;

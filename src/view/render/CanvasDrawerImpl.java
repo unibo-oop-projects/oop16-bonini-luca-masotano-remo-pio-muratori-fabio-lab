@@ -11,8 +11,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import model.Direction;
-import model.Map;
-import model.MyRoom;
+import model.map.Map;
+import model.map.MyRoom;
 import util.Pair;
 
 /**

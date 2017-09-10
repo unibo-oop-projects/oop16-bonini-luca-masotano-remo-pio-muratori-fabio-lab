@@ -7,6 +7,15 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import model.entities.Bullet;
+import model.entities.MovableEntity;
+import model.entities.Player;
+import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
+import model.hitbox.HitboxRectangle;
+import model.map.Map;
+import model.map.StandardRoom;
+
 /**
  * 
  * Contains all the model entities and performs all the needed operation.

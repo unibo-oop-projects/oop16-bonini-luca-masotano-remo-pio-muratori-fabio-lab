@@ -1,8 +1,8 @@
 package controller;
 
 import javafx.scene.paint.Color;
-import model.HitboxCircle;
-import model.HitboxRectangle;
+import model.hitbox.HitboxCircle;
+import model.hitbox.HitboxRectangle;
 
 /**
  * 
