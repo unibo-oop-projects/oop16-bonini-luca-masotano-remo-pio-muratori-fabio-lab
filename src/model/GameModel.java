@@ -192,6 +192,8 @@ public final class GameModel implements Serializable {
         doorCollision = true;
         bulletsEnemy.clear();
         bulletsPlayer.clear();
+        deadBulletsEnemy.clear();
+        deadBulletsPlayer.clear();
     }
 
     private Collection<Direction> entityCollision(final MovableEntity a, final MovableEntity b) {
