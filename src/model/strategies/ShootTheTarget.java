@@ -33,7 +33,7 @@ public class ShootTheTarget implements ShootingType {
             final double angle = Math.toDegrees(Math.atan2(gm.getPlayer().getHitbox().getX() - from.getX(),
                     -(gm.getPlayer().getHitbox().getY() - from.getY())));
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 8, angle, 1, new BulletMovement(), 750));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 8, 1, new BulletMovement(angle), 750));
 
         } else {
             this.limitfireRate -= delta;
