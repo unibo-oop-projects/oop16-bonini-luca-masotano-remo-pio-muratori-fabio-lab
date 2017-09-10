@@ -34,15 +34,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private boolean loadCheck;
 
     /**
-     * Resets GameModel.
-     */
-    public GameLoopImpl() {
-        gm = GameModel.getGameModel();
-        gm.reset();
-
-    }
-
-    /**
      * @param gm
      *            GameModel
      */

@@ -32,6 +32,8 @@ public final class ControllerImpl implements Controller {
 
     private static ControllerImpl singleton;
 
+    private GameModel gm;
+
     private Set<Direction> movements = new HashSet<>();
     private Set<Direction> shoots = new HashSet<>();
 
@@ -95,8 +97,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void newGame() {
-        gameloop = new GameLoopImpl();
-        gui.setMap(GameModel.getGameModel().getMap());
+        gm = new GameModel();
+        gameloop = new GameLoopImpl(gm);
+        gui.setMap(gm.getMap());
         resumeGameLoop();
 
     }
@@ -140,9 +143,9 @@ public final class ControllerImpl implements Controller {
             try {
                 ByteArrayInputStream bis = new ByteArrayInputStream(Files.readAllBytes(Paths.get("save.bin")));
                 ObjectInput in = new ObjectInputStream(bis);
-                GameModel gm = (GameModel) in.readObject();
+                gm = (GameModel) in.readObject();
                 gameloop = new GameLoopImpl(gm);
-                gui.setMap(GameModel.getGameModel().getMap());
+                gui.setMap(gm.getMap());
                 resumeGameLoop();
 
             } catch (IOException e) {

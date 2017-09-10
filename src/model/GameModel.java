@@ -18,26 +18,22 @@ public final class GameModel implements Serializable {
      * 
      */
     private static final long serialVersionUID = 4683524972145592356L;
-    private Map m;
-    private Player p;
-    private Collection<Bullet> bulletsEnemy;
-    private Collection<Bullet> bulletsPlayer;
+    private final Map m;
+    private final Player p;
+    private final Collection<Bullet> bulletsEnemy;
+    private final Collection<Bullet> bulletsPlayer;
+    private final Collection<Bullet> deadBulletsPlayer;
+    private final Collection<Bullet> deadBulletsEnemy;
     private boolean doorCollision;
     private boolean gameOver;
-    private static final GameModel GM = new GameModel();
 
-    private GameModel() {
-        // reset();
-    }
-
-    /**
-     * Reset the entire game with all its variables.
-     */
-    public void reset() {
-        m = new Map();
+    public GameModel() {
+        m = new Map(this);
         p = new Player(new HitboxCircle(100, 100, 30), 10, 0, 3, 5);
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
+        deadBulletsEnemy = new ArrayList<>();
+        deadBulletsPlayer = new ArrayList<>();
         doorCollision = true;
         gameOver = false;
     }
@@ -52,23 +48,23 @@ public final class GameModel implements Serializable {
      *            The delta of time.
      */
     public void update(final Collection<Direction> pmove, final Collection<Direction> playerShoot, final double delta) {
-        //final Collection<Direction> dc = checkDoorCollision(p);
         final Collection<Direction> d = new ArrayList<>();
         m.getCurrentRoom().getEnemies().forEach(t -> {
             d.addAll(this.entityCollision(t, p));
         });
         pmove.removeAll(d);
+
         p.setInputs(pmove, playerShoot);
         p.move();
 
         checkDoorCollision(p);
         checkBoundaryCollision(p);
-        //d.removeAll(dc);
 
         this.update(bulletsPlayer);
-        this.shoot(bulletsPlayer, p);
         this.update(bulletsEnemy);
-        m.getCurrentRoom().getEnemies().forEach(t -> this.shoot(bulletsEnemy, t));
+
+        bulletsPlayer.addAll(p.shoot());
+        m.getCurrentRoom().getEnemies().forEach(t -> bulletsEnemy.addAll(t.shoot()));
 
         /* Removing bullets that have collided with other bullets */
         /*
@@ -87,9 +83,20 @@ public final class GameModel implements Serializable {
                     }
                     return false;
                 })).collect(Collectors.toList()));
+        bulletsPlayer.removeAll(bulletsPlayer.stream().filter(t -> {
+            if (t.isDead()) {
+                deadBulletsPlayer.add(t);
+                return true;
+            }
+            return false;
+        }).collect(Collectors.toList()));
         bulletsEnemy.removeAll(bulletsEnemy.stream().filter(t -> {
             if (!this.entityCollision(p, t).isEmpty()) {
                 p.takeDamage(t.getContactDamage());
+                return true;
+            }
+            if (t.isDead()) {
+                deadBulletsEnemy.add(t);
                 return true;
             }
             return false;
@@ -109,13 +116,8 @@ public final class GameModel implements Serializable {
          */
     }
 
-    private void shoot(final Collection<Bullet> bullets, final Character a) {
-        bullets.addAll(a.shoot());
-    }
-
     private void update(final Collection<Bullet> bullets) {
-        bullets.removeAll(
-                bullets.stream().filter(t -> this.checkBoundaryCollision(t)).collect(Collectors.toList()));
+        bullets.removeAll(bullets.stream().filter(t -> this.checkBoundaryCollision(t)).collect(Collectors.toList()));
         bullets.forEach(b -> b.update());
     }
 
@@ -125,6 +127,15 @@ public final class GameModel implements Serializable {
      */
     public Player getPlayer() {
         return p;
+    }
+
+    public Collection<Bullet> getDeadBullets() {
+        final Collection<Bullet> c = new ArrayList<>();
+        c.addAll(deadBulletsEnemy);
+        c.addAll(deadBulletsPlayer);
+        deadBulletsEnemy.clear();
+        deadBulletsPlayer.clear();
+        return c;
     }
 
     /**
@@ -144,14 +155,6 @@ public final class GameModel implements Serializable {
      */
     public Map getMap() {
         return m;
-    }
-
-    /**
-     * 
-     * @return The instance of this class.
-     */
-    public static GameModel getGameModel() {
-        return GM;
     }
 
     /**
@@ -182,16 +185,16 @@ public final class GameModel implements Serializable {
     }
 
     private Collection<Direction> entityCollision(final MovableEntity a, final MovableEntity b) {
-        HitboxCircle c1 = a.getHitbox();
-        HitboxCircle c2 = b.getHitbox();
-        Collection<Direction> c = new ArrayList<>();
+        final HitboxCircle c1 = a.getHitbox();
+        final HitboxCircle c2 = b.getHitbox();
+        final Collection<Direction> c = new ArrayList<>();
 
-        double dx = c2.getX() - c1.getX();
-        double dy = c2.getY() - c1.getY();
-        double distance = Math.sqrt(dx * dx + dy * dy);
+        final double dx = c2.getX() - c1.getX();
+        final double dy = c2.getY() - c1.getY();
+        final double distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < c1.getRadius() + c2.getRadius()) {
-            double angle = Math.toDegrees(Math.atan2(c2.getX() - c1.getX(), -(c2.getY() - c1.getY())));
+            final double angle = Math.toDegrees(Math.atan2(c2.getX() - c1.getX(), -(c2.getY() - c1.getY())));
             if (angle == 0) {
                 c.add(Direction.DOWN);
             } else if (angle > 0 && angle < 90) {
@@ -217,16 +220,9 @@ public final class GameModel implements Serializable {
         return c;
     }
 
-    /*private boolean checkPointInside(double x, double y, HitboxRectangle b) {
-
-        return x >= b.getX() && x <= b.getX() + b.getWidth() && y >= b.getY() && y <= b.getY() + b.getHeight();
-
-    }*/
-
     private boolean checkEntityInside(double x, double y, HitboxRectangle b) {
 
-        return x >= b.getX() && x <= b.getX() + b.getWidth()
-                && y >= b.getY() && y <= b.getY() + b.getHeight();
+        return x >= b.getX() && x <= b.getX() + b.getWidth() && y >= b.getY() && y <= b.getY() + b.getHeight();
 
     }
 
@@ -235,20 +231,20 @@ public final class GameModel implements Serializable {
         final Collection<Direction> d = new ArrayList<>();
         final List<Direction> doors = m.getCurrentRoom().getDoors();
 
-        if (doors.contains(Direction.UP) && checkEntityInside(c.getX(), c.getY() - c.getRadius(), StandardRoom.getDoor(Direction.UP))) {
-            //d.add(Direction.UP);
+        if (doors.contains(Direction.UP)
+                && checkEntityInside(c.getX(), c.getY() - c.getRadius(), StandardRoom.getDoor(Direction.UP))) {
             changeRoom(Direction.UP);
         }
-        if (doors.contains(Direction.DOWN) && checkEntityInside(c.getX(), c.getY() + c.getRadius(), StandardRoom.getDoor(Direction.DOWN))) {
-            //d.add(Direction.DOWN);
+        if (doors.contains(Direction.DOWN)
+                && checkEntityInside(c.getX(), c.getY() + c.getRadius(), StandardRoom.getDoor(Direction.DOWN))) {
             changeRoom(Direction.DOWN);
         }
-        if (doors.contains(Direction.LEFT) && checkEntityInside(c.getX() - c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.LEFT))) {
-            //d.add(Direction.LEFT);
+        if (doors.contains(Direction.LEFT)
+                && checkEntityInside(c.getX() - c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.LEFT))) {
             changeRoom(Direction.LEFT);
         }
-        if (doors.contains(Direction.RIGHT) && checkEntityInside(c.getX() + c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.RIGHT))) {
-            //d.add(Direction.RIGHT);
+        if (doors.contains(Direction.RIGHT)
+                && checkEntityInside(c.getX() + c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.RIGHT))) {
             changeRoom(Direction.RIGHT);
         }
         return d;
@@ -257,36 +253,28 @@ public final class GameModel implements Serializable {
     private boolean checkBoundaryCollision(final MovableEntity a) {
         final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
-        final Collection<Direction> d = new ArrayList<>();
         boolean result = false;
 
-        // North, restituire una collection contenente le direzione in cui NON
-        // posso andare
-        //if (!checkEntityInside(c.getX(), c.getY(), room)) {
-            if (c.getY() + c.getRadius() >= room.getX() + room.getHeight()) {
-                //d.add(Direction.DOWN);
-                result = true;
-                c.changePosition(c.getX(), room.getX() + room.getHeight() - c.getRadius());
-            }
+        // North
+        if (c.getY() + c.getRadius() >= room.getX() + room.getHeight()) {
+            result = true;
+            c.changePosition(c.getX(), room.getX() + room.getHeight() - c.getRadius());
+        }
 
-            if (c.getY() - c.getRadius() <= room.getY()) {
-                //d.add(Direction.UP);
-                result = true;
-                c.changePosition(c.getX(), room.getY() + c.getRadius());
-            }
+        if (c.getY() - c.getRadius() <= room.getY()) {
+            result = true;
+            c.changePosition(c.getX(), room.getY() + c.getRadius());
+        }
 
-            if (c.getX() + c.getRadius() >= room.getX() + room.getWidth()) {
-                //d.add(Direction.RIGHT);
-                result = true;
-                c.changePosition(room.getX() + room.getWidth() - c.getRadius(), c.getY());
-            }
+        if (c.getX() + c.getRadius() >= room.getX() + room.getWidth()) {
+            result = true;
+            c.changePosition(room.getX() + room.getWidth() - c.getRadius(), c.getY());
+        }
 
-            if (c.getX() - c.getRadius() <= room.getX()) {
-                //d.add(Direction.LEFT);
-                result = true;
-                c.changePosition(room.getX() + c.getRadius(), c.getY());
-            }
-        //}
+        if (c.getX() - c.getRadius() <= room.getX()) {
+            result = true;
+            c.changePosition(room.getX() + c.getRadius(), c.getY());
+        }
 
         return result;
     }

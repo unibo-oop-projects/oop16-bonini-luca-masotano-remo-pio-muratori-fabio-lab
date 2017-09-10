@@ -15,11 +15,12 @@ public class Enemy extends Character {
      * 
      */
     private static final long serialVersionUID = 7584451913576603917L;
-    private MovementStrategy ms = new Stactionary();
+    private MovementStrategy ms;
+    private ShootingType st;
     private int limitRateOfFire;
 
-    public Enemy(final HitboxCircle c, final double steps, final double damage, final double life,
-            final int rateOfFire) {
+    public Enemy(final HitboxCircle c, final double steps, final double damage, final double life, final int rateOfFire,
+            final ShootingType st, final MovementStrategy ms) {
         super();
         super.setHitbox(c);
         super.setSteps(steps);
@@ -27,21 +28,21 @@ public class Enemy extends Character {
         super.setLife(life);
         super.setRateOfFire(rateOfFire);
         this.limitRateOfFire = 1;
+        this.st = st;
+        this.ms = ms;
     }
 
     @Override
     public Collection<Bullet> shoot() {
-        Collection<Bullet> cb = new ArrayList();
+        Collection<Bullet> cb = new ArrayList<>();
         this.limitRateOfFire--;
 
         if (this.limitRateOfFire == 0) {
             this.limitRateOfFire = super.getRateOfFire();
-            final HitboxCircle c = GameModel.getGameModel().getPlayer().getHitbox();
 
-            final double angle = Math
-                    .toDegrees(Math.atan2(c.getX() - super.getHitbox().getX(), -(c.getY() - super.getHitbox().getY())));
-            cb.add(new Bullet(new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10), 8, angle, 1));
+            cb = st.shoot(this.getHitbox());
         }
+
         return cb;
     }
 
