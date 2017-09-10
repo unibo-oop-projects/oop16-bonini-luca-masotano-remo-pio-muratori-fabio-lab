@@ -21,6 +21,7 @@ public class ShootTheTargetDoubleRound implements ShootingType {
     private final double fireRate;
     private double limitfireRate;
     private static final double RANGE = 750;
+    private static final double STEPS = 6;
 
     /**
      * @param gm
@@ -43,9 +44,11 @@ public class ShootTheTargetDoubleRound implements ShootingType {
             final double angle = Math.toDegrees(Math.atan2(gm.getPlayer().getHitbox().getX() - from.getX(),
                     -(gm.getPlayer().getHitbox().getY() - from.getY())));
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, angle - 10, 1, new BulletMovement(),
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, angle - 10, 1, new BulletMovement(),
                     RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, angle + 10, 1, new BulletMovement(),
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, angle, 1, new BulletMovement(),
+                    RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, angle + 10, 1, new BulletMovement(),
                     RANGE));
 
         } else {
