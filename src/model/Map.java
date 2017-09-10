@@ -21,7 +21,7 @@ public class Map implements Serializable {
     Map(final GameModel gm) {
         map = new ArrayList<>();
         currentRoom = 0;
-        generate(new Enemies(gm));
+        generate(gm);
     }
 
     public void changeRoomByDoor(final Direction c) {
@@ -36,7 +36,7 @@ public class Map implements Serializable {
         return map.get(currentRoom);
     }
 
-    private void generate(final Enemies enemiesGenerator) {
+    private void generate(final GameModel gm) {
         final Random r = new Random();
         final Random renemies = new Random();
         final Random rdoors = new Random();
@@ -81,7 +81,7 @@ public class Map implements Serializable {
                     /* Generation of enemies */
                     maxEnemies = renemies.nextInt(25);
                     for (int k = 0; k < maxEnemies; k++) {
-                        e.add(enemiesGenerator.getEnemy(EnemyType.getRandomEnemy()));
+                        e.add(Enemies.getEnemy(EnemyType.getRandomEnemy(), gm));
                     }
                     m.addDoors(d);
                     position.add(positionOf(h, d));
