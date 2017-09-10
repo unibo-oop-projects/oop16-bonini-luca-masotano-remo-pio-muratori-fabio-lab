@@ -19,6 +19,7 @@ public class Player extends Character {
     private Collection<Direction> moveDirection;
     private double angle;
     private Collection<Direction> shootDirection;
+    private double rateOfFire;
     private double limitRateOfFire;
 
     /**
@@ -38,7 +39,7 @@ public class Player extends Character {
         super.setSteps(steps);
         super.setLife(life);
         super.setContactDamage(damage);
-        super.setRateOfFire(rateOfFire);
+        this.rateOfFire = rateOfFire;
         this.limitRateOfFire = 1;
     }
 
@@ -51,7 +52,7 @@ public class Player extends Character {
             final HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
             int angle = 0;
             if (!shootDirection.isEmpty()) {
-                this.limitRateOfFire = super.getRateOfFire();
+                this.limitRateOfFire = rateOfFire;
                 if (shootDirection.contains(Direction.RIGHT)) {
                     angle = 90;
                 }
