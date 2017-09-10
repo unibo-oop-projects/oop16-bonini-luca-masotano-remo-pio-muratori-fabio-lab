@@ -14,6 +14,6 @@ public interface ShootingType extends Serializable {
      * Implements the algorithm which determines how many bullet are shot and their type.
      * @return The bullet shot
      */
-    Collection<Bullet> shoot(final Hitbox from);
+    Collection<Bullet> shoot(final Hitbox from, final double delta);
 
 }

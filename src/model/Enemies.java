@@ -21,11 +21,8 @@ public final class Enemies {
     private static final double TANK_DAMAGE = 1;
     private static final double TANK_LIFE = 5;
     private static final int TANK_RATE = 20;
-    private final Map<EnemyType, ShootingType> c = new HashMap<>();
 
-    public Enemies(final GameModel gm) {
-        c.put(EnemyType.TURRET, new ShootTheTarget(gm));
-        c.put(EnemyType.TANK, new ShootTheTarget(gm));
+    private Enemies() {
     }
 
     /**
@@ -34,18 +31,18 @@ public final class Enemies {
      *            The type of enemy you want.
      * @return The enemy associated with the EnemyType
      */
-    public Enemy getEnemy(final EnemyType e) {
+    public static Enemy getEnemy(final EnemyType e, final GameModel gm) {
         switch (e) {
         case TURRET:
-            return getTurret();
+            return getTurret(gm);
         case TANK:
-            return getTank();
+            return getTank(gm);
         default:
             return null;
         }
     }
 
-    private Hitbox getRandomPosition() {
+    private static Hitbox getRandomPosition() {
         final HitboxRectangle hr = StandardRoom.getRoomSpace();
         final Random r = new Random();
         return new Hitbox(hr.getX() + r.nextDouble() * hr.getWidth(), hr.getY() + r.nextDouble() * hr.getHeight());
@@ -55,20 +52,20 @@ public final class Enemies {
      * 
      * @return An enemy turret.
      */
-    private Enemy getTurret() {
+    private static Enemy getTurret(final GameModel gm) {
         final Hitbox position = getRandomPosition();
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), TURRET_RADIUS), TURRET_STEPS, TURRET_DAMAGE,
-                TURRET_LIFE, TURRET_RATE, c.get(EnemyType.TURRET), new Stactionary());
+                TURRET_LIFE, new ShootTheTarget(gm, TURRET_RATE), new Stactionary());
     }
 
     /**
      * 
      * @return An enemy tank.
      */
-    private Enemy getTank() {
+    private static Enemy getTank(final GameModel gm) {
         final Hitbox position = getRandomPosition();
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), TANK_RADIUS), TANK_STEPS, TANK_DAMAGE,
-                TANK_LIFE, TANK_RATE, c.get(EnemyType.TANK), new Stactionary());
+                TANK_LIFE, new ShootTheTarget(gm, TANK_RATE), new Stactionary());
     }
 
 }
