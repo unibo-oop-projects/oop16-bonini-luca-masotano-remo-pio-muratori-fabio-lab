@@ -61,7 +61,6 @@ public final class GameModel implements Serializable {
         m.getCurrentRoom().getEnemies().forEach(t -> {
             d.addAll(this.entityCollision(t, p));
         });
-        System.out.println(delta);
         pmove.removeAll(d);
 
         p.setInputs(pmove, playerShoot);
