@@ -2,9 +2,7 @@ package view;
 
 import java.util.Objects;
 
-import controller.ButtonObserver;
 import controller.ClosureObserver;
-import controller.KeyObserver;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
@@ -36,11 +34,12 @@ public class MainGUI extends Application {
         stage = primaryStage;
         stage.setTitle("Like A Bullet");
         this.root = new StackPane();
+        this.root.setPrefSize(800, 450);
         stage.setScene(new Scene(this.root));
         this.changeState(new MenuState(this));
         //stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
-        //stage.getScene().getStylesheets().add("style.css");
+        stage.getScene().getStylesheets().add("style.css");
         stage.centerOnScreen();
         stage.sizeToScene();
         stage.show();

@@ -107,12 +107,4 @@ public interface GameView {
      *          the value at which the game will be rendered
      */
     int getFPSSelected();
-
-    /**
-     * Set the value of FPS selected in the option menu.
-     * 
-     * @param value
-     *          the value selected in the ComboBox
-     */
-    void setFPSSelected(int value);
 }

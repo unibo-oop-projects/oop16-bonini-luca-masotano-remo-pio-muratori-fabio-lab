@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.TextFlow?>
+
+
+<FlowPane id="darkGlassPane" fx:id="helpRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.HelpStateController">
+   <children>
+      <BorderPane id="windowPane" fx:id="contents">
+         <top>
+            <Label text="Manual" BorderPane.alignment="CENTER">
+               <BorderPane.margin>
+                  <Insets />
+               </BorderPane.margin>
+            </Label>
+         </top>
+         <center>
+            <HBox BorderPane.alignment="CENTER">
+               <BorderPane.margin>
+                  <Insets top="30.0" />
+               </BorderPane.margin>
+               <children>
+                  <TextFlow fx:id="movementTextFlow" prefWidth="160.0" textAlignment="CENTER" />
+                  <TextFlow fx:id="shootingTextFlow" prefWidth="160.0" textAlignment="CENTER" />
+                  <TextFlow fx:id="goalTextFlow" prefWidth="160.0" textAlignment="CENTER" />
+               </children>
+            </HBox>
+         </center>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+         <bottom>
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonPressed" text="Back" BorderPane.alignment="CENTER">
+               <BorderPane.margin>
+                  <Insets top="30.0" />
+               </BorderPane.margin>
+            </Button>
+         </bottom>
+      </BorderPane>
+   </children>
+</FlowPane>

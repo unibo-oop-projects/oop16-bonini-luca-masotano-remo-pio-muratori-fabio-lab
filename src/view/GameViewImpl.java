@@ -6,6 +6,7 @@ import java.util.Objects;
 import controller.ModelWrapper;
 import javafx.application.Application;
 import model.Map;
+import view.controller.OptionsController;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
 
@@ -97,11 +98,7 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public int getFPSSelected() {
-        return this.optionFPS;
-    }
-
-    @Override
-    public void setFPSSelected(final int value) {
-        this.optionFPS = value;
+        System.out.println(OptionsController.getFPSSelected());
+        return OptionsController.getFPSSelected();
     }
 }
