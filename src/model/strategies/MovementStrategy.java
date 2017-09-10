@@ -19,5 +19,5 @@ public interface MovementStrategy extends Serializable {
      * @param steps
      *            The steps covered by an entity type
      */
-    Hitbox movement(Hitbox h, double steps, double angle);
+    Hitbox movement(Hitbox h, double steps);
 }
