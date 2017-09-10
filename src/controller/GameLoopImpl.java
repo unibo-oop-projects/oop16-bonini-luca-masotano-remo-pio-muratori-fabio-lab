@@ -22,7 +22,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private static final int SECONDMICRO = 1000000;
     private int targetFps;
     private static final int MSWAIT = 5;
-    private long lastLoop = System.nanoTime();
+    private long lastLoop;
     private int optimalTime;
     private int lastFpsCounter;
     private int fps;
@@ -49,6 +49,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             optimalTime = SECONDNANO / targetFps;
             running = true;
             loadCheck = true;
+            lastLoop = System.nanoTime();
             thread = new Thread(this, "Game Loop");
             thread.start();
         }
