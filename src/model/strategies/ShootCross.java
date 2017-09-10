@@ -19,6 +19,7 @@ public class ShootCross implements ShootingType {
     private final double fireRate;
     private double limitfireRate;
     private static final double RANGE = 750;
+    private static final double STEPS = 4;
 
     /**
      * @param fireRate
@@ -36,10 +37,11 @@ public class ShootCross implements ShootingType {
         if (this.limitfireRate <= 0) {
             this.limitfireRate = fireRate;
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 0, 1, new BulletMovement(), RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 90, 1, new BulletMovement(), RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 180, 1, new BulletMovement(), RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 4, 90 * 3, 1, new BulletMovement(),
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(0), RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(90), RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(90 * 2),
+                    RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(90 * 3),
                     RANGE));
 
         } else {
