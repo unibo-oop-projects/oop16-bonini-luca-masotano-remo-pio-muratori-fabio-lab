@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.application.Platform;
-import javafx.scene.paint.Color;
 import model.Direction;
 import model.GameModel;
 import model.entities.Bullet;
@@ -125,11 +124,28 @@ public class GameLoopImpl implements GameLoop, Runnable {
                 mwstatic.clear();
 
                 for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
-                    mwstatic.add(new ModelWrapperImpl(elem, Color.GREY));
+                    if (elem.getWidth() > elem.getHeight()) {
+                        mwstatic.add(new ModelWrapperImpl(elem, "wallhorizontal.png"));
+
+                    } else {
+                        mwstatic.add(new ModelWrapperImpl(elem, "wallvertical.png"));
+
+                    }
                 }
 
                 for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
-                    mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), Color.SANDYBROWN));
+                    if (elem.equals(Direction.UP)) {
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doorup.png"));
+                    }
+                    if (elem.equals(Direction.RIGHT)) {
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doorright.png"));
+                    }
+                    if (elem.equals(Direction.DOWN)) {
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doordown.png"));
+                    }
+                    if (elem.equals(Direction.LEFT)) {
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doorleft.png"));
+                    }
                 }
 
                 Platform.runLater(() -> ControllerImpl.get().getGameView().setStaticCollection(mwstatic));
@@ -140,14 +156,14 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
 
         mwdynamic.clear();
-        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), Color.FORESTGREEN));
+        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), "player.png"));
 
         for (Bullet elem : gm.getBullets()) {
-            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), Color.CORNFLOWERBLUE));
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), "bullet.png"));
         }
 
         for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
-            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), Color.RED));
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), "enemy.png"));
         }
 
         Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));

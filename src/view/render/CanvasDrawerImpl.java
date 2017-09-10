@@ -13,6 +13,7 @@ import javafx.scene.paint.Color;
 import model.Direction;
 import model.map.Map;
 import model.map.MyRoom;
+import util.ImageLoader;
 import util.Pair;
 
 /**
@@ -90,8 +91,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawStaticRoomContents() {
         for (final ModelWrapper elem : staticCollection) {
-            gc.setFill(elem.getSprite());
-            gc.fillRect(
+            gc.drawImage(
+                    ImageLoader.get().getImage(elem.getImg()),
                     this.convertModelX(elem.getX()), 
                     this.convertModelY(elem.getY()), 
                     this.convertModelX(elem.getWidth()), 
@@ -100,12 +101,11 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     }
 
     private void drawDynamicRoomContents() {
-        gc.setLineWidth(5);
         for (final ModelWrapper elem : dynamicCollection) {
-            gc.setStroke(elem.getSprite());
-            gc.strokeOval(
-                    this.convertModelX((elem.getX() - elem.getWidth() / 2)), 
-                    this.convertModelY((elem.getY() - elem.getHeight() / 2)), 
+            gc.drawImage(
+                    ImageLoader.get().getImage(elem.getImg()),
+                    this.convertModelX(elem.getX()), 
+                    this.convertModelY(elem.getY()), 
                     this.convertModelX(elem.getWidth()), 
                     this.convertModelY(elem.getHeight()));
         }

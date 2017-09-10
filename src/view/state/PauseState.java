@@ -9,6 +9,7 @@ import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import util.ResourceLoader;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -32,8 +33,8 @@ public class PauseState implements ViewState {
      */
     public PauseState(final MainGUI manager) {
         this.manager = manager;
-
-        controller = (PauseController) ViewStaticUtilities.get().loadFXML("/view/scene/PauseScreen.fxml", manager);
+        controller = (PauseController) ResourceLoader.get().loadFXML("/view/scene/PauseScreen.fxml");
+        controller.initController(manager);
     }
 
     @Override

@@ -1,6 +1,5 @@
 package controller;
 
-import javafx.scene.paint.Color;
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
 
@@ -13,39 +12,39 @@ public class ModelWrapperImpl implements ModelWrapper {
     private final double y;
     private final double width;
     private final double height;
-    private final Color sprite;
+    private final String img;
     private final boolean circle;
 
     /**
      * @param circle
      *            object
-     * @param cl
-     *            object's color
+     * @param img
+     *            object's image
      */
-    public ModelWrapperImpl(final HitboxCircle circle, final Color cl) {
+    public ModelWrapperImpl(final HitboxCircle circle, final String img) {
 
         this.x = circle.getX();
         this.y = circle.getY();
         this.width = circle.getRadius() * 2;
         this.height = circle.getRadius() * 2;
         this.circle = true;
-        this.sprite = cl;
+        this.img = img;
     }
 
     /**
      * @param rectangle
      *            object
-     * @param cl
-     *            object's color
+     * @param img
+     *            object's image
      */
-    public ModelWrapperImpl(final HitboxRectangle rectangle, final Color cl) {
+    public ModelWrapperImpl(final HitboxRectangle rectangle, final String img) {
 
         this.x = rectangle.getX();
         this.y = rectangle.getY();
         this.width = rectangle.getWidth();
         this.height = rectangle.getHeight();
         this.circle = false;
-        this.sprite = cl;
+        this.img = img;
     }
 
     @Override
@@ -61,9 +60,9 @@ public class ModelWrapperImpl implements ModelWrapper {
     }
 
     @Override
-    public Color getSprite() {
+    public String getImg() {
 
-        return sprite;
+        return img;
     }
 
     @Override

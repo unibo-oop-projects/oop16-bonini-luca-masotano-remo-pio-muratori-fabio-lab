@@ -44,11 +44,11 @@ public class ShootTheTargetDoubleRound implements ShootingType {
             final double angle = Math.toDegrees(Math.atan2(gm.getPlayer().getHitbox().getX() - from.getX(),
                     -(gm.getPlayer().getHitbox().getY() - from.getY())));
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, angle - 10, 1, new BulletMovement(),
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(angle - 10),
                     RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, angle, 1, new BulletMovement(),
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(angle),
                     RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, angle + 10, 1, new BulletMovement(),
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(angle + 10),
                     RANGE));
 
         } else {

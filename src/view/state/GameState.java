@@ -9,6 +9,7 @@ import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import util.ResourceLoader;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -32,8 +33,8 @@ public final class GameState implements ViewState {
      */
     public GameState(final MainGUI manager) {
         this.manager = manager;
-
-        controller = (GameStateController) ViewStaticUtilities.get().loadFXML("/view/scene/gameScreen.fxml", manager);
+        controller = (GameStateController) ResourceLoader.get().loadFXML("/view/scene/gameScreen.fxml");
+        controller.initController(manager);
     }
 
     @Override

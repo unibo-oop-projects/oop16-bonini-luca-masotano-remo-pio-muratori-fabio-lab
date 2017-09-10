@@ -7,6 +7,7 @@ import java.util.List;
 import controller.ButtonObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import util.ResourceLoader;
 import view.MainGUI;
 import view.controller.CreditsStateController;
 import view.util.ViewStaticUtilities;
@@ -25,7 +26,8 @@ public class CreditsState implements ViewState{
      */
     public CreditsState(final MainGUI manager) {
         this.manager = manager;
-        controller = (CreditsStateController) ViewStaticUtilities.get().loadFXML("/view/scene/CreditsScreen.fxml", manager);
+        controller = (CreditsStateController) ResourceLoader.get().loadFXML("/view/scene/CreditsScreen.fxml");
+        controller.initController(manager);
     }
 
     @Override

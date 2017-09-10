@@ -8,6 +8,7 @@ import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import util.ResourceLoader;
 import view.MainGUI;
 import view.controller.HelpStateController;
 import view.controller.PauseController;
@@ -21,7 +22,8 @@ public class HelpState implements ViewState{
 
     public HelpState(final MainGUI manager) {
         this.manager = manager;
-        controller = (HelpStateController) ViewStaticUtilities.get().loadFXML("/view/scene/HelpScreen.fxml", manager);
+        controller = (HelpStateController) ResourceLoader.get().loadFXML("/view/scene/HelpScreen.fxml");
+        controller.initController(manager);
     }
 
     @Override
