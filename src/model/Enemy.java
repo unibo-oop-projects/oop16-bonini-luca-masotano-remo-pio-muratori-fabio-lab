@@ -17,7 +17,7 @@ public class Enemy extends Character {
     private static final long serialVersionUID = 7584451913576603917L;
     private MovementStrategy ms;
     private ShootingType st;
-    private int limitRateOfFire;
+    private double limitRateOfFire;
 
     public Enemy(final HitboxCircle c, final double steps, final double damage, final double life, final int rateOfFire,
             final ShootingType st, final MovementStrategy ms) {
@@ -33,21 +33,22 @@ public class Enemy extends Character {
     }
 
     @Override
-    public Collection<Bullet> shoot() {
+    public Collection<Bullet> shoot(final double delta) {
         Collection<Bullet> cb = new ArrayList<>();
-        this.limitRateOfFire--;
 
-        if (this.limitRateOfFire == 0) {
+        if (this.limitRateOfFire <= 0) {
             this.limitRateOfFire = super.getRateOfFire();
 
             cb = st.shoot(this.getHitbox());
+        } else {
+            this.limitRateOfFire -= delta;
         }
 
         return cb;
     }
 
     @Override
-    public void move() {
+    public void move(final double delta) {
         // TODO Auto-generated method stub
         ms.movement(super.getHitbox(), super.getSteps(), 0);
     }

@@ -52,19 +52,20 @@ public final class GameModel implements Serializable {
         m.getCurrentRoom().getEnemies().forEach(t -> {
             d.addAll(this.entityCollision(t, p));
         });
+        System.out.println(delta);
         pmove.removeAll(d);
 
         p.setInputs(pmove, playerShoot);
-        p.move();
+        p.move(delta);
 
         checkDoorCollision(p);
         checkBoundaryCollision(p);
 
-        this.update(bulletsPlayer);
-        this.update(bulletsEnemy);
+        this.update(bulletsPlayer, delta);
+        this.update(bulletsEnemy, delta);
 
-        bulletsPlayer.addAll(p.shoot());
-        m.getCurrentRoom().getEnemies().forEach(t -> bulletsEnemy.addAll(t.shoot()));
+        bulletsPlayer.addAll(p.shoot(delta));
+        m.getCurrentRoom().getEnemies().forEach(t -> bulletsEnemy.addAll(t.shoot(delta)));
 
         /* Removing bullets that have collided with other bullets */
         /*
@@ -116,9 +117,9 @@ public final class GameModel implements Serializable {
          */
     }
 
-    private void update(final Collection<Bullet> bullets) {
+    private void update(final Collection<Bullet> bullets, final double delta) {
         bullets.removeAll(bullets.stream().filter(t -> this.checkBoundaryCollision(t)).collect(Collectors.toList()));
-        bullets.forEach(b -> b.update());
+        bullets.forEach(b -> b.update(delta));
     }
 
     /**

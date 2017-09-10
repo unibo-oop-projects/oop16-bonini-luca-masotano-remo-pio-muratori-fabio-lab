@@ -12,6 +12,6 @@ public interface Movable extends Entity<HitboxCircle> {
     /**
      * Perform operations to update an entity.
      */
-    void update();
+    void update(final double delta);
 
 }

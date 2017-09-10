@@ -22,12 +22,12 @@ public abstract class Character extends MovableEntity {
      * 
      * @return A Collection of bullet shot
      */
-    public abstract Collection<Bullet> shoot();
+    public abstract Collection<Bullet> shoot(final double delta);
 
     @Override
-    public void update() {
-        super.update();
-        shoot();
+    public void update(final double delta) {
+        super.update(delta);
+        shoot(delta);
     }
 
     public void setKnockbackDelay(int delay, int angle) {

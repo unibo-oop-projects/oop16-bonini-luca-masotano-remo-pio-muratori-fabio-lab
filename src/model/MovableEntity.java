@@ -21,11 +21,11 @@ public abstract class MovableEntity implements Movable {
      * Perform the movement of an object.
      * 
      */
-    public abstract void move();
+    public abstract void move(final double delta);
 
     @Override
-    public void update() {
-        move();
+    public void update(final double delta) {
+        move(delta);
 
     }
 

@@ -19,7 +19,7 @@ public class Player extends Character {
     private Collection<Direction> moveDirection;
     private double angle;
     private Collection<Direction> shootDirection;
-    private int limitRateOfFire;
+    private double limitRateOfFire;
 
     /**
      * 
@@ -43,11 +43,10 @@ public class Player extends Character {
     }
 
     @Override
-    public Collection<Bullet> shoot() {
+    public Collection<Bullet> shoot(final double delta) {
         final Collection<Bullet> cb = new ArrayList<>();
-        this.limitRateOfFire = this.limitRateOfFire <= 0 ? this.limitRateOfFire : this.limitRateOfFire - 1;
 
-        if (this.limitRateOfFire == 0) {
+        if (this.limitRateOfFire <= 0) {
 
             final HitboxCircle c = new HitboxCircle(super.getHitbox().getX(), super.getHitbox().getY(), 10);
             int angle = 0;
@@ -68,13 +67,15 @@ public class Player extends Character {
                 cb.add(new Bullet(c, 8, angle, 1, new BulletMovement(), 700));
             }
 
+        } else {
+            this.limitRateOfFire -= delta;
         }
 
         return cb;
     }
 
     @Override
-    public void move() {
+    public void move(final double delta) {
         double x = 0;
         double y = 0;
         if (moveDirection.contains(Direction.RIGHT)) {
@@ -93,8 +94,8 @@ public class Player extends Character {
         if (x != 0 || y != 0) {
             angle = Math.toDegrees(Math.atan2(x, -y));
 
-            final double stepsx = super.getSteps() * Math.sin(angle * Math.PI / 180);
-            final double stepsy = -super.getSteps() * Math.cos(angle * Math.PI / 180);
+            final double stepsx = super.getSteps() * delta * Math.sin(angle * Math.PI / 180);
+            final double stepsy = -super.getSteps() * delta * Math.cos(angle * Math.PI / 180);
 
             super.getHitbox().changePosition(super.getHitbox().getX() + stepsx, super.getHitbox().getY() + stepsy);
         }

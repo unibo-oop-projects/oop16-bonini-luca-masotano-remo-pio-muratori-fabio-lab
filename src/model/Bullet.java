@@ -21,10 +21,10 @@ public class Bullet extends MovableEntity {
     }
 
     @Override
-    public void move() {
-        final Hitbox x = ms.movement(super.getHitbox(), super.getSteps(), this.angle);
+    public void move(final double delta) {
+        final Hitbox x = ms.movement(super.getHitbox(), super.getSteps() * delta, this.angle);
         super.getHitbox().changePosition(x.getX(), x.getY());
-        range -= super.getSteps();
+        range -= super.getSteps() * delta;
     }
 
     public boolean isDead() {
