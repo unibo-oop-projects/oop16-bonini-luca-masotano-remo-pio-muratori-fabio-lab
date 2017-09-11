@@ -58,16 +58,22 @@ public final class GameModel implements Serializable {
      */
     public void update(final Collection<Direction> pmove, final Collection<Direction> playerShoot, final double delta) {
         final Collection<Direction> d = new ArrayList<>();
+
         m.getCurrentRoom().getEnemies().forEach(t -> {
+            t.move(delta);
+            if (!this.entityCollision(t, p).isEmpty()) {
+                p.takeDamage(t.getContactDamage());
+            }
             d.addAll(this.entityCollision(t, p));
         });
+
         pmove.removeAll(d);
 
         p.setInputs(pmove, playerShoot);
         p.move(delta);
 
         checkDoorCollision(p);
-        checkBoundaryCollision(p);
+        Collisions.checkBoundaryCollision(p.getHitbox());
 
         this.update(bulletsPlayer, delta);
         this.update(bulletsEnemy, delta);
@@ -99,6 +105,7 @@ public final class GameModel implements Serializable {
             }
             return false;
         }).collect(Collectors.toList()));
+
         bulletsEnemy.removeAll(bulletsEnemy.stream().filter(t -> {
             if (!this.entityCollision(p, t).isEmpty()) {
                 p.takeDamage(t.getContactDamage());
@@ -111,12 +118,13 @@ public final class GameModel implements Serializable {
             return false;
         }).collect(Collectors.toList()));
 
-        m.getCurrentRoom().getEnemies().forEach(t -> {
+        /*m.getCurrentRoom().getEnemies().forEach(t -> {
+            t.move(delta);
             if (!this.entityCollision(t, p).isEmpty()) {
                 p.takeDamage(t.getContactDamage());
             }
 
-        });
+        });*/
 
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
@@ -126,7 +134,8 @@ public final class GameModel implements Serializable {
     }
 
     private void update(final Collection<Bullet> bullets, final double delta) {
-        bullets.removeAll(bullets.stream().filter(t -> this.checkBoundaryCollision(t)).collect(Collectors.toList()));
+        bullets.removeAll(bullets.stream().filter(t -> Collisions.checkBoundaryCollision(t.getHitbox()))
+                .collect(Collectors.toList()));
         bullets.forEach(b -> b.update(delta));
     }
 
@@ -259,34 +268,5 @@ public final class GameModel implements Serializable {
             changeRoom(Direction.RIGHT);
         }
         return d;
-    }
-
-    private boolean checkBoundaryCollision(final MovableEntity a) {
-        final HitboxCircle c = a.getHitbox();
-        final HitboxRectangle room = StandardRoom.getRoomSpace();
-        boolean result = false;
-
-        // North
-        if (c.getY() + c.getRadius() >= room.getX() + room.getHeight()) {
-            result = true;
-            c.changePosition(c.getX(), room.getX() + room.getHeight() - c.getRadius());
-        }
-
-        if (c.getY() - c.getRadius() <= room.getY()) {
-            result = true;
-            c.changePosition(c.getX(), room.getY() + c.getRadius());
-        }
-
-        if (c.getX() + c.getRadius() >= room.getX() + room.getWidth()) {
-            result = true;
-            c.changePosition(room.getX() + room.getWidth() - c.getRadius(), c.getY());
-        }
-
-        if (c.getX() - c.getRadius() <= room.getX()) {
-            result = true;
-            c.changePosition(room.getX() + c.getRadius(), c.getY());
-        }
-
-        return result;
     }
 }
