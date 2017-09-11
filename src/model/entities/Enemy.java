@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 
+import model.Direction;
+import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.strategies.MovementStrategy;
 import model.strategies.ShootingType;
@@ -41,7 +43,8 @@ public class Enemy extends Character {
     @Override
     public void move(final double delta) {
         // TODO Auto-generated method stub
-        ms.movement(super.getHitbox(), super.getSteps());
+        Hitbox h = ms.movement(super.getHitbox(), super.getSteps(), delta);
+        super.getHitbox().changePosition(h.getX(), h.getY());
     }
 
 }

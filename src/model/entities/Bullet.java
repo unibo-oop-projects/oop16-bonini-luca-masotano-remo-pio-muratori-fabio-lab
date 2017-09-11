@@ -24,7 +24,7 @@ public class Bullet extends MovableEntity {
 
     @Override
     public void move(final double delta) {
-        final Hitbox x = ms.movement(super.getHitbox(), super.getSteps() * delta);
+        final Hitbox x = ms.movement(super.getHitbox(), super.getSteps(), delta);
         super.getHitbox().changePosition(x.getX(), x.getY());
         range -= super.getSteps() * delta;
     }

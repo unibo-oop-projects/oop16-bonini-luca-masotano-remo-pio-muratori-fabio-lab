@@ -8,6 +8,8 @@ import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
 import model.map.StandardRoom;
+import model.strategies.RandomMovement;
+import model.strategies.ShootCross;
 import model.strategies.ShootTheTarget;
 import model.strategies.Stactionary;
 
@@ -26,7 +28,7 @@ public final class Enemies {
     private static final double TURRET_LIFE = 3;
     private static final int TURRET_RATE = 25;
     private static final double TANK_RADIUS = 50;
-    private static final double TANK_STEPS = 15;
+    private static final double TANK_STEPS = 5;
     private static final double TANK_DAMAGE = 1;
     private static final double TANK_LIFE = 5;
     private static final int TANK_RATE = 20;
@@ -74,7 +76,7 @@ public final class Enemies {
     private static Enemy getTank(final GameModel gm) {
         final Hitbox position = getRandomPosition();
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), TANK_RADIUS), TANK_STEPS, TANK_DAMAGE,
-                TANK_LIFE, new ShootTheTarget(gm, TANK_RATE), new Stactionary());
+                TANK_LIFE, new ShootCross(TANK_RATE), new RandomMovement(90));
     }
 
 }
