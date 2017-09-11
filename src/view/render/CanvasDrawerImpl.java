@@ -36,7 +36,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private static double modelWidth;
     private static double modelHeight;
     private Map world;
-    private java.util.Map<Pair<Integer, Integer>, Color> temp = new HashMap<>();
+    private java.util.Map<Pair<Integer, Integer>, String> temp = new HashMap<>();
     private Collection<ModelWrapper> staticCollection;
     private Collection<ModelWrapper> dynamicCollection;
     private int playerLife;
@@ -56,8 +56,11 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     @Override
     public void draw() {
-        gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
-
+        gc.drawImage(ImageLoader.get().getImage("floor.png"),
+                0, 
+                0, 
+                gc.getCanvas().getWidth(), 
+                gc.getCanvas().getHeight());
         this.drawStaticRoomContents();
         this.drawDynamicRoomContents();
         this.drawPlayerLife();
@@ -104,22 +107,21 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         for (final ModelWrapper elem : dynamicCollection) {
             gc.drawImage(
                     ImageLoader.get().getImage(elem.getImg()),
-                    this.convertModelX(elem.getX()), 
-                    this.convertModelY(elem.getY()), 
+                    this.convertModelX(elem.getX() - elem.getWidth() / 2), 
+                    this.convertModelY(elem.getY() - elem.getHeight() / 2), 
                     this.convertModelX(elem.getWidth()), 
                     this.convertModelY(elem.getHeight()));
         }
     }
 
     private void drawPlayerLife() {
-        gc.setFill(Color.RED);
         for (int i = 0; i < playerLife; i++) {
-            gc.fillOval(
+            gc.drawImage(
+                    ImageLoader.get().getImage("fullheart.png"),
                     this.convertViewX(10  + (LIFE_WIDTH / 2 + 10) * i), 
                     this.convertViewY(10), 
                     this.convertViewX(LIFE_WIDTH / 2), 
-                    this.convertViewY(LIFE_WIDTH / 2)
-                    );
+                    this.convertViewY(LIFE_WIDTH / 2));
         }
     }
 
@@ -130,7 +132,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         recursiveExplore(world.getCurrentRoom(), null, 0, 0);
 
         gc.setFill(Color.rgb(50, 50, 50, 0.5));
-        gc.fillRect(
+        gc.drawImage(
+                ImageLoader.get().getImage("mapborder.png"),
                 this.convertViewX(mapX), 
                 this.convertViewY(mapY), 
                 this.convertViewX(MAP_WIDTH), 
@@ -138,14 +141,18 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
         double roomTrueXLenght = this.convertViewX(MAP_ROOM_WIDTH);
         double roomTrueYLenght = this.convertViewY(MAP_ROOM_WIDTH);
-        for (Entry<Pair<Integer, Integer>, Color> elem : temp.entrySet()) {
-            gc.setFill(elem.getValue());
+        for (Entry<Pair<Integer, Integer>, String> elem : temp.entrySet()) {
 
             double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + mapX + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
             double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + mapY + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
 
             if (!(xPos < mapX  || yPos < mapY || xPos + MAP_ROOM_WIDTH > mapX + MAP_WIDTH || yPos + MAP_ROOM_WIDTH > mapY + MAP_WIDTH)) {
-                gc.fillRect(this.convertViewX(xPos), this.convertViewY(yPos), roomTrueXLenght, roomTrueYLenght);
+                gc.drawImage(
+                        ImageLoader.get().getImage(elem.getValue()),
+                        this.convertViewX(xPos), 
+                        this.convertViewY(yPos), 
+                        roomTrueXLenght, 
+                        roomTrueYLenght);
             }
         }
 
@@ -161,11 +168,9 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         }
         //assign a different color to a room based on differen parameters
         if (currRoom.equals(world.getCurrentRoom())) {
-            temp.put(new Pair<Integer, Integer>(x, y), Color.YELLOW);
-        } else if  (currRoom.getEnemies().size() == 0) {
-            temp.put(new Pair<Integer, Integer>(x, y), Color.GREEN);
+            temp.put(new Pair<Integer, Integer>(x, y), "selectedroom.png");
         } else {
-            temp.put(new Pair<Integer, Integer>(x, y), Color.RED);
+            temp.put(new Pair<Integer, Integer>(x, y), "room.png");
         }
         //recursion (prevent entering the room of origin, optimization); rooms with a single door are also ignored.
         for (Direction elem : currRoom.getDoors()) {
@@ -216,5 +221,9 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     public static void setModelSizes(final double width, final double height) {
         modelWidth = width;
         modelHeight = height;
+    }
+    
+    private enum roomType {
+        visited, unvisited, current;
     }
 }
