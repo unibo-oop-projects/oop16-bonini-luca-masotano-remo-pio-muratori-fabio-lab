@@ -86,7 +86,7 @@ public class Map implements Serializable {
                     // The actual room doesn't have this door yet and this
                     // position is free
                     /* Generation of enemies */
-                    maxEnemies = renemies.nextInt(25);
+                    maxEnemies = 1 + renemies.nextInt(25);
                     for (int k = 0; k < maxEnemies; k++) {
                         e.add(Enemies.getEnemy(EnemyType.getRandomEnemy(), gm));
                     }
