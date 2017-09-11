@@ -32,6 +32,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private boolean running;
     private Thread thread;
     private GameModel gm;
+    private boolean loadCheck = false;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
     private Map<Pair<Integer, Integer>, String> map = new HashMap<>();
@@ -50,6 +51,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if (!running) {
             targetFps = ControllerImpl.get().getGameView().getFPSSelected();
             optimalTime = SECONDNANO / targetFps;
+            loadCheck = true;
             running = true;
             lastLoop = System.nanoTime();
             thread = new Thread(this, "Game Loop");
@@ -110,11 +112,14 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
-        if (gm.roomChanged()) {
+        if (gm.roomChanged() || loadCheck) {
             map.clear();
             recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
             Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(map));
-            Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
+
+            if (gm.roomChanged()) {
+                Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
+            }
 
             try {
 
