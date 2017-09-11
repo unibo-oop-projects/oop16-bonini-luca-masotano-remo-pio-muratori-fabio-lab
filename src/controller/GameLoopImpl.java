@@ -111,6 +111,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void render() {
 
         if (gm.roomChanged()) {
+            map.clear();
             recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
             Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(map));
             Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
@@ -187,6 +188,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
             map.put(new Pair<Integer, Integer>(x, y), "selectedroom.png");
         } else if (currRoom.getEnemies().size() == 0) {
             map.put(new Pair<Integer, Integer>(x, y), "room.png");
+        } else {
+            map.put(new Pair<Integer, Integer>(x, y), "visitedroom.png");
         }
         // recursion (prevent entering the room of origin, optimization); rooms with a
         // single door are also ignored.
