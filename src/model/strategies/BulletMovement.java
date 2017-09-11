@@ -1,6 +1,7 @@
 package model.strategies;
 
 import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
 
 public class BulletMovement implements MovementStrategy {
 
@@ -15,9 +16,9 @@ public class BulletMovement implements MovementStrategy {
     }
 
     @Override
-    public Hitbox movement(Hitbox h, double steps) {
-        final double stepsx = steps * Math.sin(angle * Math.PI / 180);
-        final double stepsy = -steps * Math.cos(angle * Math.PI / 180);
+    public Hitbox movement(HitboxCircle h, double steps, double delta) {
+        final double stepsx = steps * delta * Math.sin(angle * Math.PI / 180);
+        final double stepsy = -steps * delta * Math.cos(angle * Math.PI / 180);
         return new Hitbox(h.getX() + stepsx, h.getY() + stepsy);
     }
 

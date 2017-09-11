@@ -3,6 +3,7 @@ package model.strategies;
 import java.io.Serializable;
 
 import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
 
 /**
  * 
@@ -19,5 +20,5 @@ public interface MovementStrategy extends Serializable {
      * @param steps
      *            The steps covered by an entity type
      */
-    Hitbox movement(Hitbox h, double steps);
+    Hitbox movement(HitboxCircle h, double steps, double delta);
 }
