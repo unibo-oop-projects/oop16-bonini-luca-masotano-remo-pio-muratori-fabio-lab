@@ -36,7 +36,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private boolean loadCheck = false;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
-    private Map<Pair<Integer, Integer>, String> map = new HashMap<>();
+    private Map<Pair<Integer, Integer>, ImageID> map = new HashMap<>();
 
     /**
      * @param gm
@@ -117,7 +117,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             map.clear();
             recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
             Platform.runLater(
-                    () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, String>(map)));
+                    () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, ImageID>(map)));
 
             if (gm.roomChanged()) {
                 Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
@@ -193,11 +193,11 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
         // assign a different color to a room based on differen parameters
         if (currRoom.equals(gm.getMap().getCurrentRoom())) {
-            map.put(new Pair<Integer, Integer>(x, y), "selectedroom.png");
+            map.put(new Pair<Integer, Integer>(x, y), ImageID.CURRENT_ROOM);
         } else if (currRoom.getEnemies().size() == 0) {
-            map.put(new Pair<Integer, Integer>(x, y), "visitedroom.png");
+            map.put(new Pair<Integer, Integer>(x, y), ImageID.CHECKED_ROOM);
         } else {
-            map.put(new Pair<Integer, Integer>(x, y), "room.png");
+            map.put(new Pair<Integer, Integer>(x, y), ImageID.UNCHECKED_ROOM);
         }
         // recursion (prevent entering the room of origin, optimization); rooms with a
         // single door are also ignored.
