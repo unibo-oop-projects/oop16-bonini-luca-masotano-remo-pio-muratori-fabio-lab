@@ -38,7 +38,7 @@ public final class GameModel implements Serializable {
 
     public GameModel() {
         m = new Map(this);
-        p = new Player(new HitboxCircle(100, 100, 30), 10, 0, 10, 5);
+        p = new Player(new HitboxCircle(100, 100, 30), 10, 0, 10, 5, 30);
         bulletsEnemy = new ArrayList<>();
         bulletsPlayer = new ArrayList<>();
         deadBulletsEnemy = new ArrayList<>();
