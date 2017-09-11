@@ -21,6 +21,7 @@ public final class ImageLoader {
     }
 
     public Image getImage(String imageName) {
+        System.out.println(imageName);
         if (!loadedImages.containsKey(imageName)) {
             loadedImages.put(imageName, new Image(this.getClass().getResourceAsStream("/images/" + imageName)));
         }
@@ -46,7 +47,8 @@ public final class ImageLoader {
         MAP_BACKGROUND("mapborder.png"),
         UNCHECKED_ROOM("room.png"),
         CHECKED_ROOM("visitedroom.png"),
-        CURRENT_ROOM("currentroom.png");
+        CURRENT_ROOM("selectedroom.png"),
+        FLOOR("floor.png");
 
         private String path;
 

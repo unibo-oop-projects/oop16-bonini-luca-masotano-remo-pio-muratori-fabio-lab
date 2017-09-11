@@ -6,6 +6,7 @@ import java.util.Objects;
 
 import controller.ModelWrapper;
 import javafx.application.Application;
+import util.ImageLoader.ImageID;
 import util.Pair;
 import view.controller.OptionsController;
 import view.render.CanvasDrawer;
@@ -63,7 +64,7 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void setMap(final Map<Pair<Integer, Integer>, String> world) {
+    public void setMap(final Map<Pair<Integer, Integer>, ImageID> world) {
         drawerReference.setMap(world);
     }
 

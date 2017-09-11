@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import controller.ModelWrapper;
+import util.ImageLoader.ImageID;
 import util.Pair;
 import view.render.CanvasDrawer;
 
@@ -54,7 +55,7 @@ public interface GameView {
      * @param world
      *          an object containing the coordinates of all the mdel rooms
      */
-    void setMap(Map<Pair<Integer, Integer>, String> world);
+    void setMap(Map<Pair<Integer, Integer>, ImageID> world);
 
     /**
      * Whenever the game end, view must change scene.
