@@ -19,11 +19,44 @@ public final class ImageLoader {
         }
         return singleton;
     }
-    
+
     public Image getImage(String imageName) {
         if (!loadedImages.containsKey(imageName)) {
             loadedImages.put(imageName, new Image(this.getClass().getResourceAsStream("/images/" + imageName)));
         }
         return loadedImages.get(imageName);
+    }
+
+    public enum ImageID {
+        NORTH_WALL("wallhorizontal.png"),
+        SOUTH_WALL("wallhorizontal.png"),
+        EAST_WALL("wallvertical.png"),
+        WEST_WALL("wallvertical.png"),
+        NORTH_DOOR("doorup.png"),
+        SOUTH_DOOR("doordown.png"),
+        EAST_DOOR("doorright.png"),
+        WEST_DOOR("doorleft.png"),
+        PLAYER("player.png"),
+        ENEMY_SOLDIER("enemy.png"),
+        ENEMY_TANK("enemy.png"),
+        ENEMY_BOOS("enemy.png"),
+        BULLET("bullet.png"),
+        FULL_HEART("fullheart.png"),
+        HALF_HEART("halfheart.png"),
+        EMPTY_HEARTH("emptyheart.png"),
+        MAP_BACKGROUND("mapborder.png"),
+        UNCHECKED_ROOM("room.png"),
+        CHECKED_ROOM("visitedroom.png"),
+        CURRENT_ROOM("currentroom.png");
+
+        private String path;
+
+        private ImageID(String path) {
+            this.path = path;
+        }
+
+        public String getPath() {
+            return path;
+        }
     }
 }

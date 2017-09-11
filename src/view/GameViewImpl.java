@@ -1,11 +1,12 @@
 package view;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import controller.ModelWrapper;
 import javafx.application.Application;
-import model.map.Map;
+import util.Pair;
 import view.controller.OptionsController;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
@@ -62,7 +63,7 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void setMap(final Map world) {
+    public void setMap(final Map<Pair<Integer, Integer>, String> world) {
         drawerReference.setMap(world);
     }
 

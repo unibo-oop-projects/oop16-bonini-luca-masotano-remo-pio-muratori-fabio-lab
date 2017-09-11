@@ -1,9 +1,10 @@
 package view;
 
 import java.util.List;
+import java.util.Map;
 
 import controller.ModelWrapper;
-import model.map.Map;
+import util.Pair;
 import view.render.CanvasDrawer;
 
 /**
@@ -51,9 +52,9 @@ public interface GameView {
      * Provides to the view the entire map; required to display a map in game.
      * 
      * @param world
-     *          an object containing all the rooms of this floor
+     *          an object containing the coordinates of all the mdel rooms
      */
-    void setMap(Map world);
+    void setMap(Map<Pair<Integer, Integer>, String> world);
 
     /**
      * Whenever the game end, view must change scene.

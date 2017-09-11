@@ -1,9 +1,10 @@
 package view.render;
 
 import java.util.List;
+import java.util.Map;
 
 import controller.ModelWrapper;
-import model.map.Map;
+import util.Pair;
 
 /**
  * 
@@ -37,7 +38,7 @@ public interface CanvasDrawer {
      * @param world
      *          the model map variable
      */
-    void setMap(Map world);
+    void setMap(Map<Pair<Integer, Integer>, String> world);
 
     /**
      * Setter of the player life variable.

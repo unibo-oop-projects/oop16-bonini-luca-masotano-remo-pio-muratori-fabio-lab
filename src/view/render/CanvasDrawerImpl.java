@@ -3,6 +3,7 @@ package view.render;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 
 import controller.ModelWrapper;
@@ -10,9 +11,6 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
-import model.Direction;
-import model.map.Map;
-import model.map.MyRoom;
 import util.ImageLoader;
 import util.Pair;
 
@@ -35,8 +33,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private static double modelWidth;
     private static double modelHeight;
-    private Map world;
-    private java.util.Map<Pair<Integer, Integer>, String> temp = new HashMap<>();
+    private Map<Pair<Integer, Integer>, String> world;
     private Collection<ModelWrapper> staticCollection;
     private Collection<ModelWrapper> dynamicCollection;
     private int playerLife;
@@ -78,7 +75,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     }
 
     @Override
-    public void setMap(final Map world) {
+    public void setMap(final Map<Pair<Integer, Integer>, String> world) {
         this.world = world;
     }
 
@@ -129,9 +126,6 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         double mapX = CANVAS_STD_WIDTH - MAP_WIDTH - PADDING;
         double mapY = PADDING;
 
-        recursiveExplore(world.getCurrentRoom(), null, 0, 0);
-
-        gc.setFill(Color.rgb(50, 50, 50, 0.5));
         gc.drawImage(
                 ImageLoader.get().getImage("mapborder.png"),
                 this.convertViewX(mapX), 
@@ -141,7 +135,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
         double roomTrueXLenght = this.convertViewX(MAP_ROOM_WIDTH);
         double roomTrueYLenght = this.convertViewY(MAP_ROOM_WIDTH);
-        for (Entry<Pair<Integer, Integer>, String> elem : temp.entrySet()) {
+        for (Entry<Pair<Integer, Integer>, String> elem : world.entrySet()) {
 
             double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + mapX + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
             double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + mapY + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
@@ -153,44 +147,6 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
                         this.convertViewY(yPos), 
                         roomTrueXLenght, 
                         roomTrueYLenght);
-            }
-        }
-
-        temp.clear();
-    }
-
-    private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
-        //check the presence of the same room in the temp map (basic loop avoidance)
-        for (Pair<Integer, Integer> elem : temp.keySet()) {
-            if (elem.equals(new Pair<Integer, Integer>(x, y))) {
-                return;
-            }
-        }
-        //assign a different color to a room based on differen parameters
-        if (currRoom.equals(world.getCurrentRoom())) {
-            temp.put(new Pair<Integer, Integer>(x, y), "selectedroom.png");
-        } else {
-            temp.put(new Pair<Integer, Integer>(x, y), "room.png");
-        }
-        //recursion (prevent entering the room of origin, optimization); rooms with a single door are also ignored.
-        for (Direction elem : currRoom.getDoors()) {
-            if (elem != dir) {
-                switch (elem) {
-                case UP:
-                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.UP)), Direction.DOWN, x, y - 1);
-                    break;
-                case DOWN:
-                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.DOWN)), Direction.UP, x, y + 1);
-                    break;
-                case LEFT:
-                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.LEFT)), Direction.RIGHT, x - 1, y);
-                    break;
-                case RIGHT:
-                    recursiveExplore(world.getAllRooms().get(currRoom.getConnection(Direction.RIGHT)), Direction.LEFT, x + 1, y);
-                    break; 
-                default:
-                    break;
-                }
             }
         }
     }
