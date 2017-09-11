@@ -22,16 +22,16 @@ public class CreditsStateController implements ControllerFXML {
 
     @FXML
     private Button backButton;
-    
+
     private MainGUI manager;
 
     @FXML
-    void backButtonPressed(ActionEvent event) {
+    void backButtonPressed(final ActionEvent event) {
         this.manager.previousState();
     }
 
     @Override
-    public void initController(MainGUI mainReference) {
+    public void initController(final MainGUI mainReference) {
         this.manager = mainReference;
     }
 
