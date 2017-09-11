@@ -99,7 +99,6 @@ public final class ControllerImpl implements Controller {
     public void newGame() {
         gm = new GameModel();
         gameloop = new GameLoopImpl(gm);
-        gui.setMap(gm.getMap());
         resumeGameLoop();
 
     }
@@ -145,7 +144,6 @@ public final class ControllerImpl implements Controller {
                 ObjectInput in = new ObjectInputStream(bis);
                 gm = (GameModel) in.readObject();
                 gameloop = new GameLoopImpl(gm);
-                gui.setMap(gm.getMap());
                 resumeGameLoop();
 
             } catch (IOException e) {
