@@ -99,7 +99,6 @@ public final class ControllerImpl implements Controller {
     public void newGame() {
         gm = new GameModel();
         gameloop = new GameLoopImpl(gm);
-        gui.setMap(gm.getMap());
         resumeGameLoop();
 
     }

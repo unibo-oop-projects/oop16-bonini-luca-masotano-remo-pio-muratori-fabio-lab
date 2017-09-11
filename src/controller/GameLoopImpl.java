@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import javafx.application.Platform;
-import javafx.util.Pair;
 import model.Direction;
 import model.GameModel;
 import model.entities.Bullet;
@@ -15,6 +14,7 @@ import model.hitbox.HitboxRectangle;
 import model.map.MyRoom;
 import model.map.StandardRoom;
 import util.Log;
+import util.Pair;
 
 /**
  * Implements interface GameController.
