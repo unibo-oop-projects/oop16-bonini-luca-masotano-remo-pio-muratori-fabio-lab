@@ -39,4 +39,18 @@ public enum Direction implements Serializable {
         }
     }
 
+    public static double getAngle(final Direction d) {
+        switch (d) {
+        case UP:
+            return 0;
+        case DOWN:
+            return 180;
+        case LEFT:
+            return -90;
+        default: /* case RIGHT */
+            return 90;
+
+        }
+    }
+
 }
