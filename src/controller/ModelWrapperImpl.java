@@ -2,6 +2,7 @@ package controller;
 
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
+import util.ImageLoader.ImageID;
 
 /**
  * 
@@ -12,7 +13,7 @@ public class ModelWrapperImpl implements ModelWrapper {
     private final double y;
     private final double width;
     private final double height;
-    private final String img;
+    private final ImageID img;
     private final boolean circle;
 
     /**
@@ -21,7 +22,7 @@ public class ModelWrapperImpl implements ModelWrapper {
      * @param img
      *            object's image
      */
-    public ModelWrapperImpl(final HitboxCircle circle, final String img) {
+    public ModelWrapperImpl(final HitboxCircle circle, final ImageID img) {
 
         this.x = circle.getX();
         this.y = circle.getY();
@@ -37,7 +38,7 @@ public class ModelWrapperImpl implements ModelWrapper {
      * @param img
      *            object's image
      */
-    public ModelWrapperImpl(final HitboxRectangle rectangle, final String img) {
+    public ModelWrapperImpl(final HitboxRectangle rectangle, final ImageID img) {
 
         this.x = rectangle.getX();
         this.y = rectangle.getY();
@@ -60,7 +61,7 @@ public class ModelWrapperImpl implements ModelWrapper {
     }
 
     @Override
-    public String getImg() {
+    public ImageID getImg() {
 
         return img;
     }

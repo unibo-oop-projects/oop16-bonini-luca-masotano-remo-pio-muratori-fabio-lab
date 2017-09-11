@@ -1,5 +1,7 @@
 package controller;
 
+import util.ImageLoader.ImageID;
+
 /**
  * Wrap an object and turn it into a shape.
  */
@@ -18,7 +20,7 @@ public interface ModelWrapper {
     /**
      * @return the object's img.
      */
-    String getImg();
+    ImageID getImg();
 
     /**
      * @return if the object is a circle

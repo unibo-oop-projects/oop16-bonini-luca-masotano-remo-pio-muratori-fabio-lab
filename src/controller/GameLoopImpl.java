@@ -15,6 +15,7 @@ import model.map.MyRoom;
 import model.map.StandardRoom;
 import util.Log;
 import util.Pair;
+import static util.ImageLoader.ImageID;;
 
 /**
  * Implements interface GameController.
@@ -115,7 +116,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if (gm.roomChanged() || loadCheck) {
             map.clear();
             recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
-            Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, String>(map)));
+            Platform.runLater(
+                    () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, String>(map)));
 
             if (gm.roomChanged()) {
                 Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
@@ -129,26 +131,26 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
                 for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
                     if (elem.getWidth() > elem.getHeight()) {
-                        mwstatic.add(new ModelWrapperImpl(elem, "wallhorizontal.png"));
+                        mwstatic.add(new ModelWrapperImpl(elem, ImageID.HORIZONTAL_WALL));
 
                     } else {
-                        mwstatic.add(new ModelWrapperImpl(elem, "wallvertical.png"));
+                        mwstatic.add(new ModelWrapperImpl(elem, ImageID.VERTICAL_WALL));
 
                     }
                 }
 
                 for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
                     if (elem.equals(Direction.UP)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doorup.png"));
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.NORTH_DOOR));
                     }
                     if (elem.equals(Direction.RIGHT)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doorright.png"));
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.EAST_DOOR));
                     }
                     if (elem.equals(Direction.DOWN)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doordown.png"));
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.SOUTH_DOOR));
                     }
                     if (elem.equals(Direction.LEFT)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), "doorleft.png"));
+                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.WEST_DOOR));
                     }
                 }
 
@@ -160,15 +162,16 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
 
         mwdynamic.clear();
-        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), "player.png"));
 
         for (Bullet elem : gm.getBullets()) {
-            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), "bullet.png"));
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BULLET));
         }
 
         for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
-            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), "enemy.png"));
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.ENEMY_SOLDIER));
         }
+
+        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER));
 
         Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));
 
