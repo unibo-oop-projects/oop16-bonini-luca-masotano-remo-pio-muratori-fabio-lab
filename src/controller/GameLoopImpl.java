@@ -187,9 +187,9 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if (currRoom.equals(gm.getMap().getCurrentRoom())) {
             map.put(new Pair<Integer, Integer>(x, y), "selectedroom.png");
         } else if (currRoom.getEnemies().size() == 0) {
-            map.put(new Pair<Integer, Integer>(x, y), "room.png");
-        } else {
             map.put(new Pair<Integer, Integer>(x, y), "visitedroom.png");
+        } else {
+            map.put(new Pair<Integer, Integer>(x, y), "room.png");
         }
         // recursion (prevent entering the room of origin, optimization); rooms with a
         // single door are also ignored.
