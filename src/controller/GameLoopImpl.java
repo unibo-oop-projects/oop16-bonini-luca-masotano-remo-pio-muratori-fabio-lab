@@ -1,14 +1,18 @@
 package controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javafx.application.Platform;
+import javafx.util.Pair;
 import model.Direction;
 import model.GameModel;
 import model.entities.Bullet;
 import model.entities.Enemy;
 import model.hitbox.HitboxRectangle;
+import model.map.MyRoom;
 import model.map.StandardRoom;
 import util.Log;
 
@@ -30,7 +34,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private GameModel gm;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
-    private boolean loadCheck;
+    private Map<Pair<Integer, Integer>, String> map = new HashMap<>();
 
     /**
      * @param gm
@@ -47,7 +51,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
             targetFps = ControllerImpl.get().getGameView().getFPSSelected();
             optimalTime = SECONDNANO / targetFps;
             running = true;
-            loadCheck = true;
             lastLoop = System.nanoTime();
             thread = new Thread(this, "Game Loop");
             thread.start();
@@ -107,15 +110,10 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
-        if (gm.roomChanged() || loadCheck) {
-
-            if (loadCheck) {
-                Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(gm.getMap()));
-            } else {
-                Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
-            }
-
-            loadCheck = false;
+        if (gm.roomChanged()) {
+            recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
+            Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(map));
+            Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
 
             try {
 
@@ -174,6 +172,47 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void checkEndGame() {
         if (gm.isGameOver()) {
             ControllerImpl.get().gameOver();
+        }
+    }
+
+    private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
+        // check the presence of the same room in the map (basic loop avoidance)
+        for (Pair<Integer, Integer> elem : map.keySet()) {
+            if (elem.equals(new Pair<Integer, Integer>(x, y))) {
+                return;
+            }
+        }
+        // assign a different color to a room based on differen parameters
+        if (currRoom.equals(gm.getMap().getCurrentRoom())) {
+            map.put(new Pair<Integer, Integer>(x, y), "selectedroom.png");
+        } else if (currRoom.getEnemies().size() == 0) {
+            map.put(new Pair<Integer, Integer>(x, y), "room.png");
+        }
+        // recursion (prevent entering the room of origin, optimization); rooms with a
+        // single door are also ignored.
+        for (Direction elem : currRoom.getDoors()) {
+            if (elem != dir) {
+                switch (elem) {
+                case UP:
+                    recursiveExplore(gm.getMap().getAllRooms().get(currRoom.getConnection(Direction.UP)),
+                            Direction.DOWN, x, y - 1);
+                    break;
+                case DOWN:
+                    recursiveExplore(gm.getMap().getAllRooms().get(currRoom.getConnection(Direction.DOWN)),
+                            Direction.UP, x, y + 1);
+                    break;
+                case LEFT:
+                    recursiveExplore(gm.getMap().getAllRooms().get(currRoom.getConnection(Direction.LEFT)),
+                            Direction.RIGHT, x - 1, y);
+                    break;
+                case RIGHT:
+                    recursiveExplore(gm.getMap().getAllRooms().get(currRoom.getConnection(Direction.RIGHT)),
+                            Direction.LEFT, x + 1, y);
+                    break;
+                default:
+                    break;
+                }
+            }
         }
     }
 
