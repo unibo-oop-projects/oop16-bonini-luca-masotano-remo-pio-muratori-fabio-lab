@@ -28,9 +28,8 @@ public final class ImageLoader {
     }
 
     public enum ImageID {
-        NORTH_WALL("wallhorizontal.png"),
-        SOUTH_WALL("wallhorizontal.png"),
-        EAST_WALL("wallvertical.png"),
+        hORIZONTAL_WALL("wallhorizontal.png"),
+        VERTICAL_WALL("wallvertical.png"),
         WEST_WALL("wallvertical.png"),
         NORTH_DOOR("doorup.png"),
         SOUTH_DOOR("doordown.png"),
