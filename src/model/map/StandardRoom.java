@@ -18,12 +18,10 @@ public final class StandardRoom {
     private static final double DOOR_HEIGHT = 50;
     private static final double DOOR_WIDTH = 200;
     private static final List<HitboxRectangle> DOORS = new ArrayList<HitboxRectangle>();
+    private static final List<HitboxRectangle> WALLS = new ArrayList<HitboxRectangle>();
     private static final StandardRoom SR = new StandardRoom();
-    private static List<HitboxRectangle> walls;
 
     private StandardRoom() {
-        walls = new ArrayList<HitboxRectangle>();
-
         /* North Door */
         DOORS.add(new HitboxRectangle(WIDTH / 2 - DOOR_WIDTH / 2, 0, DOOR_WIDTH, DOOR_HEIGHT));
         /* South Door */
@@ -34,13 +32,13 @@ public final class StandardRoom {
         DOORS.add(new HitboxRectangle(WIDTH - DOOR_HEIGHT, HEIGHT / 2 - DOOR_WIDTH / 2, DOOR_HEIGHT, DOOR_WIDTH));
 
         /* North Wall */
-        walls.add(new HitboxRectangle(0, 0, WIDTH, WALL_THICKNESS));
+        WALLS.add(new HitboxRectangle(0, 0, WIDTH, WALL_THICKNESS));
         /* South Wall */
-        walls.add(new HitboxRectangle(0, HEIGHT - WALL_THICKNESS, WIDTH, WALL_THICKNESS));
+        WALLS.add(new HitboxRectangle(0, HEIGHT - WALL_THICKNESS, WIDTH, WALL_THICKNESS));
         /* West Wall */
-        walls.add(new HitboxRectangle(0, 0, WALL_THICKNESS, HEIGHT));
+        WALLS.add(new HitboxRectangle(0, 0, WALL_THICKNESS, HEIGHT));
         /* East Wall */
-        walls.add(new HitboxRectangle(WIDTH - WALL_THICKNESS, 0, WALL_THICKNESS, HEIGHT));
+        WALLS.add(new HitboxRectangle(WIDTH - WALL_THICKNESS, 0, WALL_THICKNESS, HEIGHT));
     }
 
     /**
@@ -80,9 +78,7 @@ public final class StandardRoom {
     }
 
     public static Hitbox getExitCoordinate(Direction d) {
-        HitboxRectangle h;
-        short sign = 1;
-        boolean divideHeight = false;
+        final HitboxRectangle h;
         switch (d) {
         case UP:
             h = getDoor(Direction.DOWN);
@@ -102,6 +98,6 @@ public final class StandardRoom {
     }
 
     public static List<HitboxRectangle> getWalls() {
-        return Collections.unmodifiableCollection(walls).stream().collect(Collectors.toList());
+        return Collections.unmodifiableCollection(WALLS).stream().collect(Collectors.toList());
     }
 }

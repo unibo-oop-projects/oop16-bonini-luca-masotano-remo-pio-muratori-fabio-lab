@@ -10,7 +10,7 @@ public class Stactionary implements MovementStrategy {
     private static final long serialVersionUID = -6192760818860887347L;
 
     @Override
-    public Hitbox movement(Hitbox h, double steps, double angle) {
+    public Hitbox movement(Hitbox h, double steps) {
         return h;
     }
 

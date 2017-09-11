@@ -34,7 +34,7 @@ public class Player extends Character {
      *            Number of "steps" performed during a movement.
      */
     public Player(final HitboxCircle h, final double steps, final double damage, final double life,
-            final int rateOfFire) {
+            final int rateOfFire, final int knockbackDelay) {
         super();
         moveDirection = new ArrayList<Direction>();
         shootDirection = new ArrayList<Direction>();
@@ -43,6 +43,7 @@ public class Player extends Character {
         super.setSteps(steps);
         super.setLife(life);
         super.setContactDamage(damage);
+        super.setKnockbackDelay(knockbackDelay);
         this.rateOfFire = rateOfFire;
         this.limitRateOfFire = 1;
     }
@@ -83,6 +84,9 @@ public class Player extends Character {
     public void move(final double delta) {
         double x = 0;
         double y = 0;
+        if (super.getKnockbackDelay() > 0) {
+            super.decrementKnockbackDelay(delta);
+        }
         if (moveDirection.contains(Direction.RIGHT)) {
             x += 1;
         }

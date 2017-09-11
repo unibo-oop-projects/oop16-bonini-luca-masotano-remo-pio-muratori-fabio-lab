@@ -14,7 +14,8 @@ public abstract class Character extends MovableEntity {
      */
     private static final long serialVersionUID = 1371676753424457720L;
     private double life;
-    private int knockbackDelay;
+    private double knockbackDelay;
+    private double limitKnockbackDelay;
 
     /**
      * Create a bullet shoot by this character.
@@ -27,21 +28,42 @@ public abstract class Character extends MovableEntity {
     public void update(final double delta) {
         super.update(delta);
         shoot(delta);
+
+        /*
+         * if (this.limitKnockbackDelay <= 0) { this.resetKnockbackDelay(); }
+         * else { this.decrementKnockbackDelay(delta); }
+         */
     }
 
-    public void setKnockbackDelay(int delay, int angle) {
+    protected void setKnockbackDelay(final int delay) {
         this.knockbackDelay = delay;
+        this.resetKnockbackDelay();
+    }
+
+    public double getLimitKnockbackDelay() {
+        return limitKnockbackDelay;
+    }
+
+    protected void decrementKnockbackDelay(final double delta) {
+        this.limitKnockbackDelay -= delta;
+    }
+
+    protected void resetKnockbackDelay() {
+        this.limitKnockbackDelay = knockbackDelay;
     }
 
     public void takeDamage(double dmg) {
-        setLife(getLife() - dmg);
+        if (this.getLimitKnockbackDelay() <= 0) {
+            this.setLife(getLife() - dmg);
+            this.resetKnockbackDelay();
+        }
     }
 
     public double getLife() {
         return life;
     }
 
-    public int getKnockbackDelay() {
+    public double getKnockbackDelay() {
         return knockbackDelay;
     }
 

@@ -41,7 +41,7 @@ public class Enemy extends Character {
     @Override
     public void move(final double delta) {
         // TODO Auto-generated method stub
-        ms.movement(super.getHitbox(), super.getSteps(), 0);
+        ms.movement(super.getHitbox(), super.getSteps());
     }
 
 }
