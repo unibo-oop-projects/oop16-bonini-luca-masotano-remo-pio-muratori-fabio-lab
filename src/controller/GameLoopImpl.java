@@ -115,7 +115,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         if (gm.roomChanged() || loadCheck) {
             map.clear();
             recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
-            Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(map));
+            Platform.runLater(() -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, String>(map)));
 
             if (gm.roomChanged()) {
                 Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
