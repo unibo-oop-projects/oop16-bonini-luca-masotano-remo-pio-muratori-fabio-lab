@@ -35,6 +35,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private GameModel gm;
     private boolean loadCheck = false;
     private boolean firstloop = true;
+    private boolean doorclosed = true;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
     private Map<Pair<Integer, Integer>, ImageID> map = new HashMap<>();
@@ -118,56 +119,78 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
-        if (gm.roomChanged() || loadCheck) {
-            map.clear();
-            recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
-            Platform.runLater(
-                    () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, ImageID>(map)));
+        if (gm.roomChanged()) {
+            staticRender();
+            doorclosed = true;
+        }
 
-            if (!loadCheck) {
-                Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
-            }
+        if (gm.getMap().getCurrentRoom().getEnemies().size() == 0 && doorclosed) {
+            staticRender();
+            doorclosed = false;
+            ControllerImpl.get().save();
+        }
 
-            loadCheck = false;
+        dynamicRender();
 
-            try {
+    }
 
-                ControllerImpl.get().save();
+    private void checkEndGame() {
+        if (gm.isGameOver()) {
+            ControllerImpl.get().gameOver();
+        }
+    }
 
-                mwstatic.clear();
+    private void staticRender() {
+        map.clear();
+        recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
+        Platform.runLater(
+                () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, ImageID>(map)));
 
-                for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
-                    if (elem.getWidth() > elem.getHeight()) {
-                        mwstatic.add(new ModelWrapperImpl(elem, ImageID.HORIZONTAL_WALL));
+        if (!loadCheck) {
+            Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
+        }
 
-                    } else {
-                        mwstatic.add(new ModelWrapperImpl(elem, ImageID.VERTICAL_WALL));
+        loadCheck = false;
 
-                    }
-                }
+        mwstatic.clear();
 
-                for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
-                    if (elem.equals(Direction.UP)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.NORTH_DOOR));
-                    }
-                    if (elem.equals(Direction.RIGHT)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.EAST_DOOR));
-                    }
-                    if (elem.equals(Direction.DOWN)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.SOUTH_DOOR));
-                    }
-                    if (elem.equals(Direction.LEFT)) {
-                        mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem), ImageID.WEST_DOOR));
-                    }
-                }
+        for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
+            if (elem.getWidth() > elem.getHeight()) {
+                mwstatic.add(new ModelWrapperImpl(elem, ImageID.HORIZONTAL_WALL));
 
-                Platform.runLater(() -> ControllerImpl.get().getGameView().setStaticCollection(mwstatic));
+            } else {
+                mwstatic.add(new ModelWrapperImpl(elem, ImageID.VERTICAL_WALL));
 
-            } catch (Exception e) {
-                System.out.println();
             }
         }
 
+        for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
+            if (elem.equals(Direction.UP)) {
+                mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem),
+                        gm.getMap().getCurrentRoom().getEnemies().size() != 0 ? ImageID.NORTH_DOOR
+                                : ImageID.NORTH_DOOR_OPEN));
+            }
+            if (elem.equals(Direction.RIGHT)) {
+                mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem),
+                        gm.getMap().getCurrentRoom().getEnemies().size() != 0 ? ImageID.EAST_DOOR
+                                : ImageID.EAST_DOOR_OPEN));
+            }
+            if (elem.equals(Direction.DOWN)) {
+                mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem),
+                        gm.getMap().getCurrentRoom().getEnemies().size() != 0 ? ImageID.SOUTH_DOOR
+                                : ImageID.SOUTH_DOOR_OPEN));
+            }
+            if (elem.equals(Direction.LEFT)) {
+                mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem),
+                        gm.getMap().getCurrentRoom().getEnemies().size() != 0 ? ImageID.WEST_DOOR
+                                : ImageID.WEST_DOOR_OPEN));
+            }
+        }
+
+        Platform.runLater(() -> ControllerImpl.get().getGameView().setStaticCollection(mwstatic));
+    }
+
+    private void dynamicRender() {
         mwdynamic.clear();
 
         for (Bullet elem : gm.getBullets()) {
@@ -183,12 +206,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
         Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));
 
         Platform.runLater(() -> ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife()));
-    }
-
-    private void checkEndGame() {
-        if (gm.isGameOver()) {
-            ControllerImpl.get().gameOver();
-        }
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
