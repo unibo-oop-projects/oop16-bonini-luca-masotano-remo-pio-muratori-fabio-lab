@@ -34,6 +34,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private Thread thread;
     private GameModel gm;
     private boolean loadCheck = false;
+    private boolean firstloop = true;
     private List<ModelWrapper> mwdynamic = new ArrayList<>();
     private List<ModelWrapper> mwstatic = new ArrayList<>();
     private Map<Pair<Integer, Integer>, ImageID> map = new HashMap<>();
@@ -96,11 +97,15 @@ public class GameLoopImpl implements GameLoop, Runnable {
             render();
             checkEndGame();
 
-            try {
-                Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
-            } catch (Exception e) {
-                Log.getLog().write("Exception GameController ThreadSleep: " + e.getMessage());
+            if (!firstloop) {
+                try {
+                    Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
+                } catch (Exception e) {
+                    Log.getLog().write("Exception GameController ThreadSleep: " + e.getMessage());
+                }
             }
+
+            firstloop = false;
         }
 
     }
@@ -119,13 +124,15 @@ public class GameLoopImpl implements GameLoop, Runnable {
             Platform.runLater(
                     () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, ImageID>(map)));
 
-            if (gm.roomChanged()) {
+            if (!loadCheck) {
                 Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
             }
 
+            loadCheck = false;
+
             try {
 
-                ControllerImpl.get().save(gm);
+                ControllerImpl.get().save();
 
                 mwstatic.clear();
 
