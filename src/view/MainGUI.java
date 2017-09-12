@@ -37,7 +37,7 @@ public class MainGUI extends Application {
         this.root.setPrefSize(800, 450);
         stage.setScene(new Scene(this.root));
         this.changeState(new MenuState(this));
-        //stage.setResizable(false);
+        stage.setResizable(false);
         //stage.initStyle(StageStyle.UNDECORATED);
         stage.getScene().getStylesheets().add("style.css");
         stage.centerOnScreen();
