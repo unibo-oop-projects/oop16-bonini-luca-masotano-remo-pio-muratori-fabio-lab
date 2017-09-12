@@ -118,13 +118,13 @@ public final class GameModel implements Serializable {
             return false;
         }).collect(Collectors.toList()));
 
-        /*m.getCurrentRoom().getEnemies().forEach(t -> {
-            t.move(delta);
-            if (!this.entityCollision(t, p).isEmpty()) {
-                p.takeDamage(t.getContactDamage());
-            }
-
-        });*/
+        /*
+         * m.getCurrentRoom().getEnemies().forEach(t -> { t.move(delta); if
+         * (!this.entityCollision(t, p).isEmpty()) {
+         * p.takeDamage(t.getContactDamage()); }
+         * 
+         * });
+         */
 
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
@@ -251,21 +251,23 @@ public final class GameModel implements Serializable {
         final Collection<Direction> d = new ArrayList<>();
         final List<Direction> doors = m.getCurrentRoom().getDoors();
 
-        if (doors.contains(Direction.UP)
-                && checkEntityInside(c.getX(), c.getY() - c.getRadius(), StandardRoom.getDoor(Direction.UP))) {
-            changeRoom(Direction.UP);
-        }
-        if (doors.contains(Direction.DOWN)
-                && checkEntityInside(c.getX(), c.getY() + c.getRadius(), StandardRoom.getDoor(Direction.DOWN))) {
-            changeRoom(Direction.DOWN);
-        }
-        if (doors.contains(Direction.LEFT)
-                && checkEntityInside(c.getX() - c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.LEFT))) {
-            changeRoom(Direction.LEFT);
-        }
-        if (doors.contains(Direction.RIGHT)
-                && checkEntityInside(c.getX() + c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.RIGHT))) {
-            changeRoom(Direction.RIGHT);
+        if (m.getCurrentRoom().getEnemies().size() <= 0) {
+            if (doors.contains(Direction.UP)
+                    && checkEntityInside(c.getX(), c.getY() - c.getRadius(), StandardRoom.getDoor(Direction.UP))) {
+                changeRoom(Direction.UP);
+            }
+            if (doors.contains(Direction.DOWN)
+                    && checkEntityInside(c.getX(), c.getY() + c.getRadius(), StandardRoom.getDoor(Direction.DOWN))) {
+                changeRoom(Direction.DOWN);
+            }
+            if (doors.contains(Direction.LEFT)
+                    && checkEntityInside(c.getX() - c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.LEFT))) {
+                changeRoom(Direction.LEFT);
+            }
+            if (doors.contains(Direction.RIGHT)
+                    && checkEntityInside(c.getX() + c.getRadius(), c.getY(), StandardRoom.getDoor(Direction.RIGHT))) {
+                changeRoom(Direction.RIGHT);
+            }
         }
         return d;
     }
