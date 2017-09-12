@@ -119,7 +119,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void render() {
 
-        if (gm.roomChanged()) {
+        if (gm.roomChanged() || loadCheck) {
             renderMap();
             staticRender();
             doorclosed = true;
