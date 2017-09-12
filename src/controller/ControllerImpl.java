@@ -53,7 +53,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void save(final GameModel gm) {
+    public void save() {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         ObjectOutput out = null;
         try {

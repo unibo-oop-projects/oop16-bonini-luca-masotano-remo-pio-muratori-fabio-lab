@@ -3,7 +3,6 @@ package controller;
 import java.util.Set;
 
 import model.Direction;
-import model.GameModel;
 import view.GameView;
 
 /**
@@ -12,12 +11,9 @@ import view.GameView;
 public interface Controller {
 
     /**
-     * Handles the saves.
-     * 
-     * @param gm
-     *            GameModel
+     * Saves the current game.
      */
-    void save(GameModel gm);
+    void save();
 
     /**
      * Resumes the game loop.
