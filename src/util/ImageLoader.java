@@ -21,7 +21,6 @@ public final class ImageLoader {
     }
 
     public Image getImage(String imageName) {
-        System.out.println(imageName);
         if (!loadedImages.containsKey(imageName)) {
             loadedImages.put(imageName, new Image(this.getClass().getResourceAsStream("/images/" + imageName)));
         }
