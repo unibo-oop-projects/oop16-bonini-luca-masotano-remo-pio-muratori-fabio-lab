@@ -120,6 +120,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void render() {
 
         if (gm.roomChanged()) {
+            renderMap();
             staticRender();
             doorclosed = true;
         }
@@ -141,11 +142,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
     }
 
     private void staticRender() {
-        map.clear();
-        recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
-        Platform.runLater(
-                () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, ImageID>(map)));
-
         if (!loadCheck) {
             Platform.runLater(() -> ControllerImpl.get().getGameView().roomChanging());
         }
@@ -206,6 +202,13 @@ public class GameLoopImpl implements GameLoop, Runnable {
         Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));
 
         Platform.runLater(() -> ControllerImpl.get().getGameView().setPlayerLife(gm.getPlayer().getLife()));
+    }
+
+    private void renderMap() {
+        map.clear();
+        recursiveExplore(gm.getMap().getCurrentRoom(), null, 0, 0);
+        Platform.runLater(
+                () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, ImageID>(map)));
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
