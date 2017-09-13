@@ -48,14 +48,26 @@ public final class Log {
     }
 
     /**
-     * @param text
-     *            is what will be written onto console.
+     * @param elem
+     *            Exception's stack trace
      */
-    public void writeConsole(final String text) {
-        if (CN) {
-            System.out.println(text);
+    public void write(final StackTraceElement[] elem) {
+        final File log = new File("log.txt");
+
+        try {
+
+            if (!log.exists()) {
+                log.createNewFile();
+            }
+
+            final PrintWriter write = new PrintWriter(new FileWriter(log, true));
+            for (StackTraceElement elem2 : elem) {
+                write.println(elem2.toString());
+            }
+            write.close();
+
+        } catch (IOException e) {
+            System.err.println(e);
         }
-
     }
-
 }
