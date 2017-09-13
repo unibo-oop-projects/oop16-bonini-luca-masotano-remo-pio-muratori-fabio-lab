@@ -11,7 +11,7 @@ import java.io.IOException;
 public final class Log {
 
     private static final Log SINGLETON = new Log();
-    private static final boolean CN = true;
+    private final File log = new File("log.txt");
 
     private Log() {
 
@@ -25,18 +25,24 @@ public final class Log {
 
     }
 
+    private void createFile() {
+        try {
+            log.createNewFile();
+
+        } catch (IOException e) {
+            System.err.println(e);
+        }
+    }
+
     /**
      * @param text
      *            is what will be written into log file.
      */
     public void write(final String text) {
-        final File log = new File("log.txt");
+
+        createFile();
 
         try {
-
-            if (!log.exists()) {
-                log.createNewFile();
-            }
 
             final PrintWriter write = new PrintWriter(new FileWriter(log, true));
             write.println(text);
@@ -48,14 +54,23 @@ public final class Log {
     }
 
     /**
-     * @param text
-     *            is what will be written onto console.
+     * @param elem
+     *            Exception's stack trace
      */
-    public void writeConsole(final String text) {
-        if (CN) {
-            System.out.println(text);
+    public void write(final StackTraceElement[] elem) {
+
+        createFile();
+
+        try {
+
+            final PrintWriter write = new PrintWriter(new FileWriter(log, true));
+            for (StackTraceElement elem2 : elem) {
+                write.println(elem2.toString());
+            }
+            write.close();
+
+        } catch (IOException e) {
+            System.err.println(e);
         }
-
     }
-
 }
