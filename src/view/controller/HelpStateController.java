@@ -9,6 +9,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
+import view.state.MenuState;
 
 public class HelpStateController implements ControllerFXML{
 
@@ -34,7 +35,7 @@ public class HelpStateController implements ControllerFXML{
 
     @FXML
     void backButtonPressed(final ActionEvent event) {
-        this.manager.previousState();
+        this.manager.changeState(new MenuState(manager));
     }
 
     @FXML

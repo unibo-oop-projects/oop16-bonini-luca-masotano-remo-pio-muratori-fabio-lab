@@ -18,7 +18,6 @@ public class MainGUI extends Application {
 
     private Observable subject;
     private ViewState state;
-    private ViewState previousState;
     private Stage stage;
     private StackPane root;
 
@@ -60,20 +59,16 @@ public class MainGUI extends Application {
         }
         newState.getObservers().stream().forEach(e -> this.subject.addObserver(e));
 
-        this.previousState = state;
         this.state = newState;
 
-        this.state.modifyScene();
+        this.state.modifyScene(this.stage);
 
-        this.stage.getScene().setOnKeyPressed(e -> state.handleKeyEvent(e));
-        this.stage.getScene().setOnKeyReleased(e -> state.handleKeyEvent(e));
-    }
-
-    /**
-     * Change the current state with the previous one.
-     */
-    public void previousState() {
-        this.changeState(previousState);
+        this.stage.getScene().setOnKeyPressed(e -> {
+            state.handleKeyEvent(e);
+        });
+        this.stage.getScene().setOnKeyReleased(e -> {
+            state.handleKeyEvent(e);
+        });
     }
 
     /**
@@ -113,7 +108,7 @@ public class MainGUI extends Application {
      *          the specific event identifier
      */
     public void receiveGameEvent(final String string) {
-        this.state.handleGameEvent(string);
+        //this.state.handleGameEvent(string);
     }
 
     /**

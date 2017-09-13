@@ -59,10 +59,6 @@ public class MenuStateController implements ControllerFXML {
         guiManager.changeState(new OptionsState(guiManager));
     }
 
-    @FXML
-    private void initialize() {
-    }
-
     @Override
     public void initController(final MainGUI mainReference) {
         container.prefWidthProperty().bind(mainReference.getRoot().prefWidthProperty());

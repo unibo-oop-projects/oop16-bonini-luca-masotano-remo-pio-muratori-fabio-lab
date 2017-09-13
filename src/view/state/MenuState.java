@@ -8,10 +8,11 @@ import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
 import util.ResourceLoader;
+import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.controller.MenuStateController;
-import view.util.ViewStaticUtilities;
 
 /**
  * The first scene used by the stage.
@@ -30,13 +31,8 @@ public final class MenuState implements ViewState {
      */
     public MenuState(final MainGUI manager) {
         this.manager = manager;
-        controller = (MenuStateController) ResourceLoader.get().loadFXML("/view/scene/menuScreen.fxml");
+        controller = (MenuStateController) ResourceLoader.get().loadFXML(FxmlID.MENU);
         controller.initController(manager);
-    }
-
-    @Override
-    public void handleGameEvent(final String string) {
-
     }
 
     @Override
@@ -45,9 +41,8 @@ public final class MenuState implements ViewState {
     }
 
     @Override
-    public void modifyScene() {
-        ViewStaticUtilities.wipeSceneTree(manager);
-        this.manager.getRoot().getChildren().add(controller.getRoot());
+    public void modifyScene(final Stage stage) {
+        stage.getScene().setRoot(controller.getRoot());
     }
 
     @Override

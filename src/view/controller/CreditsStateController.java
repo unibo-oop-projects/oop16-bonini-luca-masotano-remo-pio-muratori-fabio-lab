@@ -8,6 +8,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
+import view.state.MenuState;
 
 public class CreditsStateController implements ControllerFXML {
 
@@ -27,7 +28,7 @@ public class CreditsStateController implements ControllerFXML {
 
     @FXML
     void backButtonPressed(final ActionEvent event) {
-        this.manager.previousState();
+        this.manager.changeState(new MenuState(manager));
     }
 
     @Override

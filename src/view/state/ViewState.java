@@ -4,6 +4,7 @@ import java.util.List;
 
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
 
 /**
  * State pattern interface.
@@ -23,17 +24,10 @@ public interface ViewState {
     void handleKeyEvent(KeyEvent e);
 
     /**
-     * Provides a game event handling implementation.
-     * 
-     * @param string
-     *          the specific game event
-     */
-    void handleGameEvent(String string);
-
-    /**
      * Modify the current javafx scene tree to display this state contents properly.
+     * @param stage 
      */
-    void modifyScene();
+    void modifyScene(Stage stage);
 
     /**
      * Provides a list of initialized observers.
