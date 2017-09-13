@@ -59,6 +59,7 @@ public final class GameModel implements Serializable {
     public void update(final Collection<Direction> pmove, final Collection<Direction> playerShoot, final double delta) {
         final Collection<Direction> d = new ArrayList<>();
 
+        /* Moving */
         m.getCurrentRoom().getEnemies().forEach(t -> {
             t.move(delta);
             if (!this.entityCollision(t, p).isEmpty()) {
@@ -72,11 +73,9 @@ public final class GameModel implements Serializable {
         p.setInputs(pmove, playerShoot);
         p.move(delta);
 
-        checkDoorCollision(p);
-        Collisions.checkBoundaryCollision(p.getHitbox());
-
-        this.update(bulletsPlayer, delta);
-        this.update(bulletsEnemy, delta);
+        /**/
+        this.updateBullets(bulletsPlayer, delta);
+        this.updateBullets(bulletsEnemy, delta);
 
         bulletsPlayer.addAll(p.shoot(delta));
         m.getCurrentRoom().getEnemies().forEach(t -> bulletsEnemy.addAll(t.shoot(delta)));
@@ -131,9 +130,11 @@ public final class GameModel implements Serializable {
         /*
          * if (p.getLife() <= 0) { gameOver = true; }
          */
+        checkDoorCollision(p);
+        Collisions.checkBoundaryCollision(p.getHitbox());
     }
 
-    private void update(final Collection<Bullet> bullets, final double delta) {
+    private void updateBullets(final Collection<Bullet> bullets, final double delta) {
         bullets.removeAll(bullets.stream().filter(t -> Collisions.checkBoundaryCollision(t.getHitbox()))
                 .collect(Collectors.toList()));
         bullets.forEach(b -> b.update(delta));
@@ -154,6 +155,11 @@ public final class GameModel implements Serializable {
         deadBulletsEnemy.clear();
         deadBulletsPlayer.clear();
         return c;
+    }
+
+    public void clearBullets() {
+        this.bulletsEnemy.clear();
+        this.bulletsPlayer.clear();
     }
 
     /**
