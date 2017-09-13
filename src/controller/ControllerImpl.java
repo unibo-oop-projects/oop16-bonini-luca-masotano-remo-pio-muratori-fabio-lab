@@ -144,6 +144,7 @@ public final class ControllerImpl implements Controller {
                 ObjectInput in = new ObjectInputStream(bis);
                 gm = (GameModel) in.readObject();
                 gameloop = new GameLoopImpl(gm);
+                gm.clearBullets();
                 resumeGameLoop();
 
             } catch (IOException e) {
