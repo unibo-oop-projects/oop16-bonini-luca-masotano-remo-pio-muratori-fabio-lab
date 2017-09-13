@@ -9,12 +9,14 @@ import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import util.ResourceLoader;
+import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
 import view.controller.PauseController;
-import view.util.ViewStaticUtilities;
 
 /**
  * Contains the behavior of the pause scene.
@@ -33,13 +35,8 @@ public class PauseState implements ViewState {
      */
     public PauseState(final MainGUI manager) {
         this.manager = manager;
-        controller = (PauseController) ResourceLoader.get().loadFXML("/view/scene/PauseScreen.fxml");
+        controller = (PauseController) ResourceLoader.get().loadFXML(FxmlID.PAUSE);
         controller.initController(manager);
-    }
-
-    @Override
-    public void handleGameEvent(final String string) {
-
     }
 
     @Override
@@ -49,7 +46,7 @@ public class PauseState implements ViewState {
         } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
             String custMessage = e.getCode().toString().toUpperCase();
             if (e.getCode().equals(KeyCode.ESCAPE)) {
-                manager.previousState();
+                manager.changeState(new GameState(manager));
                 custMessage += "_PAUSE";
             }
             manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
@@ -57,8 +54,11 @@ public class PauseState implements ViewState {
     }
 
     @Override
-    public void modifyScene() {
-        manager.getRoot().getChildren().add(controller.getRoot());
+    public void modifyScene(final Stage stage) {
+        StackPane root = new StackPane();
+        root.getChildren().add(stage.getScene().getRoot());
+        root.getChildren().add(controller.getRoot());
+        stage.getScene().setRoot(root);
     }
 
     @Override

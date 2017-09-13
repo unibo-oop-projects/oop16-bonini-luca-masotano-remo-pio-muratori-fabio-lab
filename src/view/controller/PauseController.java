@@ -25,19 +25,19 @@ public class PauseController implements ControllerFXML {
 
     @FXML
     private void continueButtonPressed(final ActionEvent event) {
-        ViewStaticUtilities.fadeAnimation(ViewStaticUtilities.STD_ANIMATION_DURATION, 
+        ViewStaticUtilities.fadeAnimation(
                 pauseRoot, 
                 1, 
                 0,
                 () -> {
-                    manager.previousState();
+                    this.manager.changeState(new GameState(manager));
                     manager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "RESUME"));
                 });
     }
 
     @FXML
     private void exitButtonPressed(final ActionEvent event) {
-        ViewStaticUtilities.fadeAnimation(ViewStaticUtilities.STD_ANIMATION_DURATION, 
+        ViewStaticUtilities.fadeAnimation(
                 pauseRoot, 
                 1, 
                 0,
@@ -46,7 +46,7 @@ public class PauseController implements ControllerFXML {
 
     @FXML
     private void initialize() {
-        ViewStaticUtilities.fadeAnimation(ViewStaticUtilities.STD_ANIMATION_DURATION, pauseRoot, 0, 1);
+        ViewStaticUtilities.fadeAnimation(pauseRoot, 0, 1);
     }
 
     @Override

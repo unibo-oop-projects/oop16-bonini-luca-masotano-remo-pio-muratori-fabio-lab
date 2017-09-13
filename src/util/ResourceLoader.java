@@ -22,18 +22,37 @@ public final class ResourceLoader {
         return singleton;
     }
 
-    public ControllerFXML loadFXML(String path) {
+    public ControllerFXML loadFXML(FxmlID file) {
         ControllerFXML controller;
         FXMLLoader loader = null;
 
         try {
             loader = new FXMLLoader();
-            loader.load(getClass().getResourceAsStream(path));
+            loader.load(getClass().getResourceAsStream("/view/scene/" + file.getFileName()));
         } catch (IOException e) {
             e.printStackTrace();
         }
 
         controller = loader.getController();
         return controller;
+    }
+
+    public enum FxmlID {
+        CREDITS("CreditsScreen.fxml"),
+        GAME("GameScreen.fxml"),
+        HELP("HelpScreen.fxml"),
+        MENU("MenuScreen.fxml"),
+        OPTIONS("OptionsScreen.fxml"),
+        PAUSE("PauseScreen.fxml");
+
+        private String file;
+
+        private FxmlID(String file) {
+            this.file = file;
+        }
+
+        public String getFileName() {
+            return file;
+        }
     }
 }

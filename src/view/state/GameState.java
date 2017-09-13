@@ -9,7 +9,11 @@ import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
+import util.Log;
 import util.ResourceLoader;
+import util.ResourceLoader.FxmlID;
+import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -33,11 +37,10 @@ public final class GameState implements ViewState {
      */
     public GameState(final MainGUI manager) {
         this.manager = manager;
-        controller = (GameStateController) ResourceLoader.get().loadFXML("/view/scene/gameScreen.fxml");
+        controller = (GameStateController) ResourceLoader.get().loadFXML(FxmlID.GAME);
         controller.initController(manager);
     }
 
-    @Override
     public void handleGameEvent(final String string) {
         /*if (string.equals("go")) {
             manager.changeState(new MenuState(manager));
@@ -61,9 +64,8 @@ public final class GameState implements ViewState {
     }
 
     @Override
-    public void modifyScene() {
-        ViewStaticUtilities.wipeSceneTree(manager);
-        this.manager.getRoot().getChildren().add(controller.getRoot());
+    public void modifyScene(final Stage stage) {
+        stage.getScene().setRoot(controller.getRoot());
     }
 
     @Override

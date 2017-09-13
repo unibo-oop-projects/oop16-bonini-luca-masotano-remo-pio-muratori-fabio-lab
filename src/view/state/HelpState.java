@@ -8,7 +8,10 @@ import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import util.ResourceLoader;
+import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.controller.HelpStateController;
 import view.controller.PauseController;
@@ -22,7 +25,7 @@ public class HelpState implements ViewState{
 
     public HelpState(final MainGUI manager) {
         this.manager = manager;
-        controller = (HelpStateController) ResourceLoader.get().loadFXML("/view/scene/HelpScreen.fxml");
+        controller = (HelpStateController) ResourceLoader.get().loadFXML(FxmlID.HELP);
         controller.initController(manager);
     }
 
@@ -32,13 +35,11 @@ public class HelpState implements ViewState{
     }
 
     @Override
-    public void handleGameEvent(final String string) {
-
-    }
-
-    @Override
-    public void modifyScene() {
-        this.manager.getRoot().getChildren().add(controller.getRoot());
+    public void modifyScene(final Stage stage) {        
+        StackPane root = new StackPane();
+        root.getChildren().add(stage.getScene().getRoot());
+        root.getChildren().add(controller.getRoot());
+        stage.getScene().setRoot(root);
     }
 
     @Override

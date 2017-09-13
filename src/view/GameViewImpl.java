@@ -23,8 +23,6 @@ public final class GameViewImpl implements GameView {
 
     private static GameView singleton;
 
-    private int optionFPS = 60;
-
     private GameViewImpl() { 
     }
 
@@ -100,7 +98,6 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public int getFPSSelected() {
-        System.out.println(OptionsController.getFPSSelected());
         return OptionsController.getFPSSelected();
     }
 }

@@ -12,6 +12,7 @@ import javafx.stage.Screen;
 import util.Pair;
 import view.GameViewImpl;
 import view.MainGUI;
+import view.state.MenuState;
 import view.util.ViewStaticUtilities;
 
 /**
@@ -25,7 +26,7 @@ public class OptionsController implements ControllerFXML {
     @FXML private ComboBox<String> fpsComboBox;
     @FXML private Button applyButton;
     @FXML private Button exitButton;
-    private MainGUI mainReference;
+    private MainGUI manager;
 
     private static final int STD_FPS = 60;
     private static int selectedFPS = STD_FPS;
@@ -38,15 +39,15 @@ public class OptionsController implements ControllerFXML {
     void applyButtonPressed(final ActionEvent event) {
         String selectedResolution = resolutionComboBox.getValue();
         if (selectedResolution.equals("800x450")) {
-            this.mainReference.getRoot().setPrefSize(LOW_RESOLUTION.getX(), LOW_RESOLUTION.getY());
+            this.manager.getRoot().setPrefSize(LOW_RESOLUTION.getX(), LOW_RESOLUTION.getY());
         } else if (selectedResolution.equals("1280x720")) {
-            this.mainReference.getRoot().setPrefSize(MEDIUM_RESOLUTION.getX(), MEDIUM_RESOLUTION.getY());
+            this.manager.getRoot().setPrefSize(MEDIUM_RESOLUTION.getX(), MEDIUM_RESOLUTION.getY());
         } else if (selectedResolution.equals("1600x900")) {
-            this.mainReference.getRoot().setPrefSize(HIGH_RESOLUTION.getX(), HIGH_RESOLUTION.getY());
+            this.manager.getRoot().setPrefSize(HIGH_RESOLUTION.getX(), HIGH_RESOLUTION.getY());
         } 
 
-        this.mainReference.getStage().sizeToScene();
-        this.mainReference.getStage().centerOnScreen();
+        this.manager.getStage().sizeToScene();
+        this.manager.getStage().centerOnScreen();
 
         selectedFPS = Integer.parseInt(fpsComboBox.getSelectionModel().getSelectedItem());
     }
@@ -54,21 +55,21 @@ public class OptionsController implements ControllerFXML {
     @FXML
     void exitButtonPressed(final ActionEvent event) {
         ViewStaticUtilities.fadeAnimation(
-                ViewStaticUtilities.STD_ANIMATION_DURATION, 
                 this.optionsRoot, 
                 1, 
                 0, 
-                () -> mainReference.previousState());
+                () -> 
+                this.manager.changeState(new MenuState(manager)));
     }
 
     @FXML
     private void initialize() {
-        ViewStaticUtilities.fadeAnimation(ViewStaticUtilities.STD_ANIMATION_DURATION, this.optionsRoot, 0, 1);
+        ViewStaticUtilities.fadeAnimation(this.optionsRoot, 0, 1);
     }
 
     @Override
     public void initController(final MainGUI mainReference) {
-        this.mainReference = mainReference;
+        this.manager = mainReference;
     }
 
     @Override

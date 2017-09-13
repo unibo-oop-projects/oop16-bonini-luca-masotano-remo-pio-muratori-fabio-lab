@@ -8,10 +8,12 @@ import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import util.ResourceLoader;
+import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.controller.OptionsController;
-import view.util.ViewStaticUtilities;
 
 public class OptionsState implements ViewState {
 
@@ -21,7 +23,7 @@ public class OptionsState implements ViewState {
 
     public OptionsState(final MainGUI manager) {
         this.manager = manager;
-        controller = (OptionsController) ResourceLoader.get().loadFXML("/view/scene/optionsScreen.fxml");
+        controller = (OptionsController) ResourceLoader.get().loadFXML(FxmlID.OPTIONS);
         controller.initController(manager);
     }
 
@@ -31,13 +33,11 @@ public class OptionsState implements ViewState {
     }
 
     @Override
-    public void handleGameEvent(final String string) {
-
-    }
-
-    @Override
-    public void modifyScene() {
-        this.manager.getRoot().getChildren().add(controller.getRoot());
+    public void modifyScene(final Stage stage) {
+        StackPane root = new StackPane();
+        root.getChildren().add(stage.getScene().getRoot());
+        root.getChildren().add(controller.getRoot());
+        stage.getScene().setRoot(root);
     }
 
     @Override
