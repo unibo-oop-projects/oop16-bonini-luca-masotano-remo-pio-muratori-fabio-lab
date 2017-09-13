@@ -27,9 +27,8 @@ public final class Log {
 
     private void createFile() {
         try {
-            if (!log.exists()) {
-                log.createNewFile();
-            }
+            log.createNewFile();
+
         } catch (IOException e) {
             System.err.println(e);
         }
