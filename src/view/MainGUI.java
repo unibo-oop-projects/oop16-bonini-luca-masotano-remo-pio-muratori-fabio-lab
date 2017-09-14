@@ -19,28 +19,20 @@ public class MainGUI extends Application {
     private Observable subject;
     private ViewState state;
     private Stage stage;
-    private StackPane root;
-
     private static boolean gameRunning;
 
     @Override
-    public void start(final Stage primaryStage) throws Exception {
+    public void start(final Stage stage) throws Exception {
+        this.stage = stage;
         this.subject = new Observable();
         this.subject.addObserver(new ClosureObserver());
 
         GameViewImpl.get().setGUIReference(this);
 
-        stage = primaryStage;
-        stage.setTitle("Like A Bullet");
-        this.root = new StackPane();
-        this.root.setPrefSize(800, 450);
-        stage.setScene(new Scene(this.root));
+        SceneManager.get().init(stage);
+
         this.changeState(new MenuState(this));
-        stage.setResizable(false);
-        //stage.initStyle(StageStyle.UNDECORATED);
-        stage.getScene().getStylesheets().add("style.css");
-        stage.centerOnScreen();
-        stage.sizeToScene();
+
         stage.show();
         stage.setOnCloseRequest(e -> {
             this.sendViewEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
@@ -61,7 +53,7 @@ public class MainGUI extends Application {
 
         this.state = newState;
 
-        this.state.modifyScene(this.stage);
+        this.state.modifyScene();
 
         this.stage.getScene().setOnKeyPressed(e -> {
             state.handleKeyEvent(e);
@@ -108,25 +100,8 @@ public class MainGUI extends Application {
      *          the specific event identifier
      */
     public void receiveGameEvent(final String string) {
-        //this.state.handleGameEvent(string);
-    }
-
-    /**
-     * Getter of the variable stage.
-     * 
-     * @return
-     *          the stage used by the application
-     */
-    public Stage getStage() {
-        return stage;
-    }
-
-    /**
-     * Getter of the variable root.
-     * @return
-     *          the root node of the current scene.
-     */
-    public StackPane getRoot() {
-        return this.root;
+        if (string.equals("go")) {
+            
+        }
     }
 }
