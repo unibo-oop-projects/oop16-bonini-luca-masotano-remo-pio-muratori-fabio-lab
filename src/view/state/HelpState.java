@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
 import view.MainGUI;
+import view.SceneManager;
 import view.controller.HelpStateController;
 import view.controller.PauseController;
 import view.util.ViewStaticUtilities;
@@ -31,15 +32,12 @@ public class HelpState implements ViewState{
 
     @Override
     public void handleKeyEvent(final KeyEvent e) {
-
+        System.out.println("HELP");
     }
 
     @Override
-    public void modifyScene(final Stage stage) {        
-        StackPane root = new StackPane();
-        root.getChildren().add(stage.getScene().getRoot());
-        root.getChildren().add(controller.getRoot());
-        stage.getScene().setRoot(root);
+    public void modifyScene() {
+        SceneManager.get().pushLayer(this.controller.getRoot());
     }
 
     @Override

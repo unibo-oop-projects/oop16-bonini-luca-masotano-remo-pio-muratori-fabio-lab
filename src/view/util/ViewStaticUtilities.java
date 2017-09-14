@@ -8,7 +8,7 @@ import view.MainGUI;
 
 public final class ViewStaticUtilities {
     private static final int STD_FPS_VALUE = 60;
-    private static final Pair<Integer, Integer> STD_RESOUTION_VALUE = new Pair<Integer, Integer>(1600, 900);
+    private static final Pair<Integer, Integer> STD_RESOUTION_VALUE = new Pair<Integer, Integer>(800, 450);
     private static final int STD_TRANSITION_TIME = 300;
 
     private static FadeTransition transition;

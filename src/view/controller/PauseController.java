@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.Region;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -55,7 +56,7 @@ public class PauseController implements ControllerFXML {
     }
 
     @Override
-    public Parent getRoot() {
+    public Region getRoot() {
         return pauseRoot;
     }
 

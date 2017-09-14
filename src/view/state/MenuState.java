@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
 import view.MainGUI;
+import view.SceneManager;
 import view.controller.MenuStateController;
 
 /**
@@ -37,12 +38,12 @@ public final class MenuState implements ViewState {
 
     @Override
     public void handleKeyEvent(final KeyEvent e) {
-
+        System.out.println("MENU");
     }
 
     @Override
-    public void modifyScene(final Stage stage) {
-        stage.getScene().setRoot(controller.getRoot());
+    public void modifyScene() {
+        SceneManager.get().setStackHead(this.controller.getRoot());
     }
 
     @Override

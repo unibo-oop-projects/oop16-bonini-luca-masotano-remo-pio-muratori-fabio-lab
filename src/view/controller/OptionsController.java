@@ -8,10 +8,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.Region;
 import javafx.stage.Screen;
 import util.Pair;
 import view.GameViewImpl;
 import view.MainGUI;
+import view.SceneManager;
 import view.state.MenuState;
 import view.util.ViewStaticUtilities;
 
@@ -39,17 +41,16 @@ public class OptionsController implements ControllerFXML {
     void applyButtonPressed(final ActionEvent event) {
         String selectedResolution = resolutionComboBox.getValue();
         if (selectedResolution.equals("800x450")) {
-            this.manager.getRoot().setPrefSize(LOW_RESOLUTION.getX(), LOW_RESOLUTION.getY());
+            ViewStaticUtilities.setSelectedResolution(LOW_RESOLUTION);
         } else if (selectedResolution.equals("1280x720")) {
-            this.manager.getRoot().setPrefSize(MEDIUM_RESOLUTION.getX(), MEDIUM_RESOLUTION.getY());
+            ViewStaticUtilities.setSelectedResolution(MEDIUM_RESOLUTION);
         } else if (selectedResolution.equals("1600x900")) {
-            this.manager.getRoot().setPrefSize(HIGH_RESOLUTION.getX(), HIGH_RESOLUTION.getY());
-        } 
-
-        this.manager.getStage().sizeToScene();
-        this.manager.getStage().centerOnScreen();
+            ViewStaticUtilities.setSelectedResolution(HIGH_RESOLUTION);
+        }
 
         selectedFPS = Integer.parseInt(fpsComboBox.getSelectionModel().getSelectedItem());
+
+        SceneManager.get().setRootSize();
     }
 
     @FXML
@@ -58,8 +59,7 @@ public class OptionsController implements ControllerFXML {
                 this.optionsRoot, 
                 1, 
                 0, 
-                () -> 
-                this.manager.changeState(new MenuState(manager)));
+                () ->  this.manager.changeState(new MenuState(manager)));
     }
 
     @FXML
@@ -73,11 +73,7 @@ public class OptionsController implements ControllerFXML {
     }
 
     @Override
-    public Parent getRoot() {
+    public Region getRoot() {
         return optionsRoot;
-    }
-
-    public static int getFPSSelected() {
-        return selectedFPS;
     }
 }

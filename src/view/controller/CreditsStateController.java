@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.Region;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
 import view.state.MenuState;
@@ -37,7 +38,7 @@ public class CreditsStateController implements ControllerFXML {
     }
 
     @Override
-    public Parent getRoot() {
+    public Region getRoot() {
         return creditsRoot;
     }
 

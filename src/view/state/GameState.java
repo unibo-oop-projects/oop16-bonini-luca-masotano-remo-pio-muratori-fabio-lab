@@ -15,6 +15,7 @@ import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
 import util.ResourceLoader.FxmlID;
 import view.MainGUI;
+import view.SceneManager;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
 import view.controller.GameStateController;
@@ -64,8 +65,8 @@ public final class GameState implements ViewState {
     }
 
     @Override
-    public void modifyScene(final Stage stage) {
-        stage.getScene().setRoot(controller.getRoot());
+    public void modifyScene() {
+        SceneManager.get().pushLayer(this.controller.getRoot());
     }
 
     @Override

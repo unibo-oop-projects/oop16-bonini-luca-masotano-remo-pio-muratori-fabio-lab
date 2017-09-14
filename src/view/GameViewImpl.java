@@ -11,6 +11,7 @@ import util.Pair;
 import view.controller.OptionsController;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
+import view.util.ViewStaticUtilities;
 
 /**
  * Implementation of GameView Interface;
@@ -98,6 +99,6 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public int getFPSSelected() {
-        return OptionsController.getFPSSelected();
+        return ViewStaticUtilities.getSelectedFPS();
     }
 }

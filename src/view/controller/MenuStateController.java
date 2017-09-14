@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -61,8 +62,6 @@ public class MenuStateController implements ControllerFXML {
 
     @Override
     public void initController(final MainGUI mainReference) {
-        container.prefWidthProperty().bind(mainReference.getRoot().prefWidthProperty());
-        container.prefHeightProperty().bind(mainReference.getRoot().prefHeightProperty());
         this.guiManager = mainReference;
         if (!guiManager.getGameRunning()) {
             this.loadGame.setDisable(true);
@@ -70,7 +69,7 @@ public class MenuStateController implements ControllerFXML {
     }
 
     @Override
-    public Parent getRoot() {
+    public Region getRoot() {
         return container;
     }
 }
