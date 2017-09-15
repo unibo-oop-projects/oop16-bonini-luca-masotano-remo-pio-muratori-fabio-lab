@@ -9,37 +9,27 @@ import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.stage.Stage;
-import util.Log;
 import util.ResourceLoader;
-import util.ResourceLoader.FxmlID;
 import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.SceneManager;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
 import view.controller.GameStateController;
-import view.util.ViewStaticUtilities;
 
 /**
  * The scene used by the stage during the game.
  */
 public final class GameState implements ViewState {
 
-    private MainGUI manager;
     private GameStateController controller;
     private List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     /**
      * Set the parent contents.
-     * 
-     * @param manager
-     *          the MainGUI object. 
      */
-    public GameState(final MainGUI manager) {
-        this.manager = manager;
+    public GameState() {
         controller = (GameStateController) ResourceLoader.get().loadFXML(FxmlID.GAME);
-        controller.initController(manager);
     }
 
     public void handleGameEvent(final String string) {
@@ -51,22 +41,22 @@ public final class GameState implements ViewState {
     }
 
     @Override
-    public void handleKeyEvent(final KeyEvent e) {
+    public void handleKeyEvent(final KeyEvent e) {System.out.println("GAME");
         if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            manager.sendViewEvent(new ViewEvent(EventType.KEY_PRESSED,  e.getCode().toString().toUpperCase()));
+            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_PRESSED,  e.getCode().toString().toUpperCase()));
         } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
             String custMessage = e.getCode().toString().toUpperCase();
             if (e.getCode().equals(KeyCode.ESCAPE)) {
-                manager.changeState(new PauseState(manager));
+                MainGUI.get().pushState(new PauseState());
                 custMessage += "_GAME";
             }
-            manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
+            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
         }
     }
 
     @Override
-    public void modifyScene() {
-        SceneManager.get().pushLayer(this.controller.getRoot());
+    public void modifyScene(SceneManager manager) {
+        manager.setStackHead(this.controller.getRoot());
     }
 
     @Override

@@ -9,8 +9,6 @@ import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
 import view.MainGUI;
@@ -24,39 +22,34 @@ import view.controller.PauseController;
  */
 public class PauseState implements ViewState {
 
-    private MainGUI manager;
     private PauseController controller;
     private List<Observer> pauseObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     /**
      * Set the parent contents.
-     * 
-     * @param manager
-     *          the MainGUI object. 
      */
-    public PauseState(final MainGUI manager) {
-        this.manager = manager;
+    public PauseState() {
         controller = (PauseController) ResourceLoader.get().loadFXML(FxmlID.PAUSE);
-        controller.initController(manager);
     }
 
     @Override
     public void handleKeyEvent(final KeyEvent e) {
+        System.out.println("PAUSE");
         if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            manager.sendViewEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
+            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
         } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
             String custMessage = e.getCode().toString().toUpperCase();
             if (e.getCode().equals(KeyCode.ESCAPE)) {
-                manager.changeState(new GameState(manager));
+                MainGUI.get().pushState(new GameState());
                 custMessage += "_PAUSE";
             }
-            manager.sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
+            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
         }
     }
 
     @Override
-    public void modifyScene() {
-        SceneManager.get().pushLayer(this.controller.getRoot());
+    public void modifyScene(SceneManager manager) {
+        manager.pushLayer(this.controller.getRoot());
     }
 
     @Override

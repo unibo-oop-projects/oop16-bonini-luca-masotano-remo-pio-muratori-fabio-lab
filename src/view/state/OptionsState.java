@@ -8,24 +8,18 @@ import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
-import view.MainGUI;
 import view.SceneManager;
 import view.controller.OptionsController;
 
 public class OptionsState implements ViewState {
 
-    private MainGUI manager;
     private OptionsController controller;
     private List<Observer> optionsObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
-    public OptionsState(final MainGUI manager) {
-        this.manager = manager;
+    public OptionsState() {
         controller = (OptionsController) ResourceLoader.get().loadFXML(FxmlID.OPTIONS);
-        controller.initController(manager);
     }
 
     @Override
@@ -34,8 +28,8 @@ public class OptionsState implements ViewState {
     }
 
     @Override
-    public void modifyScene() {
-        SceneManager.get().pushLayer(this.controller.getRoot());
+    public void modifyScene(SceneManager manager) {
+        manager.pushLayer(this.controller.getRoot());
     }
 
     @Override

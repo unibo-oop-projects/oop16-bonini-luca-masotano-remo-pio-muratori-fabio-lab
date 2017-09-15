@@ -79,14 +79,6 @@ public interface GameView {
     void setFPS(int value);
 
     /**
-     * Provides a MainGUI variable.
-     * 
-     * @param mainGUI
-     *          the javaFX Application initialized
-     */
-    void setGUIReference(MainGUI mainGUI);
-
-    /**
      * Set a CanvasDrawer variable.
      * 
      * @param drawer

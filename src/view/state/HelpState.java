@@ -5,29 +5,20 @@ import java.util.Arrays;
 import java.util.List;
 
 import controller.ButtonObserver;
-import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
-import view.MainGUI;
 import view.SceneManager;
 import view.controller.HelpStateController;
-import view.controller.PauseController;
-import view.util.ViewStaticUtilities;
 
 public class HelpState implements ViewState{
 
-    private MainGUI manager;
     private HelpStateController controller;
     private List<Observer> observers = new ArrayList<Observer>(Arrays.asList(new ButtonObserver()));
 
-    public HelpState(final MainGUI manager) {
-        this.manager = manager;
+    public HelpState() {
         controller = (HelpStateController) ResourceLoader.get().loadFXML(FxmlID.HELP);
-        controller.initController(manager);
     }
 
     @Override
@@ -36,8 +27,8 @@ public class HelpState implements ViewState{
     }
 
     @Override
-    public void modifyScene() {
-        SceneManager.get().pushLayer(this.controller.getRoot());
+    public void modifyScene(SceneManager manager) {
+        manager.pushLayer(this.controller.getRoot());
     }
 
     @Override

@@ -1,7 +1,5 @@
 package view;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Stack;
 
 import javafx.scene.Scene;
@@ -15,6 +13,7 @@ public class SceneManager {
     private static SceneManager singleton = new SceneManager();
     private Stage stage;
     private StackPane root;
+    private Stack<Region> regionStack = new Stack<>();
 
     public static SceneManager get() {
         return singleton;
@@ -31,17 +30,21 @@ public class SceneManager {
     }
 
     public void setStackHead(Region firstLayer) {
+        this.regionStack.clear();
+        this.regionStack.push(firstLayer);
         this.root.getChildren().removeAll(this.root.getChildren());
         this.pushLayer(firstLayer);
     }
-    
+
     public void pushLayer(final Region layer) {
+        this.regionStack.push(layer);
         this.bindToRoot(layer);
         this.root.getChildren().add(layer);
     }
 
-    public void popLayer(final Region layer) {
-        this.root.getChildren().remove(layer);
+    public void popLayer() {
+        this.root.getChildren().remove(this.regionStack.lastElement());
+        this.regionStack.pop();
     }
 
     public void setRootSize() {

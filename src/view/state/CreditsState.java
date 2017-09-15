@@ -18,30 +18,24 @@ import view.util.ViewStaticUtilities;
 
 public class CreditsState implements ViewState{
 
-    private MainGUI manager;
     private CreditsStateController controller;
     private List<Observer> observers = new ArrayList<>(Arrays.asList(new ButtonObserver()));
 
     /**
      * Set the parent contents.
-     * 
-     * @param manager
-     *          the MainGUI object. 
      */
-    public CreditsState(final MainGUI manager) {
-        this.manager = manager;
+    public CreditsState() {
         controller = (CreditsStateController) ResourceLoader.get().loadFXML(FxmlID.CREDITS);
-        controller.initController(manager);
     }
 
     @Override
     public void handleKeyEvent(final KeyEvent e) {
-
+        System.out.println("CREDITS");
     }
 
     @Override
-    public void modifyScene() {
-        SceneManager.get().pushLayer(this.controller.getRoot());
+    public void modifyScene(SceneManager manager) {
+        manager.pushLayer(this.controller.getRoot());
     }
 
     @Override
