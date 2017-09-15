@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.Region;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -21,7 +22,6 @@ public class PauseController implements ControllerFXML {
     @FXML private BorderPane contents;
     @FXML private Button continueButton;
     @FXML private Button exitButton;
-    private MainGUI manager;
 
     @FXML
     private void continueButtonPressed(final ActionEvent event) {
@@ -30,8 +30,8 @@ public class PauseController implements ControllerFXML {
                 1, 
                 0,
                 () -> {
-                    this.manager.changeState(new GameState(manager));
-                    manager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "RESUME"));
+                    MainGUI.get().popState();
+                    MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "RESUME"));
                 });
     }
 
@@ -41,7 +41,7 @@ public class PauseController implements ControllerFXML {
                 pauseRoot, 
                 1, 
                 0,
-                () -> this.manager.changeState(new MenuState(manager)));
+                () -> MainGUI.get().pushState(new MenuState()));
     }
 
     @FXML
@@ -50,12 +50,7 @@ public class PauseController implements ControllerFXML {
     }
 
     @Override
-    public void initController(final MainGUI mainReference) {
-        this.manager = mainReference;
-    }
-
-    @Override
-    public Parent getRoot() {
+    public Region getRoot() {
         return pauseRoot;
     }
 

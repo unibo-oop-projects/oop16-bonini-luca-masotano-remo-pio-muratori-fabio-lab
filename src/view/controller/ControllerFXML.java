@@ -1,11 +1,8 @@
 package view.controller;
 
-import javafx.scene.Parent;
-import view.MainGUI;
+import javafx.scene.layout.Region;
 
 public interface ControllerFXML {
 
-    void initController(MainGUI mainReference);
-
-    Parent getRoot();
+    Region getRoot();
 }

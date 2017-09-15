@@ -4,7 +4,7 @@ import java.util.List;
 
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
-import javafx.stage.Stage;
+import view.SceneManager;
 
 /**
  * State pattern interface.
@@ -25,9 +25,8 @@ public interface ViewState {
 
     /**
      * Modify the current javafx scene tree to display this state contents properly.
-     * @param stage 
      */
-    void modifyScene(Stage stage);
+    void modifyScene(SceneManager manager);
 
     /**
      * Provides a list of initialized observers.

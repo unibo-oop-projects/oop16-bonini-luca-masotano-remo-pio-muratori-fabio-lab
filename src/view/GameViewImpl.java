@@ -3,6 +3,7 @@ package view;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 import controller.ModelWrapper;
 import javafx.application.Application;
@@ -11,6 +12,7 @@ import util.Pair;
 import view.controller.OptionsController;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
+import view.util.ViewStaticUtilities;
 
 /**
  * Implementation of GameView Interface;
@@ -18,7 +20,6 @@ import view.render.CanvasDrawerImpl;
  */
 public final class GameViewImpl implements GameView {
 
-    private MainGUI guiReference;
     private CanvasDrawer drawerReference;
 
     private static GameView singleton;
@@ -42,7 +43,7 @@ public final class GameViewImpl implements GameView {
     public void init(final boolean savedGame, final double width, final double height) {
         CanvasDrawerImpl.setModelSizes(width, height);
         this.foundSavedGame(savedGame);
-        Application.launch(MainGUI.class);
+        MainGUI.initMainGUI(Optional.empty());
     }
 
     @Override
@@ -72,23 +73,18 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void setGUIReference(final MainGUI mainGUI) {
-        this.guiReference = mainGUI;
-    }
-
-    @Override
     public void setDrawerReference(final CanvasDrawer drawer) {
         this.drawerReference = drawer;
     }
 
     @Override
     public void roomChanging() {
-        guiReference.receiveGameEvent("rc");
+        MainGUI.get().receiveGameEvent("rc");
     }
 
     @Override
     public void gameOver(final boolean victory) {
-        guiReference.receiveGameEvent("go");
+        MainGUI.get().receiveGameEvent("go");
     }
 
     @Override
@@ -98,6 +94,6 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public int getFPSSelected() {
-        return OptionsController.getFPSSelected();
+        return ViewStaticUtilities.getSelectedFPS();
     }
 }

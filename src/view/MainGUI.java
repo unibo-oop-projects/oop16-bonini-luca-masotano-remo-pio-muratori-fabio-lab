@@ -1,11 +1,11 @@
 package view;
 
 import java.util.Objects;
+import java.util.Optional;
+import java.util.Stack;
 
 import controller.ClosureObserver;
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import view.ViewEvent.EventType;
 import view.state.MenuState;
@@ -17,30 +17,24 @@ import view.state.ViewState;
 public class MainGUI extends Application {
 
     private Observable subject;
-    private ViewState state;
     private Stage stage;
-    private StackPane root;
-
+    private Stack<ViewState> stateStack = new Stack<>();
     private static boolean gameRunning;
+    private static MainGUI singleton;
 
     @Override
-    public void start(final Stage primaryStage) throws Exception {
+    public void start(final Stage stage) throws Exception {
+        singleton = this;
+
+        this.stage = stage;
+
         this.subject = new Observable();
         this.subject.addObserver(new ClosureObserver());
 
-        GameViewImpl.get().setGUIReference(this);
+        SceneManager.get().init(stage);
 
-        stage = primaryStage;
-        stage.setTitle("Like A Bullet");
-        this.root = new StackPane();
-        this.root.setPrefSize(800, 450);
-        stage.setScene(new Scene(this.root));
-        this.changeState(new MenuState(this));
-        stage.setResizable(false);
-        //stage.initStyle(StageStyle.UNDECORATED);
-        stage.getScene().getStylesheets().add("style.css");
-        stage.centerOnScreen();
-        stage.sizeToScene();
+        this.pushState(new MenuState());
+
         stage.show();
         stage.setOnCloseRequest(e -> {
             this.sendViewEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
@@ -48,29 +42,47 @@ public class MainGUI extends Application {
     }
 
     /**
-     * Manage change of the scene.
+     * Manage the change of the current state as well as the scene contents.
      * 
      * @param newState
-     *          where the new scene node tree and event listener is maintained.
+     *          the ViewState object to use as a strategy to modify scene, provide observers, handle key events
      */
-    public void changeState(final ViewState newState) {
-        if (!Objects.isNull(this.state)) {
-            this.state.getObservers().stream().forEach(e -> this.subject.removeObserver(e));
+    public void pushState(final ViewState newState) {
+        if (!this.stateStack.isEmpty()) {
+            this.stateStack.lastElement().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
         }
         newState.getObservers().stream().forEach(e -> this.subject.addObserver(e));
 
-        this.state = newState;
+        this.stateStack.push(newState);
 
-        this.state.modifyScene(this.stage);
+        this.stateStack.lastElement().modifyScene(SceneManager.get());
 
         this.stage.getScene().setOnKeyPressed(e -> {
-            state.handleKeyEvent(e);
+            stateStack.lastElement().handleKeyEvent(e);
         });
         this.stage.getScene().setOnKeyReleased(e -> {
-            state.handleKeyEvent(e);
+            stateStack.lastElement().handleKeyEvent(e);
         });
     }
 
+    public void popState() {
+        if (!this.stateStack.isEmpty()) {
+            this.stateStack.lastElement().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
+        }
+
+        this.stateStack.pop();
+
+        this.stateStack.lastElement().getObservers().stream().forEach(e -> this.subject.addObserver(e));
+        
+        this.stage.getScene().setOnKeyPressed(e -> {
+            stateStack.lastElement().handleKeyEvent(e);
+        });
+        this.stage.getScene().setOnKeyReleased(e -> {
+            stateStack.lastElement().handleKeyEvent(e);
+        });
+        
+        SceneManager.get().popLayer();
+    }
     /**
      * Getter of gameRunning.
      * 
@@ -108,25 +120,17 @@ public class MainGUI extends Application {
      *          the specific event identifier
      */
     public void receiveGameEvent(final String string) {
-        //this.state.handleGameEvent(string);
+        System.out.println("GAME EVENT:" + string);
     }
 
-    /**
-     * Getter of the variable stage.
-     * 
-     * @return
-     *          the stage used by the application
-     */
-    public Stage getStage() {
-        return stage;
+    public static void initMainGUI(Optional<String[]> args) {
+        launch();
     }
 
-    /**
-     * Getter of the variable root.
-     * @return
-     *          the root node of the current scene.
-     */
-    public StackPane getRoot() {
-        return this.root;
+    public static MainGUI get() {
+        if (Objects.isNull(singleton)) {
+            throw new IllegalStateException("Class not initialized");
+        }
+        return singleton;
     }
 }

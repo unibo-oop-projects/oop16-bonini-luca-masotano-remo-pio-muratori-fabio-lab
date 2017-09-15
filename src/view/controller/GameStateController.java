@@ -1,12 +1,11 @@
 package view.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Region;
 import view.GameViewImpl;
-import view.MainGUI;
 import view.render.CanvasDrawerImpl;
 
 /**
@@ -18,15 +17,15 @@ public class GameStateController implements ControllerFXML {
     @FXML private Canvas roomCanvas;
     @FXML private Label infoLabel;
 
-    @Override
-    public void initController(final MainGUI mainReference) {
+    @FXML
+    void initialize() {
         GameViewImpl.get().setDrawerReference(new CanvasDrawerImpl(roomCanvas, infoLabel));
-        roomCanvas.heightProperty().bind(mainReference.getStage().getScene().heightProperty());
-        roomCanvas.widthProperty().bind(mainReference.getStage().getScene().widthProperty());
+        roomCanvas.heightProperty().bind(gameRoot.heightProperty());
+        roomCanvas.widthProperty().bind(gameRoot.widthProperty());
     }
 
     @Override
-    public Parent getRoot() {
+    public Region getRoot() {
         return gameRoot;
     }
 }

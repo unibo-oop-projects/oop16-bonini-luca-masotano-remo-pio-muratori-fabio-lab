@@ -2,9 +2,9 @@ package view.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import view.MainGUI;
 import view.ViewEvent;
 import view.ViewEvent.EventType;
@@ -25,52 +25,46 @@ public class MenuStateController implements ControllerFXML {
     @FXML private Button creditsButton;
     @FXML private Button helpButton;
     @FXML private Button exitGame;
-    private MainGUI guiManager;
 
     @FXML
     void exitGamePressed(final ActionEvent event) {
-        guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "EXIT"));
+        MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "EXIT"));
     }
 
     @FXML
     void creditsButtonPressed(final ActionEvent event) {
-        guiManager.changeState(new CreditsState(guiManager));
+        MainGUI.get().pushState(new CreditsState());
     }
 
     @FXML
     void helpButtonPressed(final ActionEvent event) {
-        guiManager.changeState(new HelpState(guiManager));
+        MainGUI.get().pushState(new HelpState());
     }
 
     @FXML
     void loadGamePressed(final ActionEvent event) {
-        guiManager.changeState(new GameState(guiManager));
-        guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "LOAD_GAME"));
+        MainGUI.get().pushState(new GameState());
+        MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "LOAD_GAME"));
     }
 
     @FXML
     void newGamePressed(final ActionEvent event) {
-        guiManager.changeState(new GameState(guiManager));
-        guiManager.sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "NEW_GAME"));
+        MainGUI.get().pushState(new GameState());
+        MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "NEW_GAME"));
     }
 
     @FXML
     void optionsButtonPressed(final ActionEvent event) {
-        guiManager.changeState(new OptionsState(guiManager));
+        MainGUI.get().pushState(new OptionsState());
+    }
+
+    @FXML
+    void initialize() {
+        this.loadGame.setDisable(!MainGUI.get().getGameRunning());
     }
 
     @Override
-    public void initController(final MainGUI mainReference) {
-        container.prefWidthProperty().bind(mainReference.getRoot().prefWidthProperty());
-        container.prefHeightProperty().bind(mainReference.getRoot().prefHeightProperty());
-        this.guiManager = mainReference;
-        if (!guiManager.getGameRunning()) {
-            this.loadGame.setDisable(true);
-        }
-    }
-
-    @Override
-    public Parent getRoot() {
+    public Region getRoot() {
         return container;
     }
 }
