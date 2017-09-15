@@ -23,8 +23,6 @@ public class Player extends Character {
      * 
      */
     private static final long serialVersionUID = 1228468980197930438L;
-    private double rateOfFire;
-    private double limitRateOfFire;
 
     /**
      * 
@@ -36,8 +34,6 @@ public class Player extends Character {
     public Player(final HitboxCircle h, final MovementStrategy ms, final ShootingType st, final double steps, final double damage, final double life,
             final int rateOfFire, final int knockBackDelay) {
         super(h, ms, st, steps, damage, life, knockBackDelay);
-        this.rateOfFire = rateOfFire;
-        this.limitRateOfFire = 1;
     }
 
     @Override
