@@ -11,9 +11,8 @@ public interface Movable extends Entity<HitboxCircle> {
 
     public double getSteps();
 
-    /**
-     * Perform operations to update an entity.
-     */
-    void update(final double delta);
+    public double getContactDamage();
+
+    public void move(final double delta);
 
 }
