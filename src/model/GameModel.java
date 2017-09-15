@@ -15,6 +15,8 @@ import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
 import model.map.Map;
 import model.map.StandardRoom;
+import model.strategies.InputMovement;
+import model.strategies.InputShoot;
 
 /**
  * 
@@ -37,14 +39,15 @@ public final class GameModel implements Serializable {
     private boolean gameOver;
 
     public GameModel() {
-        m = new Map(this);
-        p = new Player(new HitboxCircle(100, 100, 30), 10, 0, 10, 5, 30);
-        bulletsEnemy = new ArrayList<>();
-        bulletsPlayer = new ArrayList<>();
-        deadBulletsEnemy = new ArrayList<>();
-        deadBulletsPlayer = new ArrayList<>();
-        doorCollision = true;
-        gameOver = false;
+        this.m = new Map(this);
+        this.p = new Player(new HitboxCircle(100, 100, 30), new InputMovement(), new InputShoot(8), 10, 0, 10, 5, 30);
+        this.bulletsEnemy = new ArrayList<>();
+        this.bulletsPlayer = new ArrayList<>();
+        this.deadBulletsEnemy = new ArrayList<>();
+        this.deadBulletsPlayer = new ArrayList<>();
+        this.doorCollision = true;
+        this.gameOver = false;
+        ModelVariables.updateAll(this.p.getHitbox(), null, null);
     }
 
     /**
@@ -57,7 +60,7 @@ public final class GameModel implements Serializable {
      *            The delta of time.
      */
     public void update(final Collection<Direction> pmove, final Collection<Direction> playerShoot, final double delta) {
-        final Collection<Direction> d = new ArrayList<>();
+        final List<Direction> d = new ArrayList<>();
 
         /* Moving */
         m.getCurrentRoom().getEnemies().forEach(t -> {
@@ -70,8 +73,10 @@ public final class GameModel implements Serializable {
 
         pmove.removeAll(d);
 
-        p.setInputs(pmove, playerShoot);
+        ModelVariables.updateInputs(pmove, playerShoot);
+        //p.setInputs(pmove, playerShoot);
         p.move(delta);
+        ModelVariables.updatePlayerPosition(p.getHitbox());
 
         /**/
         this.updateBullets(bulletsPlayer, delta);
@@ -137,7 +142,7 @@ public final class GameModel implements Serializable {
     private void updateBullets(final Collection<Bullet> bullets, final double delta) {
         bullets.removeAll(bullets.stream().filter(t -> Collisions.checkBoundaryCollision(t.getHitbox()))
                 .collect(Collectors.toList()));
-        bullets.forEach(b -> b.update(delta));
+        bullets.forEach(b -> b.move(delta));
     }
 
     /**
