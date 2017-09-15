@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import model.GameModel;
+import model.ModelVariables;
 import model.entities.Bullet;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
@@ -14,12 +15,10 @@ public class ShootTheTarget implements ShootingType {
      * 
      */
     private static final long serialVersionUID = 3781962509028827625L;
-    private final GameModel gm;
     private double fireRate;
     private double limitfireRate;
 
-    public ShootTheTarget(final GameModel gm, final double fireRate) {
-        this.gm = gm;
+    public ShootTheTarget(final double fireRate) {
         this.fireRate = fireRate;
         limitfireRate = 1;
     }
@@ -30,8 +29,8 @@ public class ShootTheTarget implements ShootingType {
 
         if (this.limitfireRate <= 0) {
             this.limitfireRate = fireRate;
-            final double angle = Math.toDegrees(Math.atan2(gm.getPlayer().getHitbox().getX() - from.getX(),
-                    -(gm.getPlayer().getHitbox().getY() - from.getY())));
+            final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerPosition().getX() - from.getX(),
+                    -(ModelVariables.getPlayerPosition().getY() - from.getY())));
 
             cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), 8, 1, new BulletMovement(angle), 750));
 
