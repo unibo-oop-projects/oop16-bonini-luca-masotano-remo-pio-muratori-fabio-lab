@@ -3,7 +3,7 @@ package model.strategies;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import model.GameModel;
+import model.ModelVariables;
 import model.entities.Bullet;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
@@ -17,22 +17,18 @@ public class ShootTheTargetBurst implements ShootingType {
      * 
      */
     private static final long serialVersionUID = -8908849999171645518L;
-    private final GameModel gm;
     private final double fireRate;
     private double limitfireRate;
     private static final double RANGE = 750;
     private static final double STEPS = 8;
-    private int shots = 0;
+    private int shots;
     private static final int DELAY = 20;
 
     /**
-     * @param gm
-     *            GameModel
      * @param fireRate
      *            Rate of fire
      */
-    public ShootTheTargetBurst(final GameModel gm, final double fireRate) {
-        this.gm = gm;
+    public ShootTheTargetBurst(final double fireRate) {
         this.fireRate = fireRate;
         limitfireRate = 1;
     }
@@ -47,8 +43,8 @@ public class ShootTheTargetBurst implements ShootingType {
         } else if (this.limitfireRate <= 0) {
             this.shots--;
             this.limitfireRate += DELAY;
-            final double angle = Math.toDegrees(Math.atan2(gm.getPlayer().getHitbox().getX() - from.getX(),
-                    -(gm.getPlayer().getHitbox().getY() - from.getY())));
+            final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerPosition().getX() - from.getX(),
+                    -(ModelVariables.getPlayerPosition().getY() - from.getY())));
 
             cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(angle), RANGE));
 
