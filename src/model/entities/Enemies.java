@@ -66,7 +66,7 @@ public final class Enemies {
     private static Enemy getTurret(final GameModel gm) {
         final Hitbox position = getRandomPosition();
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), TURRET_RADIUS), TURRET_STEPS, TURRET_DAMAGE,
-                TURRET_LIFE, new ShootTheTarget(gm, TURRET_RATE), new Stactionary());
+                TURRET_LIFE, new ShootTheTarget(TURRET_RATE), new Stactionary());
     }
 
     /**
