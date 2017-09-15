@@ -2,6 +2,10 @@ package model.entities;
 
 import java.util.Collection;
 
+import model.hitbox.HitboxCircle;
+import model.strategies.MovementStrategy;
+import model.strategies.ShootingType;
+
 /**
  * 
  * Represent all the playable and enemy characters.
@@ -15,6 +19,7 @@ public abstract class Character extends MovableEntity {
     private static final long serialVersionUID = 1371676753424457720L;
     private double life;
     private double knockbackDelay;
+    private ShootingType st;
     private double limitKnockbackDelay;
 
     /**
@@ -22,22 +27,17 @@ public abstract class Character extends MovableEntity {
      * 
      * @return A Collection of bullet shot
      */
-    public abstract Collection<Bullet> shoot(final double delta);
 
-    @Override
-    public void update(final double delta) {
-        super.update(delta);
-        shoot(delta);
-
-        /*
-         * if (this.limitKnockbackDelay <= 0) { this.resetKnockbackDelay(); }
-         * else { this.decrementKnockbackDelay(delta); }
-         */
+    public Character(HitboxCircle h, MovementStrategy ms, ShootingType st, double steps, double contactDamage,
+            double life, double knockBackDelay) {
+        super(h, ms, steps, contactDamage);
+        this.life = life;
+        this.knockbackDelay = knockBackDelay;
+        this.st = st;
     }
 
-    protected void setKnockbackDelay(final int delay) {
-        this.knockbackDelay = delay;
-        this.resetKnockbackDelay();
+    public Collection<Bullet> shoot(final double delta) {
+        return st.shoot(super.getHitbox(), delta);
     }
 
     public double getLimitKnockbackDelay() {
@@ -54,7 +54,7 @@ public abstract class Character extends MovableEntity {
 
     public void takeDamage(double dmg) {
         if (this.getLimitKnockbackDelay() <= 0) {
-            this.setLife(getLife() - dmg);
+            this.life -= dmg;
             this.resetKnockbackDelay();
         }
     }
@@ -65,9 +65,5 @@ public abstract class Character extends MovableEntity {
 
     public double getKnockbackDelay() {
         return knockbackDelay;
-    }
-
-    protected void setLife(final double life) {
-        this.life = life;
     }
 }
