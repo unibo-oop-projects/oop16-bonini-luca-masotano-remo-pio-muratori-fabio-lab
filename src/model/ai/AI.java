@@ -1,8 +1,10 @@
 package model.ai;
 
-import model.strategies.MovementStrategy;
-import model.strategies.ShootingType;
-import util.Pair;
+import java.util.Collection;
+
+import model.entities.Bullet;
+import model.hitbox.Hitbox;
+import model.hitbox.HitboxCircle;
 
 /**
  * 
@@ -10,10 +12,29 @@ import util.Pair;
 public interface AI {
 
     /**
-     * @param life
-     *            character's health points
-     * @return a pair of Movement Strategy and Shooting Type
+     * @param currentHealth
+     *            actual character's health
      */
-    Pair<MovementStrategy, ShootingType> decide(double life);
+    void decide(int currentHealth);
+
+    /**
+     * @param from
+     *            origin position
+     * @param delta
+     *            delta movement
+     * @return a collection of bullets
+     */
+    Collection<Bullet> shoot(Hitbox from, double delta);
+
+    /**
+     * @param h
+     *            origin position
+     * @param steps
+     *            character's movement speed
+     * @param delta
+     *            delta movement
+     * @return character's new position
+     */
+    Hitbox move(HitboxCircle h, double steps, double delta);
 
 }
