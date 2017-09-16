@@ -1,5 +1,6 @@
 package model.ai;
 
+import java.io.Serializable;
 import java.util.Collection;
 
 import model.entities.Bullet;
@@ -9,7 +10,7 @@ import model.hitbox.HitboxCircle;
 /**
  * 
  */
-public interface AI {
+public interface AI extends Serializable{
 
     /**
      * @param currentHealth

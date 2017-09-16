@@ -1,6 +1,5 @@
 package model.ai;
 
-import java.io.Serializable;
 import java.util.Collection;
 
 import model.entities.Bullet;
@@ -12,7 +11,7 @@ import model.strategies.ShootingType;
 /**
  * 
  */
-public class StandardAI implements AI, Serializable {
+public class StandardAI implements AI {
 
     /**
      * 
