@@ -1,5 +1,6 @@
 package model.ai;
 
+import java.io.Serializable;
 import java.util.Collection;
 
 import model.entities.Bullet;
@@ -11,8 +12,12 @@ import model.strategies.ShootingType;
 /**
  * 
  */
-public class StandardAI implements AI {
+public class StandardAI implements AI, Serializable {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 5386263395916819220L;
     private MovementStrategy currentMS;
     private ShootingType currentST;
 
