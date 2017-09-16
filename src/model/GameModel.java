@@ -39,7 +39,7 @@ public final class GameModel implements Serializable {
     private boolean gameOver;
 
     public GameModel() {
-        this.m = new Map(this);
+        this.m = new Map();
         this.p = new Player(new HitboxCircle(100, 100, 30), new InputMovement(), new InputShoot(8), 10, 0, 10, 5, 30);
         this.bulletsEnemy = new ArrayList<>();
         this.bulletsPlayer = new ArrayList<>();
