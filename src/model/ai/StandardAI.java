@@ -13,8 +13,8 @@ import model.strategies.ShootingType;
  */
 public class StandardAI implements AI {
 
-    private final MovementStrategy currentMS;
-    private final ShootingType currentST;
+    private MovementStrategy currentMS;
+    private ShootingType currentST;
 
     /**
      * @param ms
@@ -40,6 +40,14 @@ public class StandardAI implements AI {
     @Override
     public Hitbox move(final HitboxCircle h, final double steps, final double delta) {
         return currentMS.movement(h, steps, delta);
+    }
+
+    void setMovement(final MovementStrategy ms) {
+        currentMS = ms;
+    }
+
+    void setShoot(final ShootingType st) {
+        currentST = st;
     }
 
 }
