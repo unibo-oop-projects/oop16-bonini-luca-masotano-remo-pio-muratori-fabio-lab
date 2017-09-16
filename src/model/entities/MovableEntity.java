@@ -21,22 +21,21 @@ public abstract class MovableEntity implements Movable {
     private double steps;
     private HitboxCircle h;
     private double contactDamage;
-    private final MovementStrategy ms;
 
-    public MovableEntity(HitboxCircle h, MovementStrategy ms, double steps, double contactDamage) {
-        this.ms = ms;
+    public MovableEntity(HitboxCircle h, double steps, double contactDamage) {
         this.h = h;
         this.steps = steps;
         this.contactDamage = contactDamage;
     }
+    
+    protected abstract void performMove(final double delta);
 
     /**
      * Perform the movement of an object.
      * 
      */
     public void move(final double delta) {
-        final Hitbox x = ms.movement(h, this.steps, delta);
-        this.h.changePosition(x.getX(), x.getY());
+        performMove(delta);
     }
 
     public double getSteps() {

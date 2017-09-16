@@ -4,12 +4,15 @@ import java.util.HashMap;
 import java.util.Random;
 
 import model.GameModel;
+import model.ai.BossAI;
+import model.ai.StandardAI;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
 import model.map.StandardRoom;
 import model.strategies.RandomMovement;
 import model.strategies.ShootCross;
+import model.strategies.ShootRotatingCross;
 import model.strategies.ShootTheTarget;
 import model.strategies.Stactionary;
 
@@ -73,7 +76,7 @@ public final class Enemies {
     private static Enemy getTurret() {
         final Hitbox position = getRandomPosition();
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), TURRET_RADIUS), TURRET_STEPS, TURRET_DAMAGE,
-                TURRET_LIFE, new ShootTheTarget(TURRET_RATE), new Stactionary());
+                TURRET_LIFE, new StandardAI(new Stactionary(), new ShootTheTarget(TURRET_RATE)));
     }
 
     /**
@@ -83,7 +86,7 @@ public final class Enemies {
     private static Enemy getTank() {
         final Hitbox position = getRandomPosition();
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), TANK_RADIUS), TANK_STEPS, TANK_DAMAGE,
-                TANK_LIFE, new ShootCross(TANK_RATE), new RandomMovement(90));
+                TANK_LIFE, new StandardAI(new RandomMovement(90), new ShootCross(TANK_RATE)));
     }
 
     /**
@@ -93,7 +96,7 @@ public final class Enemies {
     private static Enemy getFinalBoss() {
         final Hitbox position = getRandomPosition();
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), BOSS_RADIUS), BOSS_STEPS, BOSS_DAMAGE,
-                BOSS_LIFE, new ShootCross(BOSS_RATE), new RandomMovement(90));
+                BOSS_LIFE, new BossAI(new RandomMovement(90), new ShootRotatingCross(BOSS_RATE)));
     }
 
 }

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import model.ai.StandardAI;
 import model.entities.Bullet;
 import model.entities.MovableEntity;
 import model.entities.Player;
@@ -40,7 +41,7 @@ public final class GameModel implements Serializable {
 
     public GameModel() {
         this.m = new Map();
-        this.p = new Player(new HitboxCircle(100, 100, 30), new InputMovement(), new InputShoot(8), 10, 0, 10, 5, 30);
+        this.p = new Player(new HitboxCircle(100, 100, 30), new StandardAI(new InputMovement(), new InputShoot(15)), 10, 0, 10, 5, 30);
         this.bulletsEnemy = new ArrayList<>();
         this.bulletsPlayer = new ArrayList<>();
         this.deadBulletsEnemy = new ArrayList<>();

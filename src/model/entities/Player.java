@@ -1,16 +1,7 @@
 package model.entities;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Objects;
-import java.util.Optional;
-
-import model.Direction;
-import model.ModelVariables;
+import model.ai.AI;
 import model.hitbox.HitboxCircle;
-import model.strategies.BulletMovement;
-import model.strategies.MovementStrategy;
-import model.strategies.ShootingType;
 
 /**
  * 
@@ -31,9 +22,9 @@ public class Player extends Character {
      * @param steps
      *            Number of "steps" performed during a movement.
      */
-    public Player(final HitboxCircle h, final MovementStrategy ms, final ShootingType st, final double steps, final double damage, final double life,
+    public Player(final HitboxCircle h, final AI ai, final double steps, final double damage, final double life,
             final int rateOfFire, final int knockBackDelay) {
-        super(h, ms, st, steps, damage, life, knockBackDelay);
+        super(h, ai, steps, damage, life, knockBackDelay);
     }
 
     @Override

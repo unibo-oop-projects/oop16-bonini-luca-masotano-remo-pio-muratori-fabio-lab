@@ -2,6 +2,8 @@ package model.entities;
 
 import java.util.Collection;
 
+import model.ai.AI;
+import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.strategies.MovementStrategy;
 import model.strategies.ShootingType;
@@ -19,7 +21,7 @@ public abstract class Character extends MovableEntity {
     private static final long serialVersionUID = 1371676753424457720L;
     private double life;
     private double knockbackDelay;
-    private ShootingType st;
+    private AI ai;
     private double limitKnockbackDelay;
 
     /**
@@ -28,16 +30,23 @@ public abstract class Character extends MovableEntity {
      * @return A Collection of bullet shot
      */
 
-    public Character(HitboxCircle h, MovementStrategy ms, ShootingType st, double steps, double contactDamage,
-            double life, double knockBackDelay) {
-        super(h, ms, steps, contactDamage);
+    public Character(HitboxCircle h, AI ai, double steps, double contactDamage, double life, double knockBackDelay) {
+        super(h, steps, contactDamage);
         this.life = life;
         this.knockbackDelay = knockBackDelay;
-        this.st = st;
+        this.ai = ai;
+    }
+
+    @Override
+    protected void performMove(double delta) {
+        ai.decide((int) this.getLife());
+        final Hitbox x = ai.move(super.getHitbox(), super.getSteps(), delta);
+        super.getHitbox().changePosition(x.getX(), x.getY());
     }
 
     public Collection<Bullet> shoot(final double delta) {
-        return st.shoot(super.getHitbox(), delta);
+        ai.decide((int) this.getLife());
+        return ai.shoot(super.getHitbox(), delta);
     }
 
     public double getLimitKnockbackDelay() {
