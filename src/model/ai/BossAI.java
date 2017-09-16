@@ -11,6 +11,11 @@ import model.strategies.Shootless;
 public class BossAI extends StandardAI {
 
     /**
+     * 
+     */
+    private static final long serialVersionUID = 3243280974483954876L;
+
+    /**
      * @param ms
      *            Movement Strategy
      * @param st
