@@ -97,7 +97,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void newGame() {
-        gm = new GameModel();
+        gm = new GameModel(getGameView().getGameModality());
         gameloop = new GameLoopImpl(gm);
         resumeGameLoop();
 
