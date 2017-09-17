@@ -76,10 +76,12 @@ public final class Enemies {
      * @return The final boss.
      */
     private static Enemy getFinalBoss() {
-        final Hitbox position = getRandomPosition();
+        final HitboxRectangle position = StandardRoom.getRoomSpace();
+        final double x = position.getX() + position.getWidth() / 2;
+        final double y = position.getY() + position.getHeight() / 2;
         final EnemyType e = EnemyType.BOSS;
-        return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()), e.getSteps(), e.getDamage(),
-                e.getLife(), new BossAI(new RandomMovement(90), new ShootRotatingCross(e.getLife())));
+        return new Enemy(new HitboxCircle(x, y, e.getRadius()), e.getSteps(), e.getDamage(),
+                e.getLife(), new BossAI());
     }
 
 }
