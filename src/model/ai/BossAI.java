@@ -14,6 +14,7 @@ public class BossAI extends StandardAI {
      * 
      */
     private static final long serialVersionUID = 3243280974483954876L;
+    private static final int PHASE2 = 50;
 
     /**
      * @param ms
@@ -27,7 +28,7 @@ public class BossAI extends StandardAI {
 
     @Override
     public void decide(final int currentHealth) {
-        if (currentHealth <= 50) {
+        if (currentHealth <= PHASE2) {
             setMovement(new ChaseTheTarget());
             setShoot(new Shootless());
         }
