@@ -35,19 +35,19 @@ public enum EnemyType {
     }
 
     public double getSteps() {
-        return this.radius;
+        return this.steps;
     }
 
     public double getDamage() {
-        return this.radius;
+        return this.damage;
     }
 
     public double getLife() {
-        return this.radius;
+        return this.life;
     }
 
     public double getFireRate() {
-        return this.radius;
+        return this.fireRate;
     }
 
 }
