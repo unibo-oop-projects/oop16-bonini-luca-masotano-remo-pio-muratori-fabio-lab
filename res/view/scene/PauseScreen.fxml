@@ -17,7 +17,7 @@
                   <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitButtonPressed" text="Exit" />
                </children>
                <BorderPane.margin>
-                  <Insets top="30.0" />
+                  <Insets />
                </BorderPane.margin>
             </VBox>
          </center>
@@ -27,9 +27,6 @@
          <FlowPane.margin>
             <Insets />
          </FlowPane.margin>
-         <padding>
-            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
-         </padding>
       </BorderPane>
    </children>
 </FlowPane>
