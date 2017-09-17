@@ -193,11 +193,20 @@ public class GameLoopImpl implements GameLoop, Runnable {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BULLET));
         }
 
-        for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
-            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.ENEMY_SOLDIER));
-        }
+        if (!gm.getMap().isBossRoom()) {
+            for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
+                mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.ENEMY_SOLDIER));
+            }
 
-        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER));
+            mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER));
+        } else {
+
+            for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
+                mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BOSS));
+            }
+
+            mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER2));
+        }
 
         Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));
 
