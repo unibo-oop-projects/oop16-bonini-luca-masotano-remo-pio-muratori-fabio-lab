@@ -24,6 +24,7 @@ public class Map implements Serializable {
     private static final long serialVersionUID = -4658690721410765112L;
     private final List<MyRoom> map;
     private int currentRoom;
+    private int bossRoom;
 
     public Map() {
         map = new ArrayList<>();
@@ -42,9 +43,13 @@ public class Map implements Serializable {
     public MyRoom getCurrentRoom() {
         return map.get(currentRoom);
     }
-    
+
+    public boolean isBossRoom() {
+        return this.bossRoom == currentRoom;
+    }
+
     public boolean isBossDead() {
-        return map.get(map.size() - 1).getEnemies().isEmpty();
+        return map.get(this.bossRoom).getEnemies().isEmpty();
     }
 
     private void generate() {
@@ -119,6 +124,8 @@ public class Map implements Serializable {
         }
 
         m.getEnemies().clear();
+
+        bossRoom = roomCreated - 1;
         m.getEnemies().add(Enemies.getEnemy(EnemyType.BOSS));
 
         position.clear();
