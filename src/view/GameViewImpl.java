@@ -96,4 +96,9 @@ public final class GameViewImpl implements GameView {
     public int getFPSSelected() {
         return ViewStaticUtilities.getSelectedFPS();
     }
+
+    @Override
+    public boolean getGameModality() {
+        return ViewStaticUtilities.getGodMode();
+    }
 }

@@ -101,4 +101,10 @@ public interface GameView {
      *          the value at which the game will be rendered
      */
     int getFPSSelected();
+    
+    /**
+     * 
+     * @return
+     */
+    boolean getGameModality();
 }
