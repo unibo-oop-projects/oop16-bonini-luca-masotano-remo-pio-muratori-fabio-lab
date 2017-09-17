@@ -20,8 +20,6 @@ public class GameStateController implements ControllerFXML {
     @FXML
     void initialize() {
         GameViewImpl.get().setDrawerReference(new CanvasDrawerImpl(roomCanvas, infoLabel));
-        roomCanvas.heightProperty().bind(gameRoot.heightProperty());
-        roomCanvas.widthProperty().bind(gameRoot.widthProperty());
     }
 
     @Override

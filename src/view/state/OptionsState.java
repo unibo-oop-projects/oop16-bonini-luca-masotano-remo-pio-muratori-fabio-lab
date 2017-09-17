@@ -24,7 +24,6 @@ public class OptionsState implements ViewState {
 
     @Override
     public void handleKeyEvent(final KeyEvent e) {
-        System.out.println("OPTIONS");
     }
 
     @Override

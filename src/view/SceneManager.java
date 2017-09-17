@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import util.Pair;
 import view.util.ViewStaticUtilities;
 
 public class SceneManager {
@@ -14,6 +15,7 @@ public class SceneManager {
     private Stage stage;
     private StackPane root;
     private Stack<Region> regionStack = new Stack<>();
+    private double scaleFactor = 0;
 
     public static SceneManager get() {
         return singleton;
@@ -22,11 +24,14 @@ public class SceneManager {
     public void init(Stage stage) {
         this.stage = stage;
         root = new StackPane();
-        stage.setResizable(false);
+        stage.setResizable(true);
         stage.setTitle("Like A Bullet");
-        stage.setScene(new Scene(root));
-        setRootSize();
-        stage.getScene().getStylesheets().add("style.css");
+        this.root.setPrefSize(800, 450);
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+
+        stage.getScene().getStylesheets().add("stylesheets/style.css");
+        scaleRootContents();
     }
 
     public void setStackHead(Region firstLayer) {
@@ -34,12 +39,13 @@ public class SceneManager {
         this.regionStack.push(firstLayer);
         this.root.getChildren().removeAll(this.root.getChildren());
         this.pushLayer(firstLayer);
+        this.scaleRootContents();
     }
 
     public void pushLayer(final Region layer) {
         this.regionStack.push(layer);
-        this.bindToRoot(layer);
         this.root.getChildren().add(layer);
+        this.scaleRootContents();
     }
 
     public void popLayer() {
@@ -47,15 +53,23 @@ public class SceneManager {
         this.regionStack.pop();
     }
 
-    public void setRootSize() {
-        this.root.setPrefSize(ViewStaticUtilities.getSelectedResolution().getX(),
-                ViewStaticUtilities.getSelectedResolution().getY());
+    public void scaleRootContents() {
+
+        Pair<Integer, Integer> res = ViewStaticUtilities.getSelectedResolution();
+
+        this.scaleFactor = res.getX() / 800.0;
+        
+        this.root.setPrefSize(res.getX(), res.getY());
+        
+        this.root.getChildren().stream().forEach(e -> {
+            e.setScaleX(res.getX() / 800.0);
+            e.setScaleY(res.getY() / 450.0);
+        });
         this.stage.sizeToScene();
         this.stage.centerOnScreen();
     }
-
-    private void bindToRoot(final Region layer) {
-        layer.prefWidthProperty().bind(root.prefWidthProperty());
-        layer.prefHeightProperty().bind(root.prefHeightProperty());
+    
+    public double getScaleFacrot() {
+        return scaleFactor;
     }
 }

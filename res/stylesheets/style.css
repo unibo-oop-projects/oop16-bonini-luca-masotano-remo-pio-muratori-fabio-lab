@@ -1,7 +1,22 @@
 #darkGlassPane {
 	-fx-background-color: rgba(20, 20, 20, 0.7);
 }
-#windowPane {
+#windowFrame {
 	-fx-background-color: #ffffff;
 	-fx-effect: dropshadow(three-pass-box, rgba(10, 10, 10, 1), 24, 0.5, 0, 0);
+}
+
+.root{
+	-fx-background-color: #a440c0;
+}
+Pane{
+	-fx-border-width: 3;
+
+}
+GridPane{
+	-fx-border-color: #00ffff;
+}
+BorderPane{
+	-fx-border-color: #ff0000;
+	-fx-padding: 10;
 }

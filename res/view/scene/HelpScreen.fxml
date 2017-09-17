@@ -11,7 +11,7 @@
 
 <FlowPane id="darkGlassPane" fx:id="helpRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.HelpStateController">
    <children>
-      <BorderPane id="windowPane" fx:id="contents">
+      <BorderPane id="windowFrame" fx:id="contents">
          <top>
             <Label text="Manual" BorderPane.alignment="CENTER">
                <BorderPane.margin>

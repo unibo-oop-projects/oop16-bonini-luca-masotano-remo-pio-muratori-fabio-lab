@@ -13,6 +13,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import util.ImageLoader;
 import util.Pair;
+import view.SceneManager;
 
 /**
  * An implementation of the interface CanvasDrawer.
@@ -47,13 +48,23 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
      *          the label containing other infos
      */
     public CanvasDrawerImpl(final Canvas roomCanvas, final Label infoLabel) {
+        if (SceneManager.get().getScaleFacrot() == 1) {
+            roomCanvas.setLayoutX(0);
+            roomCanvas.setLayoutY(0);
+        } else if (SceneManager.get().getScaleFacrot() == 1.6) {
+            roomCanvas.setLayoutX(240);
+            roomCanvas.setLayoutY(135);
+        } else if (SceneManager.get().getScaleFacrot() == 2) {
+            roomCanvas.setLayoutX(400);
+            roomCanvas.setLayoutY(225);
+        }
         this.gc = roomCanvas.getGraphicsContext2D();
         this.infoLabel = infoLabel;
     }
 
     @Override
     public void draw() {
-        gc.drawImage(ImageLoader.get().getImage(ImageID.FLOOR.getPath()),
+        gc.drawImage(ImageLoader.get().getImage(ImageID.FLOOR),
                 0, 
                 0, 
                 gc.getCanvas().getWidth(), 
@@ -92,7 +103,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private void drawStaticRoomContents() {
         for (final ModelWrapper elem : staticCollection) {
             gc.drawImage(
-                    ImageLoader.get().getImage(elem.getImg().getPath()),
+                    ImageLoader.get().getImage(elem.getImg()),
                     this.convertModelX(elem.getX()), 
                     this.convertModelY(elem.getY()), 
                     this.convertModelX(elem.getWidth()), 
@@ -103,7 +114,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private void drawDynamicRoomContents() {
         for (final ModelWrapper elem : dynamicCollection) {
             gc.drawImage(
-                    ImageLoader.get().getImage(elem.getImg().getPath()),
+                    ImageLoader.get().getImage(elem.getImg()),
                     this.convertModelX(elem.getX() - elem.getWidth() / 2), 
                     this.convertModelY(elem.getY() - elem.getHeight() / 2), 
                     this.convertModelX(elem.getWidth()), 
@@ -114,7 +125,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private void drawPlayerLife() {
         for (int i = 0; i < playerLife; i++) {
             gc.drawImage(
-                    ImageLoader.get().getImage(ImageID.FULL_HEART.getPath()),
+                    ImageLoader.get().getImage(ImageID.FULL_HEART),
                     this.convertViewX(10  + (LIFE_WIDTH / 2 + 10) * i), 
                     this.convertViewY(10), 
                     this.convertViewX(LIFE_WIDTH / 2), 
@@ -127,7 +138,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         double mapY = PADDING;
 
         gc.drawImage(
-                ImageLoader.get().getImage(ImageID.MAP_BACKGROUND.getPath()),
+                ImageLoader.get().getImage(ImageID.MAP_BACKGROUND),
                 this.convertViewX(mapX), 
                 this.convertViewY(mapY), 
                 this.convertViewX(MAP_WIDTH), 
@@ -142,7 +153,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
             if (!(xPos < mapX  || yPos < mapY || xPos + MAP_ROOM_WIDTH > mapX + MAP_WIDTH || yPos + MAP_ROOM_WIDTH > mapY + MAP_WIDTH)) {
                 gc.drawImage(
-                        ImageLoader.get().getImage(elem.getValue().getPath()),
+                        ImageLoader.get().getImage(elem.getValue()),
                         this.convertViewX(xPos), 
                         this.convertViewY(yPos), 
                         roomTrueXLenght, 

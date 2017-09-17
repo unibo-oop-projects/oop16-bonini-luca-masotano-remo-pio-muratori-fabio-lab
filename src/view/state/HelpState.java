@@ -23,7 +23,6 @@ public class HelpState implements ViewState{
 
     @Override
     public void handleKeyEvent(final KeyEvent e) {
-        System.out.println("HELP");
     }
 
     @Override

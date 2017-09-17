@@ -34,7 +34,6 @@ public class PauseState implements ViewState {
 
     @Override
     public void handleKeyEvent(final KeyEvent e) {
-        System.out.println("PAUSE");
         if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
             MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
         } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {

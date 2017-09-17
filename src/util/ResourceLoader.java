@@ -12,7 +12,6 @@ public final class ResourceLoader {
 
     private static ResourceLoader singleton;
 
-
     private ResourceLoader() { }
 
     public static ResourceLoader get() {

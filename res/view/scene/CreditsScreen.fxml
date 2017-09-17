@@ -10,7 +10,7 @@
 
 <FlowPane id="darkGlassPane" fx:id="creditsRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.CreditsStateController">
    <children>
-      <BorderPane id="windowPane" fx:id="contents">
+      <BorderPane id="windowFrame" fx:id="contents">
          <top>
             <Label text="Credits" BorderPane.alignment="CENTER">
                <BorderPane.margin>

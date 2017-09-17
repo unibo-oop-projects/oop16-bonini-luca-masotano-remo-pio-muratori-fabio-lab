@@ -9,7 +9,7 @@ import javafx.scene.image.Image;
 public final class ImageLoader {
 
     private static ImageLoader singleton;
-    private Map<String, Image> loadedImages = new HashMap<>();
+    private Map<ImageID, Image> loadedImages = new HashMap<>();
 
     private ImageLoader() { }
 
@@ -20,11 +20,11 @@ public final class ImageLoader {
         return singleton;
     }
 
-    public Image getImage(String imageName) {
-        if (!loadedImages.containsKey(imageName)) {
-            loadedImages.put(imageName, new Image(this.getClass().getResourceAsStream("/images/" + imageName)));
+    public Image getImage(ImageID identifier) {
+        if (!loadedImages.containsKey(identifier)) {
+            loadedImages.put(identifier, new Image(this.getClass().getResourceAsStream("/images/" + identifier.getImageName())));
         }
-        return loadedImages.get(imageName);
+        return loadedImages.get(identifier);
     }
 
     public enum ImageID {
@@ -59,7 +59,7 @@ public final class ImageLoader {
             this.path = path;
         }
 
-        public String getPath() {
+        public String getImageName() {
             return path;
         }
     }

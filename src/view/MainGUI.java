@@ -6,6 +6,7 @@ import java.util.Stack;
 
 import controller.ClosureObserver;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 import view.ViewEvent.EventType;
 import view.state.MenuState;
@@ -73,14 +74,14 @@ public class MainGUI extends Application {
         this.stateStack.pop();
 
         this.stateStack.lastElement().getObservers().stream().forEach(e -> this.subject.addObserver(e));
-        
+
         this.stage.getScene().setOnKeyPressed(e -> {
             stateStack.lastElement().handleKeyEvent(e);
         });
         this.stage.getScene().setOnKeyReleased(e -> {
             stateStack.lastElement().handleKeyEvent(e);
         });
-        
+
         SceneManager.get().popLayer();
     }
     /**
@@ -120,7 +121,9 @@ public class MainGUI extends Application {
      *          the specific event identifier
      */
     public void receiveGameEvent(final String string) {
-        System.out.println("GAME EVENT:" + string);
+        if (string.equals("go")) {
+            Platform.runLater(() -> this.pushState(new MenuState()));
+        }
     }
 
     public static void initMainGUI(Optional<String[]> args) {

@@ -9,7 +9,7 @@
 
 <FlowPane id="darkGlassPane" fx:id="pauseRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.PauseController">
    <children>
-      <BorderPane id="windowPane" fx:id="contents">
+      <BorderPane id="windowFrame" fx:id="contents">
          <center>
             <VBox alignment="CENTER" BorderPane.alignment="CENTER">
                <children>
