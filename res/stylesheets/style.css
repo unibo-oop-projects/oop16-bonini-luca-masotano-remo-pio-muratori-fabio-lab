@@ -1,22 +1,51 @@
-#darkGlassPane {
+#darkGlassPane{
 	-fx-background-color: rgba(20, 20, 20, 0.7);
 }
-#windowFrame {
-	-fx-background-color: #ffffff;
-	-fx-effect: dropshadow(three-pass-box, rgba(10, 10, 10, 1), 24, 0.5, 0, 0);
+#windowFrame{
+	-fx-background-color: #725C51;
+	-fx-effect: dropshadow(three-pass-box, rgba(20, 20, 20, 1), 24, 0.3, 0, 0);
+	-fx-padding: 50 50 30 50;
 }
-
+#windowHeader{
+    -fx-padding: 0 0 30 0;
+	-fx-font-size: 20;
+}
+#windowContent{
+}
+#windowFooter{
+    -fx-padding: 25 0 0 0;
+}
+#hugeTitle{
+	-fx-padding: 50 0 0 0;
+	-fx-font-size: 30;
+}
 .root{
-	-fx-background-color: #3C3C3C;
+	-fx-background-color: #3E2A23;
+	-fx-font-family: "Upheaval TT (BRK)";
 }
-Pane{
-	-fx-border-width: 3;
-
+Button{
+	-fx-background-color: transparent;
+	-fx-text-fill: #C69E49;
+	-fx-font-size: 19;
 }
-GridPane{
-	-fx-border-color: #00ffff;
+Label{
+	-fx-text-fill: #C69E49;
 }
 BorderPane{
-	-fx-border-color: #ff0000;
 	-fx-padding: 10;
+}
+
+.combo-box-base {
+    -fx-background-color: transparent;
+    -fx-text-fill: #C69E49;
+}
+.list-view{
+	-fx-background-color: #3E2A23;
+}
+.combo-box-popup .list-view .list-cell{
+-fx-background-color: transparent;
+	
+}
+.list-cell {
+	-fx-text-fill: #C69E49;
 }

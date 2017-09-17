@@ -40,9 +40,10 @@ public final class ImageLoader {
         EAST_DOOR_OPEN("doorrightopen.png"),
         WEST_DOOR_OPEN("doorleftopen.png"),
         PLAYER("player.png"),
+        PLAYER2("player2.png"),
         ENEMY_SOLDIER("enemy.png"),
         ENEMY_TANK("enemy.png"),
-        ENEMY_BOOS("enemy.png"),
+        BOSS("boss.png"),
         BULLET("bullet.png"),
         FULL_HEART("fullheart.png"),
         HALF_HEART("halfheart.png"),
@@ -52,7 +53,7 @@ public final class ImageLoader {
         CHECKED_ROOM("visitedroom.png"),
         CURRENT_ROOM("selectedroom.png"),
         FLOOR("floor.png");
-
+        
         private String path;
 
         private ImageID(String path) {

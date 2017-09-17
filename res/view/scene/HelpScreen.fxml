@@ -12,14 +12,14 @@
    <children>
       <BorderPane id="windowFrame" fx:id="contents">
          <top>
-            <Label text="Manual" BorderPane.alignment="CENTER">
+            <Label id="windowHeader" text="Manual" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets />
                </BorderPane.margin>
             </Label>
          </top>
          <center>
-            <HBox BorderPane.alignment="CENTER">
+            <HBox id="windowContent" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets />
                </BorderPane.margin>
@@ -31,11 +31,14 @@
             </HBox>
          </center>
          <bottom>
-            <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonPressed" text="Back" BorderPane.alignment="CENTER">
+            <FlowPane id="windowFooter" alignment="CENTER" columnHalignment="CENTER" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets />
                </BorderPane.margin>
-            </Button>
+               <children>
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonPressed" text="Back" />
+               </children>
+            </FlowPane>
          </bottom>
       </BorderPane>
    </children>

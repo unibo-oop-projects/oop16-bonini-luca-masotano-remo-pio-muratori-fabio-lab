@@ -5,6 +5,7 @@ import java.util.Stack;
 import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import util.Pair;
 import view.util.ViewStaticUtilities;
@@ -30,6 +31,7 @@ public class SceneManager {
         Scene scene = new Scene(root);
         stage.setScene(scene);
 
+        Font.loadFont(this.getClass().getClassLoader().getResourceAsStream("fonts/upheavtt.ttf"), 10);
         stage.getScene().getStylesheets().add("stylesheets/style.css");
         scaleRootContents();
     }

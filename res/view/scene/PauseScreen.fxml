@@ -10,8 +10,14 @@
 <FlowPane id="darkGlassPane" fx:id="pauseRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.PauseController">
    <children>
       <BorderPane id="windowFrame" fx:id="contents">
-         <center>
-            <VBox alignment="CENTER" BorderPane.alignment="CENTER">
+         <top>
+            <Label id="windowHeader" text="Pause" BorderPane.alignment="CENTER" />
+         </top>
+         <FlowPane.margin>
+            <Insets />
+         </FlowPane.margin>
+         <bottom>
+            <VBox id="windowFooter" alignment="CENTER" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="continueButton" mnemonicParsing="false" onAction="#continueButtonPressed" text="Continue" />
                   <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitButtonPressed" text="Exit" />
@@ -20,13 +26,7 @@
                   <Insets />
                </BorderPane.margin>
             </VBox>
-         </center>
-         <top>
-            <Label text="Pause" BorderPane.alignment="CENTER" />
-         </top>
-         <FlowPane.margin>
-            <Insets />
-         </FlowPane.margin>
+         </bottom>
       </BorderPane>
    </children>
 </FlowPane>
