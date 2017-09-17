@@ -209,7 +209,7 @@ public final class GameModel implements Serializable {
      * @return True if the game is over, false otherwise.
      */
     public boolean isGameOver() {
-        return gameOver && !this.godMode;
+        return gameOver;
     }
 
     private void changeRoom(final Direction cd) {
@@ -270,7 +270,7 @@ public final class GameModel implements Serializable {
         final Collection<Direction> d = new ArrayList<>();
         final List<Direction> doors = m.getCurrentRoom().getDoors();
 
-        if (m.getCurrentRoom().getEnemies().size() <= 0) {
+        if (m.getCurrentRoom().getEnemies().size() <= 0 || this.godMode) {
             if (doors.contains(Direction.UP)
                     && checkEntityInside(c.getX(), c.getY() - c.getRadius(), StandardRoom.getDoor(Direction.UP))) {
                 changeRoom(Direction.UP);
