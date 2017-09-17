@@ -42,6 +42,10 @@ public class Map implements Serializable {
     public MyRoom getCurrentRoom() {
         return map.get(currentRoom);
     }
+    
+    public boolean isBossDead() {
+        return map.get(map.size() - 1).getEnemies().isEmpty();
+    }
 
     private void generate() {
         final Random r = new Random();
@@ -116,7 +120,7 @@ public class Map implements Serializable {
 
         m.getEnemies().clear();
         m.getEnemies().add(Enemies.getEnemy(EnemyType.BOSS));
-        
+
         position.clear();
     }
 

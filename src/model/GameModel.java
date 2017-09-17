@@ -137,7 +137,7 @@ public final class GameModel implements Serializable {
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
 
-        if (p.getLife() <= 0 && !this.godMode) {
+        if ((p.getLife() <= 0 && !this.godMode) || m.isBossDead()) {
             gameOver = true;
         }
 
