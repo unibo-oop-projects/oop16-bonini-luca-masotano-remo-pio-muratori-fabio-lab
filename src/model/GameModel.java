@@ -42,8 +42,10 @@ public final class GameModel implements Serializable {
 
     public GameModel(boolean godMode) {
         this.m = new Map();
-        this.p = new Player(new HitboxCircle(100, 100, 30), new StandardAI(new InputMovement(), new InputShoot(15)), 10,
-                0, 10, 5, 30);
+        final HitboxRectangle space = StandardRoom.getRoomSpace();
+        this.p = new Player(
+                new HitboxCircle(space.getX() + space.getWidth() / 2, space.getY() + space.getHeight() / 2, 30),
+                new StandardAI(new InputMovement(), new InputShoot(15)), 10, 0, 10, 5, 30);
         this.bulletsEnemy = new ArrayList<>();
         this.bulletsPlayer = new ArrayList<>();
         this.deadBulletsEnemy = new ArrayList<>();

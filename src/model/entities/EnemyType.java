@@ -7,7 +7,7 @@ import java.util.Random;
 
 public enum EnemyType {
 
-    TURRET(25, 0, 1, 3, 30), TANK(42, 3, 1, 5, 45), BOSS(54, 6, 2, 50, 25);
+    TURRET(25, 0, 1, 3, 30), TANK(42, 3, 1, 5, 45), BOSS(54, 6, 2, 100, 10);
 
     private static final List<EnemyType> VALUES = Collections.unmodifiableList(Arrays.asList(TURRET, TANK));
     private static final Random RANDOM = new Random();
