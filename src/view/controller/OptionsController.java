@@ -3,6 +3,7 @@ package view.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
@@ -21,6 +22,7 @@ public class OptionsController implements ControllerFXML {
     @FXML private BorderPane contents;
     @FXML private ComboBox<String> resolutionComboBox;
     @FXML private ComboBox<String> fpsComboBox;
+    @FXML private CheckBox godModeCheckBox;
     @FXML private Button applyButton;
     @FXML private Button exitButton;
 
@@ -41,7 +43,9 @@ public class OptionsController implements ControllerFXML {
 
         ViewStaticUtilities.setSelectedFPS(Integer.parseInt(fpsComboBox.getSelectionModel().getSelectedItem()));
 
-        SceneManager.get().setRootSize();
+        ViewStaticUtilities.setGodMode(godModeCheckBox.isSelected());
+
+        SceneManager.get().scaleRootContents();
     }
 
     @FXML

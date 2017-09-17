@@ -10,7 +10,7 @@ import model.hitbox.HitboxCircle;
 /**
  * 
  */
-public interface AI extends Serializable{
+public interface AI extends Serializable {
 
     /**
      * @param currentHealth

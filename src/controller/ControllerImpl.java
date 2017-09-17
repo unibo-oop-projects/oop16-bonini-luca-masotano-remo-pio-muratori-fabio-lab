@@ -126,7 +126,11 @@ public final class ControllerImpl implements Controller {
         gui.gameOver(false);
         cleanKeys();
         gameloop.stop();
-
+        try {
+            Files.deleteIfExists(Paths.get("save.bin"));
+        } catch (IOException e) {
+            Log.getLog().write(e.getStackTrace());
+        }
     }
 
     private void cleanKeys() {

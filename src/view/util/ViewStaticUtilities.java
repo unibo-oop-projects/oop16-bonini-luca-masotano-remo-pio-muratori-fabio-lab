@@ -15,6 +15,8 @@ public final class ViewStaticUtilities {
     private static int selectedFPS = STD_FPS_VALUE;
     private static Pair<Integer, Integer> selectedResolution = STD_RESOUTION_VALUE;
 
+    private static boolean godMode = false;
+    
     public static void fadeAnimation(Node target, double from, double to) {
         transition = new FadeTransition();
         transition.setDuration(Duration.millis(STD_TRANSITION_TIME));
@@ -44,4 +46,13 @@ public final class ViewStaticUtilities {
     public static Pair<Integer, Integer> getSelectedResolution() {
         return selectedResolution;
     }
+
+    public static boolean getGodMode() {
+        return godMode;
+    }
+    public static void setGodMode(boolean value) {
+        godMode = value;
+    }
+
 }
+
