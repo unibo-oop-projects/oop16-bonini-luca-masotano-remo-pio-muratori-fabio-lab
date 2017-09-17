@@ -38,16 +38,19 @@ public final class GameModel implements Serializable {
     private final Collection<Bullet> deadBulletsEnemy;
     private boolean doorCollision;
     private boolean gameOver;
+    private boolean godMode;
 
-    public GameModel() {
+    public GameModel(boolean godMode) {
         this.m = new Map();
-        this.p = new Player(new HitboxCircle(100, 100, 30), new StandardAI(new InputMovement(), new InputShoot(15)), 10, 0, 10, 5, 30);
+        this.p = new Player(new HitboxCircle(100, 100, 30), new StandardAI(new InputMovement(), new InputShoot(15)), 10,
+                0, 10, 5, 30);
         this.bulletsEnemy = new ArrayList<>();
         this.bulletsPlayer = new ArrayList<>();
         this.deadBulletsEnemy = new ArrayList<>();
         this.deadBulletsPlayer = new ArrayList<>();
         this.doorCollision = true;
         this.gameOver = false;
+        this.godMode = godMode;
         ModelVariables.updateAll(this.p.getHitbox(), null, null);
     }
 
@@ -75,7 +78,7 @@ public final class GameModel implements Serializable {
         pmove.removeAll(d);
 
         ModelVariables.updateInputs(pmove, playerShoot);
-        //p.setInputs(pmove, playerShoot);
+        // p.setInputs(pmove, playerShoot);
         p.move(delta);
         ModelVariables.updatePlayerPosition(p.getHitbox());
 
@@ -133,9 +136,11 @@ public final class GameModel implements Serializable {
 
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
-        /*
-         * if (p.getLife() <= 0) { gameOver = true; }
-         */
+
+        if (p.getLife() <= 0 && !this.godMode) {
+            gameOver = true;
+        }
+
         checkDoorCollision(p);
         Collisions.checkBoundaryCollision(p.getHitbox());
     }
@@ -202,7 +207,7 @@ public final class GameModel implements Serializable {
      * @return True if the game is over, false otherwise.
      */
     public boolean isGameOver() {
-        return gameOver;
+        return gameOver && !this.godMode;
     }
 
     private void changeRoom(final Direction cd) {
