@@ -42,19 +42,17 @@ public class OptionsController implements ControllerFXML {
         }
 
         ViewStaticUtilities.setSelectedFPS(Integer.parseInt(fpsComboBox.getSelectionModel().getSelectedItem()));
-
         ViewStaticUtilities.setGodMode(godModeCheckBox.isSelected());
 
         SceneManager.get().scaleRootContents();
+        //temporary
+        MainGUI.get().popState();
     }
 
     @FXML
     void exitButtonPressed(final ActionEvent event) {
         ViewStaticUtilities.fadeAnimation(
-                this.optionsRoot, 
-                1, 
-                0, 
-                () ->  MainGUI.get().popState());
+                this.optionsRoot, 1, 0, () ->  MainGUI.get().popState());
     }
 
     @FXML
@@ -62,6 +60,7 @@ public class OptionsController implements ControllerFXML {
         ViewStaticUtilities.fadeAnimation(this.optionsRoot, 0, 1);
         resolutionComboBox.setValue(ViewStaticUtilities.getSelectedResolution().getX() + "x" + ViewStaticUtilities.getSelectedResolution().getY());
         fpsComboBox.setValue(ViewStaticUtilities.getSelectedFPS() + "");
+        godModeCheckBox.setSelected(ViewStaticUtilities.getGodMode());
     }
 
     @Override

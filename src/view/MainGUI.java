@@ -9,6 +9,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
 import view.ViewEvent.EventType;
+import view.state.GameOverState;
 import view.state.MenuState;
 import view.state.ViewState;
 
@@ -122,7 +123,7 @@ public class MainGUI extends Application {
      */
     public void receiveGameEvent(final String string) {
         if (string.equals("go")) {
-            Platform.runLater(() -> this.pushState(new MenuState()));
+            Platform.runLater(() -> this.pushState(new GameOverState()));
         }
     }
 

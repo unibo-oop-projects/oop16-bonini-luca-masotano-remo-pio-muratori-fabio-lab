@@ -25,7 +25,7 @@ public class SceneManager {
     public void init(Stage stage) {
         this.stage = stage;
         root = new StackPane();
-        stage.setResizable(true);
+        stage.setResizable(false);
         stage.setTitle("Like A Bullet");
         this.root.setPrefSize(800, 450);
         Scene scene = new Scene(root);
@@ -60,9 +60,9 @@ public class SceneManager {
         Pair<Integer, Integer> res = ViewStaticUtilities.getSelectedResolution();
 
         this.scaleFactor = res.getX() / 800.0;
-        
+
         this.root.setPrefSize(res.getX(), res.getY());
-        
+
         this.root.getChildren().stream().forEach(e -> {
             e.setScaleX(res.getX() / 800.0);
             e.setScaleY(res.getY() / 450.0);
@@ -70,7 +70,7 @@ public class SceneManager {
         this.stage.sizeToScene();
         this.stage.centerOnScreen();
     }
-    
+
     public double getScaleFacrot() {
         return scaleFactor;
     }

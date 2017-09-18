@@ -29,7 +29,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private static final double MAP_WIDTH = 120;
     private static final double MAP_ROOM_WIDTH = 20;
 
-    private GraphicsContext gc;
+    private GraphicsContext gcRoom;
+    private GraphicsContext gcMap;
     private Label infoLabel;
 
     private static double modelWidth;
@@ -47,28 +48,19 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
      * @param infoLabel
      *          the label containing other infos
      */
-    public CanvasDrawerImpl(final Canvas roomCanvas, final Label infoLabel) {
-        if (SceneManager.get().getScaleFacrot() == 1) {
-            roomCanvas.setLayoutX(0);
-            roomCanvas.setLayoutY(0);
-        } else if (SceneManager.get().getScaleFacrot() == 1.6) {
-            roomCanvas.setLayoutX(240);
-            roomCanvas.setLayoutY(135);
-        } else if (SceneManager.get().getScaleFacrot() == 2) {
-            roomCanvas.setLayoutX(400);
-            roomCanvas.setLayoutY(225);
-        }
-        this.gc = roomCanvas.getGraphicsContext2D();
+    public CanvasDrawerImpl(final Canvas roomCanvas, final Canvas mapCanvas, final Label infoLabel) {
+        this.gcRoom = roomCanvas.getGraphicsContext2D();
+        this.gcMap = mapCanvas.getGraphicsContext2D();
         this.infoLabel = infoLabel;
     }
 
     @Override
     public void draw() {
-        gc.drawImage(ImageLoader.get().getImage(ImageID.FLOOR),
+        gcRoom.drawImage(ImageLoader.get().getImage(ImageID.FLOOR),
                 0, 
                 0, 
-                gc.getCanvas().getWidth(), 
-                gc.getCanvas().getHeight());
+                gcRoom.getCanvas().getWidth(), 
+                gcRoom.getCanvas().getHeight());
         this.drawStaticRoomContents();
         this.drawDynamicRoomContents();
         this.drawPlayerLife();
@@ -102,7 +94,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawStaticRoomContents() {
         for (final ModelWrapper elem : staticCollection) {
-            gc.drawImage(
+            gcRoom.drawImage(
                     ImageLoader.get().getImage(elem.getImg()),
                     this.convertModelX(elem.getX()), 
                     this.convertModelY(elem.getY()), 
@@ -113,7 +105,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawDynamicRoomContents() {
         for (final ModelWrapper elem : dynamicCollection) {
-            gc.drawImage(
+            gcRoom.drawImage(
                     ImageLoader.get().getImage(elem.getImg()),
                     this.convertModelX(elem.getX() - elem.getWidth() / 2), 
                     this.convertModelY(elem.getY() - elem.getHeight() / 2), 
@@ -124,7 +116,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawPlayerLife() {
         for (int i = 0; i < playerLife; i++) {
-            gc.drawImage(
+            gcRoom.drawImage(
                     ImageLoader.get().getImage(ImageID.FULL_HEART),
                     this.convertViewX(10  + (LIFE_WIDTH / 2 + 10) * i), 
                     this.convertViewY(10), 
@@ -137,45 +129,43 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         double mapX = CANVAS_STD_WIDTH - MAP_WIDTH - PADDING;
         double mapY = PADDING;
 
-        gc.drawImage(
+        gcMap.drawImage(
                 ImageLoader.get().getImage(ImageID.MAP_BACKGROUND),
-                this.convertViewX(mapX), 
-                this.convertViewY(mapY), 
-                this.convertViewX(MAP_WIDTH), 
-                this.convertViewY(MAP_WIDTH));
+                0, 
+                0, 
+                gcMap.getCanvas().getWidth(), 
+                gcMap.getCanvas().getHeight());
 
         double roomTrueXLenght = this.convertViewX(MAP_ROOM_WIDTH);
         double roomTrueYLenght = this.convertViewY(MAP_ROOM_WIDTH);
+
         for (Entry<Pair<Integer, Integer>, ImageID> elem : world.entrySet()) {
+            double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + gcMap.getCanvas().getWidth() / 2 - MAP_ROOM_WIDTH / 2;
+            double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + gcMap.getCanvas().getHeight() / 2 - MAP_ROOM_WIDTH / 2;
 
-            double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + mapX + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
-            double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + mapY + MAP_WIDTH / 2 - MAP_ROOM_WIDTH / 2;
-
-            if (!(xPos < mapX  || yPos < mapY || xPos + MAP_ROOM_WIDTH > mapX + MAP_WIDTH || yPos + MAP_ROOM_WIDTH > mapY + MAP_WIDTH)) {
-                gc.drawImage(
+               gcMap.drawImage(
                         ImageLoader.get().getImage(elem.getValue()),
                         this.convertViewX(xPos), 
                         this.convertViewY(yPos), 
                         roomTrueXLenght, 
                         roomTrueYLenght);
-            }
         }
     }
 
     private double convertModelX(final double value) {
-        return (gc.getCanvas().getWidth() / modelWidth) * value;
+        return (gcRoom.getCanvas().getWidth() / modelWidth) * value;
     }
 
     private double convertModelY(final double value) {
-        return (gc.getCanvas().getHeight() / modelHeight) * value;
+        return (gcRoom.getCanvas().getHeight() / modelHeight) * value;
     }
 
     private double convertViewX(final double value) {
-        return this.gc.getCanvas().getWidth() / CANVAS_STD_WIDTH * value;
+        return this.gcRoom.getCanvas().getWidth() / CANVAS_STD_WIDTH * value;
     }
 
     private double convertViewY(final double value) {
-        return this.gc.getCanvas().getHeight() / CANVAS_STD_HEIGHT * value;
+        return this.gcRoom.getCanvas().getHeight() / CANVAS_STD_HEIGHT * value;
     }
     /**
      * Provides the model room dimensions to scale objects properly.

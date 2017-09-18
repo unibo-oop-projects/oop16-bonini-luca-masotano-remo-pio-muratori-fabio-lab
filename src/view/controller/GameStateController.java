@@ -4,8 +4,11 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import view.GameViewImpl;
+import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
 
 /**
@@ -13,17 +16,35 @@ import view.render.CanvasDrawerImpl;
  */
 public class GameStateController implements ControllerFXML {
 
-    @FXML private AnchorPane gameRoot;
+    @FXML private FlowPane gameRoot;
     @FXML private Canvas roomCanvas;
+    @FXML private Canvas mapCanvas;
     @FXML private Label infoLabel;
+
+    private CanvasDrawer drawer;
 
     @FXML
     void initialize() {
-        GameViewImpl.get().setDrawerReference(new CanvasDrawerImpl(roomCanvas, infoLabel));
+        drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas, infoLabel);
+        GameViewImpl.get().setDrawerReference(drawer);
     }
 
     @Override
     public Region getRoot() {
         return gameRoot;
+    }
+
+    public void resizeMap(boolean magnify) {
+        if (magnify) {
+            mapCanvas.setWidth(200);
+            mapCanvas.setHeight(200);
+            mapCanvas.setOpacity(1);
+        } else {
+            mapCanvas.setWidth(100);
+            mapCanvas.setHeight(100);
+            mapCanvas.setOpacity(0.5);
+        }
+
+        drawer.draw();
     }
 }

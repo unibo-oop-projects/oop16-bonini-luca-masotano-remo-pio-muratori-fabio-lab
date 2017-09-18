@@ -42,6 +42,7 @@ public final class ResourceLoader {
         HELP("HelpScreen.fxml"),
         MENU("MenuScreen.fxml"),
         OPTIONS("OptionsScreen.fxml"),
+        GAME_OVER("GameOverScreen.fxml"),
         PAUSE("PauseScreen.fxml");
 
         private String file;

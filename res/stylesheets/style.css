@@ -2,9 +2,12 @@
 	-fx-background-color: rgba(20, 20, 20, 0.7);
 }
 #windowFrame{
-	-fx-background-color: #725C51;
+	-fx-background-color: #48342B;
 	-fx-effect: dropshadow(three-pass-box, rgba(20, 20, 20, 1), 24, 0.3, 0, 0);
 	-fx-padding: 50 50 30 50;
+	-fx-border-width: 10;
+	-fx-border-color: #3E2A23;
+	-fx-border-insets: 5;
 }
 #windowHeader{
     -fx-padding: 0 0 30 0;
@@ -19,6 +22,8 @@
 	-fx-padding: 50 0 0 0;
 	-fx-font-size: 30;
 }
+#manualText{
+	-fx-font-color:#ffffff;}
 .root{
 	-fx-background-color: #3E2A23;
 	-fx-font-family: "Upheaval TT (BRK)";
@@ -26,7 +31,7 @@
 Button{
 	-fx-background-color: transparent;
 	-fx-text-fill: #C69E49;
-	-fx-font-size: 19;
+	-fx-font-size: 23;
 }
 Button:hover{
 	-fx-text-fill: #A67E29;

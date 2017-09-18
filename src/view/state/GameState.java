@@ -52,6 +52,14 @@ public final class GameState implements ViewState {
             }
             MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
         }
+
+        if (e.getCode().equals(KeyCode.TAB) && e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
+            this.controller.resizeMap(true);
+        }
+
+        if (e.getCode().equals(KeyCode.TAB) && e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
+            this.controller.resizeMap(false);
+        }
     }
 
     @Override
