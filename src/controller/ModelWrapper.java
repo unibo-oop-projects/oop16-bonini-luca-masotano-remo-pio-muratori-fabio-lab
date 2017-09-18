@@ -3,7 +3,7 @@ package controller;
 import util.ImageLoader.ImageID;
 
 /**
- * Wrap an object and turn it into a shape.
+ * Wraps an object and implements some utility methods.
  */
 public interface ModelWrapper {
 
@@ -18,12 +18,12 @@ public interface ModelWrapper {
     double getY();
 
     /**
-     * @return the object's img.
+     * @return the object's image ID.
      */
     ImageID getImg();
 
     /**
-     * @return if the object is a circle
+     * @return true if the object is a circle
      */
     boolean isCircle();
 

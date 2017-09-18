@@ -1,7 +1,7 @@
 package controller;
 
 /**
- * Preset of input keys used in the game.
+ * Preset of input commands used in the game.
  */
 public enum Input {
 

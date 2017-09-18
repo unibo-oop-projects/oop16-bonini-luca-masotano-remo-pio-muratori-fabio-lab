@@ -12,7 +12,7 @@ public final class GameInit {
     }
 
     /**
-     * Launches the game.
+     * Launches the application.
      * 
      * @param args
      *            not used

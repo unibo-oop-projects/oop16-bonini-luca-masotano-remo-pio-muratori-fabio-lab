@@ -1,7 +1,7 @@
 package controller;
 
 /**
- * Handles the GameLoop and the game's saves.
+ * Requests the model updates and passes the objects to the view in order to be rendered.
  */
 public interface GameLoop {
 
@@ -11,7 +11,7 @@ public interface GameLoop {
     void start();
 
     /**
-     * Pauses the loop.
+     * Stops the game loop.
      */
     void stop();
 
