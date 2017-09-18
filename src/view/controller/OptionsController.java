@@ -60,6 +60,8 @@ public class OptionsController implements ControllerFXML {
     @FXML
     private void initialize() {
         ViewStaticUtilities.fadeAnimation(this.optionsRoot, 0, 1);
+        resolutionComboBox.setValue(ViewStaticUtilities.getSelectedResolution().getX() + "x" + ViewStaticUtilities.getSelectedResolution().getY());
+        fpsComboBox.setValue(ViewStaticUtilities.getSelectedFPS() + "");
     }
 
     @Override
