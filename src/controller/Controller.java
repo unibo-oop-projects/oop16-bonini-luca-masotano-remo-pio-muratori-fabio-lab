@@ -6,7 +6,9 @@ import model.Direction;
 import view.GameView;
 
 /**
- * Starts GameController and returns it. Also handles game saves.
+ * Handles almost every aspect that allows the game to run such as starting and
+ * stopping the game loop, initializing view and model, saving existing game run
+ * and load it, handling inputs and closing the application.
  */
 public interface Controller {
 

@@ -43,7 +43,7 @@ public final class ControllerImpl implements Controller {
     }
 
     /**
-     * @return the instance of Log
+     * @return the instance of Controller
      */
     public static Controller get() {
         if (Objects.isNull(singleton)) {

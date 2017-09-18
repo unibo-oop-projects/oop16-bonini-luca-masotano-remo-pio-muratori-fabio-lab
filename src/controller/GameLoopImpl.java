@@ -18,7 +18,7 @@ import util.Pair;
 import static util.ImageLoader.ImageID;;
 
 /**
- * Implements interface GameController.
+ * 
  */
 public class GameLoopImpl implements GameLoop, Runnable {
 
