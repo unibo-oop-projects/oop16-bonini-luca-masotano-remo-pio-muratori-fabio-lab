@@ -28,6 +28,9 @@ Button{
 	-fx-text-fill: #C69E49;
 	-fx-font-size: 19;
 }
+Button:hover{
+	-fx-text-fill: #A67E29;
+}
 Label{
 	-fx-text-fill: #C69E49;
 }
@@ -43,7 +46,7 @@ BorderPane{
 	-fx-background-color: #3E2A23;
 }
 .combo-box-popup .list-view .list-cell{
--fx-background-color: transparent;
+	-fx-background-color: transparent;
 	
 }
 .list-cell {
