@@ -1,5 +1,6 @@
 package view.controller;
 
+import controller.event.ButtonEventImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -31,7 +32,7 @@ public class PauseController implements ControllerFXML {
                 0,
                 () -> {
                     MainGUI.get().popState();
-                    MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "RESUME"));
+                    MainGUI.get().sendViewEvent(new ButtonEventImpl(continueButton.getText(), "PAUSE"));
                 });
     }
 

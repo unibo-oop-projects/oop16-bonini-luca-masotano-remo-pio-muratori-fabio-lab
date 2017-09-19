@@ -7,14 +7,14 @@ import java.util.List;
 import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
+import controller.event.KeyEvent.KeyEventType;
+import controller.event.KeyEventImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.SceneManager;
-import view.ViewEvent;
-import view.ViewEvent.EventType;
 import view.controller.GameStateController;
 
 /**
@@ -43,15 +43,15 @@ public final class GameState implements ViewState {
     @Override
     public void handleKeyEvent(final KeyEvent e) {
         if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_PRESSED,  e.getCode().toString().toUpperCase()));
+            MainGUI.get().sendViewEvent(new KeyEventImpl(e.getCode().toString(), KeyEventType.KEY_PRESSED, "GAME"));
         } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-            String custMessage = e.getCode().toString().toUpperCase();
             if (e.getCode().equals(KeyCode.ESCAPE)) {
                 MainGUI.get().pushState(new PauseState());
-                custMessage += "_GAME";
             }
-            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
+            MainGUI.get().sendViewEvent(new KeyEventImpl(e.getCode().toString(), KeyEventType.KEY_RELEASED, "GAME"));
         }
+
+
 
         if (e.getCode().equals(KeyCode.TAB) && e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
             this.controller.resizeMap(true);
@@ -63,7 +63,7 @@ public final class GameState implements ViewState {
     }
 
     @Override
-    public void modifyScene(SceneManager manager) {
+    public void modifyScene(final SceneManager manager) {
         manager.setStackHead(this.controller.getRoot());
     }
 

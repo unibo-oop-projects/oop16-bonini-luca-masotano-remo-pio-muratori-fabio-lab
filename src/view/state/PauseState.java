@@ -7,6 +7,8 @@ import java.util.List;
 import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
+import controller.event.KeyEventImpl;
+import controller.event.KeyEvent.KeyEventType;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import util.ResourceLoader;
@@ -35,19 +37,17 @@ public class PauseState implements ViewState {
     @Override
     public void handleKeyEvent(final KeyEvent e) {
         if (e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_PRESSED, e.getCode().toString().toUpperCase()));
+            MainGUI.get().sendViewEvent(new KeyEventImpl(e.getCode().toString(), KeyEventType.KEY_PRESSED, "PAUSE"));
         } else if (e.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-            String custMessage = e.getCode().toString().toUpperCase();
             if (e.getCode().equals(KeyCode.ESCAPE)) {
-                MainGUI.get().pushState(new GameState());
-                custMessage += "_PAUSE";
+                MainGUI.get().popState();
             }
-            MainGUI.get().sendViewEvent(new ViewEvent(EventType.KEY_RELEASED, custMessage));
+            MainGUI.get().sendViewEvent(new KeyEventImpl(e.getCode().toString(), KeyEventType.KEY_RELEASED, "PAUSE"));
         }
     }
 
     @Override
-    public void modifyScene(SceneManager manager) {
+    public void modifyScene(final SceneManager manager) {
         manager.pushLayer(this.controller.getRoot());
     }
 

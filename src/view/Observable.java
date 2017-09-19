@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import controller.Observer;
+import controller.event.Event;
 
 /**
  * This class contains a collection of controller.Observer.
@@ -28,7 +29,7 @@ public class Observable {
      * @param event
      *          the specific ViewEvent occurred
      */
-    public void notifyAll(final ViewEvent event) {
+    public void notifyAll(final Event event) {
         observerList.stream().forEach(e -> e.onNotify(event));
     }
 
