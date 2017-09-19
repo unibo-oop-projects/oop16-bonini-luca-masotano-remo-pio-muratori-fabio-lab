@@ -1,5 +1,7 @@
 package view.controller;
 
+import java.util.Arrays;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -10,7 +12,7 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
 
-public class HelpStateController implements ControllerFXML{
+public class HelpStateController extends AbstractControllerFXML {
 
     @FXML private FlowPane helpRoot;
     @FXML private BorderPane contents;

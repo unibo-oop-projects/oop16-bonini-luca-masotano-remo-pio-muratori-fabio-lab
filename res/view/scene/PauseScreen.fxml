@@ -20,7 +20,7 @@
             <VBox id="windowFooter" alignment="CENTER" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="continueButton" mnemonicParsing="false" onAction="#continueButtonPressed" text="Continue" />
-                  <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitButtonPressed" text="Exit" />
+                  <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitButtonPressed" text="Back to menu" />
                </children>
                <BorderPane.margin>
                   <Insets />

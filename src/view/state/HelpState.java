@@ -2,6 +2,7 @@ package view.state;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import controller.ButtonObserver;
@@ -15,7 +16,6 @@ import view.controller.HelpStateController;
 public class HelpState implements ViewState{
 
     private HelpStateController controller;
-    private List<Observer> observers = new ArrayList<Observer>(Arrays.asList(new ButtonObserver()));
 
     public HelpState() {
         controller = (HelpStateController) ResourceLoader.get().loadFXML(FxmlID.HELP);
@@ -32,7 +32,7 @@ public class HelpState implements ViewState{
 
     @Override
     public List<Observer> getObservers() {
-        return observers;
+        return Collections.emptyList();
     }
 
 }

@@ -2,6 +2,7 @@ package view.state;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import controller.ButtonObserver;
@@ -16,7 +17,6 @@ import view.controller.GameOverStateController;
 public class GameOverState implements ViewState{
 
     private GameOverStateController controller;
-    private List<Observer> observers = new ArrayList<>(Arrays.asList(new ButtonObserver()));
 
     /**
      * Set the parent contents.
@@ -36,7 +36,7 @@ public class GameOverState implements ViewState{
 
     @Override
     public List<Observer> getObservers() {
-        return observers;
+        return Collections.emptyList();
     }
 
 }

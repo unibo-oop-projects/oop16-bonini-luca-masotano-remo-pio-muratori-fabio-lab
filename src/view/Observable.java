@@ -30,7 +30,9 @@ public class Observable {
      *          the specific ViewEvent occurred
      */
     public void notifyAll(final Event event) {
-        observerList.stream().forEach(e -> e.onNotify(event));
+        observerList.stream().forEach(e -> {
+            e.onNotify(event);
+        });
     }
 
     /**
