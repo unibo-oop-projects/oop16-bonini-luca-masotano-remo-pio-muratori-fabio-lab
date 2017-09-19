@@ -13,11 +13,13 @@ public class KeyObserver implements Observer {
     public <E extends Event> void onNotify(final E e) {
         if (e instanceof KeyEvent) {
             final KeyEvent event = (KeyEvent) e;
-            if (e.getMessage().equals("ESCAPE") && (event.getState().equals("GAME"))) {
+            if (e.getMessage().equals("ESCAPE") && (event.getState().equals("GAME"))
+                    && event.getType().equals(KeyEvent.KeyEventType.KEY_RELEASED)) {
 
                 ControllerImpl.get().stopGameLoop();
 
-            } else if (e.getMessage().equals("ESCAPE") && (event.getState().equals("PAUSE"))) {
+            } else if (e.getMessage().equals("ESCAPE") && (event.getState().equals("PAUSE"))
+                    && event.getType().equals(KeyEvent.KeyEventType.KEY_RELEASED)) {
                 ControllerImpl.get().resumeGameLoop();
             }
             if (event.getType().equals(KeyEvent.KeyEventType.KEY_PRESSED)) {
