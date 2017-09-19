@@ -1,8 +1,8 @@
 package controller;
 
+import controller.event.Event;
+import controller.event.KeyEvent;
 import model.Direction;
-import view.ViewEvent;
-import view.ViewEvent.EventType;
 
 /**
  * 
@@ -10,16 +10,20 @@ import view.ViewEvent.EventType;
 public class KeyObserver implements Observer {
 
     @Override
-    public void onNotify(final ViewEvent e) {
-        if (e.getMessage().equals("ESCAPE_GAME")) {
-            ControllerImpl.get().stopGameLoop();
-        } else if (e.getMessage().equals("ESCAPE_PAUSE")) {
-            ControllerImpl.get().resumeGameLoop();
-        } else { 
-            if (e.getType().equals(EventType.KEY_PRESSED)) {
-                addKey(e.getMessage());
-            } else if (e.getType().equals(EventType.KEY_RELEASED)) {
-                removeKey(e.getMessage());
+    public <E extends Event> void onNotify(final E e) {
+        if (e instanceof KeyEvent) {
+            final KeyEvent event = (KeyEvent) e;
+            if (e.getMessage().equals("ESCAPE") && (event.getState().equals("GAME"))) {
+
+                ControllerImpl.get().stopGameLoop();
+
+            } else if (e.getMessage().equals("ESCAPE") && (event.getState().equals("PAUSE"))) {
+                if (event.getType().equals(KeyEvent.KeyEventType.KEY_PRESSED)) {
+                    addKey(event.getMessage());
+
+                } else if (event.getType().equals(KeyEvent.KeyEventType.KEY_RELEASED)) {
+                    removeKey(event.getMessage());
+                }
             }
         }
     }

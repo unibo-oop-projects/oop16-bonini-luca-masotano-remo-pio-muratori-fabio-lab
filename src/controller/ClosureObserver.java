@@ -1,7 +1,6 @@
 package controller;
 
-import view.ViewEvent;
-import view.ViewEvent.EventType;
+import controller.event.Event;
 
 /**
  * 
@@ -9,8 +8,8 @@ import view.ViewEvent.EventType;
 public class ClosureObserver implements Observer {
 
     @Override
-    public void onNotify(final ViewEvent e) {
-        if (e.getType().equals(EventType.CLOSE_REQUEST)) {
+    public <E extends Event> void onNotify(final E e) {
+        if (e.getMessage().equals("CLOSE_REQUEST")) {
             ControllerImpl.get().exit();
         }
 

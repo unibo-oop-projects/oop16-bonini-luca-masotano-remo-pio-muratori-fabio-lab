@@ -1,6 +1,6 @@
 package controller;
 
-import view.ViewEvent;
+import controller.event.Event;
 
 /**
  * Handles the user input.
@@ -9,8 +9,10 @@ public interface Observer {
 
     /**
      * @param e
-     *            event.
+     *            event
+     * @param <E>
+     *            event type
      */
-    void onNotify(ViewEvent e);
+    <E extends Event> void onNotify(E e);
 
 }

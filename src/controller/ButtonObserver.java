@@ -1,7 +1,7 @@
 package controller;
 
-import view.ViewEvent;
-import view.ViewEvent.EventType;
+import controller.event.Event;
+import controller.event.ButtonEvent;
 
 /**
  * 
@@ -9,25 +9,24 @@ import view.ViewEvent.EventType;
 public class ButtonObserver implements Observer {
 
     @Override
-    public void onNotify(final ViewEvent e) {
-        if (e.getType().equals(EventType.BUTTON_CLICKED)) {
-            switch (e.getMessage()) { 
-            default: break; 
-            case "RESUME":
-                ControllerImpl.get().resumeGameLoop(); 
-                break; 
-            case "STOP": 
-                ControllerImpl.get().stopGameLoop(); 
-                break; 
-            case "EXIT":
-                ControllerImpl.get().exit(); 
+    public <E extends Event> void onNotify(final E e) {
+        if (e instanceof ButtonEvent) {
+            final ButtonEvent event = (ButtonEvent) e;
+            switch (event.getMessage()) {
+            case "Continue":
+                ControllerImpl.get().resumeGameLoop();
+                break;
+            case "Exit":
+                ControllerImpl.get().exit();
                 Runtime.getRuntime().exit(0);
-                break; 
-            case "NEW_GAME":
-                ControllerImpl.get().newGame(); 
-                break; 
-            case "LOAD_GAME":
+                break;
+            case "New":
+                ControllerImpl.get().newGame();
+                break;
+            case "Load":
                 ControllerImpl.get().loadGame();
+            default:
+                break;
 
             }
         }
