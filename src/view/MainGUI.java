@@ -5,6 +5,8 @@ import java.util.Optional;
 import java.util.Stack;
 
 import controller.ClosureObserver;
+import controller.event.Event;
+import controller.event.StandardEvent;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
@@ -39,7 +41,7 @@ public class MainGUI extends Application {
 
         stage.show();
         stage.setOnCloseRequest(e -> {
-            this.sendViewEvent(new ViewEvent(EventType.CLOSE_REQUEST, "CLOSE_APPLICATION"));
+            this.sendViewEvent(new StandardEvent("CLOSE_REQUEST"));
         });
     }
 
@@ -111,7 +113,7 @@ public class MainGUI extends Application {
      * @param event
      *          the specific ViewEvent event occurred
      */
-    public void sendViewEvent(final ViewEvent event) {
+    public void sendViewEvent(final Event event) {
         subject.notifyAll(event);
     }
 

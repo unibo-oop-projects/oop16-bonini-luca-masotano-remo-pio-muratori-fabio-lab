@@ -1,13 +1,12 @@
 package view.controller;
 
+import controller.event.ButtonEventImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import view.MainGUI;
-import view.ViewEvent;
-import view.ViewEvent.EventType;
 import view.state.CreditsState;
 import view.state.GameState;
 import view.state.HelpState;
@@ -28,7 +27,7 @@ public class MenuStateController implements ControllerFXML {
 
     @FXML
     void exitGamePressed(final ActionEvent event) {
-        MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "EXIT"));
+        MainGUI.get().sendViewEvent(new ButtonEventImpl(exitGame.getText(), "MENU"));
     }
 
     @FXML
@@ -44,13 +43,13 @@ public class MenuStateController implements ControllerFXML {
     @FXML
     void loadGamePressed(final ActionEvent event) {
         MainGUI.get().pushState(new GameState());
-        MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "LOAD_GAME"));
+        MainGUI.get().sendViewEvent(new ButtonEventImpl(loadGame.getText().toLowerCase(), "MENU"));
     }
 
     @FXML
     void newGamePressed(final ActionEvent event) {
         MainGUI.get().pushState(new GameState());
-        MainGUI.get().sendViewEvent(new ViewEvent(EventType.BUTTON_CLICKED, "NEW_GAME"));
+        MainGUI.get().sendViewEvent(new ButtonEventImpl(newGame.getText(), "MENU"));
     }
 
     @FXML
