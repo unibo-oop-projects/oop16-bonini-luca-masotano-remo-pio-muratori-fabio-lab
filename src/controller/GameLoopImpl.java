@@ -263,4 +263,9 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
     }
 
+    @Override
+    public boolean isRunning() {
+        return running;
+    }
+
 }
