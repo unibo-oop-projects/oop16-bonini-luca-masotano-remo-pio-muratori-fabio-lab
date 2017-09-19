@@ -13,17 +13,17 @@ public class ButtonObserver implements Observer {
         if (e instanceof ButtonEvent) {
             final ButtonEvent event = (ButtonEvent) e;
             switch (event.getMessage()) {
-            case "Continue":
+            case "CONTINUE":
                 ControllerImpl.get().resumeGameLoop();
                 break;
-            case "Exit":
+            case "EXIT":
                 ControllerImpl.get().exit();
                 Runtime.getRuntime().exit(0);
                 break;
-            case "New":
+            case "NEW":
                 ControllerImpl.get().newGame();
                 break;
-            case "Load":
+            case "LOAD":
                 ControllerImpl.get().loadGame();
             default:
                 break;
