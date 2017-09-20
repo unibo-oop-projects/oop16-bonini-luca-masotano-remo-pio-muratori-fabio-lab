@@ -5,10 +5,20 @@ import model.ModelVariables;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
+/**
+ * 
+ * Definens the movement strategy followed by the player.
+ *
+ */
 public class InputMovement implements MovementStrategy {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -4037578062094505090L;
+
     @Override
-    public Hitbox movement(HitboxCircle h, double steps, double delta) {
+    public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
         double x = 0;
         double y = 0;
 

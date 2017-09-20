@@ -1,12 +1,10 @@
 package model.hitbox;
 
 import java.io.Serializable;
-import java.util.Objects;
 
 /**
- * The shape used to check collisions between entities. It's represented with a
- * set of pair of coordinates. Based on the order of insert, the set of
- * coordinate determines the hitbox of an entity.
+ * The shape used to check collisions between entities. It's represented with two
+ * coordinates.
  *
  */
 public class Hitbox implements Serializable {
@@ -17,20 +15,40 @@ public class Hitbox implements Serializable {
     private double x;
     private double y;
 
-    public Hitbox(double x, double y) {
+    /**
+     * 
+     * @param x The x coordinate.
+     * @param y The y coordinate.
+     */
+    public Hitbox(final double x, final double y) {
         changePosition(x, y);
 
     }
 
-    public void changePosition(double x, double y) {
+    /**
+     * 
+     * @param x The new coordinate x.
+     * @param y The new coordinate y.
+     */
+    public void changePosition(final double x, final double y) {
         this.x = x;
         this.y = y;
     }
 
+    /**
+     * Getter.
+     * 
+     * @return The coordinate x.
+     */
     public double getX() {
         return x;
     }
 
+    /**
+     * Getter.
+     * 
+     * @return The coordinate y.
+     */
     public double getY() {
         return y;
     }
@@ -41,7 +59,7 @@ public class Hitbox implements Serializable {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
@@ -52,8 +70,8 @@ public class Hitbox implements Serializable {
             return false;
         }
         final Hitbox other = (Hitbox) obj;
-        return Double.doubleToLongBits(y) == Double.doubleToLongBits(other.y)
-                && Double.doubleToLongBits(x) == Double.doubleToLongBits(other.x);
+        return Double.doubleToLongBits(y) == Double.doubleToLongBits(other.getY())
+                && Double.doubleToLongBits(x) == Double.doubleToLongBits(other.getX());
     }
 
     @Override

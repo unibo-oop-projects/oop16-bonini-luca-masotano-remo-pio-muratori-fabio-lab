@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import model.ai.StandardAI;
@@ -40,12 +39,17 @@ public final class GameModel implements Serializable {
     private boolean gameOver;
     private boolean godMode;
 
-    public GameModel(boolean godMode) {
+    /**
+     * Constructor of the class GameModel. Initialize all the necessary variables.
+     * 
+     * @param godMode True if the player cannot die, false vice versa.
+     */
+    public GameModel(final boolean godMode) {
         this.m = new Map();
         final HitboxRectangle space = StandardRoom.getRoomSpace();
         this.p = new Player(
                 new HitboxCircle(space.getX() + space.getWidth() / 2, space.getY() + space.getHeight() / 2, 30),
-                new StandardAI(new InputMovement(), new InputShoot(15)), 10, 0, 10, 5, 30);
+                new StandardAI(new InputMovement(), new InputShoot(15)), 10, 0, 10, 30);
         this.bulletsEnemy = new ArrayList<>();
         this.bulletsPlayer = new ArrayList<>();
         this.deadBulletsEnemy = new ArrayList<>();
@@ -72,7 +76,7 @@ public final class GameModel implements Serializable {
         m.getCurrentRoom().getEnemies().forEach(t -> {
             t.move(delta);
             if (!this.entityCollision(t, p).isEmpty()) {
-                p.takeDamage(t.getContactDamage());
+                p.takeDamage(t.getCollisionDamage());
             }
             d.addAll(this.entityCollision(t, p));
         });
@@ -103,7 +107,7 @@ public final class GameModel implements Serializable {
         bulletsPlayer
                 .removeAll(bulletsPlayer.stream().filter(t -> m.getCurrentRoom().getEnemies().stream().anyMatch(t2 -> {
                     if (!this.entityCollision(t, t2).isEmpty()) {
-                        t2.takeDamage(t.getContactDamage());
+                        t2.takeDamage(t.getCollisionDamage());
                         return true;
                     }
                     return false;
@@ -118,7 +122,7 @@ public final class GameModel implements Serializable {
 
         bulletsEnemy.removeAll(bulletsEnemy.stream().filter(t -> {
             if (!this.entityCollision(p, t).isEmpty()) {
-                p.takeDamage(t.getContactDamage());
+                p.takeDamage(t.getCollisionDamage());
                 return true;
             }
             if (t.isDead()) {
@@ -127,14 +131,6 @@ public final class GameModel implements Serializable {
             }
             return false;
         }).collect(Collectors.toList()));
-
-        /*
-         * m.getCurrentRoom().getEnemies().forEach(t -> { t.move(delta); if
-         * (!this.entityCollision(t, p).isEmpty()) {
-         * p.takeDamage(t.getContactDamage()); }
-         * 
-         * });
-         */
 
         m.getCurrentRoom().getEnemies().removeAll(
                 m.getCurrentRoom().getEnemies().stream().filter(t -> t.getLife() <= 0).collect(Collectors.toList()));
@@ -161,6 +157,10 @@ public final class GameModel implements Serializable {
         return p;
     }
 
+    /**
+     * 
+     * @return A collection of bullets out of their range.
+     */
     public Collection<Bullet> getDeadBullets() {
         final Collection<Bullet> c = new ArrayList<>();
         c.addAll(deadBulletsEnemy);
@@ -170,6 +170,9 @@ public final class GameModel implements Serializable {
         return c;
     }
 
+    /**
+     * Clear all the bullets shot by entities.
+     */
     public void clearBullets() {
         this.bulletsEnemy.clear();
         this.bulletsPlayer.clear();
@@ -259,7 +262,7 @@ public final class GameModel implements Serializable {
         return c;
     }
 
-    private boolean checkEntityInside(double x, double y, HitboxRectangle b) {
+    private boolean checkEntityInside(final double x, final double y, final HitboxRectangle b) {
 
         return x >= b.getX() && x <= b.getX() + b.getWidth() && y >= b.getY() && y <= b.getY() + b.getHeight();
 
