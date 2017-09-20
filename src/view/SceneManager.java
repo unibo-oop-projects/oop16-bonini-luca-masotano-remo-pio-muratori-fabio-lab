@@ -10,6 +10,11 @@ import javafx.stage.Stage;
 import util.Pair;
 import view.util.ViewStaticUtilities;
 
+/**
+ * Manage the scene contents display on a stack 
+ * @author Fabio
+ *
+ */
 public class SceneManager {
 
     private static SceneManager singleton = new SceneManager();

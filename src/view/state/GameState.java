@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
 import controller.event.KeyEvent.KeyEventType;
@@ -23,7 +22,7 @@ import view.controller.GameStateController;
 public final class GameState implements ViewState {
 
     private GameStateController controller;
-    private List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
+    private List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver()));
 
     /**
      * Set the parent contents.

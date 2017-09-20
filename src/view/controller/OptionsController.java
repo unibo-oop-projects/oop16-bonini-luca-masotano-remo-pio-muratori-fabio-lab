@@ -1,5 +1,7 @@
 package view.controller;
 
+import java.util.Arrays;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -16,7 +18,7 @@ import view.util.ViewStaticUtilities;
 /**
  * Controller of the optionsScreen FXML file.
  */
-public class OptionsController implements ControllerFXML {
+public class OptionsController extends AbstractControllerFXML {
 
     @FXML private FlowPane optionsRoot;
     @FXML private BorderPane contents;

@@ -9,10 +9,25 @@ import model.hitbox.HitboxCircle;
  */
 public interface Movable extends Entity<HitboxCircle> {
 
-    public double getSteps();
+    /**
+     * 
+     * @return The number of steps performed during the movement. Represents the
+     *         speed of this entity.
+     */
+    double getSteps();
 
-    public double getContactDamage();
+    /**
+     * 
+     * @return The damage made by this entity on collision with other entities.
+     */
+    double getCollisionDamage();
 
-    public void move(final double delta);
+    /**
+     * Perform the movement that change the position of this entity.
+     * The movement is based on the MovementStrategy provided.
+     * 
+     * @param delta The delta of time
+     */
+    void move(final double delta);
 
 }

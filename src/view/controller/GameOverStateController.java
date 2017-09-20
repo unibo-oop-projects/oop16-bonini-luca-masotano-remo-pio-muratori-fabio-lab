@@ -1,5 +1,7 @@
 package view.controller;
 
+import java.util.Arrays;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -8,7 +10,7 @@ import javafx.scene.layout.Region;
 import view.MainGUI;
 import view.state.MenuState;
 
-public class GameOverStateController implements ControllerFXML{
+public class GameOverStateController extends AbstractControllerFXML {
 
     @FXML private FlowPane gameOverRoot;
     @FXML private Button exitButton;
@@ -21,5 +23,8 @@ public class GameOverStateController implements ControllerFXML{
     @Override
     public Region getRoot() {
         return gameOverRoot;
+    }
+    
+    void initialize() {
     }
 }

@@ -1,11 +1,6 @@
 package model.entities;
 
-import java.io.Serializable;
-
-import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
-import model.strategies.BulletMovement;
-import model.strategies.MovementStrategy;
 
 /**
  * 
@@ -18,32 +13,49 @@ public abstract class MovableEntity implements Movable {
      * 
      */
     private static final long serialVersionUID = -1731480086869764267L;
-    private double steps;
-    private HitboxCircle h;
-    private double contactDamage;
-
-    public MovableEntity(HitboxCircle h, double steps, double contactDamage) {
-        this.h = h;
-        this.steps = steps;
-        this.contactDamage = contactDamage;
-    }
-    
-    protected abstract void performMove(final double delta);
+    private final double steps;
+    private final HitboxCircle h;
+    private final double collisionDamage;
 
     /**
-     * Perform the movement of an object.
+     * The constructor of the abstract class MovableEntity. Initialize all the variables.
      * 
+     * @param h
+     *            The HitboxCircle of this entity. Movable entities have only HitboxCircle.
+     * @param steps
+     *            The number of steps performed during the movement. Represents
+     *            the speed of this entity.
+     * @param collisionDamage
+     *            The damage made by this entity on collision with other
+     *            entities.
      */
+    public MovableEntity(final HitboxCircle h, final double steps, final double collisionDamage) {
+        this.h = h;
+        this.steps = steps;
+        this.collisionDamage = collisionDamage;
+    }
+
+    /**
+     * Operations performed during the move method.
+     * 
+     * @param delta
+     *            The delta of time.
+     */
+    protected abstract void performMove(final double delta);
+
+    @Override
     public void move(final double delta) {
         performMove(delta);
     }
 
+    @Override
     public double getSteps() {
         return steps;
     }
 
-    public double getContactDamage() {
-        return contactDamage;
+    @Override
+    public double getCollisionDamage() {
+        return collisionDamage;
     }
 
     @Override

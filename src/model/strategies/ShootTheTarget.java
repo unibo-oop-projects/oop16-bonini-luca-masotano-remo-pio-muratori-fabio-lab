@@ -8,6 +8,11 @@ import model.entities.Bullet;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
+/**
+ * 
+ * Defines the ShootTheTarget strategy. ShootTheTarget is used to shoot the
+ * player.
+ */
 public class ShootTheTarget implements ShootingType {
 
     /**
@@ -17,6 +22,10 @@ public class ShootTheTarget implements ShootingType {
     private double fireRate;
     private double limitfireRate;
 
+    /**
+     * 
+     * @param fireRate The fire rate.
+     */
     public ShootTheTarget(final double fireRate) {
         this.fireRate = fireRate;
         limitfireRate = 1;

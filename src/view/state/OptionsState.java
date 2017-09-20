@@ -2,6 +2,7 @@ package view.state;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import controller.ButtonObserver;
@@ -16,7 +17,6 @@ import view.controller.OptionsController;
 public class OptionsState implements ViewState {
 
     private OptionsController controller;
-    private List<Observer> optionsObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     public OptionsState() {
         controller = (OptionsController) ResourceLoader.get().loadFXML(FxmlID.OPTIONS);
@@ -33,6 +33,6 @@ public class OptionsState implements ViewState {
 
     @Override
     public List<Observer> getObservers() {
-        return this.optionsObservers;
+        return Collections.emptyList();
     }
 }

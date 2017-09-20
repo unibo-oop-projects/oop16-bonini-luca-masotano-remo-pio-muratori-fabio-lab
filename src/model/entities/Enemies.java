@@ -10,7 +10,6 @@ import model.hitbox.HitboxRectangle;
 import model.map.StandardRoom;
 import model.strategies.RandomMovement;
 import model.strategies.ShootCross;
-import model.strategies.ShootRotatingCross;
 import model.strategies.ShootTheTarget;
 import model.strategies.Stactionary;
 

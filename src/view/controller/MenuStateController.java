@@ -1,5 +1,7 @@
 package view.controller;
 
+import java.util.Arrays;
+
 import controller.event.ButtonEventImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,7 +17,7 @@ import view.state.OptionsState;
 /**
  * Dedicated MenuState controller which mainly provides a first event handling for input events.
  */
-public class MenuStateController implements ControllerFXML {
+public class MenuStateController extends AbstractControllerFXML {
 
     @FXML private BorderPane container;
     @FXML private Button newGame;
@@ -27,7 +29,6 @@ public class MenuStateController implements ControllerFXML {
 
     @FXML
     void exitGamePressed(final ActionEvent event) {
-        MainGUI.get().sendViewEvent(new ButtonEventImpl(exitGame.getText(), "MENU"));
     }
 
     @FXML
@@ -43,13 +44,11 @@ public class MenuStateController implements ControllerFXML {
     @FXML
     void loadGamePressed(final ActionEvent event) {
         MainGUI.get().pushState(new GameState());
-        MainGUI.get().sendViewEvent(new ButtonEventImpl(loadGame.getText().toLowerCase(), "MENU"));
     }
 
     @FXML
     void newGamePressed(final ActionEvent event) {
         MainGUI.get().pushState(new GameState());
-        MainGUI.get().sendViewEvent(new ButtonEventImpl(newGame.getText(), "MENU"));
     }
 
     @FXML
@@ -59,6 +58,7 @@ public class MenuStateController implements ControllerFXML {
 
     @FXML
     void initialize() {
+        super.setButtonCommonBehaviour(Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
         this.loadGame.setDisable(!MainGUI.get().getGameRunning());
     }
 

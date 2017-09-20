@@ -1,5 +1,7 @@
 package view.controller;
 
+import java.util.Arrays;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -9,7 +11,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
 
-public class CreditsStateController implements ControllerFXML {
+public class CreditsStateController extends AbstractControllerFXML {
 
     @FXML private FlowPane creditsRoot;
     @FXML private BorderPane contents;
@@ -24,6 +26,9 @@ public class CreditsStateController implements ControllerFXML {
     @Override
     public Region getRoot() {
         return creditsRoot;
+    }
+    
+    public void initialize() {
     }
 
 }

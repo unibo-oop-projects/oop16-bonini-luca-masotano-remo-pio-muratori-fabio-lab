@@ -19,7 +19,7 @@ import view.controller.MenuStateController;
 public final class MenuState implements ViewState {
 
     private MenuStateController controller;
-    private List<Observer> menuObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
+    private List<Observer> menuObservers = new ArrayList<>(Arrays.asList(new ButtonObserver()));
 
     /**
      * Set the parent contents.

@@ -3,10 +3,8 @@ package model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 /**
  * 
@@ -17,14 +15,30 @@ public enum Direction implements Serializable {
     /**
      * The four directions.
      */
-    RIGHT, LEFT, UP, DOWN;
+    RIGHT(90), LEFT(-90), UP(0), DOWN(180);
 
+    private final double angle;
+
+    Direction(final double angle) {
+        this.angle = angle;
+    }
+
+    /**
+     * 
+     * @return A List of four random directions.
+     */
     public static List<Direction> getRandomDirections() {
-        List<Direction> values = new ArrayList<>(Arrays.asList(values()));
+        final List<Direction> values = new ArrayList<>(Arrays.asList(values()));
         Collections.shuffle(values);
         return values;
     }
 
+    /**
+     * 
+     * @param d
+     *            The direction.
+     * @return The opposite direction.
+     */
     public static Direction getOpposite(final Direction d) {
         switch (d) {
         case UP:
@@ -39,18 +53,12 @@ public enum Direction implements Serializable {
         }
     }
 
-    public static double getAngle(final Direction d) {
-        switch (d) {
-        case UP:
-            return 0;
-        case DOWN:
-            return 180;
-        case LEFT:
-            return -90;
-        default: /* case RIGHT */
-            return 90;
-
-        }
+    /**
+     * 
+     * @return The angle associated with this direction,
+     */
+    public double getAngle() {
+        return this.angle;
     }
 
 }

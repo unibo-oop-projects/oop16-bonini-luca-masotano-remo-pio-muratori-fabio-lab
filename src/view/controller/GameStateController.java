@@ -1,5 +1,7 @@
 package view.controller;
 
+import java.util.Arrays;
+
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
@@ -14,7 +16,7 @@ import view.render.CanvasDrawerImpl;
 /**
  * Dedicated GameState controller which mainly sets the canvas where to draw.
  */
-public class GameStateController implements ControllerFXML {
+public class GameStateController extends AbstractControllerFXML {
 
     @FXML private FlowPane gameRoot;
     @FXML private Canvas roomCanvas;
