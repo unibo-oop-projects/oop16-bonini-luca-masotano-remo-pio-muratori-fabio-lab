@@ -221,13 +221,13 @@ public class GameLoopImpl implements GameLoop, Runnable {
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
-        // check the presence of the same room in the map (basic loop avoidance)
+        // check the presence of the same room in the map
         for (Pair<Integer, Integer> elem : map.keySet()) {
             if (elem.equals(new Pair<Integer, Integer>(x, y))) {
                 return;
             }
         }
-        // assign a different color to a room based on differen parameters
+
         if (currRoom.equals(gm.getMap().getCurrentRoom())) {
             map.put(new Pair<Integer, Integer>(x, y), ImageID.CURRENT_ROOM);
         } else if (currRoom.getEnemies().size() == 0) {
@@ -235,8 +235,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         } else {
             map.put(new Pair<Integer, Integer>(x, y), ImageID.UNCHECKED_ROOM);
         }
-        // recursion (prevent entering the room of origin, optimization); rooms with a
-        // single door are also ignored.
+
         for (Direction elem : currRoom.getDoors()) {
             if (elem != dir) {
                 switch (elem) {
