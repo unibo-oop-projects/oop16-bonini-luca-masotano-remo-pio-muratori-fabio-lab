@@ -8,7 +8,7 @@ import model.hitbox.HitboxCircle;
 /**
  * 
  * The logic of Movement. This interface represents a path or movement followed
- * by movable entities.
+ * by all the movable entities.
  *
  */
 public interface MovementStrategy extends Serializable {
@@ -19,6 +19,9 @@ public interface MovementStrategy extends Serializable {
      *            the coordinate Hitbox of the entity to be moved
      * @param steps
      *            The steps covered by an entity type
+     * @param delta
+     *            The delta of time.
+     * @return A new Hitbox of the position computed.
      */
     Hitbox movement(HitboxCircle h, double steps, double delta);
 }

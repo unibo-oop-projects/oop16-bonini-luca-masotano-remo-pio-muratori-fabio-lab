@@ -3,13 +3,17 @@ package model.map;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import model.Direction;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxRectangle;
 
+/**
+ * 
+ * @author User
+ *
+ */
 public final class StandardRoom {
 
     private static final double WIDTH = 1600;
@@ -57,11 +61,22 @@ public final class StandardRoom {
         return HEIGHT;
     }
 
+    /**
+     * 
+     * @return An HitboxRectangle that defines the position, width and height of
+     *         the space where the player can move. So the walls are excluded.
+     */
     public static HitboxRectangle getRoomSpace() {
         return new HitboxRectangle(WALL_THICKNESS, WALL_THICKNESS, WIDTH - WALL_THICKNESS * 2,
                 HEIGHT - WALL_THICKNESS * 2);
     }
 
+    /**
+     * 
+     * @param d
+     *            The direction of the door.
+     * @return The HitboxRectangle of the door.
+     */
     public static HitboxRectangle getDoor(Direction d) {
         switch (d) {
         case UP:
@@ -72,12 +87,17 @@ public final class StandardRoom {
             return DOORS.get(2);
         case RIGHT:
             return DOORS.get(3);
+        default:
+            throw new IllegalArgumentException();
         }
-
-        throw new IllegalArgumentException();
     }
 
-    public static Hitbox getExitCoordinate(Direction d) {
+    /**
+     * 
+     * @param d The direction which represents the door the player have passed through.
+     * @return The Hitbox of the player's position in the new room.
+     */
+    public static Hitbox getExitCoordinate(final Direction d) {
         final HitboxRectangle h;
         switch (d) {
         case UP:
@@ -92,11 +112,15 @@ public final class StandardRoom {
         case RIGHT:
             h = getDoor(Direction.LEFT);
             return new Hitbox(h.getX() + 2 * h.getWidth(), h.getY() + (h.getHeight()) / 2);
+        default:
+            throw new IllegalArgumentException();
         }
-
-        throw new IllegalArgumentException();
     }
 
+    /**
+     * Return the walls of the room.
+     * @return A list of walls, represented with HitboxRectangle.
+     */
     public static List<HitboxRectangle> getWalls() {
         return Collections.unmodifiableCollection(WALLS).stream().collect(Collectors.toList());
     }

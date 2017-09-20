@@ -4,14 +4,23 @@ import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
 import model.map.StandardRoom;
 
+/**
+ * 
+ * An utility class to handle collisions.
+ *
+ */
 public final class Collisions {
 
     private Collisions() {
 
     }
 
+    /**
+     * 
+     * @param c The Hitbox of the entity.
+     * @return  A boolean. True if the the entity has reached the border of the room, false otherwise.
+     */
     public static boolean checkBoundaryCollision(final HitboxCircle c) {
-        // final HitboxCircle c = a.getHitbox();
         final HitboxRectangle room = StandardRoom.getRoomSpace();
         boolean result = false;
 

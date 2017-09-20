@@ -9,6 +9,11 @@ import model.entities.Bullet;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
+/**
+ * 
+ * Defines the shooting type followed by the player.
+ *
+ */
 public class InputShoot implements ShootingType {
 
     /**
@@ -18,7 +23,11 @@ public class InputShoot implements ShootingType {
     private final double fireRate;
     private double limitFireRate;
 
-    public InputShoot(double fireRate) {
+    /**
+     * Constructs a new InputShoot.
+     * @param fireRate The fire rate.
+     */
+    public InputShoot(final double fireRate) {
         this.fireRate = fireRate;
         this.limitFireRate = 1;
     }
@@ -35,7 +44,7 @@ public class InputShoot implements ShootingType {
 
                 final Direction[] d = ModelVariables.getShootDirection().toArray(new Direction[4]);
                 final int size = ModelVariables.getShootDirection().size() - 1;
-                final double angle = Direction.getAngle(d[size]);
+                final double angle = d[size].getAngle();
 
                 cb.add(new Bullet(c, 8, 1, new BulletMovement(angle), 700));
             }

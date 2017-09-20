@@ -16,15 +16,21 @@ public class Player extends Character {
     private static final long serialVersionUID = 1228468980197930438L;
 
     /**
+     * The constructor of the class Enemy.
      * 
      * @param h
-     *            The hitbox of this player.
+     *            The HitboxCircle of this entity. Movable entities have only HitboxCircle.
      * @param steps
-     *            Number of "steps" performed during a movement.
+     *            The number of steps performed during the movement. Represents
+     *            the speed of this entity.
+     * @param collisionDamage
+     *            The damage made by this entity on collision with other
+     *            entities.
+     * @param life The health of this enemy.
+     * @param ai The AI chosen for this enemy.
      */
-    public Player(final HitboxCircle h, final AI ai, final double steps, final double damage, final double life,
-            final int rateOfFire, final int knockBackDelay) {
-        super(h, ai, steps, damage, life, knockBackDelay);
+    public Player(final HitboxCircle h, final AI ai, final double steps, final double collisionDamage, final double life, final int knockBackDelay) {
+        super(h, ai, steps, collisionDamage, life, knockBackDelay);
     }
 
     @Override
