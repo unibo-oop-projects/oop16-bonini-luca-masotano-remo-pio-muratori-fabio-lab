@@ -11,9 +11,7 @@ import util.Pair;
 import view.util.ViewStaticUtilities;
 
 /**
- * Manage the scene contents display on a stack 
- * @author Fabio
- *
+ * Manage the scene contents display.
  */
 public class SceneManager {
 
@@ -23,16 +21,12 @@ public class SceneManager {
     private Stack<Region> regionStack = new Stack<>();
     private double scaleFactor = 0;
 
-    public static SceneManager get() {
-        return singleton;
-    }
-
     public void init(Stage stage) {
         this.stage = stage;
         root = new StackPane();
         stage.setResizable(false);
         stage.setTitle("Like A Bullet");
-        this.root.setPrefSize(800, 450);
+        this.root.setPrefSize(ViewStaticUtilities.getSelectedResolution().getX(), ViewStaticUtilities.getSelectedResolution().getY());
         Scene scene = new Scene(root);
         stage.setScene(scene);
 
@@ -78,5 +72,9 @@ public class SceneManager {
 
     public double getScaleFacrot() {
         return scaleFactor;
+    }
+    
+    public static SceneManager get() {
+        return singleton;
     }
 }

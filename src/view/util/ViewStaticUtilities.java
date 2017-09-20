@@ -11,27 +11,12 @@ public final class ViewStaticUtilities {
     private static final Pair<Integer, Integer> STD_RESOUTION_VALUE = new Pair<Integer, Integer>(800, 450);
     private static final int STD_TRANSITION_TIME = 300;
 
-    private static FadeTransition transition;
     private static int selectedFPS = STD_FPS_VALUE;
     private static Pair<Integer, Integer> selectedResolution = STD_RESOUTION_VALUE;
 
     private static boolean godMode = false;
     
-    public static void fadeAnimation(Node target, double from, double to) {
-        transition = new FadeTransition();
-        transition.setDuration(Duration.millis(STD_TRANSITION_TIME));
-        transition.setNode(target);
-        transition.setFromValue(from);
-        transition.setToValue(to);
-        transition.play();
-    }
-    public static void fadeAnimation(Node target, double from, double to, Runnable r) {
-        ViewStaticUtilities.fadeAnimation(target, from, to);
-
-        transition.setOnFinished(e -> {
-            r.run();
-        });
-    }
+    
 
     public static void setSelectedFPS(int value) {
         selectedFPS = value;

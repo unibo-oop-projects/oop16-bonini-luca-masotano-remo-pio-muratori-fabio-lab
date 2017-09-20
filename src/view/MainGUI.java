@@ -10,7 +10,6 @@ import controller.event.StandardEvent;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
-import view.ViewEvent.EventType;
 import view.state.GameOverState;
 import view.state.MenuState;
 import view.state.ViewState;
@@ -52,41 +51,28 @@ public class MainGUI extends Application {
      *          the ViewState object to use as a strategy to modify scene, provide observers, handle key events
      */
     public void pushState(final ViewState newState) {
-        if (!this.stateStack.isEmpty()) {
-            this.stateStack.lastElement().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
-        }
-        newState.getObservers().stream().forEach(e -> this.subject.addObserver(e));
 
-        this.stateStack.push(newState);
+        this.updateCurrentState(this.stateStack.isEmpty() ? Optional.empty() : Optional.of(this.stateStack.lastElement()), Optional.of(newState));
 
+        newState.modifyStateStack(this.stateStack);
         this.stateStack.lastElement().modifyScene(SceneManager.get());
-
-        this.stage.getScene().setOnKeyPressed(e -> {
-            stateStack.lastElement().handleKeyEvent(e);
-        });
-        this.stage.getScene().setOnKeyReleased(e -> {
-            stateStack.lastElement().handleKeyEvent(e);
-        });
     }
 
+    /**
+     * Remove the state at the top of the states stack, adapting both the scene contents and the current state references.
+     */
     public void popState() {
-        if (!this.stateStack.isEmpty()) {
-            this.stateStack.lastElement().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
+        if (this.stateStack.isEmpty()) {
+            throw new IllegalStateException();
         }
+
+        this.updateCurrentState(Optional.of(this.stateStack.lastElement()), 
+                this.stateStack.size() == 1 ? Optional.empty() : Optional.of(stateStack.get(stateStack.size() - 2)));
 
         this.stateStack.pop();
-
-        this.stateStack.lastElement().getObservers().stream().forEach(e -> this.subject.addObserver(e));
-
-        this.stage.getScene().setOnKeyPressed(e -> {
-            stateStack.lastElement().handleKeyEvent(e);
-        });
-        this.stage.getScene().setOnKeyReleased(e -> {
-            stateStack.lastElement().handleKeyEvent(e);
-        });
-
         SceneManager.get().popLayer();
     }
+
     /**
      * Getter of gameRunning.
      * 
@@ -129,10 +115,38 @@ public class MainGUI extends Application {
         }
     }
 
-    public static void initMainGUI(Optional<String[]> args) {
+    private void updateCurrentState(final Optional<ViewState> oldState, final Optional<ViewState> newState) {
+        if (oldState.isPresent()) {
+            oldState.get().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
+        }
+        if (newState.isPresent()) {
+
+            newState.get().getObservers().stream().forEach(e -> this.subject.addObserver(e));
+
+            this.stage.getScene().setOnKeyPressed(e -> {
+                newState.get().handleKeyEvent(e);
+            });
+            this.stage.getScene().setOnKeyReleased(e -> {
+                newState.get().handleKeyEvent(e);
+            }); 
+        }
+    }
+
+    /**
+     * Starts the javafx main class.
+     * @param args
+     *          the optional args passed at the lauch of the application
+     */
+    public static void initMainGUI(final Optional<String[]> args) {
         launch();
     }
 
+    /**
+     * Getter of the singleton of this class; if the javafx thread is not already lauched a IllegalStateException is thrown.
+     *
+     * @return
+     *          an istance of MainGUI
+     */
     public static MainGUI get() {
         if (Objects.isNull(singleton)) {
             throw new IllegalStateException("Class not initialized");

@@ -14,8 +14,7 @@ import view.render.CanvasDrawerImpl;
 import view.util.ViewStaticUtilities;
 
 /**
- * Implementation of GameView Interface;
- * provides some useful methods to handle objects and render them.
+ * Implementation of GameView Interface; provides some useful methods to handle objects and render them.
  */
 public final class GameViewImpl implements GameView {
 
@@ -23,11 +22,10 @@ public final class GameViewImpl implements GameView {
 
     private static GameView singleton;
 
-    private GameViewImpl() { 
-    }
+    private GameViewImpl() { }
 
     /**
-     * Provides the lazy singleton of this class.
+     * Provides the lazy initialized singleton of this class.
      * @return
      *          the singleton of this class
      */
@@ -97,7 +95,7 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public boolean getGameModality() {
+    public boolean isGodModeSelected() {
         return ViewStaticUtilities.getGodMode();
     }
 }

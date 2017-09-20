@@ -1,11 +1,9 @@
 package view.state;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Stack;
 
-import controller.ButtonObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
 import util.ResourceLoader;
@@ -26,8 +24,13 @@ public class HelpState implements ViewState{
     }
 
     @Override
-    public void modifyScene(SceneManager manager) {
+    public void modifyScene(final SceneManager manager) {
         manager.pushLayer(this.controller.getRoot());
+    }
+
+    @Override
+    public void modifyStateStack(final Stack<ViewState> stateStack) {
+        stateStack.push(this);
     }
 
     @Override

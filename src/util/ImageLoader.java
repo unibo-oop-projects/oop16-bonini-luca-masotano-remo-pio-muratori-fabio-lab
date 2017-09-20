@@ -6,13 +6,24 @@ import java.util.Objects;
 
 import javafx.scene.image.Image;
 
+/**
+ * Class used to provide images and internaly keep them for future uses.
+ */
 public final class ImageLoader {
 
     private static ImageLoader singleton;
-    private Map<ImageID, Image> loadedImages = new HashMap<>();
+    private Map<ImageID, Image> loadedImages;
 
-    private ImageLoader() { }
+    private ImageLoader() { 
+        this.loadedImages = new HashMap<>();
+    }
 
+    /**
+     * Getter of the singleton of this class.
+     * 
+     * @return
+     *          an ImageLoader object 
+     */
     public static ImageLoader get() {
         if (Objects.isNull(singleton)) {
             singleton = new ImageLoader();
@@ -20,13 +31,24 @@ public final class ImageLoader {
         return singleton;
     }
 
-    public Image getImage(ImageID identifier) {
+    /**
+     * Getter of an Image object.
+     * 
+     * @param identifier
+     *          the Image identifier used in the ImageID enum to identify a specific image
+     * @return
+     *          the Image object relative to it's identifier contained in the ImageID enum
+     */
+    public Image getImage(final ImageID identifier) {
         if (!loadedImages.containsKey(identifier)) {
             loadedImages.put(identifier, new Image(this.getClass().getResourceAsStream("/images/" + identifier.getImageName())));
         }
         return loadedImages.get(identifier);
     }
 
+    /**
+     * Identifier of a single image, used to decouple image name from it's utilization in "external" code.
+     */
     public enum ImageID {
         HORIZONTAL_WALL("wallhorizontal.png"),
         VERTICAL_WALL("wallvertical.png"),
@@ -53,14 +75,14 @@ public final class ImageLoader {
         CHECKED_ROOM("visitedroom.png"),
         CURRENT_ROOM("selectedroom.png"),
         FLOOR("floor.png");
-        
+
         private String path;
 
-        private ImageID(String path) {
+        ImageID(final String path) {
             this.path = path;
         }
 
-        public String getImageName() {
+        private String getImageName() {
             return path;
         }
     }

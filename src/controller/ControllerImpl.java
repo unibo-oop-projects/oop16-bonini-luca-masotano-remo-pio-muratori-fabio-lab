@@ -97,7 +97,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void newGame() {
-        gm = new GameModel(getGameView().getGameModality());
+        gm = new GameModel(getGameView().isGodModeSelected());
         gameloop = new GameLoopImpl(gm);
         resumeGameLoop();
 

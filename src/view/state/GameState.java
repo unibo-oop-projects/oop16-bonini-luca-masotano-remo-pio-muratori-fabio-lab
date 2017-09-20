@@ -3,6 +3,7 @@ package view.state;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Stack;
 
 import controller.KeyObserver;
 import controller.Observer;
@@ -50,8 +51,6 @@ public final class GameState implements ViewState {
             MainGUI.get().sendViewEvent(new KeyEventImpl(e.getCode().toString(), KeyEventType.KEY_RELEASED, "GAME"));
         }
 
-
-
         if (e.getCode().equals(KeyCode.TAB) && e.getEventType().equals(KeyEvent.KEY_PRESSED)) {
             this.controller.resizeMap(true);
         }
@@ -69,5 +68,11 @@ public final class GameState implements ViewState {
     @Override
     public List<Observer> getObservers() {
         return this.gameObservers;
+    }
+
+    @Override
+    public void modifyStateStack(final Stack<ViewState> stateStack) {
+        stateStack.clear();
+        stateStack.push(this);
     }
 }

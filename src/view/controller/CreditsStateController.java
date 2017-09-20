@@ -1,7 +1,5 @@
 package view.controller;
 
-import java.util.Arrays;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -19,7 +17,7 @@ public class CreditsStateController extends AbstractControllerFXML {
     @FXML private Button backButton;
 
     @FXML
-    void backButtonPressed(final ActionEvent event) {
+    private void backButtonPressed(final ActionEvent event) {
         MainGUI.get().popState();
     }
 
@@ -27,9 +25,5 @@ public class CreditsStateController extends AbstractControllerFXML {
     public Region getRoot() {
         return creditsRoot;
     }
-    
-    public void initialize() {
-    }
-
 }
 

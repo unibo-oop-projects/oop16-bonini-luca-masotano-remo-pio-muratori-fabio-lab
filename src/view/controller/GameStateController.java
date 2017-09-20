@@ -1,14 +1,10 @@
 package view.controller;
 
-import java.util.Arrays;
-
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
 import view.GameViewImpl;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
@@ -26,7 +22,7 @@ public class GameStateController extends AbstractControllerFXML {
     private CanvasDrawer drawer;
 
     @FXML
-    void initialize() {
+    private void initialize() {
         drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas, infoLabel);
         GameViewImpl.get().setDrawerReference(drawer);
     }

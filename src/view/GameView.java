@@ -101,10 +101,12 @@ public interface GameView {
      *          the value at which the game will be rendered
      */
     int getFPSSelected();
-    
+
     /**
+     * Provides the game modality selected in the options scene.
      * 
      * @return
+     *          true if "God Mode" is checked, false otherwise; 
      */
-    boolean getGameModality();
+    boolean isGodModeSelected();
 }

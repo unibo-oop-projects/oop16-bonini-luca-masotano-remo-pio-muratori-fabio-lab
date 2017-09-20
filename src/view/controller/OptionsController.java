@@ -1,7 +1,5 @@
 package view.controller;
 
-import java.util.Arrays;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -53,13 +51,12 @@ public class OptionsController extends AbstractControllerFXML {
 
     @FXML
     void exitButtonPressed(final ActionEvent event) {
-        ViewStaticUtilities.fadeAnimation(
-                this.optionsRoot, 1, 0, () ->  MainGUI.get().popState());
+        super.fadeAnimation(this.optionsRoot, 1, 0, () ->  MainGUI.get().popState());
     }
 
     @FXML
     private void initialize() {
-        ViewStaticUtilities.fadeAnimation(this.optionsRoot, 0, 1);
+        super.fadeAnimation(this.optionsRoot, 0, 1);
         resolutionComboBox.setValue(ViewStaticUtilities.getSelectedResolution().getX() + "x" + ViewStaticUtilities.getSelectedResolution().getY());
         fpsComboBox.setValue(ViewStaticUtilities.getSelectedFPS() + "");
         godModeCheckBox.setSelected(ViewStaticUtilities.getGodMode());

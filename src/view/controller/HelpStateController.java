@@ -1,7 +1,5 @@
 package view.controller;
 
-import java.util.Arrays;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -20,12 +18,18 @@ public class HelpStateController extends AbstractControllerFXML {
     @FXML private TextFlow shootingTextFlow;
     @FXML private TextFlow goalTextFlow;
     @FXML private Button backButton;
+    @FXML private Button moreButton;
 
     @FXML
     void backButtonPressed(final ActionEvent event) {
         MainGUI.get().popState();
     }
 
+    @FXML
+    void moreButtonPressed(final ActionEvent event) {
+        MainGUI.get().popState();
+    }
+    
     @FXML
     private void initialize() {
         Text movementsTitle = new Text();

@@ -3,20 +3,19 @@ package view.state;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Stack;
 
 import controller.ButtonObserver;
 import controller.KeyObserver;
 import controller.Observer;
-import controller.event.KeyEventImpl;
 import controller.event.KeyEvent.KeyEventType;
+import controller.event.KeyEventImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
 import view.MainGUI;
 import view.SceneManager;
-import view.ViewEvent;
-import view.ViewEvent.EventType;
 import view.controller.PauseController;
 
 /**
@@ -49,6 +48,11 @@ public class PauseState implements ViewState {
     @Override
     public void modifyScene(final SceneManager manager) {
         manager.pushLayer(this.controller.getRoot());
+    }
+
+    @Override
+    public void modifyStateStack(final Stack<ViewState> stateStack) {
+        stateStack.push(this);
     }
 
     @Override

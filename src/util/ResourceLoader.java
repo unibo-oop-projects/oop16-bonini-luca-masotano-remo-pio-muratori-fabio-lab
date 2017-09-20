@@ -1,19 +1,26 @@
 package util;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 
 import javafx.fxml.FXMLLoader;
 import view.controller.ControllerFXML;
 
+/**
+ * Class used to provide resources and internaly keep them for future uses.
+ */
 public final class ResourceLoader {
 
     private static ResourceLoader singleton;
 
     private ResourceLoader() { }
 
+    /**
+     * Getter of the singleton of this class.
+     * 
+     * @return
+     *          a ResourceLoader object 
+     */
     public static ResourceLoader get() {
         if (Objects.isNull(singleton)) {
             singleton = new ResourceLoader();
@@ -21,18 +28,26 @@ public final class ResourceLoader {
         return singleton;
     }
 
-    public ControllerFXML loadFXML(FxmlID file) {
-        ControllerFXML controller;
+    /**
+     * Getter of an Image object.
+     * 
+     * @param identifier
+     *          the FXML file identifier used in the FxmlID enum to identify a specific file
+     * @return
+     *          an initialized javafx controller relative to the specific fxml
+     */
+    public ControllerFXML loadFXML(final FxmlID identifier) {
+        ControllerFXML controller = null;
         FXMLLoader loader = null;
 
         try {
             loader = new FXMLLoader();
-            loader.load(getClass().getResourceAsStream("/view/scene/" + file.getFileName()));
+            loader.load(getClass().getResourceAsStream("/view/scene/" + identifier.getFileName()));
+            controller = loader.getController();
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        controller = loader.getController();
         return controller;
     }
 
@@ -47,11 +62,11 @@ public final class ResourceLoader {
 
         private String file;
 
-        private FxmlID(String file) {
+        FxmlID(final String file) {
             this.file = file;
         }
 
-        public String getFileName() {
+        private String getFileName() {
             return file;
         }
     }

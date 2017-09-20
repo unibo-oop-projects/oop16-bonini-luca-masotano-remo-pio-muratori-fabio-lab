@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.TextFlow?>
 
 <FlowPane id="darkGlassPane" fx:id="helpRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.HelpStateController">
@@ -31,14 +32,15 @@
             </HBox>
          </center>
          <bottom>
-            <FlowPane id="windowFooter" alignment="CENTER" columnHalignment="CENTER" BorderPane.alignment="CENTER">
+            <VBox id="windowFooter" alignment="CENTER" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets />
                </BorderPane.margin>
                <children>
+                  <Button fx:id="moreButton" mnemonicParsing="false" onAction="#moreButtonPressed" text="tell me more!!!" />
                   <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonPressed" text="Back" />
                </children>
-            </FlowPane>
+            </VBox>
          </bottom>
       </BorderPane>
    </children>

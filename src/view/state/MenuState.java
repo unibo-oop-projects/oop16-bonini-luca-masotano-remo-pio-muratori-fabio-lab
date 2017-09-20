@@ -3,9 +3,9 @@ package view.state;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Stack;
 
 import controller.ButtonObserver;
-import controller.KeyObserver;
 import controller.Observer;
 import javafx.scene.input.KeyEvent;
 import util.ResourceLoader;
@@ -33,8 +33,14 @@ public final class MenuState implements ViewState {
     }
 
     @Override
-    public void modifyScene(SceneManager manager) {
+    public void modifyScene(final SceneManager manager) {
         manager.setStackHead(this.controller.getRoot());
+    }
+
+    @Override
+    public void modifyStateStack(final Stack<ViewState> stateStack) {
+        stateStack.clear();
+        stateStack.push(this);
     }
 
     @Override
