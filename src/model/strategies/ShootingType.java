@@ -19,6 +19,6 @@ public interface ShootingType extends Serializable {
      * @param delta The delta of time.
      * @return The bullet shot
      */
-    Collection<Bullet> shoot(final Hitbox from, final double delta);
+    Collection<Bullet> shoot(final Hitbox from, final double delta, final double fireRate, final double damage, final double range, final double steps);
 
 }

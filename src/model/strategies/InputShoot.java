@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import model.Direction;
-import model.ModelVariables;
 import model.entities.Bullet;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
+import model.utils.ModelVariables;
 
 /**
  * 
@@ -33,7 +33,7 @@ public class InputShoot implements ShootingType {
     }
 
     @Override
-    public Collection<Bullet> shoot(final Hitbox from, final double delta) {
+    public Collection<Bullet> shoot(final Hitbox from, final double delta, final double fireRate, final double damage, final double range, final double steps) {
         final Collection<Bullet> cb = new ArrayList<>();
 
         if (this.limitFireRate <= 0) {
@@ -46,7 +46,7 @@ public class InputShoot implements ShootingType {
                 final int size = ModelVariables.getShootDirection().size() - 1;
                 final double angle = d[size].getAngle();
 
-                cb.add(new Bullet(c, 8, 1, new BulletMovement(angle), 700));
+                cb.add(new Bullet(c, steps, damage, new BulletMovement(angle), range));
             }
 
         } else {

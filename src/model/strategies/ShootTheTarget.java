@@ -3,10 +3,10 @@ package model.strategies;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import model.ModelVariables;
 import model.entities.Bullet;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
+import model.utils.ModelVariables;
 
 /**
  * 
@@ -23,6 +23,7 @@ public class ShootTheTarget implements ShootingType {
 
     /**
      * 
+     * Constructs a new ShootTheTarget class.
      */
     public ShootTheTarget() {
         limitfireRate = 1;
@@ -38,7 +39,8 @@ public class ShootTheTarget implements ShootingType {
             final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerPosition().getX() - from.getX(),
                     -(ModelVariables.getPlayerPosition().getY() - from.getY())));
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle), range));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle),
+                    range));
 
         } else {
             this.limitfireRate -= delta;
