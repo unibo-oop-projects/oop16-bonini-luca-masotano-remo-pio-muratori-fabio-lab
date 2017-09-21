@@ -14,8 +14,8 @@ public class Item implements Entity<HitboxRectangle> {
      * 
      */
     private static final long serialVersionUID = 4717550341812112444L;
-    private static final double WIDTH = 30;
-    private static final double HEIGHT = 30;
+    private static final double WIDTH = 40;
+    private static final double HEIGHT = 40;
     private final HitboxRectangle h;
     private final double value;
     private final ItemType i;
