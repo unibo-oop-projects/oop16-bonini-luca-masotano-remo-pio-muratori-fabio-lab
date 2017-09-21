@@ -1,6 +1,6 @@
 package model.strategies;
 
-import model.Collisions;
+import model.utils.Collisions;
 import model.Direction;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
