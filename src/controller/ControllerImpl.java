@@ -133,6 +133,8 @@ public final class ControllerImpl implements Controller {
         } catch (IOException e) {
             Log.getLog().write(e.getStackTrace());
         }
+
+        gui.foundSavedGame(isASavedGame());
     }
 
     private void cleanKeys() {
