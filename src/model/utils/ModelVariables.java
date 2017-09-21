@@ -1,8 +1,9 @@
-package model;
+package model.utils;
 
 import java.util.Collection;
 import java.util.List;
 
+import model.Direction;
 import model.hitbox.Hitbox;
 
 /**

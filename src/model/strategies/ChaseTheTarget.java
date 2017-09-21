@@ -1,6 +1,6 @@
 package model.strategies;
 
-import model.ModelVariables;
+import model.utils.ModelVariables;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 

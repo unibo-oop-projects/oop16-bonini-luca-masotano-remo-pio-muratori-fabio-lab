@@ -3,7 +3,7 @@ package model.strategies;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import model.ModelVariables;
+import model.utils.ModelVariables;
 import model.entities.Bullet;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;

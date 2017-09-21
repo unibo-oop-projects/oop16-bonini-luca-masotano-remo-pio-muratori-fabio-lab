@@ -1,4 +1,4 @@
-package model;
+package model.utils;
 
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
