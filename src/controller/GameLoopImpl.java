@@ -177,8 +177,12 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void dynamicRender() {
         mwdynamic.clear();
 
-        for (final Bullet elem : gm.getBullets()) {
+        for (final Bullet elem : gm.getPlayerBullets()) {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BULLET));
+        }
+
+        for (final Bullet elem : gm.getEnemiesBullets()) {
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BULLET_ENEMY));
         }
 
         if (!gm.getMap().isBossRoom()) {
