@@ -34,7 +34,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private Thread thread;
     private final GameModel gm;
     private boolean loadCheck;
-    private boolean firstloop = true;
     private boolean doorclosed = true;
     private final List<ModelWrapper> mwdynamic = new ArrayList<>();
     private final List<ModelWrapper> mwstatic = new ArrayList<>();
@@ -98,15 +97,15 @@ public class GameLoopImpl implements GameLoop, Runnable {
             render();
             checkEndGame();
 
-            if (!firstloop) {
+            final long sleepTime = (lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO;
+
+            if (sleepTime > 0) {
                 try {
-                    Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
+                    Thread.sleep(sleepTime);
                 } catch (Exception e) {
                     Log.getLog().write(e.getStackTrace());
                 }
             }
-
-            firstloop = false;
         }
 
     }
