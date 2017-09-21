@@ -32,13 +32,13 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private int fps;
     private boolean running;
     private Thread thread;
-    private GameModel gm;
-    private boolean loadCheck = false;
+    private final GameModel gm;
+    private boolean loadCheck;
     private boolean firstloop = true;
     private boolean doorclosed = true;
-    private List<ModelWrapper> mwdynamic = new ArrayList<>();
-    private List<ModelWrapper> mwstatic = new ArrayList<>();
-    private Map<Pair<Integer, Integer>, ImageID> map = new HashMap<>();
+    private final List<ModelWrapper> mwdynamic = new ArrayList<>();
+    private final List<ModelWrapper> mwstatic = new ArrayList<>();
+    private final Map<Pair<Integer, Integer>, ImageID> map = new HashMap<>();
 
     /**
      * @param gm
@@ -88,7 +88,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             fps++;
 
             if (lastFpsCounter >= SECONDNANO) {
-                int temp = fps;
+                final int temp = fps;
                 Platform.runLater(() -> ControllerImpl.get().getGameView().setFPS(temp));
                 lastFpsCounter = 0;
                 fps = 0;
@@ -150,7 +150,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
         mwstatic.clear();
 
-        for (HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
+        for (final HitboxRectangle elem : gm.getMap().getCurrentRoom().getWalls()) {
             if (elem.getWidth() > elem.getHeight()) {
                 mwstatic.add(new ModelWrapperImpl(elem, ImageID.HORIZONTAL_WALL));
 
@@ -160,7 +160,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             }
         }
 
-        for (Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
+        for (final Direction elem : gm.getMap().getCurrentRoom().getDoors()) {
             if (elem.equals(Direction.UP)) {
                 mwstatic.add(new ModelWrapperImpl(StandardRoom.getDoor(elem),
                         gm.getMap().getCurrentRoom().getEnemies().size() != 0 ? ImageID.NORTH_DOOR
@@ -189,19 +189,19 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void dynamicRender() {
         mwdynamic.clear();
 
-        for (Bullet elem : gm.getBullets()) {
+        for (final Bullet elem : gm.getBullets()) {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BULLET));
         }
 
         if (!gm.getMap().isBossRoom()) {
-            for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
+            for (final Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
                 mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.ENEMY_SOLDIER));
             }
 
             mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER));
         } else {
 
-            for (Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
+            for (final Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
                 mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BOSS));
             }
 
@@ -222,7 +222,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
         // check the presence of the same room in the map
-        for (Pair<Integer, Integer> elem : map.keySet()) {
+        for (final Pair<Integer, Integer> elem : map.keySet()) {
             if (elem.equals(new Pair<Integer, Integer>(x, y))) {
                 return;
             }
@@ -236,7 +236,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             map.put(new Pair<Integer, Integer>(x, y), ImageID.UNCHECKED_ROOM);
         }
 
-        for (Direction elem : currRoom.getDoors()) {
+        for (final Direction elem : currRoom.getDoors()) {
             if (elem != dir) {
                 switch (elem) {
                 case UP:

@@ -34,8 +34,10 @@ public final class ControllerImpl implements Controller {
 
     private GameModel gm;
 
-    private Set<Direction> movements = new HashSet<>();
-    private Set<Direction> shoots = new HashSet<>();
+    private final Set<Direction> movements = new HashSet<>();
+    private final Set<Direction> shoots = new HashSet<>();
+
+    private static final String SAVE_PATH = "save.bin";
 
     private ControllerImpl() {
         gui = GameViewImpl.get();
@@ -54,14 +56,14 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void save() {
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        final ByteArrayOutputStream bos = new ByteArrayOutputStream();
         ObjectOutput out = null;
         try {
             out = new ObjectOutputStream(bos);
             out.writeObject(gm);
             out.flush();
-            byte[] data = bos.toByteArray();
-            Files.write(Paths.get("save.bin"), data, StandardOpenOption.CREATE);
+            final byte[] data = bos.toByteArray();
+            Files.write(Paths.get(SAVE_PATH), data, StandardOpenOption.CREATE);
             bos.close();
         } catch (IOException e) {
             Log.getLog().write(e.getMessage());
@@ -127,7 +129,7 @@ public final class ControllerImpl implements Controller {
         cleanKeys();
         gameloop.stop();
         try {
-            Files.deleteIfExists(Paths.get("save.bin"));
+            Files.deleteIfExists(Paths.get(SAVE_PATH));
         } catch (IOException e) {
             Log.getLog().write(e.getStackTrace());
         }
@@ -144,8 +146,8 @@ public final class ControllerImpl implements Controller {
         if (isASavedGame()) {
 
             try {
-                ByteArrayInputStream bis = new ByteArrayInputStream(Files.readAllBytes(Paths.get("save.bin")));
-                ObjectInput in = new ObjectInputStream(bis);
+                final ByteArrayInputStream bis = new ByteArrayInputStream(Files.readAllBytes(Paths.get(SAVE_PATH)));
+                final ObjectInput in = new ObjectInputStream(bis);
                 gm = (GameModel) in.readObject();
                 gameloop = new GameLoopImpl(gm);
                 gm.clearBullets();
@@ -188,7 +190,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public boolean isASavedGame() {
-        return Files.exists(Paths.get("save.bin"));
+        return Files.exists(Paths.get(SAVE_PATH));
 
     }
 
