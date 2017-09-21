@@ -14,11 +14,23 @@ import model.hitbox.Hitbox;
 public interface ShootingType extends Serializable {
 
     /**
-     * Implements the algorithm which determines how many bullet are shot and their type.
-     * @param from The Hitbox where the bullet should start.
-     * @param delta The delta of time.
+     * Implements the algorithm which determines how many bullet are shot and
+     * their type.
+     * 
+     * @param from
+     *            The Hitbox where the bullet should start.
+     * @param delta
+     *            The delta of time.
+     * @param fireRate
+     *            The fireRate of the entity that use this strategy.
+     * @param damage
+     *            The damage made by the bullet.
+     * @param range
+     *            The range of the bullet.
+     * @param steps
+     *            The speed of the bullet.
      * @return The bullet shot
      */
-    Collection<Bullet> shoot(final Hitbox from, final double delta, final double fireRate, final double damage, final double range, final double steps);
+    Collection<Bullet> shoot(Hitbox from, double delta, double fireRate, double damage, double range, double steps);
 
 }
