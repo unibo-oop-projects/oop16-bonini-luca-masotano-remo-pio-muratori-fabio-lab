@@ -10,6 +10,7 @@ import model.Direction;
 import model.GameModel;
 import model.entities.Bullet;
 import model.entities.Enemy;
+import model.entities.Item;
 import model.hitbox.HitboxRectangle;
 import model.map.MyRoom;
 import model.map.StandardRoom;
@@ -176,8 +177,12 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private void dynamicRender() {
         mwdynamic.clear();
 
-        for (final Bullet elem : gm.getBullets()) {
+        for (final Bullet elem : gm.getPlayerBullets()) {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BULLET));
+        }
+
+        for (final Bullet elem : gm.getEnemiesBullets()) {
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BULLET_ENEMY));
         }
 
         if (!gm.getMap().isBossRoom()) {
@@ -193,6 +198,10 @@ public class GameLoopImpl implements GameLoop, Runnable {
             }
 
             mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER2));
+        }
+
+        for (final Item elem : gm.getMap().getCurrentRoom().gestAllItems()) {
+            mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.PICKUP));
         }
 
         Platform.runLater(() -> ControllerImpl.get().getGameView().setDynamicCollection(new ArrayList<>(mwdynamic)));
