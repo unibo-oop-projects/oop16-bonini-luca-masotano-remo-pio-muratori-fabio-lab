@@ -67,6 +67,7 @@ public final class ImageLoader {
         ENEMY_TANK("enemy.png"),
         BOSS("boss.png"),
         BULLET("bullet.png"),
+        BULLET_ENEMY("bulletenemy.png"),
         FULL_HEART("fullheart.png"),
         HALF_HEART("halfheart.png"),
         EMPTY_HEARTH("emptyheart.png"),
@@ -74,7 +75,8 @@ public final class ImageLoader {
         UNCHECKED_ROOM("room.png"),
         CHECKED_ROOM("visitedroom.png"),
         CURRENT_ROOM("selectedroom.png"),
-        FLOOR("floor.png");
+        FLOOR("floor.png"),
+        PICKUP("pickup.png");
 
         private String path;
 
