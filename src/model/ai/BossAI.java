@@ -36,7 +36,7 @@ public class BossAI extends StandardAI {
 
             } else if (c == SECOND) {
                 setMovement(new ChaseTheTarget());
-                setShoot(new ShootCross(10));
+                setShoot(new ShootCross());
             }
             c++;
 
