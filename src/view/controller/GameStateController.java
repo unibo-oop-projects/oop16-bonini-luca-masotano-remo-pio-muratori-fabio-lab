@@ -17,13 +17,12 @@ public class GameStateController extends AbstractControllerFXML {
     @FXML private FlowPane gameRoot;
     @FXML private Canvas roomCanvas;
     @FXML private Canvas mapCanvas;
-    @FXML private Label infoLabel;
 
     private CanvasDrawer drawer;
 
     @FXML
     private void initialize() {
-        drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas, infoLabel);
+        drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas);
         GameViewImpl.get().setDrawerReference(drawer);
     }
 

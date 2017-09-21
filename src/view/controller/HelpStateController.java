@@ -10,6 +10,9 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
 
+/**
+ * Controller of the HelpState displayed contents.
+ */
 public class HelpStateController extends AbstractControllerFXML {
 
     @FXML private FlowPane helpRoot;
@@ -27,7 +30,7 @@ public class HelpStateController extends AbstractControllerFXML {
 
     @FXML
     void moreButtonPressed(final ActionEvent event) {
-        MainGUI.get().popState();
+        
     }
     
     @FXML

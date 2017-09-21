@@ -10,7 +10,6 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
 import util.Pair;
 import view.MainGUI;
-import view.SceneManager;
 import view.util.ViewStaticUtilities;
 
 /**
@@ -44,8 +43,7 @@ public class OptionsController extends AbstractControllerFXML {
         ViewStaticUtilities.setSelectedFPS(Integer.parseInt(fpsComboBox.getSelectionModel().getSelectedItem()));
         ViewStaticUtilities.setGodMode(godModeCheckBox.isSelected());
 
-        SceneManager.get().scaleRootContents();
-        //temporary
+        MainGUI.get().resizeScene();
         MainGUI.get().popState();
     }
 
