@@ -19,13 +19,22 @@ public interface AI extends Serializable {
     void decide(int currentHealth);
 
     /**
+     * 
      * @param from
      *            origin position
      * @param delta
      *            delta movement
+     * @param fireRate
+     *            rate of fire
+     * @param damage
+     *            damage dealing
+     * @param range
+     *            range when the bullet disappear
+     * @param steps
+     *            bullet's speed
      * @return a collection of bullets
      */
-    Collection<Bullet> shoot(Hitbox from, double delta);
+    Collection<Bullet> shoot(Hitbox from, double delta, double fireRate, double damage, double range, double steps);
 
     /**
      * @param h

@@ -37,8 +37,9 @@ public class StandardAI implements AI {
     }
 
     @Override
-    public Collection<Bullet> shoot(final Hitbox from, final double delta) {
-        return currentST.shoot(from, delta);
+    public Collection<Bullet> shoot(final Hitbox from, final double delta, final double fireRate, final double damage,
+            final double range, final double steps) {
+        return currentST.shoot(from, delta, fireRate, damage, range, steps);
     }
 
     @Override

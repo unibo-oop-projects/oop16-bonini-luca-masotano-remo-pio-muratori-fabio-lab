@@ -69,7 +69,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             try {
                 thread.join(MSWAIT);
             } catch (InterruptedException e) {
-                Log.getLog().write("Exception GameController ThreadJoin" + e.getMessage());
+                Log.getLog().write(e.getStackTrace());
             }
         }
     }
@@ -102,7 +102,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
                 try {
                     Thread.sleep((lastLoop - System.nanoTime() + optimalTime) / SECONDMICRO);
                 } catch (Exception e) {
-                    Log.getLog().write("Exception GameController ThreadSleep: " + e.getMessage());
+                    Log.getLog().write(e.getStackTrace());
                 }
             }
 

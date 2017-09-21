@@ -66,8 +66,7 @@ public final class ControllerImpl implements Controller {
             Files.write(Paths.get(SAVE_PATH), data, StandardOpenOption.CREATE);
             bos.close();
         } catch (IOException e) {
-            Log.getLog().write(e.getMessage());
-            e.printStackTrace();
+            Log.getLog().write(e.getStackTrace());
         }
     }
 
@@ -156,10 +155,10 @@ public final class ControllerImpl implements Controller {
                 resumeGameLoop();
 
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.getLog().write(e.getStackTrace());
 
             } catch (ClassNotFoundException e) {
-                e.printStackTrace();
+                Log.getLog().write(e.getStackTrace());
 
             }
         }
