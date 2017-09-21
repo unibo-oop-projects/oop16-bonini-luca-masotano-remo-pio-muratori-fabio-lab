@@ -238,13 +238,18 @@ public final class GameModel implements Serializable {
 
     /**
      * 
-     * @return The collection of bullets shot by entities.
+     * @return The collection of bullets shot by the player.
      */
-    public Collection<Bullet> getBullets() {
-        final Collection<Bullet> cb = new ArrayList<>();
-        cb.addAll(bulletsEnemy);
-        cb.addAll(bulletsPlayer);
-        return cb;
+    public Collection<Bullet> getPlayerBullets() {
+        return this.bulletsPlayer;
+    }
+
+    /**
+     * 
+     * @return The collection of bullets shot by enemies.
+     */
+    public Collection<Bullet> getEnemiesBullets() {
+        return this.bulletsEnemy;
     }
 
     /**
