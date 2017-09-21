@@ -2,10 +2,12 @@ package model.map;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import model.Direction;
 import model.entities.Enemy;
+import model.entities.Item;
 import model.hitbox.HitboxRectangle;
 
 /**
@@ -22,6 +24,7 @@ public class MyRoom implements Serializable {
     private List<Enemy> e;
     private final List<Direction> d;
     private final List<Integer> connections;
+    private final Collection<Item> items;
 
     /**
      * Constructs a new room.
@@ -37,6 +40,7 @@ public class MyRoom implements Serializable {
         connections = c;
         this.d = d;
         this.e = e;
+        items = new ArrayList<>();
     }
 
     /**
@@ -44,6 +48,14 @@ public class MyRoom implements Serializable {
      */
     public MyRoom() {
         this(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+    }
+
+    public void addAllItems(Collection<Item> items) {
+        this.items.addAll(items);
+    }
+
+    public Collection<Item> gestAllItems() {
+        return this.items;
     }
 
     /**
@@ -107,11 +119,12 @@ public class MyRoom implements Serializable {
         d.forEach(t -> {
             this.addDoors(t);
         });
-        //this.d.addAll(d);
+        // this.d.addAll(d);
     }
 
     /**
      * Getter.
+     * 
      * @return A list of Direction representing the doors of this room.
      */
     public List<Direction> getDoors() {
@@ -120,6 +133,7 @@ public class MyRoom implements Serializable {
 
     /**
      * Getter.
+     * 
      * @return The walls of this room.
      */
     public List<HitboxRectangle> getWalls() {
