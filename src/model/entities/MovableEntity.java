@@ -1,5 +1,6 @@
 package model.entities;
 
+import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
 /**
@@ -41,11 +42,12 @@ public abstract class MovableEntity implements Movable {
      * @param delta
      *            The delta of time.
      */
-    protected abstract void performMove(final double delta);
+    protected abstract Hitbox performMove(final double delta);
 
     @Override
     public void move(final double delta) {
-        performMove(delta);
+        final Hitbox pos = performMove(delta);
+        this.h.changePosition(pos.getX(), pos.getY());
     }
 
     @Override
