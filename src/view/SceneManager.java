@@ -15,18 +15,23 @@ import view.util.ViewStaticUtilities;
  */
 public class SceneManager {
 
-    private static SceneManager singleton = new SceneManager();
     private Stage stage;
     private StackPane root;
     private Stack<Region> regionStack = new Stack<>();
-    private double scaleFactor = 0;
 
-    public void init(Stage stage) {
+    /**
+     * Constructor the SceneManager class.
+     * 
+     * @param stage
+     *            the javafx Stage object
+     */
+    public SceneManager(final Stage stage) {
         this.stage = stage;
         root = new StackPane();
         stage.setResizable(false);
         stage.setTitle("Like A Bullet");
-        this.root.setPrefSize(ViewStaticUtilities.getSelectedResolution().getX(), ViewStaticUtilities.getSelectedResolution().getY());
+        this.root.setPrefSize(ViewStaticUtilities.getSelectedResolution().getX(),
+                ViewStaticUtilities.getSelectedResolution().getY());
         Scene scene = new Scene(root);
         stage.setScene(scene);
 
@@ -35,7 +40,14 @@ public class SceneManager {
         scaleRootContents();
     }
 
-    public void setStackHead(Region firstLayer) {
+    /**
+     * Sets the principal scene graph content, everything else is removed from the
+     * scene graph, except the scene root.
+     * 
+     * @param firstLayer
+     *            the layer to set as first and only layer of the stack
+     */
+    public void setStackHead(final Region firstLayer) {
         this.regionStack.clear();
         this.regionStack.push(firstLayer);
         this.root.getChildren().removeAll(this.root.getChildren());
@@ -43,38 +55,41 @@ public class SceneManager {
         this.scaleRootContents();
     }
 
+    /**
+     * Add the specified Region to the scene graph. Since the scene graph root is a
+     * StackPane the specified Region will be added as a stack element.
+     * 
+     * @param layer
+     *            the layer to be add to the stack
+     */
     public void pushLayer(final Region layer) {
         this.regionStack.push(layer);
         this.root.getChildren().add(layer);
         this.scaleRootContents();
     }
 
+    /**
+     * Remove the element at the top of the StackPane collection.
+     */
     public void popLayer() {
         this.root.getChildren().remove(this.regionStack.lastElement());
         this.regionStack.pop();
     }
 
+    /**
+     * Force the scene graph root ro resize it's contents as well as adapting the window to the new resolution. 
+     */
     public void scaleRootContents() {
 
         Pair<Integer, Integer> res = ViewStaticUtilities.getSelectedResolution();
 
-        this.scaleFactor = res.getX() / 800.0;
-
         this.root.setPrefSize(res.getX(), res.getY());
 
         this.root.getChildren().stream().forEach(e -> {
-            e.setScaleX(res.getX() / 800.0);
-            e.setScaleY(res.getY() / 450.0);
+            e.setScaleX(res.getX() / ViewStaticUtilities.getStandardResolutions().getX());
+            e.setScaleY(res.getY() / ViewStaticUtilities.getStandardResolutions().getY());
         });
         this.stage.sizeToScene();
         this.stage.centerOnScreen();
-    }
-
-    public double getScaleFacrot() {
-        return scaleFactor;
-    }
-    
-    public static SceneManager get() {
-        return singleton;
     }
 }

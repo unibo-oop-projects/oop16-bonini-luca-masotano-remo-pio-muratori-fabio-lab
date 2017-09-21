@@ -22,19 +22,20 @@ public class MainGUI extends Application {
     private Observable subject;
     private Stage stage;
     private Stack<ViewState> stateStack = new Stack<>();
+    private SceneManager sceneManager;
     private static boolean gameRunning;
     private static MainGUI singleton;
 
     @Override
     public void start(final Stage stage) throws Exception {
-        singleton = this;
+        setSingleton(this);
 
         this.stage = stage;
 
         this.subject = new Observable();
         this.subject.addObserver(new ClosureObserver());
 
-        SceneManager.get().init(stage);
+        sceneManager = new SceneManager(stage);
 
         this.pushState(new MenuState());
 
@@ -48,36 +49,39 @@ public class MainGUI extends Application {
      * Manage the change of the current state as well as the scene contents.
      * 
      * @param newState
-     *          the ViewState object to use as a strategy to modify scene, provide observers, handle key events
+     *            the ViewState object to use as a strategy to modify scene, provide
+     *            observers, handle key events
      */
     public void pushState(final ViewState newState) {
 
-        this.updateCurrentState(this.stateStack.isEmpty() ? Optional.empty() : Optional.of(this.stateStack.lastElement()), Optional.of(newState));
+        this.updateCurrentState(
+                this.stateStack.isEmpty() ? Optional.empty() : Optional.of(this.stateStack.lastElement()),
+                Optional.of(newState));
 
         newState.modifyStateStack(this.stateStack);
-        this.stateStack.lastElement().modifyScene(SceneManager.get());
+        this.stateStack.lastElement().modifyScene(this.sceneManager);
     }
 
     /**
-     * Remove the state at the top of the states stack, adapting both the scene contents and the current state references.
+     * Remove the state at the top of the states stack, adapting both the scene
+     * contents and the current state references.
      */
     public void popState() {
         if (this.stateStack.isEmpty()) {
             throw new IllegalStateException();
         }
 
-        this.updateCurrentState(Optional.of(this.stateStack.lastElement()), 
+        this.updateCurrentState(Optional.of(this.stateStack.lastElement()),
                 this.stateStack.size() == 1 ? Optional.empty() : Optional.of(stateStack.get(stateStack.size() - 2)));
 
         this.stateStack.pop();
-        SceneManager.get().popLayer();
+        this.sceneManager.popLayer();
     }
 
     /**
      * Getter of gameRunning.
      * 
-     * @return
-     *          true if there's a game "on hold"
+     * @return true if there's a game "on hold"
      */
     public boolean getGameRunning() {
         return gameRunning;
@@ -87,7 +91,7 @@ public class MainGUI extends Application {
      * Setter of gameRunning.
      * 
      * @param value
-     *          the value to set
+     *            the value to set
      */
     public static void setGameRunning(final boolean value) {
         gameRunning = value;
@@ -97,17 +101,18 @@ public class MainGUI extends Application {
      * Notify the Observable variable that an event occurred.
      * 
      * @param event
-     *          the specific ViewEvent event occurred
+     *            the specific ViewEvent event occurred
      */
     public void sendViewEvent(final Event event) {
         subject.notifyAll(event);
     }
 
     /**
-     * Used to receive calls from GameView to manage specific events of the game like "game over" or "room change".
+     * Used to receive calls from GameView to manage specific events of the game
+     * like "game over" or "room change".
      * 
      * @param string
-     *          the specific event identifier
+     *            the specific event identifier
      */
     public void receiveGameEvent(final String string) {
         if (string.equals("go")) {
@@ -128,29 +133,41 @@ public class MainGUI extends Application {
             });
             this.stage.getScene().setOnKeyReleased(e -> {
                 newState.get().handleKeyEvent(e);
-            }); 
+            });
         }
     }
 
     /**
+     * Resize the scene size by setting the scale property.
+     */
+    public void resizeScene() {
+        this.sceneManager.scaleRootContents();
+    }
+
+    /**
      * Starts the javafx main class.
+     * 
      * @param args
-     *          the optional args passed at the lauch of the application
+     *            the optional args passed at the lauch of the application
      */
     public static void initMainGUI(final Optional<String[]> args) {
         launch();
     }
 
     /**
-     * Getter of the singleton of this class; if the javafx thread is not already lauched a IllegalStateException is thrown.
+     * Getter of the singleton of this class; if the javafx thread is not already
+     * lauched a IllegalStateException is thrown.
      *
-     * @return
-     *          an istance of MainGUI
+     * @return an istance of MainGUI
      */
     public static MainGUI get() {
         if (Objects.isNull(singleton)) {
             throw new IllegalStateException("Class not initialized");
         }
         return singleton;
+    }
+
+    private static void setSingleton(final MainGUI value) {
+        singleton = value;
     }
 }

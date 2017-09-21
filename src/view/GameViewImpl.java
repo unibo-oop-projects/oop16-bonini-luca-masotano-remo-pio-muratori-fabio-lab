@@ -65,11 +65,6 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void setFPS(final int value) {
-        drawerReference.setInfo(value);
-    }
-
-    @Override
     public void setDrawerReference(final CanvasDrawer drawer) {
         this.drawerReference = drawer;
     }
