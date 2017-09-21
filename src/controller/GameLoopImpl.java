@@ -28,8 +28,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private static final int MSWAIT = 5;
     private long lastLoop;
     private int optimalTime;
-    private int lastFpsCounter;
-    private int fps;
     private boolean running;
     private Thread thread;
     private final GameModel gm;
@@ -82,16 +80,6 @@ public class GameLoopImpl implements GameLoop, Runnable {
             final long updateLength = now - lastLoop;
             lastLoop = now;
             final double delta = updateLength / ((double) SECONDNANO / 60);
-
-            lastFpsCounter += updateLength;
-            fps++;
-
-            if (lastFpsCounter >= SECONDNANO) {
-                final int temp = fps;
-                Platform.runLater(() -> ControllerImpl.get().getGameView().setFPS(temp));
-                lastFpsCounter = 0;
-                fps = 0;
-            }
 
             update(delta);
             render();
@@ -220,7 +208,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
     }
 
     private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
-        // check the presence of the same room in the map
+
         for (final Pair<Integer, Integer> elem : map.keySet()) {
             if (elem.equals(new Pair<Integer, Integer>(x, y))) {
                 return;

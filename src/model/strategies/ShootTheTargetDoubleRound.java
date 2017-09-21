@@ -17,22 +17,18 @@ public class ShootTheTargetDoubleRound implements ShootingType {
      * 
      */
     private static final long serialVersionUID = -7080545665198571334L;
-    private final double fireRate;
     private double limitfireRate;
-    private static final double RANGE = 750;
-    private static final double STEPS = 6;
 
     /**
-     * @param fireRate
-     *            Rate of fire
+     *
      */
-    public ShootTheTargetDoubleRound(final double fireRate) {
-        this.fireRate = fireRate;
+    public ShootTheTargetDoubleRound() {
         limitfireRate = 1;
     }
 
     @Override
-    public Collection<Bullet> shoot(final Hitbox from, final double delta) {
+    public Collection<Bullet> shoot(final Hitbox from, final double delta, final double fireRate, final double damage,
+            final double range, final double steps) {
         final Collection<Bullet> cb = new ArrayList<>();
 
         if (this.limitfireRate <= 0) {
@@ -40,12 +36,12 @@ public class ShootTheTargetDoubleRound implements ShootingType {
             final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerPosition().getX() - from.getX(),
                     -(ModelVariables.getPlayerPosition().getY() - from.getY())));
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(angle - 10),
-                    RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(angle),
-                    RANGE));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), STEPS, 1, new BulletMovement(angle + 10),
-                    RANGE));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle - 10),
+                    range));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle),
+                    range));
+            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle + 10),
+                    range));
 
         } else {
             this.limitfireRate -= delta;
