@@ -55,8 +55,10 @@ public final class Enemies {
     private static Enemy getTurret() {
         final Hitbox position = getRandomPosition();
         final EnemyType e = EnemyType.TURRET;
-        return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()), e.getSteps(), e.getDamage(),
-                e.getLife(), new StandardAI(new Stactionary(), new ShootTheTarget(e.getFireRate())));
+        final BulletType b = BulletType.BULLET_TURRET;
+        return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()),
+                new StandardAI(new Stactionary(), new ShootTheTarget()), e.getSteps(), e.getDamage(),
+                e.getLife(), e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
     }
 
     /**
@@ -66,8 +68,10 @@ public final class Enemies {
     private static Enemy getTank() {
         final Hitbox position = getRandomPosition();
         final EnemyType e = EnemyType.TANK;
-        return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()), e.getSteps(), e.getDamage(),
-                e.getLife(), new StandardAI(new RandomMovement(90), new ShootCross(e.getFireRate())));
+        final BulletType b = BulletType.BULLET_TANK;
+        return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()),
+                new StandardAI(new RandomMovement(90), new ShootCross()), e.getSteps(), e.getDamage(),
+                e.getLife(), e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
     }
 
     /**
@@ -79,8 +83,14 @@ public final class Enemies {
         final double x = position.getX() + position.getWidth() / 2;
         final double y = position.getY() + position.getHeight() / 2;
         final EnemyType e = EnemyType.BOSS;
-        return new Enemy(new HitboxCircle(x, y, e.getRadius()), e.getSteps(), e.getDamage(),
-                e.getLife(), new BossAI());
+        final BulletType b = BulletType.BULLET_BOSS;
+
+        return new Enemy(new HitboxCircle(x, y, e.getRadius()), new BossAI(), e.getSteps(), e.getDamage(), e.getLife(),
+                e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
+        /*
+         * return new Enemy(new HitboxCircle(x, y, e.getRadius()), e.getSteps(),
+         * e.getDamage(), e.getLife(), new BossAI());
+         */
     }
 
 }
