@@ -58,7 +58,7 @@ public interface Controller {
     Set<Direction> getObserverMovements();
 
     /**
-     * @return a direction where the bullet will go or an optional.empty
+     * @return a set of player's shoot directions
      */
     Set<Direction> getObserverShoot();
 
@@ -92,7 +92,7 @@ public interface Controller {
     void removeShoots(Direction d);
 
     /**
-     * @return true if exists a saved game
+     * @return if exists a saved game returns true otherwise false
      */
     boolean isASavedGame();
 

@@ -29,7 +29,7 @@ public final class Enemies {
      *            The type of enemy you want.
      * @return The enemy associated with the EnemyType
      */
-    public static Enemy getEnemy(final EnemyType e) {
+    public static Enemy getEnemy(final CharacterType e) {
         switch (e) {
         case TURRET:
             return getTurret();
@@ -54,7 +54,7 @@ public final class Enemies {
      */
     private static Enemy getTurret() {
         final Hitbox position = getRandomPosition();
-        final EnemyType e = EnemyType.TURRET;
+        final CharacterType e = CharacterType.TURRET;
         final BulletType b = BulletType.BULLET_TURRET;
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()),
                 new StandardAI(new Stactionary(), new ShootTheTarget()), e.getSteps(), e.getDamage(),
@@ -67,7 +67,7 @@ public final class Enemies {
      */
     private static Enemy getTank() {
         final Hitbox position = getRandomPosition();
-        final EnemyType e = EnemyType.TANK;
+        final CharacterType e = CharacterType.TANK;
         final BulletType b = BulletType.BULLET_TANK;
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()),
                 new StandardAI(new RandomMovement(90), new ShootCross()), e.getSteps(), e.getDamage(),
@@ -82,7 +82,7 @@ public final class Enemies {
         final HitboxRectangle position = StandardRoom.getRoomSpace();
         final double x = position.getX() + position.getWidth() / 2;
         final double y = position.getY() + position.getHeight() / 2;
-        final EnemyType e = EnemyType.BOSS;
+        final CharacterType e = CharacterType.BOSS;
         final BulletType b = BulletType.BULLET_BOSS;
 
         return new Enemy(new HitboxCircle(x, y, e.getRadius()), new BossAI(), e.getSteps(), e.getDamage(), e.getLife(),

@@ -1,6 +1,8 @@
 package model.strategies;
 
 import model.utils.Collisions;
+import model.utils.ModelVariables;
+
 import model.Direction;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
@@ -20,10 +22,12 @@ public class RandomMovement implements MovementStrategy {
     private BulletMovement bm;
     private final double changeRate;
     private double limitChangeRate;
+    private boolean res = false;
 
     /**
      * 
-     * @param changeRate The change rate
+     * @param changeRate
+     *            The change rate
      */
     public RandomMovement(final double changeRate) {
         this.changeRate = changeRate;
@@ -32,7 +36,16 @@ public class RandomMovement implements MovementStrategy {
 
     @Override
     public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
-        if (this.limitChangeRate <= 0 || Collisions.checkBoundaryCollision(h)) {
+        res = false;
+        ModelVariables.getEnemies().forEach(t -> {
+            if (!Collisions.entityCollision(h, t.getHitbox()).isEmpty() && !t.getHitbox().equals(h) && !res) {
+                res = true;
+            }
+        });
+        if (!res) {
+            res = !Collisions.entityCollision(h, ModelVariables.getPlayerPosition()).isEmpty();
+        }
+        if (this.limitChangeRate <= 0 || Collisions.checkBoundaryCollision(h) || res) {
             final Direction d = Direction.getRandomDirections().get(0);
             bm = new BulletMovement(d.getAngle());
             this.limitChangeRate = changeRate;

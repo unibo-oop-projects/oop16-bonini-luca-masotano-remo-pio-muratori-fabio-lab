@@ -17,6 +17,7 @@ public abstract class Character extends MovableEntity {
      * 
      */
     private static final long serialVersionUID = 1371676753424457720L;
+    private static final double MINDAMAGE = 1;
     private double life;
     private final double knockbackDelay;
     private final AI ai;
@@ -24,25 +25,33 @@ public abstract class Character extends MovableEntity {
     private double fireRate;
     private double bulletDamage;
     private double bulletRange;
-    private double bulletSteps;
+    private final double bulletSteps;
 
     /**
      * 
      * @param h
-     *            The HitboxCircle of this entity.
+     *            The HitboxCircle of this character.
      * @param ai
      *            The AI chosen for this character.
      * @param steps
      *            The number of steps performed during the movement. Represents
-     *            the speed of this entity.
+     *            the speed of this character.
      * @param collisionDamage
-     *            The damage made by this entity on collision with other
+     *            The damage made by this character on collision with other
      *            entities.
      * @param life
-     *            The health of this enemy.
+     *            The health of this character.
      * @param knockBackDelay
      *            The time where the character is invulnerable, after that it is
      *            has been damaged.
+     * @param fireRate
+     *            The fire rate of this character
+     * @param bulletDamage
+     *            The damage made by bullets shot by this character.
+     * @param bulletRange
+     *            The range made by bullets shot by this character.
+     * @param bulletSteps
+     *            The speed of the bullets shot by this character.
      */
     public Character(final HitboxCircle h, final AI ai, final double steps, final double collisionDamage,
             final double life, final double knockBackDelay, final double fireRate, final double bulletDamage,
@@ -75,14 +84,28 @@ public abstract class Character extends MovableEntity {
         return ai.shoot(super.getHitbox(), delta, this.fireRate, this.bulletDamage, this.bulletRange, this.bulletSteps);
     }
 
+    /**
+     * Getter for the limit knockback delay.
+     * 
+     * @return The knockbackDelay
+     */
     public double getLimitKnockbackDelay() {
         return limitKnockbackDelay;
     }
 
+    /**
+     * Decrement the value of the knockback delay by delta.
+     * 
+     * @param delta
+     *            The delta of time.
+     */
     protected void decrementKnockbackDelay(final double delta) {
         this.limitKnockbackDelay -= delta;
     }
 
+    /**
+     * Reset the knockback delay to its original value.
+     */
     protected void resetKnockbackDelay() {
         this.limitKnockbackDelay = knockbackDelay;
     }
@@ -100,6 +123,12 @@ public abstract class Character extends MovableEntity {
         }
     }
 
+    /**
+     * Modify a property of character based on the item provided.
+     * 
+     * @param item
+     *            The item picked up.
+     */
     public void pickUpItem(final Item item) {
         final Property p = item.getProperty();
 
@@ -120,6 +149,13 @@ public abstract class Character extends MovableEntity {
             break;
 
         }
+
+        if (this.bulletDamage < MINDAMAGE) {
+            this.bulletDamage = MINDAMAGE;
+        }
+        if (this.life < 0) {
+            this.life = 0;
+        }
     }
 
     /**
@@ -131,6 +167,11 @@ public abstract class Character extends MovableEntity {
         return life;
     }
 
+    /**
+     * Getter for the knockback delay.
+     * 
+     * @return the value of the knockback delay.
+     */
     public double getKnockbackDelay() {
         return knockbackDelay;
     }

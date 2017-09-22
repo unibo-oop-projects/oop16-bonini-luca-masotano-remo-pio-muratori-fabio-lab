@@ -19,18 +19,29 @@ public class Player extends Character {
      * The constructor of the class Enemy.
      * 
      * @param h
-     *            The HitboxCircle of this entity. Movable entities have only
+     *            The HitboxCircle of the player. Movable entities have only
      *            HitboxCircle.
      * @param steps
      *            The number of steps performed during the movement. Represents
-     *            the speed of this entity.
+     *            the speed of the player.
      * @param collisionDamage
-     *            The damage made by this entity on collision with other
+     *            The damage made by the player on collision with other
      *            entities.
      * @param life
-     *            The health of this enemy.
+     *            The health of the player.
      * @param ai
-     *            The AI chosen for this enemy.
+     *            The AI chosen for the player.
+     * @param knockBackDelay
+     *            The time where the player is invulnerable, after that it has
+     *            been damaged.
+     * @param fireRate
+     *            The fire rate of the player
+     * @param bulletDamage
+     *            The damage made by bullets shot by the player.
+     * @param bulletRange
+     *            The range made by bullets shot by the player.
+     * @param bulletSteps
+     *            The speed of the bullets shot by the player.
      */
     public Player(final HitboxCircle h, final AI ai, final double steps, final double collisionDamage,
             final double life, final double knockBackDelay, final double fireRate, final double bulletDamage,

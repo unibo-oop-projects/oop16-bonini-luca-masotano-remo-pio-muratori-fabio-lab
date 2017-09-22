@@ -23,11 +23,6 @@ public interface ModelWrapper {
     ImageID getImg();
 
     /**
-     * @return true if the object is a circle
-     */
-    boolean isCircle();
-
-    /**
      * @return the object's height
      */
     double getHeight();

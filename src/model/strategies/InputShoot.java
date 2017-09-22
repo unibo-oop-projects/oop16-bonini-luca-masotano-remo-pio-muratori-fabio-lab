@@ -20,15 +20,12 @@ public class InputShoot implements ShootingType {
      * 
      */
     private static final long serialVersionUID = 5877810118595591688L;
-    private final double fireRate;
     private double limitFireRate;
 
     /**
      * Constructs a new InputShoot.
-     * @param fireRate The fire rate.
      */
-    public InputShoot(final double fireRate) {
-        this.fireRate = fireRate;
+    public InputShoot() {
         this.limitFireRate = 1;
     }
 
