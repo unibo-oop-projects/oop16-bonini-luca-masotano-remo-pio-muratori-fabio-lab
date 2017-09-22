@@ -14,7 +14,6 @@ public class ModelWrapperImpl implements ModelWrapper {
     private final double width;
     private final double height;
     private final ImageID img;
-    private final boolean circle;
 
     /**
      * @param circle
@@ -28,7 +27,6 @@ public class ModelWrapperImpl implements ModelWrapper {
         this.y = circle.getY();
         this.width = circle.getRadius() * 2;
         this.height = circle.getRadius() * 2;
-        this.circle = true;
         this.img = img;
     }
 
@@ -44,7 +42,6 @@ public class ModelWrapperImpl implements ModelWrapper {
         this.y = rectangle.getY();
         this.width = rectangle.getWidth();
         this.height = rectangle.getHeight();
-        this.circle = false;
         this.img = img;
     }
 
@@ -64,12 +61,6 @@ public class ModelWrapperImpl implements ModelWrapper {
     public ImageID getImg() {
 
         return img;
-    }
-
-    @Override
-    public boolean isCircle() {
-
-        return circle;
     }
 
     @Override
