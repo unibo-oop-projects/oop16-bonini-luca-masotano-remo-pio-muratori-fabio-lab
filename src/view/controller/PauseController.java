@@ -32,7 +32,6 @@ public class PauseController extends AbstractControllerFXML {
 
     protected void postInitialize() {
         super.setButtonNotification(Arrays.asList(continueButton, exitButton), "PAUSE");
-        super.fadeAnimation(pauseRoot, 0, 1);
     }
 
     @Override

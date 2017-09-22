@@ -29,6 +29,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
     @FXML
     protected void initialize() {
         this.fadeAnimation(this.getRoot(), 0, 1);
+        this.postInitialize();
     }
 
     public void setButtonNotification(List<Button> sceneButtons, String sceneName) {

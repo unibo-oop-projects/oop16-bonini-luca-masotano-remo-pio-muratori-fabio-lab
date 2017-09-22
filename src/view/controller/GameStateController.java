@@ -30,7 +30,7 @@ public class GameStateController extends AbstractControllerFXML {
         return gameRoot;
     }
 
-    public void resizeMap(boolean magnify) {
+    public void resizeMap(final boolean magnify) {
         if (magnify) {
             mapCanvas.setWidth(MAXIMIZED_MAP_WIDTH);
             mapCanvas.setHeight(MAXIMIZED_MAP_WIDTH);
@@ -40,7 +40,6 @@ public class GameStateController extends AbstractControllerFXML {
             mapCanvas.setHeight(MINIMIZED_MAP_WIDTH);
             mapCanvas.setOpacity(0.5);
         }
-
         drawer.draw();
     }
 }

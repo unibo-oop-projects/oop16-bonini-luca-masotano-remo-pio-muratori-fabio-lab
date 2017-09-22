@@ -53,7 +53,6 @@ public class OptionsController extends AbstractControllerFXML {
     }
 
     protected void postInitialize() {
-        super.fadeAnimation(this.optionsRoot, 0, 1);
         resolutionComboBox.setValue(ViewStaticUtilities.getSelectedResolution().getX() + "x" + ViewStaticUtilities.getSelectedResolution().getY());
         fpsComboBox.setValue(ViewStaticUtilities.getSelectedFPS() + "");
         godModeCheckBox.setSelected(ViewStaticUtilities.getGodMode());
