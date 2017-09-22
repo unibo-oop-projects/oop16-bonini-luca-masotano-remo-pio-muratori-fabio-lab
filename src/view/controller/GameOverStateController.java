@@ -15,7 +15,7 @@ public class GameOverStateController extends AbstractControllerFXML {
 
     @FXML
     private void exitButtonPressed(final ActionEvent event) {
-        MainGUI.get().pushState(new MenuState());
+        super.closeAnimation(() -> MainGUI.get().pushState(new MenuState()));
     }
 
     @Override

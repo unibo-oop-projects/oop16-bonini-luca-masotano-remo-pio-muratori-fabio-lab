@@ -8,6 +8,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
+import view.state.MenuState;
 
 public class CreditsStateController extends AbstractControllerFXML {
 
@@ -18,7 +19,7 @@ public class CreditsStateController extends AbstractControllerFXML {
 
     @FXML
     private void backButtonPressed(final ActionEvent event) {
-        MainGUI.get().popState();
+        super.closeAnimation(() -> MainGUI.get().popState());
     }
 
     @Override

@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
 <FlowPane id="darkGlassPane" fx:id="optionsRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.OptionsController">
 	<children>
@@ -23,7 +24,7 @@
       				<GridPane id="windowContent" alignment="CENTER" hgap="5.0" vgap="5.0" BorderPane.alignment="CENTER">
       					<columnConstraints>
       						<ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" />
-      						<ColumnConstraints halignment="LEFT" />
+      						<ColumnConstraints halignment="CENTER" />
       					</columnConstraints>
       					<rowConstraints>
       						<RowConstraints vgrow="SOMETIMES" />
@@ -68,12 +69,12 @@
       				</GridPane>
 			</center>
 			<bottom>
-            <FlowPane id="windowFooter" alignment="CENTER" prefWrapLength="0.0" BorderPane.alignment="CENTER">
+            <VBox id="windowFooter" alignment="CENTER" BorderPane.alignment="CENTER">
                <children>
       				<Button fx:id="applyButton" mnemonicParsing="false" onAction="#applyButtonPressed" text="Apply" />
                   <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitButtonPressed" text="Exit" />
                </children>
-            </FlowPane>
+            </VBox>
 			</bottom>
 		</BorderPane>
 	</children>

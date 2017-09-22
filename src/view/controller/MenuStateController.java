@@ -7,11 +7,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
+import util.ResourceLoader.FxmlID;
 import view.MainGUI;
-import view.state.CreditsState;
 import view.state.GameState;
-import view.state.HelpState;
-import view.state.OptionsState;
+import view.state.WindowState;
 
 /**
  * Dedicated MenuState controller which mainly provides a first event handling for input events.
@@ -32,12 +31,12 @@ public class MenuStateController extends AbstractControllerFXML {
 
     @FXML
     void creditsButtonPressed(final ActionEvent event) {
-        MainGUI.get().pushState(new CreditsState());
+        MainGUI.get().pushState(new WindowState(FxmlID.CREDITS));
     }
 
     @FXML
     void helpButtonPressed(final ActionEvent event) {
-        MainGUI.get().pushState(new HelpState());
+        MainGUI.get().pushState(new WindowState(FxmlID.HELP));
     }
 
     @FXML
@@ -52,12 +51,11 @@ public class MenuStateController extends AbstractControllerFXML {
 
     @FXML
     void optionsButtonPressed(final ActionEvent event) {
-        MainGUI.get().pushState(new OptionsState());
+        MainGUI.get().pushState(new WindowState(FxmlID.OPTIONS));
     }
 
-    @FXML
-    void initialize() {
-        super.setButtonCommonBehaviour(Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
+    protected void postInitialize() {
+        super.setButtonNotification(Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
         this.loadGame.setDisable(!MainGUI.get().getGameRunning());
     }
 

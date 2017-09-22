@@ -1,10 +1,12 @@
 package view.controller;
 
+import java.util.Arrays;
 import java.util.List;
 
 import controller.event.ButtonEventImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Region;
@@ -14,14 +16,22 @@ import view.MainGUI;
 public abstract class AbstractControllerFXML implements ControllerFXML {
 
     private static final int STD_TRANSITION_TIME = 300;
-    private static final int FAST_TRANSITION_TIME = 50;
-    private static final int SLOW_TRANSITION_TIME = 50;
     private FadeTransition transition;
 
     @Override
     public abstract Region getRoot();
 
-    public void setButtonCommonBehaviour(List<Button> sceneButtons, String sceneName) {
+    @Override
+    public void closeAnimation(final Runnable action) {
+        this.fadeAnimation(this.getRoot(), 1, 0, action);
+    }
+
+    @FXML
+    protected void initialize() {
+        this.fadeAnimation(this.getRoot(), 0, 1);
+    }
+
+    public void setButtonNotification(List<Button> sceneButtons, String sceneName) {
         this.getRoot().addEventFilter(ActionEvent.ACTION, e -> {
             sceneButtons.stream().forEach(e2 -> {
                 if (e2.equals(e.getTarget())) {
@@ -46,5 +56,9 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         transition.setOnFinished(e -> {
             r.run();
         });
+    }
+
+    protected void postInitialize() {
+
     }
 }

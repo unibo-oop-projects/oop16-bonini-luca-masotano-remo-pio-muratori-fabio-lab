@@ -22,19 +22,16 @@ public class PauseController extends AbstractControllerFXML {
 
     @FXML
     private void continueButtonPressed(final ActionEvent event) {
-        super.fadeAnimation(pauseRoot, 1, 0,
-                () -> MainGUI.get().popState());
+        super.closeAnimation(() -> MainGUI.get().popState());
     }
 
     @FXML
     private void exitButtonPressed(final ActionEvent event) {
-        super.fadeAnimation(pauseRoot, 1, 0, 
-                () -> MainGUI.get().pushState(new MenuState()));
+        super.closeAnimation(() ->  MainGUI.get().pushState(new MenuState()));
     }
 
-    @FXML
-    private void initialize() {
-        super.setButtonCommonBehaviour(Arrays.asList(continueButton, exitButton), "PAUSE");
+    protected void postInitialize() {
+        super.setButtonNotification(Arrays.asList(continueButton, exitButton), "PAUSE");
         super.fadeAnimation(pauseRoot, 0, 1);
     }
 

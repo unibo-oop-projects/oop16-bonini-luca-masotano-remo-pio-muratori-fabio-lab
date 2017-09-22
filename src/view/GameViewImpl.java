@@ -6,7 +6,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 import controller.ModelWrapper;
-import javafx.application.Platform;
 import util.ImageLoader.ImageID;
 import util.Pair;
 import view.render.CanvasDrawer;
@@ -46,7 +45,7 @@ public final class GameViewImpl implements GameView {
     @Override
     public void setDynamicCollection(final List<ModelWrapper> collection) {
         drawerReference.setDynamicCollection(collection);
-        Platform.runLater(() -> drawerReference.draw());
+        drawerReference.draw();
     }
 
     @Override

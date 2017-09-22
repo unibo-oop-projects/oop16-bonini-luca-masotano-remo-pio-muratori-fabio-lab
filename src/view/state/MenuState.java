@@ -8,14 +8,13 @@ import controller.ButtonObserver;
 import controller.Observer;
 import util.ResourceLoader;
 import util.ResourceLoader.FxmlID;
-import view.controller.MenuStateController;
 
 /**
  * The first scene used by the stage.
  */
 public final class MenuState extends PrimaryState {
 
-    private List<Observer> menuObservers = new ArrayList<>(Arrays.asList(new ButtonObserver()));
+    private final List<Observer> menuObservers = new ArrayList<>(Arrays.asList(new ButtonObserver()));
 
     /**
      * Set the parent contents.
@@ -31,6 +30,6 @@ public final class MenuState extends PrimaryState {
 
     @Override
     protected void exitState() {
-        System.out.println("ARE u sure?");
+        
     }
 }

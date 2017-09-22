@@ -9,10 +9,12 @@ import controller.event.Event;
 import controller.event.StandardEvent;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-import view.state.GameOverState;
+import util.ResourceLoader.FxmlID;
 import view.state.MenuState;
 import view.state.ViewState;
+import view.state.WindowState;
 
 /**
  * Used to initialize the view, providing useful methods to over view classes.
@@ -116,24 +118,18 @@ public class MainGUI extends Application {
      */
     public void receiveGameEvent(final String string) {
         if (string.equals("go")) {
-            Platform.runLater(() -> this.pushState(new GameOverState()));
+            Platform.runLater(() -> this.pushState(new WindowState(FxmlID.GAME_OVER)));
         }
     }
 
     private void updateCurrentState(final Optional<ViewState> oldState, final Optional<ViewState> newState) {
         if (oldState.isPresent()) {
             oldState.get().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
+            this.stage.getScene().removeEventHandler(KeyEvent.ANY, oldState.get().handleKeyEvent());
         }
         if (newState.isPresent()) {
-
             newState.get().getObservers().stream().forEach(e -> this.subject.addObserver(e));
-
-            this.stage.getScene().setOnKeyPressed(e -> {
-                newState.get().handleKeyEvent(e);
-            });
-            this.stage.getScene().setOnKeyReleased(e -> {
-                newState.get().handleKeyEvent(e);
-            });
+            this.stage.getScene().addEventHandler(KeyEvent.ANY, newState.get().handleKeyEvent());
         }
     }
 

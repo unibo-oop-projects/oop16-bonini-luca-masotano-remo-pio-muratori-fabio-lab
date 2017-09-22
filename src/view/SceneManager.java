@@ -86,8 +86,8 @@ public class SceneManager {
         this.root.setPrefSize(res.getX(), res.getY());
 
         this.root.getChildren().stream().forEach(e -> {
-            e.setScaleX(res.getX() / ViewStaticUtilities.getStandardResolutions().getX());
-            e.setScaleY(res.getY() / ViewStaticUtilities.getStandardResolutions().getY());
+            e.setScaleX(res.getX() / (double) ViewStaticUtilities.getStandardResolution().getX());
+            e.setScaleY(res.getY() / (double) ViewStaticUtilities.getStandardResolution().getY());
         });
         this.stage.sizeToScene();
         this.stage.centerOnScreen();

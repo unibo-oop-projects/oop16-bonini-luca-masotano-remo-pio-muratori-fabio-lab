@@ -23,7 +23,7 @@ public class WindowState implements ViewState {
         this.controller = ResourceLoader.get().loadFXML(controllerIdentifier);
         this.commonWindowKeyHandler = event -> {
             if (event.getCode().equals(KeyCode.ESCAPE) && event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-                this.controller.handleClosureState(() -> MainGUI.get().popState());
+                this.controller.closeAnimation(() -> MainGUI.get().popState());
             }
 
             this.specificWindowKeyHandler(event);

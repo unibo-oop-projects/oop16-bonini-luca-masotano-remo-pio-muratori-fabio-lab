@@ -7,7 +7,6 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.TextFlow?>
 
 <FlowPane id="darkGlassPane" fx:id="helpRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.HelpStateController">
    <children>
@@ -25,9 +24,26 @@
                   <Insets />
                </BorderPane.margin>
                <children>
-                  <TextFlow fx:id="movementTextFlow" prefWidth="160.0" textAlignment="CENTER" />
-                  <TextFlow fx:id="shootingTextFlow" prefWidth="160.0" textAlignment="CENTER" />
-                  <TextFlow fx:id="goalTextFlow" prefWidth="160.0" textAlignment="CENTER" />
+                  <VBox id="sector" alignment="CENTER" prefWidth="160.0">
+                     <children>
+                        <Label id="subTitle" text="How to move?" textAlignment="CENTER" />
+                        <Label id="sentence" text="Use W, A, S, D to move in the room." textAlignment="CENTER" wrapText="true" />
+                        <Label id="sentence" text="Dodge enemies attacks to survive, you are not immortal." textAlignment="CENTER" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox id="sector" alignment="CENTER" prefWidth="160.0">
+                     <children>
+                        <Label id="subTitle" text="How to survive?" textAlignment="CENTER" />
+                        <Label id="sentence" text="Use ARROW KEYS to attack enemies." textAlignment="CENTER" wrapText="true" />
+                        <Label id="sentence" text="Kill each enemy you meet to advance in your adventure." textAlignment="CENTER" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox id="sector" alignment="CENTER" prefWidth="160.0">
+                     <children>
+                        <Label id="subTitle" text="How to win?" textAlignment="CENTER" />
+                        <Label id="sentence" text="Explore the dungeon, find useful objects and then kill the dungeon boss." textAlignment="CENTER" wrapText="true" />
+                     </children>
+                  </VBox>
                </children>
             </HBox>
          </center>
@@ -37,7 +53,6 @@
                   <Insets />
                </BorderPane.margin>
                <children>
-                  <Button fx:id="moreButton" mnemonicParsing="false" onAction="#moreButtonPressed" text="tell me more!!!" />
                   <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonPressed" text="Back" />
                </children>
             </VBox>

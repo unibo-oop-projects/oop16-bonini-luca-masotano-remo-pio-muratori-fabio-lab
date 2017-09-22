@@ -4,10 +4,10 @@ import util.Pair;
 
 public final class ViewStaticUtilities {
     private static final int STD_FPS_VALUE = 60;
-    private static final Pair<Integer, Integer> STD_RESOUTION_VALUE = new Pair<Integer, Integer>(800, 450);
+    private static final Pair<Integer, Integer> STD_RESOLUTION_VALUE = new Pair<Integer, Integer>(800, 450);
 
     private static int selectedFPS = STD_FPS_VALUE;
-    private static Pair<Integer, Integer> selectedResolution = STD_RESOUTION_VALUE;
+    private static Pair<Integer, Integer> selectedResolution = STD_RESOLUTION_VALUE;
 
     private static boolean godMode;
 
@@ -20,8 +20,8 @@ public final class ViewStaticUtilities {
         return selectedFPS;
     }
 
-    public static Pair<Integer, Integer> getStandardResolutions() {
-        return STD_RESOUTION_VALUE;
+    public static Pair<Integer, Integer> getStandardResolution() {
+        return STD_RESOLUTION_VALUE;
     }
 
 

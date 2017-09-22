@@ -2,7 +2,6 @@ package view.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
 import view.GameViewImpl;
@@ -14,14 +13,14 @@ import view.render.CanvasDrawerImpl;
  */
 public class GameStateController extends AbstractControllerFXML {
 
+    private static final int MAXIMIZED_MAP_WIDTH = 200;
+    private static final int MINIMIZED_MAP_WIDTH = 100;
     @FXML private FlowPane gameRoot;
     @FXML private Canvas roomCanvas;
     @FXML private Canvas mapCanvas;
-
     private CanvasDrawer drawer;
 
-    @FXML
-    private void initialize() {
+    protected void postInitialize() {
         drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas);
         GameViewImpl.get().setDrawerReference(drawer);
     }
@@ -33,12 +32,12 @@ public class GameStateController extends AbstractControllerFXML {
 
     public void resizeMap(boolean magnify) {
         if (magnify) {
-            mapCanvas.setWidth(200);
-            mapCanvas.setHeight(200);
+            mapCanvas.setWidth(MAXIMIZED_MAP_WIDTH);
+            mapCanvas.setHeight(MAXIMIZED_MAP_WIDTH);
             mapCanvas.setOpacity(1);
         } else {
-            mapCanvas.setWidth(100);
-            mapCanvas.setHeight(100);
+            mapCanvas.setWidth(MINIMIZED_MAP_WIDTH);
+            mapCanvas.setHeight(MINIMIZED_MAP_WIDTH);
             mapCanvas.setOpacity(0.5);
         }
 

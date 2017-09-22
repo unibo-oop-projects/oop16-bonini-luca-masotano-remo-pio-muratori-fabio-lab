@@ -8,36 +8,38 @@ import util.ImageLoader.ImageID;
 import util.Pair;
 
 /**
- * 
+ * Class used to draw model contents in a canvas.
  */
 public interface CanvasDrawer {
 
     /**
-     * Draw on canvas model contents.
+     * Draw on canvas objects previously setted.
      */
     void draw();
 
     /**
-     * Setter of the variable staticCollections; here are contained all the "unmovable" objects of a room like doors and walls.
+     * Setter of the variable staticCollections; here are contained all the
+     * "unmovable" objects of a room like doors and walls.
      * 
      * @param collection
-     *          a collection of ModelWrapper objects
+     *            a collection of ModelWrapper objects
      */
     void setStaticCollection(List<ModelWrapper> collection);
 
     /**
-     * Setter of the variable dynamicCollections; here are contained all the movable objects of a room like player, enemies and bullets.
+     * Setter of the variable dynamicCollections; here are contained all the
+     * "movable" objects of a room like player, enemies and bullets.
      * 
      * @param collection
-     *          a collection of ModelWrapper objects
+     *            a collection of ModelWrapper objects
      */
     void setDynamicCollection(List<ModelWrapper> collection);
 
     /**
-     * Setter of the model.Map variable needed to render the game map.
+     * Setter of a representation of the model map variable.
      * 
      * @param world
-     *          the model map variable
+     *            the model map variable
      */
     void setMap(Map<Pair<Integer, Integer>, ImageID> world);
 
@@ -45,7 +47,7 @@ public interface CanvasDrawer {
      * Setter of the player life variable.
      * 
      * @param life
-     *          the model player life
+     *            the model player life
      */
     void setPlayerLife(double life);
 }
