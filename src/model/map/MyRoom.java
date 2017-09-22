@@ -50,10 +50,21 @@ public class MyRoom implements Serializable {
         this(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
     }
 
-    public void addAllItems(Collection<Item> items) {
+    /**
+     * Add all the spawned item to this room.
+     * 
+     * @param items
+     *            A collection of items to add to this room.
+     */
+    public void addAllItems(final Collection<Item> items) {
         this.items.addAll(items);
     }
 
+    /**
+     * Getter for the items contained in this room.
+     * 
+     * @return A collection of items.
+     */
     public Collection<Item> gestAllItems() {
         return this.items;
     }

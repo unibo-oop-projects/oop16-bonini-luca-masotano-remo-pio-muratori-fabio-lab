@@ -9,7 +9,7 @@ import java.util.Random;
 import model.Direction;
 import model.entities.Enemies;
 import model.entities.Enemy;
-import model.entities.EnemyType;
+import model.entities.CharacterType;
 import model.hitbox.Hitbox;
 
 /**
@@ -95,7 +95,6 @@ public class Map implements Serializable {
 
         for (int i = 0; i < roomCreated; i++) {
             m = gameMap.get(i);
-            System.out.println("Generation of Room " + i);
 
             /* Generation of doors */
             /* Between 0 and 3 (inclusive) */
@@ -103,14 +102,12 @@ public class Map implements Serializable {
             /* Can return duplicate values */
             doors = Direction.getRandomDirections();
             doors.removeAll(m.getDoors());
-            System.out.println("Generation of Room " + i + ", doors: " + doors);
             if (maxDoors > 4 - m.getDoors().size()) {
                 maxDoors = 4 - m.getDoors().size();
             }
-            System.out.println("Generation of Room " + i + ", maxdoors: " + maxDoors);
+
             for (int j = 0; j < maxDoors; j++) {
                 d = doors.get(j);
-                System.out.println("Created door " + d);
 
                 final Hitbox h = position.get(gameMap.indexOf(m));
                 MyRoom m2 = new MyRoom();
@@ -121,7 +118,7 @@ public class Map implements Serializable {
                     /* Generation of enemies */
                     maxEnemies = 1 + renemies.nextInt(maxEnemiesGeneratedPerRoom);
                     for (int k = 0; k < maxEnemies; k++) {
-                        e.add(Enemies.getEnemy(EnemyType.getRandomEnemy()));
+                        e.add(Enemies.getEnemy(CharacterType.getRandomEnemy()));
                     }
                     m.addDoors(d);
                     position.add(positionOf(h, d));
@@ -132,7 +129,6 @@ public class Map implements Serializable {
                     m.addConnection(gameMap.indexOf(m2));
                     roomCreated++;
                     e.clear();
-                    System.out.println("Added Room " + gameMap.indexOf(m2) + " at door " + d);
 
                 } else if (!m.getDoors().contains(d) && position.contains(positionOf(h, d))) {
                     // The actual room doesn't have this door yet and this
@@ -150,7 +146,7 @@ public class Map implements Serializable {
         m.getEnemies().clear();
 
         bossRoom = roomCreated - 1;
-        m.getEnemies().add(Enemies.getEnemy(EnemyType.BOSS));
+        m.getEnemies().add(Enemies.getEnemy(CharacterType.BOSS));
 
         position.clear();
     }

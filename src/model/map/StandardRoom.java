@@ -11,7 +11,7 @@ import model.hitbox.HitboxRectangle;
 
 /**
  * 
- * @author User
+ * An utility class that contain all the doors and walls of all rooms.
  *
  */
 public final class StandardRoom {
@@ -46,17 +46,25 @@ public final class StandardRoom {
     }
 
     /**
-     * 
-     * @return An instance of this class.
+     * Getter for the instance of this class.
+     * @return The instance of this class.
      */
     public static StandardRoom getStandardRoom() {
         return SR;
     }
 
+    /**
+     * Getter for the width of rooms.
+     * @return The standard width of all rooms.
+     */
     public static double getWidth() {
         return WIDTH;
     }
 
+    /**
+     * Getter for the height of rooms.
+     * @return The standard height of all rooms.
+     */
     public static double getHeight() {
         return HEIGHT;
     }
@@ -77,7 +85,7 @@ public final class StandardRoom {
      *            The direction of the door.
      * @return The HitboxRectangle of the door.
      */
-    public static HitboxRectangle getDoor(Direction d) {
+    public static HitboxRectangle getDoor(final Direction d) {
         switch (d) {
         case UP:
             return DOORS.get(0);

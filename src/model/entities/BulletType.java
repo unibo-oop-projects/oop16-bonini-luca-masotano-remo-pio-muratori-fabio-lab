@@ -1,8 +1,31 @@
 package model.entities;
 
+/**
+ * 
+ * Defines all the types of bullets in the game.
+ *
+ */
 public enum BulletType {
 
-    BULLET_PLAYER(1, 800, 11), BULLET_TURRET(1, 800, 8), BULLET_TANK(1, 800, 6), BULLET_BOSS(2, 1000, 10);
+    /**
+     * The bullets shot by the player.
+     */
+    BULLET_PLAYER(1, 800, 11),
+
+    /**
+     * The bullets shot by the turret.
+     */
+    BULLET_TURRET(1, 800, 8),
+
+    /**
+     * The bullets shot by the tank.
+     */
+    BULLET_TANK(1, 800, 6),
+
+    /**
+     * The bullets shot by the boss.
+     */
+    BULLET_BOSS(2, 1000, 10);
 
     private final double damage;
     private final double range;
@@ -14,14 +37,29 @@ public enum BulletType {
         this.steps = steps;
     }
 
+    /**
+     * Getter for the value of the damage.
+     * 
+     * @return The damage made by this bullet.
+     */
     public double getDamage() {
         return damage;
     }
 
+    /**
+     * Getter for the value of the range.
+     * 
+     * @return The range of this bullet
+     */
     public double getRange() {
         return range;
     }
 
+    /**
+     * Getter for the value of the steps, the speed of this bullet.
+     * 
+     * @return The steps of this bullet.
+     */
     public double getSteps() {
         return steps;
     }
