@@ -5,35 +5,19 @@ import java.util.List;
 import java.util.Stack;
 
 import controller.Observer;
-import javafx.event.EventHandler;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import util.ProxySceneControllerLoader;
 import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
 import view.SceneManager;
 import view.controller.ControllerFXML;
 
-public class WindowState implements ViewState {
+public class WindowState extends AbstractGenericState {
 
-    private EventHandler<KeyEvent> commonWindowKeyHandler;
     private ControllerFXML controller;
 
     public WindowState(FxmlID controllerIdentifier) {
         this.controller = ProxySceneControllerLoader.get().getController(controllerIdentifier);
         this.controller.openAnimation();
-        this.commonWindowKeyHandler = event -> {
-            if (event.getCode().equals(KeyCode.ESCAPE) && event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-                this.controller.closeAnimation(() -> MainGUI.get().popState());
-            }
-
-            this.specificWindowKeyHandler(event);
-        };
-    }
-
-    @Override
-    public EventHandler<KeyEvent> handleKeyEvent() {
-        return commonWindowKeyHandler;
     }
 
     @Override
@@ -51,7 +35,8 @@ public class WindowState implements ViewState {
         return Collections.emptyList();
     }
 
-    protected void specificWindowKeyHandler(KeyEvent event) {
-
+    @Override
+    protected void exitState() {
+        this.controller.closeAnimation(() -> MainGUI.get().popState());
     }
 }

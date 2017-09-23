@@ -18,15 +18,19 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
 
     @Override
     public void closeAnimation(final Runnable action) {
-        this.fadeAnimation(this.getRoot(), 1, 0, action);
+        if (!this.getRoot().isDisable()) {
+            this.getRoot().setDisable(true);
+            this.fadeAnimation(this.getRoot(), 1, 0, action);
+        }
     }
 
     @Override
     public void openAnimation() {
+        this.getRoot().setDisable(false);
         this.fadeAnimation(this.getRoot(), 0, 1);
     }
 
-    public void setButtonNotification(List<Button> sceneButtons, String sceneName) {
+    protected void setButtonNotification(List<Button> sceneButtons, String sceneName) {
         this.getRoot().addEventFilter(ActionEvent.ACTION, e -> {
             sceneButtons.stream().forEach(e2 -> {
                 if (e2.equals(e.getTarget())) {
@@ -36,7 +40,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         });
     }
 
-    public void fadeAnimation(Node target, double from, double to) {
+    protected void fadeAnimation(Node target, double from, double to) {
         transition = new FadeTransition();
         transition.setDuration(Duration.millis(STD_TRANSITION_TIME));
         transition.setNode(target);
@@ -45,7 +49,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         transition.play();
     }
 
-    public void fadeAnimation(Node target, double from, double to, Runnable r) {
+    protected void fadeAnimation(Node target, double from, double to, Runnable r) {
         this.fadeAnimation(target, from, to);
 
         transition.setOnFinished(e -> {

@@ -30,6 +30,6 @@ public final class MenuState extends PrimaryState {
 
     @Override
     protected void exitState() {
-        
+
     }
 }
