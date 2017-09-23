@@ -17,7 +17,7 @@ public interface GameLoop {
     void stop();
 
     /**
-     * @return true if the gameloop is running
+     * @return if the gameloop is running returns true otherwise false
      */
     boolean isRunning();
 
