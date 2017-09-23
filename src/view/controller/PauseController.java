@@ -30,7 +30,8 @@ public class PauseController extends AbstractControllerFXML {
         super.closeAnimation(() ->  MainGUI.get().pushState(new MenuState()));
     }
 
-    protected void postInitialize() {
+    @FXML
+    void initialize() {
         super.setButtonNotification(Arrays.asList(continueButton, exitButton), "PAUSE");
     }
 

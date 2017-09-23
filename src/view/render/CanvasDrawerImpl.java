@@ -9,8 +9,8 @@ import controller.ModelWrapper;
 import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import util.ImageLoader;
-import util.ImageLoader.ImageID;
+import util.ProxyImageLoader;
+import util.ProxyImageLoader.ImageID;
 import util.Pair;
 import view.util.ViewStaticUtilities;
 
@@ -50,10 +50,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     @Override
     public void draw() {
-        gcRoom.drawImage(ImageLoader.get().getImage(ImageID.FLOOR), 0, 0, gcRoom.getCanvas().getWidth(),
+        gcRoom.drawImage(ProxyImageLoader.get().getImage(ImageID.FLOOR), 0, 0, gcRoom.getCanvas().getWidth(),
                 gcRoom.getCanvas().getHeight());
 
-        gcMap.drawImage(ImageLoader.get().getImage(ImageID.MAP_BACKGROUND), 0, 0, gcMap.getCanvas().getWidth(),
+        gcMap.drawImage(ProxyImageLoader.get().getImage(ImageID.MAP_BACKGROUND), 0, 0, gcMap.getCanvas().getWidth(),
                 gcMap.getCanvas().getHeight());
 
         Platform.runLater(() -> {
@@ -86,7 +86,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawStaticRoomContents() {
         staticCollection.stream().forEach(elem -> {
-            gcRoom.drawImage(ImageLoader.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
+            gcRoom.drawImage(ProxyImageLoader.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
                     this.convertModelY(elem.getY()), this.convertModelX(elem.getWidth()),
                     this.convertModelY(elem.getHeight()));
         });
@@ -94,7 +94,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawDynamicRoomContents() {
         for (ModelWrapper elem : dynamicCollection) {
-            gcRoom.drawImage(ImageLoader.get().getImage(elem.getImg()),
+            gcRoom.drawImage(ProxyImageLoader.get().getImage(elem.getImg()),
                     this.convertModelX(elem.getX() - elem.getWidth() / 2),
                     this.convertModelY(elem.getY() - elem.getHeight() / 2), this.convertModelX(elem.getWidth()),
                     this.convertModelY(elem.getHeight()));
@@ -105,11 +105,11 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private void drawPlayerLife() {
         double i = 0;
         for (i = 0; i < (int) (playerLife / 2); i++) {
-            gcRoom.drawImage(ImageLoader.get().getImage(ImageID.FULL_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
+            gcRoom.drawImage(ProxyImageLoader.get().getImage(ImageID.FULL_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
                     LIFE_WIDTH / 2, LIFE_WIDTH / 2);
         }
         if (playerLife % 2 != 0) {
-            gcRoom.drawImage(ImageLoader.get().getImage(ImageID.HALF_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
+            gcRoom.drawImage(ProxyImageLoader.get().getImage(ImageID.HALF_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
                     LIFE_WIDTH / 2, LIFE_WIDTH / 2);
         }
     }
@@ -119,7 +119,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
             double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + gcMap.getCanvas().getWidth() / 2 - MAP_ROOM_WIDTH / 2;
             double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + gcMap.getCanvas().getHeight() / 2
                     - MAP_ROOM_WIDTH / 2;
-            gcMap.drawImage(ImageLoader.get().getImage(elem.getValue()), xPos, yPos, MAP_ROOM_WIDTH, MAP_ROOM_WIDTH);
+            gcMap.drawImage(ProxyImageLoader.get().getImage(elem.getValue()), xPos, yPos, MAP_ROOM_WIDTH, MAP_ROOM_WIDTH);
         }
     }
 

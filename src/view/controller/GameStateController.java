@@ -20,7 +20,8 @@ public class GameStateController extends AbstractControllerFXML {
     @FXML private Canvas mapCanvas;
     private CanvasDrawer drawer;
 
-    protected void postInitialize() {
+    @FXML
+    void initialize() {
         drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas);
         GameViewImpl.get().setDrawerReference(drawer);
     }

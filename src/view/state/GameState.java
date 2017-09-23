@@ -10,8 +10,8 @@ import controller.event.KeyEvent.KeyEventType;
 import controller.event.KeyEventImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import util.ResourceLoader;
-import util.ResourceLoader.FxmlID;
+import util.ProxySceneControllerLoader;
+import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
 import view.controller.ControllerFXML;
 import view.controller.GameStateController;
@@ -59,7 +59,7 @@ public final class GameState extends PrimaryState {
     }
 
     private static ControllerFXML setController() {
-        controller = (GameStateController) ResourceLoader.get().loadFXML(FxmlID.GAME);
+        controller = (GameStateController) ProxySceneControllerLoader.get().getController(FxmlID.GAME);
         return controller;
     }
 }

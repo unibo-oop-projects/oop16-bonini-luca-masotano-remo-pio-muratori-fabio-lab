@@ -10,7 +10,7 @@ import controller.Observer;
 import controller.event.KeyEvent.KeyEventType;
 import controller.event.KeyEventImpl;
 import javafx.scene.input.KeyEvent;
-import util.ResourceLoader.FxmlID;
+import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
 
 /**

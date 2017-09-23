@@ -17,6 +17,7 @@ public abstract class PrimaryState implements ViewState {
 
     public PrimaryState(ControllerFXML controller) {
         this.controller = controller;
+        this.controller.openAnimation();
         this.commonPrincipalKeyHandler = event -> {
             if (event.getCode().equals(KeyCode.ESCAPE) && event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
                 this.exitState();

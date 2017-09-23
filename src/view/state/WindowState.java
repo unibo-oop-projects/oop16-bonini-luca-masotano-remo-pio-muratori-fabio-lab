@@ -8,8 +8,8 @@ import controller.Observer;
 import javafx.event.EventHandler;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import util.ResourceLoader;
-import util.ResourceLoader.FxmlID;
+import util.ProxySceneControllerLoader;
+import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
 import view.SceneManager;
 import view.controller.ControllerFXML;
@@ -20,7 +20,8 @@ public class WindowState implements ViewState {
     private ControllerFXML controller;
 
     public WindowState(FxmlID controllerIdentifier) {
-        this.controller = ResourceLoader.get().loadFXML(controllerIdentifier);
+        this.controller = ProxySceneControllerLoader.get().getController(controllerIdentifier);
+        this.controller.openAnimation();
         this.commonWindowKeyHandler = event -> {
             if (event.getCode().equals(KeyCode.ESCAPE) && event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
                 this.controller.closeAnimation(() -> MainGUI.get().popState());

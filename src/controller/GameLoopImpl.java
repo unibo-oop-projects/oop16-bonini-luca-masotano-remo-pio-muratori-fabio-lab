@@ -16,7 +16,7 @@ import model.map.MyRoom;
 import model.map.StandardRoom;
 import util.Log;
 import util.Pair;
-import static util.ImageLoader.ImageID;;
+import static util.ProxyImageLoader.ImageID;;
 
 /**
  * 

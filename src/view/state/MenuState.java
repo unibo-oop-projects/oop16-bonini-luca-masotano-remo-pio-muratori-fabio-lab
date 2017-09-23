@@ -6,8 +6,8 @@ import java.util.List;
 
 import controller.ButtonObserver;
 import controller.Observer;
-import util.ResourceLoader;
-import util.ResourceLoader.FxmlID;
+import util.ProxySceneControllerLoader;
+import util.ProxySceneControllerLoader.FxmlID;
 
 /**
  * The first scene used by the stage.
@@ -20,7 +20,7 @@ public final class MenuState extends PrimaryState {
      * Set the parent contents.
      */
     public MenuState() {
-        super(ResourceLoader.get().loadFXML(FxmlID.MENU));
+        super(ProxySceneControllerLoader.get().getController(FxmlID.MENU));
     }
 
     @Override

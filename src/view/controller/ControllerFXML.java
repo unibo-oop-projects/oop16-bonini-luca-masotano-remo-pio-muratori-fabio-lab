@@ -7,4 +7,6 @@ public interface ControllerFXML {
     Region getRoot();
 
     void closeAnimation(Runnable action);
+
+    void openAnimation();
 }

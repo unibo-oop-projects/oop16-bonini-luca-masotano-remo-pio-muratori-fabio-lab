@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import controller.ModelWrapper;
-import util.ImageLoader.ImageID;
+import util.ProxyImageLoader.ImageID;
 import util.Pair;
 
 /**

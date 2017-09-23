@@ -11,7 +11,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-import util.ResourceLoader.FxmlID;
+import util.ProxySceneControllerLoader.FxmlID;
 import view.state.MenuState;
 import view.state.ViewState;
 import view.state.WindowState;

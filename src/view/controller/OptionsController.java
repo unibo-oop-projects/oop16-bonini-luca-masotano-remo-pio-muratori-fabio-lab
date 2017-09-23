@@ -52,7 +52,8 @@ public class OptionsController extends AbstractControllerFXML {
         super.closeAnimation(() -> MainGUI.get().popState());
     }
 
-    protected void postInitialize() {
+    @FXML
+    void initialize() {
         resolutionComboBox.setValue(ViewStaticUtilities.getSelectedResolution().getX() + "x" + ViewStaticUtilities.getSelectedResolution().getY());
         fpsComboBox.setValue(ViewStaticUtilities.getSelectedFPS() + "");
         godModeCheckBox.setSelected(ViewStaticUtilities.getGodMode());

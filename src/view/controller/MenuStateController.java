@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
-import util.ResourceLoader.FxmlID;
+import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
 import view.state.GameState;
 import view.state.WindowState;
@@ -54,7 +54,8 @@ public class MenuStateController extends AbstractControllerFXML {
         MainGUI.get().pushState(new WindowState(FxmlID.OPTIONS));
     }
 
-    protected void postInitialize() {
+    @FXML
+    void initialize() {
         super.setButtonNotification(Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
         this.loadGame.setDisable(!MainGUI.get().getGameRunning());
     }

@@ -6,7 +6,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import controller.ModelWrapper;
-import util.ImageLoader.ImageID;
+import util.ProxyImageLoader.ImageID;
 import util.Pair;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;

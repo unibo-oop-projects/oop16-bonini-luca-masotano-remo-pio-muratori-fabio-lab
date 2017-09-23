@@ -1,12 +1,10 @@
 package view.controller;
 
-import java.util.Arrays;
 import java.util.List;
 
 import controller.event.ButtonEventImpl;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Region;
@@ -19,17 +17,13 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
     private FadeTransition transition;
 
     @Override
-    public abstract Region getRoot();
-
-    @Override
     public void closeAnimation(final Runnable action) {
         this.fadeAnimation(this.getRoot(), 1, 0, action);
     }
 
-    @FXML
-    protected void initialize() {
+    @Override
+    public void openAnimation() {
         this.fadeAnimation(this.getRoot(), 0, 1);
-        this.postInitialize();
     }
 
     public void setButtonNotification(List<Button> sceneButtons, String sceneName) {
@@ -59,7 +53,6 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         });
     }
 
-    protected void postInitialize() {
-
-    }
+    @Override
+    public abstract Region getRoot();
 }
