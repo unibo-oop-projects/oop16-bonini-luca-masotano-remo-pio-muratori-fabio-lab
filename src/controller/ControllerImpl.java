@@ -16,6 +16,7 @@ import java.util.Set;
 
 import model.Direction;
 import model.GameModel;
+import model.GameModelImpl;
 import model.map.StandardRoom;
 import util.Log;
 import view.View;
@@ -98,7 +99,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void newGame() {
-        gm = new GameModel(getGameView().isGodModeSelected());
+        gm = new GameModelImpl(getGameView().isGodModeSelected());
         gameloop = new GameLoopImpl(gm);
         resumeGameLoop();
 

@@ -12,7 +12,7 @@ import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.Item;
 import model.hitbox.HitboxRectangle;
-import model.map.MyRoom;
+import model.map.Room;
 import model.map.StandardRoom;
 import util.Log;
 import util.Pair;
@@ -217,7 +217,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
                 () -> ControllerImpl.get().getGameView().setMap(new HashMap<Pair<Integer, Integer>, ImageID>(map)));
     }
 
-    private void recursiveExplore(final MyRoom currRoom, final Direction dir, final int x, final int y) {
+    private void recursiveExplore(final Room currRoom, final Direction dir, final int x, final int y) {
 
         for (final Pair<Integer, Integer> elem : map.keySet()) {
             if (elem.equals(new Pair<Integer, Integer>(x, y))) {
