@@ -8,7 +8,7 @@ import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
 /**
- * Shoots the target in a cone range.
+ * Shoots a cross of bullets.
  */
 public class ShootCross implements ShootingType {
 

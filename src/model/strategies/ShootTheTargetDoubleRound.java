@@ -9,7 +9,7 @@ import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
 /**
- * Shoots the target in a cone range.
+ * Shoots the target with 3 bullets in a cone's shape.
  */
 public class ShootTheTargetDoubleRound implements ShootingType {
 
