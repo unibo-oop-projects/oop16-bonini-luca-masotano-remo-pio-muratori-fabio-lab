@@ -4,7 +4,6 @@ import model.utils.Collisions;
 import model.utils.ModelVariables;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
@@ -27,7 +26,6 @@ public class RandomMovement implements MovementStrategy {
     private BulletMovement bm;
     private final double changeRate;
     private double limitChangeRate;
-    private boolean res = false;
 
     /**
      * 
@@ -41,13 +39,10 @@ public class RandomMovement implements MovementStrategy {
 
     @Override
     public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
-        /* res = false; */
-        final Collection<Direction> c /*= new ArrayList<>(Arrays.asList(Direction.values()))*/ = new ArrayList<>();
+        final Collection<Direction> c = new ArrayList<>();
         ModelVariables.getEnemies().forEach(t -> {
             if (!t.getHitbox().equals(h) || t.getHitbox().getX() != h.getX()) {
                 c.addAll(Collisions.entityCollision(t.getHitbox(), h));
-                System.out.println("Collisione");
-                System.out.println(!t.getHitbox().equals(h));
             }
 
         });
