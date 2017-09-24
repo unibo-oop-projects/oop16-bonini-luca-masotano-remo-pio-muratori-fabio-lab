@@ -86,7 +86,7 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public boolean isGodModeSelected() {
-        return ViewStaticUtilities.getGodMode();
+        return ViewStaticUtilities.isGodModeSelected();
     }
 
     /**

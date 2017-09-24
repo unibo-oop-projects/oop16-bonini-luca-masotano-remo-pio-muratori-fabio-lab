@@ -24,7 +24,6 @@ public abstract class PrimaryState extends AbstractGenericState {
      */
     public PrimaryState(final ControllerFXML controller) {
         this.controller = controller;
-        this.controller.openAnimation();
     }
 
     @Override

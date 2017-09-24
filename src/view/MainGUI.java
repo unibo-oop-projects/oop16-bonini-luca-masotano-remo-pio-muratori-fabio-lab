@@ -9,6 +9,7 @@ import controller.event.Event;
 import controller.event.StandardEvent;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import util.ProxySceneControllerLoader.FxmlID;
@@ -49,6 +50,13 @@ public class MainGUI extends Application {
         stage.show();
         stage.setOnCloseRequest(e -> {
             this.sendViewEvent(new StandardEvent("CLOSE_REQUEST"));
+        });
+
+        // disabled annoying space autoclick to resolve bug.
+        stage.addEventFilter(KeyEvent.ANY, k -> {
+            if (k.getCode().equals(KeyCode.SPACE)) {
+                k.consume();
+            }
         });
     }
 

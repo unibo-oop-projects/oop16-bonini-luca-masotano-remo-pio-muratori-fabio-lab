@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Stack;
 
 import controller.Observer;
+import javafx.geometry.Pos;
+import javafx.scene.layout.FlowPane;
 import util.ProxySceneControllerLoader;
 import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
@@ -35,7 +37,11 @@ public class WindowState extends AbstractGenericState {
 
     @Override
     public void modifyScene(final SceneManager manager) {
-        manager.pushLayer(this.controller.getRoot());
+        FlowPane temp = new FlowPane();
+        temp.setId("darkGlassPane");
+        temp.setAlignment(Pos.CENTER);
+        temp.getChildren().add(this.controller.getRoot());
+        manager.pushLayer(temp);
     }
 
     @Override

@@ -26,32 +26,32 @@ public class MenuSceneController extends AbstractControllerFXML {
     @FXML private Button exitGame;
 
     @FXML
-    void creditsButtonPressed(final ActionEvent event) {
+    private void creditsButtonPressed(final ActionEvent event) {
         MainGUI.get().pushState(new WindowState(FxmlID.CREDITS));
     }
 
     @FXML
-    void helpButtonPressed(final ActionEvent event) {
+    private void helpButtonPressed(final ActionEvent event) {
         MainGUI.get().pushState(new WindowState(FxmlID.HELP));
     }
 
     @FXML
-    void loadGamePressed(final ActionEvent event) {
+    private void loadGamePressed(final ActionEvent event) {
         MainGUI.get().pushState(new GameState());
     }
 
     @FXML
-    void newGamePressed(final ActionEvent event) {
+    private void newGamePressed(final ActionEvent event) {
         MainGUI.get().pushState(new GameState());
     }
 
     @FXML
-    void optionsButtonPressed(final ActionEvent event) {
+    private void optionsButtonPressed(final ActionEvent event) {
         MainGUI.get().pushState(new WindowState(FxmlID.OPTIONS));
     }
 
     @FXML
-    void initialize() {
+    private void initialize() {
         super.setButtonNotification(
                 Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
         this.loadGame.setDisable(!MainGUI.get().getGameRunning());

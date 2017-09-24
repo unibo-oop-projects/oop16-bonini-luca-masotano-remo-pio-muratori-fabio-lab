@@ -3,7 +3,7 @@ package view.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import view.MainGUI;
 import view.state.MenuState;
@@ -13,7 +13,7 @@ import view.state.MenuState;
  */
 public class GameOverSceneController extends AbstractControllerFXML {
 
-    @FXML private FlowPane gameOverRoot;
+    @FXML private BorderPane contents;
     @FXML private Button exitButton;
 
     @FXML
@@ -23,6 +23,6 @@ public class GameOverSceneController extends AbstractControllerFXML {
 
     @Override
     public Region getRoot() {
-        return gameOverRoot;
+        return this.contents;
     }
 }

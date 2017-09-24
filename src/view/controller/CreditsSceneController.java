@@ -4,7 +4,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
@@ -14,7 +13,6 @@ import view.MainGUI;
  */
 public class CreditsSceneController extends AbstractControllerFXML {
 
-    @FXML private FlowPane creditsRoot;
     @FXML private BorderPane contents;
     @FXML private TextFlow movementTextFlow; 
     @FXML private Button backButton;
@@ -26,7 +24,7 @@ public class CreditsSceneController extends AbstractControllerFXML {
 
     @Override
     public Region getRoot() {
-        return creditsRoot;
+        return this.contents;
     }
 }
 

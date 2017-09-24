@@ -21,7 +21,7 @@ public class GameSceneControllerImpl extends AbstractControllerFXML implements G
     private CanvasDrawer drawer;
 
     @FXML
-    void initialize() {
+    private void initialize() {
         drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas);
         GameViewImpl.get().setDrawerReference(drawer);
     }
