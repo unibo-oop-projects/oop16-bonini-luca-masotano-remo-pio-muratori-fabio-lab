@@ -8,7 +8,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import util.Pair;
-import view.MainGUI;
+import view.ViewManagerImpl;
 import view.util.ViewStaticUtilities;
 
 /**
@@ -41,13 +41,13 @@ public class OptionsSceneController extends AbstractControllerFXML {
         ViewStaticUtilities.setSelectedFPS(Integer.parseInt(fpsComboBox.getSelectionModel().getSelectedItem()));
         ViewStaticUtilities.setGodMode(godModeCheckBox.isSelected());
 
-        MainGUI.get().resizeScene();
-        super.closeAnimation(() -> MainGUI.get().popState());
+        ViewManagerImpl.get().resizeScene();
+        super.closeAnimation(() -> ViewManagerImpl.get().popState());
     }
 
     @FXML
     private void exitButtonPressed(final ActionEvent event) {
-        super.closeAnimation(() -> MainGUI.get().popState());
+        super.closeAnimation(() -> ViewManagerImpl.get().popState());
     }
 
     @FXML

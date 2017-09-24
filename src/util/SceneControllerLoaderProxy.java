@@ -13,13 +13,13 @@ import view.controller.ControllerFXML;
  * them for future uses. This class is meant to be a proxy between the
  * controller user and fxml file loader and controller initializer.
  */
-public final class ProxySceneControllerLoader implements SceneControllerLoader {
+public final class SceneControllerLoaderProxy implements SceneControllerLoader {
 
     private Map<FxmlID, ControllerFXML> loadedControllers;
     private RealSceneControllerLoader realLoader;
-    private static ProxySceneControllerLoader singleton;
+    private static SceneControllerLoaderProxy singleton;
 
-    private ProxySceneControllerLoader() {
+    private SceneControllerLoaderProxy() {
         this.realLoader = new RealSceneControllerLoader();
         this.loadedControllers = new HashMap<>();
     }
@@ -37,9 +37,9 @@ public final class ProxySceneControllerLoader implements SceneControllerLoader {
      * 
      * @return a ProxySceneControllerLoader object
      */
-    public static ProxySceneControllerLoader get() {
+    public static SceneControllerLoaderProxy get() {
         if (Objects.isNull(singleton)) {
-            singleton = new ProxySceneControllerLoader();
+            singleton = new SceneControllerLoaderProxy();
         }
         return singleton;
     }
@@ -47,7 +47,7 @@ public final class ProxySceneControllerLoader implements SceneControllerLoader {
     /**
      * Class used to load external fxml files; part of proxy pattern. Being both
      * inner class and final this class is accessible only by
-     * {@link ProxySceneControllerLoader}.
+     * {@link SceneControllerLoaderProxy}.
      */
     private class RealSceneControllerLoader implements SceneControllerLoader {
 

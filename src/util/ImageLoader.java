@@ -1,7 +1,7 @@
 package util;
 
 import javafx.scene.image.Image;
-import util.ProxyImageLoader.ImageID;
+import util.ImageLoaderProxy.ImageID;
 
 /**
  * Provides a method to load images from their own identifier using the proxy

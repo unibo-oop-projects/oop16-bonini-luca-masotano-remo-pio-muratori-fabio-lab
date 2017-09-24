@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
-import view.GameViewImpl;
+import view.ViewImpl;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
 
@@ -23,7 +23,7 @@ public class GameSceneControllerImpl extends AbstractControllerFXML implements G
     @FXML
     private void initialize() {
         drawer = new CanvasDrawerImpl(roomCanvas, mapCanvas);
-        GameViewImpl.get().setDrawerReference(drawer);
+        ViewImpl.get().setDrawerReference(drawer);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package controller;
 
-import util.ProxyImageLoader.ImageID;
+import util.ImageLoaderProxy.ImageID;
 
 /**
  * Wraps an object and implements some utility methods.

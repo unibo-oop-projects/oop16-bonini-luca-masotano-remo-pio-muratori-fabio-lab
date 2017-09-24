@@ -6,8 +6,8 @@ import java.util.List;
 
 import controller.ButtonObserver;
 import controller.Observer;
-import util.ProxySceneControllerLoader;
-import util.ProxySceneControllerLoader.FxmlID;
+import util.SceneControllerLoaderProxy;
+import util.SceneControllerLoaderProxy.FxmlID;
 
 /**
  * The view state representing the main menu.
@@ -21,7 +21,7 @@ public final class MenuState extends PrimaryState {
      * {@link PrimaryState}.
      */
     public MenuState() {
-        super(ProxySceneControllerLoader.get().getController(FxmlID.MENU));
+        super(SceneControllerLoaderProxy.get().getController(FxmlID.MENU));
     }
 
     @Override

@@ -11,13 +11,13 @@ import javafx.scene.image.Image;
  * future uses. This class is meant to be a proxy between the image user and
  * image loader.
  */
-public final class ProxyImageLoader implements ImageLoader {
+public final class ImageLoaderProxy implements ImageLoader {
 
-    private static ProxyImageLoader singleton;
+    private static ImageLoaderProxy singleton;
     private Map<ImageID, Image> loadedImages;
     private RealImageLoader realLoader;
 
-    private ProxyImageLoader() {
+    private ImageLoaderProxy() {
         this.realLoader = new RealImageLoader();
         this.loadedImages = new HashMap<>();
     }
@@ -27,9 +27,9 @@ public final class ProxyImageLoader implements ImageLoader {
      * 
      * @return a ProxyImageLoader object
      */
-    public static ProxyImageLoader get() {
+    public static ImageLoaderProxy get() {
         if (Objects.isNull(singleton)) {
-            singleton = new ProxyImageLoader();
+            singleton = new ImageLoaderProxy();
         }
         return singleton;
     }
@@ -59,7 +59,7 @@ public final class ProxyImageLoader implements ImageLoader {
     /**
      * Identifier of a single image, used to hide image real name from it's
      * utilization in "external" code. Since this class is both an inner class and
-     * final it is accessible only by {@link ProxyImageLoader}.
+     * final it is accessible only by {@link ImageLoaderProxy}.
      */
     public enum ImageID {
         /**

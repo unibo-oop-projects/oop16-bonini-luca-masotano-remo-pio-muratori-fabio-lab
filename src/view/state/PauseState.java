@@ -10,8 +10,8 @@ import controller.Observer;
 import controller.event.KeyEvent.KeyEventType;
 import controller.event.KeyEventImpl;
 import javafx.scene.input.KeyEvent;
-import util.ProxySceneControllerLoader.FxmlID;
-import view.MainGUI;
+import util.SceneControllerLoaderProxy.FxmlID;
+import view.ViewManagerImpl;
 
 /**
  * The view state representing the game during pause.
@@ -30,10 +30,10 @@ public class PauseState extends WindowState {
     @Override
     protected void specificKeyHandler(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            MainGUI.get()
+            ViewManagerImpl.get()
                     .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, "PAUSE"));
         } else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-            MainGUI.get()
+            ViewManagerImpl.get()
                     .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_RELEASED, "PAUSE"));
         }
     }

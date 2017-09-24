@@ -9,7 +9,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Region;
 import javafx.util.Duration;
-import view.MainGUI;
+import view.ViewManagerImpl;
 
 /**
  * Abstract class containing the common controller behaviour.
@@ -51,7 +51,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         this.getRoot().addEventFilter(ActionEvent.ACTION, e -> {
             sceneButtons.stream().forEach(e2 -> {
                 if (e2.equals(e.getTarget())) {
-                    MainGUI.get().sendViewEvent(new ButtonEventImpl(e2.getText().toUpperCase(), sceneName));
+                    ViewManagerImpl.get().sendViewEvent(new ButtonEventImpl(e2.getText().toUpperCase(), sceneName));
                 }
             });
         });

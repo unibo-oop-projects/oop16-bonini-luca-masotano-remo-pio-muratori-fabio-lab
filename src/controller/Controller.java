@@ -3,7 +3,7 @@ package controller;
 import java.util.Set;
 
 import model.Direction;
-import view.GameView;
+import view.View;
 
 /**
  * Handles almost every aspect that allows the game to run such as starting and
@@ -50,7 +50,7 @@ public interface Controller {
     /**
      * @return the gameView
      */
-    GameView getGameView();
+    View getGameView();
 
     /**
      * @return a set of player's movement directions

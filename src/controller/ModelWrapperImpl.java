@@ -2,7 +2,7 @@ package controller;
 
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
-import util.ProxyImageLoader.ImageID;
+import util.ImageLoaderProxy.ImageID;
 
 /**
  * 

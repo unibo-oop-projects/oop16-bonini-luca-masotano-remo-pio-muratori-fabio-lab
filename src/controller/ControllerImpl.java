@@ -18,8 +18,8 @@ import model.Direction;
 import model.GameModel;
 import model.map.StandardRoom;
 import util.Log;
-import view.GameView;
-import view.GameViewImpl;
+import view.View;
+import view.ViewImpl;
 
 /**
  * 
@@ -28,7 +28,7 @@ public final class ControllerImpl implements Controller {
 
     private GameLoop gameloop;
 
-    private final GameView gui;
+    private final View gui;
 
     private static ControllerImpl singleton;
 
@@ -40,7 +40,7 @@ public final class ControllerImpl implements Controller {
     private static final String SAVE_PATH = "save.bin";
 
     private ControllerImpl() {
-        gui = GameViewImpl.get();
+        gui = ViewImpl.get();
 
     }
 
@@ -92,7 +92,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public GameView getGameView() {
+    public View getGameView() {
         return gui;
     }
 

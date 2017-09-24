@@ -1,6 +1,6 @@
 package util;
 
-import util.ProxySceneControllerLoader.FxmlID;
+import util.SceneControllerLoaderProxy.FxmlID;
 import view.controller.ControllerFXML;
 
 /**

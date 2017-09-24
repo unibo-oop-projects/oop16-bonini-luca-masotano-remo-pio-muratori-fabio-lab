@@ -7,8 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
-import util.ProxySceneControllerLoader.FxmlID;
-import view.MainGUI;
+import util.SceneControllerLoaderProxy.FxmlID;
+import view.ViewManagerImpl;
 import view.state.GameState;
 import view.state.WindowState;
 
@@ -27,34 +27,34 @@ public class MenuSceneController extends AbstractControllerFXML {
 
     @FXML
     private void creditsButtonPressed(final ActionEvent event) {
-        MainGUI.get().pushState(new WindowState(FxmlID.CREDITS));
+        ViewManagerImpl.get().pushState(new WindowState(FxmlID.CREDITS));
     }
 
     @FXML
     private void helpButtonPressed(final ActionEvent event) {
-        MainGUI.get().pushState(new WindowState(FxmlID.HELP));
+        ViewManagerImpl.get().pushState(new WindowState(FxmlID.HELP));
     }
 
     @FXML
     private void loadGamePressed(final ActionEvent event) {
-        MainGUI.get().pushState(new GameState());
+        ViewManagerImpl.get().pushState(new GameState());
     }
 
     @FXML
     private void newGamePressed(final ActionEvent event) {
-        MainGUI.get().pushState(new GameState());
+        ViewManagerImpl.get().pushState(new GameState());
     }
 
     @FXML
     private void optionsButtonPressed(final ActionEvent event) {
-        MainGUI.get().pushState(new WindowState(FxmlID.OPTIONS));
+        ViewManagerImpl.get().pushState(new WindowState(FxmlID.OPTIONS));
     }
 
     @FXML
     private void initialize() {
         super.setButtonNotification(
                 Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
-        this.loadGame.setDisable(!MainGUI.get().getGameRunning());
+        this.loadGame.setDisable(!ViewManagerImpl.get().isGameRunning());
     }
 
     @Override

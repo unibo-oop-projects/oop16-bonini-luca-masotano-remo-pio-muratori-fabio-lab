@@ -10,8 +10,8 @@ import view.SceneManager;
 
 /**
  * State pattern interface; provides methods needed by the principal class
- * {@link MainGUI} to work. There are differen types of states based on how they
- * modify the Scene and the {@link MainGUI} inner states stack; moreover, a
+ * {@link ViewManagerImpl} to work. There are differen types of states based on how they
+ * modify the Scene and the {@link ViewManagerImpl} inner states stack; moreover, a
  * state must provides it's observers and key event handler.
  */
 public interface ViewState {

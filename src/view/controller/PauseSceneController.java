@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
-import view.MainGUI;
+import view.ViewManagerImpl;
 import view.state.MenuState;
 
 /**
@@ -21,12 +21,12 @@ public class PauseSceneController extends AbstractControllerFXML {
 
     @FXML
     private void continueButtonPressed(final ActionEvent event) {
-        super.closeAnimation(() -> MainGUI.get().popState());
+        super.closeAnimation(() -> ViewManagerImpl.get().popState());
     }
 
     @FXML
     private void exitButtonPressed(final ActionEvent event) {
-        super.closeAnimation(() ->  MainGUI.get().pushState(new MenuState()));
+        super.closeAnimation(() ->  ViewManagerImpl.get().pushState(new MenuState()));
     }
 
     @FXML

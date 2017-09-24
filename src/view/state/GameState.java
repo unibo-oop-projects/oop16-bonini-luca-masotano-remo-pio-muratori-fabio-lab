@@ -10,9 +10,9 @@ import controller.event.KeyEvent.KeyEventType;
 import controller.event.KeyEventImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import util.ProxySceneControllerLoader;
-import util.ProxySceneControllerLoader.FxmlID;
-import view.MainGUI;
+import util.SceneControllerLoaderProxy;
+import util.SceneControllerLoaderProxy.FxmlID;
+import view.ViewManagerImpl;
 import view.controller.ControllerFXML;
 import view.controller.GameSceneControllerImpl;
 
@@ -38,15 +38,15 @@ public final class GameState extends PrimaryState {
 
     @Override
     public void exitState() {
-        MainGUI.get().pushState(new PauseState());
+        ViewManagerImpl.get().pushState(new PauseState());
     }
 
     @Override
     protected void specificKeyHandler(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            MainGUI.get().sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, "GAME"));
+            ViewManagerImpl.get().sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, "GAME"));
         } else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-            MainGUI.get()
+            ViewManagerImpl.get()
                     .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_RELEASED, "GAME"));
         }
 
@@ -60,7 +60,7 @@ public final class GameState extends PrimaryState {
     }
 
     private static ControllerFXML setController() {
-        controller = (GameSceneControllerImpl) ProxySceneControllerLoader.get().getController(FxmlID.GAME);
+        controller = (GameSceneControllerImpl) SceneControllerLoaderProxy.get().getController(FxmlID.GAME);
         return controller;
     }
 }

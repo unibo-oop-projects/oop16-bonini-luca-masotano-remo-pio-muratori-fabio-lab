@@ -5,7 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
-import view.MainGUI;
+import view.ViewManagerImpl;
 import view.state.MenuState;
 
 /**
@@ -18,7 +18,7 @@ public class GameOverSceneController extends AbstractControllerFXML {
 
     @FXML
     private void exitButtonPressed(final ActionEvent event) {
-        super.closeAnimation(() -> MainGUI.get().pushState(new MenuState()));
+        super.closeAnimation(() -> ViewManagerImpl.get().pushState(new MenuState()));
     }
 
     @Override

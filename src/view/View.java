@@ -5,13 +5,12 @@ import java.util.Map;
 
 import controller.ModelWrapper;
 import util.Pair;
-import util.ProxyImageLoader.ImageID;
+import util.ImageLoaderProxy.ImageID;
 
 /**
  * Manage the game view providing methods used by the controller.
  */
-public interface GameView {
-
+public interface View {
     /**
      * Initialize the view.
      * 

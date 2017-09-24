@@ -12,27 +12,25 @@ import javafx.application.Platform;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-import util.ProxySceneControllerLoader.FxmlID;
+import util.SceneControllerLoaderProxy.FxmlID;
 import view.state.MenuState;
 import view.state.ViewState;
 import view.state.WindowState;
 
 /**
- * Class used to initialize the javafx thread and provides usefull methods to
- * manage both the scene graph contents and comunications with
- * {@link controller.Observer}; this is achieved by using the state pattern.
- * 
- * Moreover, states are changed using a stack policy; the current state is
- * always the top one.
+ * Class used to initialize the javafx thread and implements
+ * {@link ViewManager}. This is achieved by using the state pattern; moreover,
+ * states are changed using a stack policy and the current state is always the
+ * top one.
  */
-public class MainGUI extends Application {
+public class ViewManagerImpl extends Application implements ViewManager {
 
     private Stage stage;
     private Stack<ViewState> stateStack = new Stack<>();
     private ObserverManager subject;
     private SceneManager sceneManager;
     private static boolean gameRunning;
-    private static MainGUI singleton;
+    private static ViewManagerImpl singleton;
 
     @Override
     public void start(final Stage stage) throws Exception {
@@ -40,10 +38,10 @@ public class MainGUI extends Application {
 
         this.stage = stage;
 
-        this.subject = new ObserverManager();
+        this.subject = new ObserverManagerImpl();
         this.subject.addObserver(new ClosureObserver());
 
-        sceneManager = new SceneManager(stage);
+        sceneManager = new SceneManagerImpl(stage);
 
         this.pushState(new MenuState());
 
@@ -60,14 +58,7 @@ public class MainGUI extends Application {
         });
     }
 
-    /**
-     * Manage the change of the current state as well as the scene contents; the new
-     * state knows how the state stack and the scene graph must be changes.
-     * 
-     * @param newState
-     *            the ViewState object to use as a strategy to modify scene, provide
-     *            observers, handle key events
-     */
+    @Override
     public void pushState(final ViewState newState) {
         this.updateCurrentState(
                 this.stateStack.isEmpty() ? Optional.empty() : Optional.of(this.stateStack.lastElement()),
@@ -77,10 +68,7 @@ public class MainGUI extends Application {
         this.stateStack.lastElement().modifyScene(this.sceneManager);
     }
 
-    /**
-     * Remove the state at the top of the states stack, adapting both the scene
-     * contents and the current state references.
-     */
+    @Override
     public void popState() {
         if (this.stateStack.isEmpty()) {
             throw new IllegalStateException();
@@ -93,42 +81,29 @@ public class MainGUI extends Application {
         this.sceneManager.popLayer();
     }
 
-    /**
-     * Notify the Observable variable that an event occurred.
-     * 
-     * @param event
-     *            the specific ViewEvent event occurred
-     */
+
+    @Override
     public void sendViewEvent(final Event event) {
         subject.notifyAll(event);
     }
 
-    /**
-     * Used to receive calls from GameView to manage specific events of the game
-     * like "game over" or "room change".
-     * 
-     * @param string
-     *            the specific event identifier
-     */
+
+    @Override
     public void receiveGameEvent(final String string) {
         if (string.equals("go")) {
             Platform.runLater(() -> this.pushState(new WindowState(FxmlID.GAME_OVER)));
         }
     }
 
-    /**
-     * Resize the scene by setting the scale property.
-     */
+
+    @Override
     public void resizeScene() {
         this.sceneManager.scaleRootContents();
     }
 
-    /**
-     * Getter of the variable gameRunning.
-     * 
-     * @return true if there's a game "on hold" false otherwise
-     */
-    public boolean getGameRunning() {
+
+    @Override
+    public boolean isGameRunning() {
         return gameRunning;
     }
 
@@ -159,7 +134,7 @@ public class MainGUI extends Application {
      *
      * @return an istance of MainGUI
      */
-    public static MainGUI get() {
+    public static ViewManagerImpl get() {
         if (Objects.isNull(singleton)) {
             throw new IllegalStateException("Class not initialized");
         }
@@ -176,7 +151,7 @@ public class MainGUI extends Application {
         gameRunning = value;
     }
 
-    private static void setSingleton(final MainGUI value) {
+    private static void setSingleton(final ViewManagerImpl value) {
         singleton = value;
     }
 }

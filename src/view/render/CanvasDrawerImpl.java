@@ -9,8 +9,8 @@ import controller.ModelWrapper;
 import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import util.ProxyImageLoader;
-import util.ProxyImageLoader.ImageID;
+import util.ImageLoaderProxy;
+import util.ImageLoaderProxy.ImageID;
 import util.Pair;
 import view.util.ViewStaticUtilities;
 
@@ -18,10 +18,8 @@ import view.util.ViewStaticUtilities;
  * Class impleneting CanvasDrawer.
  */
 public final class CanvasDrawerImpl implements CanvasDrawer {
-
     private static final int CANVAS_STD_WIDTH = ViewStaticUtilities.getStandardResolution().getX();
     private static final int CANVAS_STD_HEIGHT = ViewStaticUtilities.getStandardResolution().getY();
-
     private static final int LIFE_WIDTH = 40;
     private static final double MAP_ROOM_WIDTH = 20;
 
@@ -50,10 +48,10 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     @Override
     public void draw() {
-        gcRoom.drawImage(ProxyImageLoader.get().getImage(ImageID.FLOOR), 0, 0, gcRoom.getCanvas().getWidth(),
+        gcRoom.drawImage(ImageLoaderProxy.get().getImage(ImageID.FLOOR), 0, 0, gcRoom.getCanvas().getWidth(),
                 gcRoom.getCanvas().getHeight());
 
-        gcMap.drawImage(ProxyImageLoader.get().getImage(ImageID.MAP_BACKGROUND), 0, 0, gcMap.getCanvas().getWidth(),
+        gcMap.drawImage(ImageLoaderProxy.get().getImage(ImageID.MAP_BACKGROUND), 0, 0, gcMap.getCanvas().getWidth(),
                 gcMap.getCanvas().getHeight());
 
         Platform.runLater(() -> {
@@ -86,7 +84,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawStaticRoomContents() {
         staticCollection.stream().forEach(elem -> {
-            gcRoom.drawImage(ProxyImageLoader.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
+            gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
                     this.convertModelY(elem.getY()), this.convertModelX(elem.getWidth()),
                     this.convertModelY(elem.getHeight()));
         });
@@ -94,7 +92,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawDynamicRoomContents() {
         for (ModelWrapper elem : dynamicCollection) {
-            gcRoom.drawImage(ProxyImageLoader.get().getImage(elem.getImg()),
+            gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()),
                     this.convertModelX(elem.getX() - elem.getWidth() / 2),
                     this.convertModelY(elem.getY() - elem.getHeight() / 2), this.convertModelX(elem.getWidth()),
                     this.convertModelY(elem.getHeight()));
@@ -105,11 +103,11 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private void drawPlayerLife() {
         double i = 0;
         for (i = 0; i < (int) (playerLife / 2); i++) {
-            gcRoom.drawImage(ProxyImageLoader.get().getImage(ImageID.FULL_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
+            gcRoom.drawImage(ImageLoaderProxy.get().getImage(ImageID.FULL_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
                     LIFE_WIDTH / 2, LIFE_WIDTH / 2);
         }
         if (playerLife % 2 != 0) {
-            gcRoom.drawImage(ProxyImageLoader.get().getImage(ImageID.HALF_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
+            gcRoom.drawImage(ImageLoaderProxy.get().getImage(ImageID.HALF_HEART), 10 + (LIFE_WIDTH / 2 + 10) * i, 10,
                     LIFE_WIDTH / 2, LIFE_WIDTH / 2);
         }
     }
@@ -119,7 +117,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
             double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + gcMap.getCanvas().getWidth() / 2 - MAP_ROOM_WIDTH / 2;
             double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + gcMap.getCanvas().getHeight() / 2
                     - MAP_ROOM_WIDTH / 2;
-            gcMap.drawImage(ProxyImageLoader.get().getImage(elem.getValue()), xPos, yPos, MAP_ROOM_WIDTH, MAP_ROOM_WIDTH);
+            gcMap.drawImage(ImageLoaderProxy.get().getImage(elem.getValue()), xPos, yPos, MAP_ROOM_WIDTH, MAP_ROOM_WIDTH);
         }
     }
 

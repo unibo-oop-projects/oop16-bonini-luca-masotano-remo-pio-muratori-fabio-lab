@@ -6,7 +6,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import controller.ModelWrapper;
-import util.ProxyImageLoader.ImageID;
+import util.ImageLoaderProxy.ImageID;
 import util.Pair;
 import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
@@ -15,13 +15,13 @@ import view.util.ViewStaticUtilities;
 /**
  * Implementation of GameView Interface.
  */
-public final class GameViewImpl implements GameView {
+public final class ViewImpl implements View {
 
     private CanvasDrawer drawerReference;
 
-    private static GameViewImpl singleton;
+    private static ViewImpl singleton;
 
-    private GameViewImpl() {
+    private ViewImpl() {
     }
 
     /**
@@ -29,9 +29,9 @@ public final class GameViewImpl implements GameView {
      * 
      * @return the singleton of this class
      */
-    public static GameViewImpl get() {
+    public static ViewImpl get() {
         if (Objects.isNull(singleton)) {
-            singleton = new GameViewImpl();
+            singleton = new ViewImpl();
         }
         return singleton;
     }
@@ -40,7 +40,7 @@ public final class GameViewImpl implements GameView {
     public void init(final boolean savedGame, final double width, final double height) {
         CanvasDrawerImpl.setModelSizes(width, height);
         this.foundSavedGame(savedGame);
-        MainGUI.initMainGUI(Optional.empty());
+        ViewManagerImpl.initMainGUI(Optional.empty());
     }
 
     @Override
@@ -66,17 +66,17 @@ public final class GameViewImpl implements GameView {
 
     @Override
     public void roomChanging() {
-        MainGUI.get().receiveGameEvent("rc");
+        ViewManagerImpl.get().receiveGameEvent("rc");
     }
 
     @Override
     public void gameOver() {
-        MainGUI.get().receiveGameEvent("go");
+        ViewManagerImpl.get().receiveGameEvent("go");
     }
 
     @Override
     public void foundSavedGame(final boolean value) {
-        MainGUI.setGameRunning(value);
+        ViewManagerImpl.setGameRunning(value);
     }
 
     @Override

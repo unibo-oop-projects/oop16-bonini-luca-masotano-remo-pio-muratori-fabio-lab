@@ -6,7 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.text.TextFlow;
-import view.MainGUI;
+import view.ViewManagerImpl;
 
 /**
  * Controller of the CreditsScreen FXML file.
@@ -19,7 +19,7 @@ public class CreditsSceneController extends AbstractControllerFXML {
 
     @FXML
     private void backButtonPressed(final ActionEvent event) {
-        super.closeAnimation(() -> MainGUI.get().popState());
+        super.closeAnimation(() -> ViewManagerImpl.get().popState());
     }
 
     @Override

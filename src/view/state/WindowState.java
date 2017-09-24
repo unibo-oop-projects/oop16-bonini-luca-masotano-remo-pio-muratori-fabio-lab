@@ -7,9 +7,9 @@ import java.util.Stack;
 import controller.Observer;
 import javafx.geometry.Pos;
 import javafx.scene.layout.FlowPane;
-import util.ProxySceneControllerLoader;
-import util.ProxySceneControllerLoader.FxmlID;
-import view.MainGUI;
+import util.SceneControllerLoaderProxy;
+import util.SceneControllerLoaderProxy.FxmlID;
+import view.ViewManagerImpl;
 import view.SceneManager;
 import view.controller.ControllerFXML;
 
@@ -31,7 +31,7 @@ public class WindowState extends AbstractGenericState {
      *            {@link FxmlID} value
      */
     public WindowState(final FxmlID controllerIdentifier) {
-        this.controller = ProxySceneControllerLoader.get().getController(controllerIdentifier);
+        this.controller = SceneControllerLoaderProxy.get().getController(controllerIdentifier);
         this.controller.openAnimation();
     }
 
@@ -56,6 +56,6 @@ public class WindowState extends AbstractGenericState {
 
     @Override
     public void exitState() {
-        this.controller.closeAnimation(() -> MainGUI.get().popState());
+        this.controller.closeAnimation(() -> ViewManagerImpl.get().popState());
     }
 }

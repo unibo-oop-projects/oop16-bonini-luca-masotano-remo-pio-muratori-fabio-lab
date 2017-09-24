@@ -1,9 +1,5 @@
 package view;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NoSuchElementException;
-
 import controller.Observer;
 import controller.event.Event;
 
@@ -12,9 +8,7 @@ import controller.event.Event;
  * {@link controller.Observer} and manage it. Each state should provide it's own
  * observers and notify them when an event is generated.
  */
-public class ObserverManager {
-
-    private List<Observer> observerList = new ArrayList<>();
+public interface ObserverManager {
 
     /**
      * Notify each saved observer that an event occurred.
@@ -22,11 +16,7 @@ public class ObserverManager {
      * @param event
      *            the specific ViewEvent occurred
      */
-    public void notifyAll(final Event event) {
-        observerList.stream().forEach(e -> {
-            e.onNotify(event);
-        });
-    }
+    void notifyAll(Event event);
 
     /**
      * Adds an Observer to the list of current observers.
@@ -34,9 +24,7 @@ public class ObserverManager {
      * @param observer
      *            the specific controller.Observer observer
      */
-    public void addObserver(final Observer observer) {
-        observerList.add(observer);
-    }
+    void addObserver(Observer observer);
 
     /**
      * Remove the specified observer from the collection of observers.
@@ -44,10 +32,5 @@ public class ObserverManager {
      * @param obs
      *            the specific observer to be removed
      */
-    public void removeObserver(final Observer obs) {
-        if (!this.observerList.contains(obs)) {
-            throw new NoSuchElementException();
-        }
-        this.observerList.remove(obs);
-    }
+    void removeObserver(Observer obs);
 }
