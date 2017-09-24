@@ -27,7 +27,7 @@ public class PauseState extends WindowState {
         super(FxmlID.PAUSE);
     }
 
-    protected void specificWindowKeyHandler(final KeyEvent event) {
+    protected void specificKeyHandler(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
             MainGUI.get()
                     .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, "PAUSE"));

@@ -22,7 +22,7 @@ public interface ViewState {
      * 
      * @return a specific key event handler
      */
-    EventHandler<KeyEvent> handleKeyEvent();
+    EventHandler<KeyEvent> getKeyEventHandler();
 
     /**
      * Modify the current javafx scene tree to display this state contents properly.

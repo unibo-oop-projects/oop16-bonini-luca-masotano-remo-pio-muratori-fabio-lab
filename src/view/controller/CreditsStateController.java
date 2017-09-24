@@ -8,7 +8,6 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
-import view.state.MenuState;
 
 public class CreditsStateController extends AbstractControllerFXML {
 

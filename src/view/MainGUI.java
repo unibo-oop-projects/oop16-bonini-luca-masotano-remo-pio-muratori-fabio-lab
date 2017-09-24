@@ -125,11 +125,11 @@ public class MainGUI extends Application {
     private void updateCurrentState(final Optional<ViewState> oldState, final Optional<ViewState> newState) {
         if (oldState.isPresent()) {
             oldState.get().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
-            this.stage.getScene().removeEventHandler(KeyEvent.ANY, oldState.get().handleKeyEvent());
+            this.stage.getScene().removeEventHandler(KeyEvent.ANY, oldState.get().getKeyEventHandler());
         }
         if (newState.isPresent()) {
             newState.get().getObservers().stream().forEach(e -> this.subject.addObserver(e));
-            this.stage.getScene().addEventHandler(KeyEvent.ANY, newState.get().handleKeyEvent());
+            this.stage.getScene().addEventHandler(KeyEvent.ANY, newState.get().getKeyEventHandler());
         }
     }
 
