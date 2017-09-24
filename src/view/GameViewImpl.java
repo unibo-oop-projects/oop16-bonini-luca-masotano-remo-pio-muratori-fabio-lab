@@ -13,22 +13,23 @@ import view.render.CanvasDrawerImpl;
 import view.util.ViewStaticUtilities;
 
 /**
- * Implementation of GameView Interface; provides some useful methods to handle objects and render them.
+ * Implementation of GameView Interface.
  */
 public final class GameViewImpl implements GameView {
 
     private CanvasDrawer drawerReference;
 
-    private static GameView singleton;
+    private static GameViewImpl singleton;
 
-    private GameViewImpl() { }
+    private GameViewImpl() {
+    }
 
     /**
      * Provides the lazy initialized singleton of this class.
-     * @return
-     *          the singleton of this class
+     * 
+     * @return the singleton of this class
      */
-    public static GameView get() {
+    public static GameViewImpl get() {
         if (Objects.isNull(singleton)) {
             singleton = new GameViewImpl();
         }
@@ -64,17 +65,12 @@ public final class GameViewImpl implements GameView {
     }
 
     @Override
-    public void setDrawerReference(final CanvasDrawer drawer) {
-        this.drawerReference = drawer;
-    }
-
-    @Override
     public void roomChanging() {
         MainGUI.get().receiveGameEvent("rc");
     }
 
     @Override
-    public void gameOver(final boolean victory) {
+    public void gameOver() {
         MainGUI.get().receiveGameEvent("go");
     }
 
@@ -92,4 +88,15 @@ public final class GameViewImpl implements GameView {
     public boolean isGodModeSelected() {
         return ViewStaticUtilities.getGodMode();
     }
+
+    /**
+     * Set a CanvasDrawer variable.
+     * 
+     * @param drawer
+     *            the object used to draw model objects on canvas.
+     */
+    public void setDrawerReference(final CanvasDrawer drawer) {
+        this.drawerReference = drawer;
+    }
+
 }

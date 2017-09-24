@@ -124,7 +124,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void gameOver() {
-        gui.gameOver(false);
+        gui.gameOver();
         cleanKeys();
         gameloop.stop();
         try {

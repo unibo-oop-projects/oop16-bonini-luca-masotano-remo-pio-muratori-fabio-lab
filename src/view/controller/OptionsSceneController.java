@@ -13,9 +13,9 @@ import view.MainGUI;
 import view.util.ViewStaticUtilities;
 
 /**
- * Controller of the optionsScreen FXML file.
+ * Controller of the OptionsScreen FXML file.
  */
-public class OptionsController extends AbstractControllerFXML {
+public class OptionsSceneController extends AbstractControllerFXML {
 
     @FXML private FlowPane optionsRoot;
     @FXML private BorderPane contents;

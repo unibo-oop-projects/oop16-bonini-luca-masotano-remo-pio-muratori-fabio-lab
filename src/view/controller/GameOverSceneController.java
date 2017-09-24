@@ -8,7 +8,10 @@ import javafx.scene.layout.Region;
 import view.MainGUI;
 import view.state.MenuState;
 
-public class GameOverStateController extends AbstractControllerFXML {
+/**
+ * Controller of the GameOverScreen FXML file.
+ */
+public class GameOverSceneController extends AbstractControllerFXML {
 
     @FXML private FlowPane gameOverRoot;
     @FXML private Button exitButton;

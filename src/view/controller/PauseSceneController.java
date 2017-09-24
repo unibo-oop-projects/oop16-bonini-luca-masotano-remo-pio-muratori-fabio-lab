@@ -12,9 +12,9 @@ import view.MainGUI;
 import view.state.MenuState;
 
 /**
- * Controller of the pauseScreen FXML file.
+ * Controller of the PauseScreen FXML file.
  */
-public class PauseController extends AbstractControllerFXML {
+public class PauseSceneController extends AbstractControllerFXML {
     @FXML private FlowPane pauseRoot;
     @FXML private BorderPane contents;
     @FXML private Button continueButton;

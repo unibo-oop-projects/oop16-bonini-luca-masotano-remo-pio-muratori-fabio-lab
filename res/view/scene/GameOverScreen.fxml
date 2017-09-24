@@ -5,19 +5,24 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 
-<FlowPane id="darkGlassPane" fx:id="gameOverRoot" alignment="CENTER" columnHalignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.GameOverStateController">
-   <children>
-      <BorderPane id="windowFrame">
-         <top>
-            <Label id="windowHeader" text="GAME OVER" BorderPane.alignment="CENTER" />
-         </top>
-         <bottom>
-            <FlowPane id="windowFooter" alignment="CENTER" columnHalignment="CENTER" BorderPane.alignment="CENTER">
-               <children>
-                  <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitButtonPressed" text="Exit" />
-               </children>
-            </FlowPane>
-         </bottom>
-      </BorderPane>
-   </children>
+<FlowPane id="darkGlassPane" fx:id="gameOverRoot" alignment="CENTER"
+	columnHalignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111"
+	xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.GameOverSceneController">
+	<children>
+		<BorderPane id="windowFrame">
+			<top>
+				<Label id="windowHeader" text="GAME OVER"
+					BorderPane.alignment="CENTER" />
+			</top>
+			<bottom>
+				<FlowPane id="windowFooter" alignment="CENTER"
+					columnHalignment="CENTER" BorderPane.alignment="CENTER">
+					<children>
+						<Button fx:id="exitButton" mnemonicParsing="false"
+							onAction="#exitButtonPressed" text="Exit" />
+					</children>
+				</FlowPane>
+			</bottom>
+		</BorderPane>
+	</children>
 </FlowPane>

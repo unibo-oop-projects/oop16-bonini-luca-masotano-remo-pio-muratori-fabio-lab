@@ -8,36 +8,41 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.TextFlow?>
 
-<FlowPane id="darkGlassPane" fx:id="creditsRoot" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.CreditsStateController">
-   <children>
-      <BorderPane id="windowFrame" fx:id="contents">
-         <top>
-            <Label id="windowHeader" text="Credits" BorderPane.alignment="CENTER">
-               <BorderPane.margin>
-                  <Insets />
-               </BorderPane.margin>
-            </Label>
-         </top>
-         <center>
-            <HBox id="windowContent" BorderPane.alignment="CENTER">
-               <BorderPane.margin>
-                  <Insets top="30.0" />
-               </BorderPane.margin>
-               <children>
-                  <TextFlow fx:id="movementTextFlow" prefWidth="160.0" textAlignment="CENTER" />
-               </children>
-            </HBox>
-         </center>
-         <bottom>
-            <FlowPane id="windowFooter" alignment="CENTER" columnHalignment="CENTER" BorderPane.alignment="CENTER">
-               <BorderPane.margin>
-                  <Insets />
-               </BorderPane.margin>
-               <children>
-                  <Button fx:id="backButton" alignment="CENTER" mnemonicParsing="false" onAction="#backButtonPressed" text="Back" />
-               </children>
-            </FlowPane>
-         </bottom>
-      </BorderPane>
-   </children>
+<FlowPane id="darkGlassPane" fx:id="creditsRoot" alignment="CENTER"
+	xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="view.controller.CreditsSceneController">
+	<children>
+		<BorderPane id="windowFrame" fx:id="contents">
+			<top>
+				<Label id="windowHeader" text="Credits" BorderPane.alignment="CENTER">
+					<BorderPane.margin>
+						<Insets />
+					</BorderPane.margin>
+				</Label>
+			</top>
+			<center>
+				<HBox id="windowContent" BorderPane.alignment="CENTER">
+					<BorderPane.margin>
+						<Insets top="30.0" />
+					</BorderPane.margin>
+					<children>
+						<TextFlow fx:id="movementTextFlow" prefWidth="160.0"
+							textAlignment="CENTER" />
+					</children>
+				</HBox>
+			</center>
+			<bottom>
+				<FlowPane id="windowFooter" alignment="CENTER"
+					columnHalignment="CENTER" BorderPane.alignment="CENTER">
+					<BorderPane.margin>
+						<Insets />
+					</BorderPane.margin>
+					<children>
+						<Button fx:id="backButton" alignment="CENTER"
+							mnemonicParsing="false" onAction="#backButtonPressed" text="Back" />
+					</children>
+				</FlowPane>
+			</bottom>
+		</BorderPane>
+	</children>
 </FlowPane>

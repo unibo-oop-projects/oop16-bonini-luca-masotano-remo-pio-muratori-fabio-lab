@@ -17,13 +17,18 @@ import view.state.ViewState;
 import view.state.WindowState;
 
 /**
- * Used to initialize the view, providing useful methods to over view classes.
+ * Class used to initialize the javafx thread and provides usefull methods to
+ * manage both the scene graph contents and comunications with
+ * {@link controller.Observer}; this is achieved by using the state pattern.
+ * 
+ * Moreover, states are changed using a stack policy; the current state is
+ * always the top one.
  */
 public class MainGUI extends Application {
 
-    private Observable subject;
     private Stage stage;
     private Stack<ViewState> stateStack = new Stack<>();
+    private ObserverManager subject;
     private SceneManager sceneManager;
     private static boolean gameRunning;
     private static MainGUI singleton;
@@ -34,7 +39,7 @@ public class MainGUI extends Application {
 
         this.stage = stage;
 
-        this.subject = new Observable();
+        this.subject = new ObserverManager();
         this.subject.addObserver(new ClosureObserver());
 
         sceneManager = new SceneManager(stage);
@@ -48,14 +53,14 @@ public class MainGUI extends Application {
     }
 
     /**
-     * Manage the change of the current state as well as the scene contents.
+     * Manage the change of the current state as well as the scene contents; the new
+     * state knows how the state stack and the scene graph must be changes.
      * 
      * @param newState
      *            the ViewState object to use as a strategy to modify scene, provide
      *            observers, handle key events
      */
     public void pushState(final ViewState newState) {
-
         this.updateCurrentState(
                 this.stateStack.isEmpty() ? Optional.empty() : Optional.of(this.stateStack.lastElement()),
                 Optional.of(newState));
@@ -81,25 +86,6 @@ public class MainGUI extends Application {
     }
 
     /**
-     * Getter of gameRunning.
-     * 
-     * @return true if there's a game "on hold"
-     */
-    public boolean getGameRunning() {
-        return gameRunning;
-    }
-
-    /**
-     * Setter of gameRunning.
-     * 
-     * @param value
-     *            the value to set
-     */
-    public static void setGameRunning(final boolean value) {
-        gameRunning = value;
-    }
-
-    /**
      * Notify the Observable variable that an event occurred.
      * 
      * @param event
@@ -122,6 +108,22 @@ public class MainGUI extends Application {
         }
     }
 
+    /**
+     * Resize the scene by setting the scale property.
+     */
+    public void resizeScene() {
+        this.sceneManager.scaleRootContents();
+    }
+
+    /**
+     * Getter of the variable gameRunning.
+     * 
+     * @return true if there's a game "on hold" false otherwise
+     */
+    public boolean getGameRunning() {
+        return gameRunning;
+    }
+
     private void updateCurrentState(final Optional<ViewState> oldState, final Optional<ViewState> newState) {
         if (oldState.isPresent()) {
             oldState.get().getObservers().stream().forEach(e -> this.subject.removeObserver(e));
@@ -131,13 +133,6 @@ public class MainGUI extends Application {
             newState.get().getObservers().stream().forEach(e -> this.subject.addObserver(e));
             this.stage.getScene().addEventHandler(KeyEvent.ANY, newState.get().getKeyEventHandler());
         }
-    }
-
-    /**
-     * Resize the scene size by setting the scale property.
-     */
-    public void resizeScene() {
-        this.sceneManager.scaleRootContents();
     }
 
     /**
@@ -161,6 +156,16 @@ public class MainGUI extends Application {
             throw new IllegalStateException("Class not initialized");
         }
         return singleton;
+    }
+
+    /**
+     * Setter of gameRunning.
+     * 
+     * @param value
+     *            the value to set
+     */
+    public static void setGameRunning(final boolean value) {
+        gameRunning = value;
     }
 
     private static void setSingleton(final MainGUI value) {

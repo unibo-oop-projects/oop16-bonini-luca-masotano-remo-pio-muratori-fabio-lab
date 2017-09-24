@@ -10,9 +10,9 @@ import javafx.scene.text.TextFlow;
 import view.MainGUI;
 
 /**
- * Controller of the HelpState displayed contents.
+ * Controller of the HelpScreen FXML file.
  */
-public class HelpStateController extends AbstractControllerFXML {
+public class HelpSceneController extends AbstractControllerFXML {
 
     @FXML private FlowPane helpRoot;
     @FXML private BorderPane contents;

@@ -9,30 +9,19 @@ import javafx.fxml.FXMLLoader;
 import view.controller.ControllerFXML;
 
 /**
- * Class used to provide resources and internaly keep them for future uses.
+ * Singleton class used to provide scene controllers and internaly keep/manage
+ * them for future uses. This class is meant to be a proxy between the
+ * controller user and fxml file loader and controller initializer.
  */
-public final class ProxySceneControllerLoader implements SceneControllerLoader{
+public final class ProxySceneControllerLoader implements SceneControllerLoader {
 
     private Map<FxmlID, ControllerFXML> loadedControllers;
     private RealSceneControllerLoader realLoader;
     private static ProxySceneControllerLoader singleton;
 
-    private ProxySceneControllerLoader() { 
-        this.realLoader = new RealSceneControllerLoader("/view/scene/");
+    private ProxySceneControllerLoader() {
+        this.realLoader = new RealSceneControllerLoader();
         this.loadedControllers = new HashMap<>();
-    }
-
-    /**
-     * Getter of the singleton of this class.
-     * 
-     * @return
-     *          a ProxySceneControllerLoader object 
-     */
-    public static ProxySceneControllerLoader get() {
-        if (Objects.isNull(singleton)) {
-            singleton = new ProxySceneControllerLoader();
-        }
-        return singleton;
     }
 
     @Override
@@ -43,19 +32,26 @@ public final class ProxySceneControllerLoader implements SceneControllerLoader{
         return this.loadedControllers.get(identifier);
     }
 
+    /**
+     * Getter of the singleton of this class.
+     * 
+     * @return a ProxySceneControllerLoader object
+     */
+    public static ProxySceneControllerLoader get() {
+        if (Objects.isNull(singleton)) {
+            singleton = new ProxySceneControllerLoader();
+        }
+        return singleton;
+    }
+
+    /**
+     * Class used to load external fxml files; part of proxy pattern. Being both
+     * inner class and final this class is accessible only by
+     * {@link ProxySceneControllerLoader}.
+     */
     private class RealSceneControllerLoader implements SceneControllerLoader {
 
-        private final String pathToFile;
-
-        /**
-         * Constructor of this class.
-         * 
-         * @param pathToFile
-         *              the initial path to locate where the FXML files are stored
-         */
-        RealSceneControllerLoader(final String pathToFile) {
-            this.pathToFile = pathToFile;
-        }
+        private static final String FILE_PATH = "/view/scene/";
 
         @Override
         public ControllerFXML getController(final FxmlID identifier) {
@@ -63,23 +59,48 @@ public final class ProxySceneControllerLoader implements SceneControllerLoader{
             FXMLLoader loader = null;
             try {
                 loader = new FXMLLoader();
-                loader.load(getClass().getResourceAsStream(this.pathToFile + identifier.getFileName()));
+                loader.load(
+                        getClass().getResourceAsStream(RealSceneControllerLoader.FILE_PATH + identifier.getFileName()));
                 controller = loader.getController();
             } catch (IOException e) {
                 e.printStackTrace();
             }
-
             return controller;
         }
     }
 
+    /**
+     * Identifier of a single fxml file, used to hide fxml real name from it's
+     * utilization in "external" code.
+     */
     public enum FxmlID {
+        /**
+         * Credits scene graph fxml identifier.
+         */
         CREDITS("CreditsScreen.fxml"),
+        /**
+         * GameScreen scene graph fxml identifier.
+         */
         GAME("GameScreen.fxml"),
+        /**
+         * HelpScreen scene graph fxml identifier.
+         */
         HELP("HelpScreen.fxml"),
+        /**
+         * MenuScreen scene graph fxml identifier.
+         */
         MENU("MenuScreen.fxml"),
+        /**
+         * OptionsScreen scene graph fxml identifier.
+         */
         OPTIONS("OptionsScreen.fxml"),
+        /**
+         * GameOverScreen scene graph fxml identifier.
+         */
         GAME_OVER("GameOverScreen.fxml"),
+        /**
+         * Pause scene graph fxml identifier.
+         */
         PAUSE("PauseScreen.fxml");
 
         private String file;

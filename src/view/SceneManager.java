@@ -11,7 +11,7 @@ import util.Pair;
 import view.util.ViewStaticUtilities;
 
 /**
- * Manage the scene contents display.
+ * Manage the scene contents display on a StackPane root element.
  */
 public class SceneManager {
 
@@ -59,8 +59,11 @@ public class SceneManager {
      * Add the specified Region to the scene graph. Since the scene graph root is a
      * StackPane the specified Region will be added as a stack element.
      * 
+     * Adding elements automatically scale them so that it will be rendered
+     * proportionally to the scene's sizes.
+     * 
      * @param layer
-     *            the layer to be add to the stack
+     *            the layer to be added to the stack
      */
     public void pushLayer(final Region layer) {
         this.regionStack.push(layer);
@@ -77,12 +80,11 @@ public class SceneManager {
     }
 
     /**
-     * Force the scene graph root ro resize it's contents as well as adapting the window to the new resolution. 
+     * Force the scene graph root ro resize it's contents as well as adapting the
+     * window to the new resolution.
      */
     public void scaleRootContents() {
-
         Pair<Integer, Integer> res = ViewStaticUtilities.getSelectedResolution();
-
         this.root.setPrefSize(res.getX(), res.getY());
 
         this.root.getChildren().stream().forEach(e -> {

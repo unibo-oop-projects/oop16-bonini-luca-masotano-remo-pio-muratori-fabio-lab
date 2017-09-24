@@ -9,9 +9,9 @@ import view.render.CanvasDrawer;
 import view.render.CanvasDrawerImpl;
 
 /**
- * Dedicated GameState controller which mainly sets the canvas where to draw.
+ * Controller of the GameScreen FXML file.
  */
-public class GameStateController extends AbstractControllerFXML {
+public class GameSceneControllerImpl extends AbstractControllerFXML implements GameSceneController {
 
     private static final int MAXIMIZED_MAP_WIDTH = 200;
     private static final int MINIMIZED_MAP_WIDTH = 100;
@@ -31,6 +31,7 @@ public class GameStateController extends AbstractControllerFXML {
         return gameRoot;
     }
 
+    @Override
     public void resizeMap(final boolean magnify) {
         if (magnify) {
             mapCanvas.setWidth(MAXIMIZED_MAP_WIDTH);

@@ -10,14 +10,15 @@ import util.ProxySceneControllerLoader;
 import util.ProxySceneControllerLoader.FxmlID;
 
 /**
- * The first scene used by the stage.
+ * The view state representing the main menu.
  */
 public final class MenuState extends PrimaryState {
 
     private final List<Observer> menuObservers = new ArrayList<>(Arrays.asList(new ButtonObserver()));
 
     /**
-     * Set the parent contents.
+     * Constructor used to properly set the {@link ControllerFXML} variable used in
+     * {@link PrimaryState}.
      */
     public MenuState() {
         super(ProxySceneControllerLoader.get().getController(FxmlID.MENU));
@@ -29,7 +30,7 @@ public final class MenuState extends PrimaryState {
     }
 
     @Override
-    protected void exitState() {
+    public void exitState() {
 
     }
 }

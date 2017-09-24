@@ -13,9 +13,9 @@ import view.state.GameState;
 import view.state.WindowState;
 
 /**
- * Dedicated MenuState controller which mainly provides a first event handling for input events.
+ * Controller of the MenuScreen FXML file.
  */
-public class MenuStateController extends AbstractControllerFXML {
+public class MenuSceneController extends AbstractControllerFXML {
 
     @FXML private BorderPane container;
     @FXML private Button newGame;
@@ -24,10 +24,6 @@ public class MenuStateController extends AbstractControllerFXML {
     @FXML private Button creditsButton;
     @FXML private Button helpButton;
     @FXML private Button exitGame;
-
-    @FXML
-    void exitGamePressed(final ActionEvent event) {
-    }
 
     @FXML
     void creditsButtonPressed(final ActionEvent event) {
@@ -56,7 +52,8 @@ public class MenuStateController extends AbstractControllerFXML {
 
     @FXML
     void initialize() {
-        super.setButtonNotification(Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
+        super.setButtonNotification(
+                Arrays.asList(newGame, loadGame, optionsButton, creditsButton, helpButton, exitGame), "MENU");
         this.loadGame.setDisable(!MainGUI.get().getGameRunning());
     }
 
@@ -65,4 +62,3 @@ public class MenuStateController extends AbstractControllerFXML {
         return container;
     }
 }
-

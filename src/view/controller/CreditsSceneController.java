@@ -9,7 +9,10 @@ import javafx.scene.layout.Region;
 import javafx.scene.text.TextFlow;
 import view.MainGUI;
 
-public class CreditsStateController extends AbstractControllerFXML {
+/**
+ * Controller of the CreditsScreen FXML file.
+ */
+public class CreditsSceneController extends AbstractControllerFXML {
 
     @FXML private FlowPane creditsRoot;
     @FXML private BorderPane contents;

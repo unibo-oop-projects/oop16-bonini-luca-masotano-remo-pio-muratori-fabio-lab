@@ -11,6 +11,9 @@ import javafx.scene.layout.Region;
 import javafx.util.Duration;
 import view.MainGUI;
 
+/**
+ * Abstract class containing the common controller behaviour.
+ */
 public abstract class AbstractControllerFXML implements ControllerFXML {
 
     private static final int STD_TRANSITION_TIME = 300;
@@ -30,7 +33,21 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         this.fadeAnimation(this.getRoot(), 0, 1);
     }
 
-    protected void setButtonNotification(List<Button> sceneButtons, String sceneName) {
+    @Override
+    public abstract Region getRoot();
+
+    /**
+     * Method used to set buttons common behaviour in case a {@link ButtonObserver}
+     * must be notified. Whenever the root node detect an event it checks who
+     * generated the event and notify the observers.
+     * 
+     * @param sceneButtons
+     *            the list of buttons that can generate an event
+     * @param sceneName
+     *            the current state name, needed by the observers to handle event
+     *            based on the state where they are generated
+     */
+    protected void setButtonNotification(final List<Button> sceneButtons, final String sceneName) {
         this.getRoot().addEventFilter(ActionEvent.ACTION, e -> {
             sceneButtons.stream().forEach(e2 -> {
                 if (e2.equals(e.getTarget())) {
@@ -40,7 +57,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         });
     }
 
-    protected void fadeAnimation(Node target, double from, double to) {
+    private void fadeAnimation(final Node target, final double from, final double to) {
         transition = new FadeTransition();
         transition.setDuration(Duration.millis(STD_TRANSITION_TIME));
         transition.setNode(target);
@@ -49,7 +66,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         transition.play();
     }
 
-    protected void fadeAnimation(Node target, double from, double to, Runnable r) {
+    private void fadeAnimation(final Node target, final double from, final double to, final Runnable r) {
         this.fadeAnimation(target, from, to);
 
         transition.setOnFinished(e -> {
@@ -57,6 +74,4 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         });
     }
 
-    @Override
-    public abstract Region getRoot();
 }

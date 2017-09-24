@@ -14,18 +14,18 @@ import util.ProxySceneControllerLoader;
 import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
 import view.controller.ControllerFXML;
-import view.controller.GameStateController;
+import view.controller.GameSceneControllerImpl;
 
 /**
- * The scene used by the stage during the game.
+ * The view state representing the game.
  */
 public final class GameState extends PrimaryState {
 
-    private static GameStateController controller;
+    private static GameSceneControllerImpl controller;
     private List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver()));
 
     /**
-     * Set the parent contents.
+     * Constructor used to properly set the {@link ControllerFXML} variable used in {@link PrimaryState}.
      */
     public GameState() {
         super(setController());
@@ -37,10 +37,11 @@ public final class GameState extends PrimaryState {
     }
 
     @Override
-    protected void exitState() {
+    public void exitState() {
         MainGUI.get().pushState(new PauseState());
     }
 
+    @Override
     protected void specificKeyHandler(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
             MainGUI.get().sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, "GAME"));
@@ -59,7 +60,7 @@ public final class GameState extends PrimaryState {
     }
 
     private static ControllerFXML setController() {
-        controller = (GameStateController) ProxySceneControllerLoader.get().getController(FxmlID.GAME);
+        controller = (GameSceneControllerImpl) ProxySceneControllerLoader.get().getController(FxmlID.GAME);
         return controller;
     }
 }

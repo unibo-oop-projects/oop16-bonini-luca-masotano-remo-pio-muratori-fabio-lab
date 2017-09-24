@@ -14,19 +14,20 @@ import util.ProxySceneControllerLoader.FxmlID;
 import view.MainGUI;
 
 /**
- * Contains the behavior of the pause scene.
+ * The view state representing the game during pause.
  */
 public class PauseState extends WindowState {
 
     private List<Observer> pauseObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     /**
-     * Set the parent contents.
+     * Constructor used to properly set the {@link ControllerFXML} variable used in {@link WindowState}.
      */
     public PauseState() {
         super(FxmlID.PAUSE);
     }
 
+    @Override
     protected void specificKeyHandler(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
             MainGUI.get()

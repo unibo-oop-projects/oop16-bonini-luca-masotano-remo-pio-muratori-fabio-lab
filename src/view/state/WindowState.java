@@ -11,11 +11,24 @@ import view.MainGUI;
 import view.SceneManager;
 import view.controller.ControllerFXML;
 
+/**
+ * This abstract class represents a "minor" state. Those kind of states modify
+ * the scene by adding themself to the scene graph on a window style (over the
+ * current scene contents) and simply pushing themself to the state stack.
+ */
 public class WindowState extends AbstractGenericState {
 
     private ControllerFXML controller;
 
-    public WindowState(FxmlID controllerIdentifier) {
+    /**
+     * Contructor of WindowState class.
+     * 
+     * @param controllerIdentifier
+     *            Those kind of states can initialized {@link ControllerFXML} on
+     *            their own so the user class have to specify only the
+     *            {@link FxmlID} value
+     */
+    public WindowState(final FxmlID controllerIdentifier) {
         this.controller = ProxySceneControllerLoader.get().getController(controllerIdentifier);
         this.controller.openAnimation();
     }
@@ -36,7 +49,7 @@ public class WindowState extends AbstractGenericState {
     }
 
     @Override
-    protected void exitState() {
+    public void exitState() {
         this.controller.closeAnimation(() -> MainGUI.get().popState());
     }
 }

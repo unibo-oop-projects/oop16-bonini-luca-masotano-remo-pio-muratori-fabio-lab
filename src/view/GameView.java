@@ -4,9 +4,8 @@ import java.util.List;
 import java.util.Map;
 
 import controller.ModelWrapper;
-import util.ProxyImageLoader.ImageID;
 import util.Pair;
-import view.render.CanvasDrawer;
+import util.ProxyImageLoader.ImageID;
 
 /**
  * Manage the game view providing methods used by the controller.
@@ -14,91 +13,85 @@ import view.render.CanvasDrawer;
 public interface GameView {
 
     /**
+     * Initialize the view.
+     * 
+     * @param savedGame
+     *            true if there is a saved game to load, false otherwise
+     * @param width
+     *            the width of a generic moodel room
+     * @param height
+     *            the height of a generic moodel room
+     */
+    void init(boolean savedGame, double width, double height);
+
+    /**
      * Set the list of objects modified each frame.
      *
-     * @param collection 
-     *          the List of model objects adapted to be displayed
+     * @param collection
+     *            the List of model objects adapted to be displayed
      */
     void setDynamicCollection(List<ModelWrapper> collection);
 
     /**
      * Set the list of objects modified during specific times of the game.
      *
-     * @param collection 
-     *          the List of model objects adapted to be displayed
+     * @param collection
+     *            the List of model objects adapted to be displayed
      */
     void setStaticCollection(List<ModelWrapper> collection);
 
     /**
-     * Initialize the view.
-     * 
-     * @param savedGame
-     *          true if there is a saved game to load, false otherwise
-     * @param width
-     *          the width of the generic room
-     * @param height
-     *          the height of  the generic room
-     */
-    void init(boolean savedGame, double width, double height);
-
-    /**
-     * Provides to the view the numeric value of player life; required to display correctly player life in game.
+     * Provides to the view the numeric value of player life; required to display
+     * correctly player life in game.
      * 
      * @param life
-     *          the player life
+     *            the player life
      */
     void setPlayerLife(double life);
 
     /**
-     * Provides to the view the entire map; required to display a map in game.
+     * Provides to the view a representation of the model map.
      * 
      * @param world
-     *          an object containing the coordinates of all the mdel rooms
+     *            a map containing coordinates of all the model rooms; each map
+     *            entry key is a coordinate of a room, the value is the
+     *            corresponding image to display.
      */
     void setMap(Map<Pair<Integer, Integer>, ImageID> world);
 
     /**
-     * Whenever the game end, view must change scene.
-     * 
-     * @param victory
-     *          based on this boolean, the state manager can show different senes.
+     * Method called as soon as a game ends; notify the game ended event to the
+     * view.
      */
-    void gameOver(boolean victory);
+    void gameOver();
 
     /**
-     * When controller detect a romm chianging in model.
+     * Method called as soon as a room change is detected.
      */
     void roomChanging();
 
     /**
-     * Set a CanvasDrawer variable.
-     * 
-     * @param drawer
-     *          the object used to draw model objects on canvas.
-     */
-    void setDrawerReference(CanvasDrawer drawer);
-
-    /**
-     *  If a saved game is found then view must be advised.
+     * Method used to notify the presence of a previously started game, necessary to
+     * currectly set up view contents.
      *
      * @param value
-     *          true if there is a saved game, false otherwise.
+     *            true if there is a saved game, false otherwise.
      */
     void foundSavedGame(boolean value);
 
     /**
-     * Return the FPS selected in the view.
+     * Return the FPS selected in the view options scene to set the
+     * {@link controller.GameLoop} loop speed. If there's no setted fps value, this
+     * method return a default value of 60 fps.
      * 
-     * @return
-     *          the value at which the game will be rendered
+     * @return the value at which the game will be rendered
      */
     int getFPSSelected();
 
     /**
      * Provides the game modality selected in the options scene.
      * 
-     * @return
-     *          true if "God Mode" is checked, false otherwise; 
+     * @return true if "God Mode" is checked, false otherwise;
      */
     boolean isGodModeSelected();
 }
