@@ -15,6 +15,7 @@ import controller.GameLoop;
 import controller.GameLoopImpl;
 import model.Direction;
 import model.GameModel;
+import model.GameModelImpl;
 
 /**
  * 
@@ -25,7 +26,7 @@ public class TestController {
      */
     @Test
     public void testController() {
-        final GameModel gm = new GameModel(false);
+        final GameModel gm = new GameModelImpl(false);
         final GameLoop gl = new GameLoopImpl(gm);
 
         assertFalse(gl.isRunning());

@@ -12,6 +12,7 @@ import controller.KeyObserver;
 import controller.event.KeyEvent;
 import controller.event.KeyEventImpl;
 import model.GameModel;
+import model.GameModelImpl;
 
 /**
  * 
@@ -27,7 +28,7 @@ public class TestObserver {
     public void testKeys() {
         KeyEvent ke = new KeyEventImpl("X", KeyEvent.KeyEventType.KEY_PRESSED, GAME);
         final KeyObserver ko = new KeyObserver();
-        final GameModel gm = new GameModel(false);
+        final GameModel gm = new GameModelImpl(false);
         final GameLoop gl = new GameLoopImpl(gm);
 
         assertEquals(0, ControllerImpl.get().getObserverMovements().size());

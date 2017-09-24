@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import model.entities.Bullet;
+import model.entities.BulletImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
@@ -35,13 +36,13 @@ public class ShootRotatingCross implements ShootingType {
         if (this.limitfireRate <= 0) {
             this.limitfireRate = fireRate;
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle),
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle),
                     range));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle + 90),
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle + 90),
                     range));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage,
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage,
                     new BulletMovement(angle + 90 * 2), range));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage,
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage,
                     new BulletMovement(angle + 90 * 3), range));
 
             angle += 4;

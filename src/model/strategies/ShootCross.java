@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import model.entities.Bullet;
+import model.entities.BulletImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
@@ -34,11 +35,11 @@ public class ShootCross implements ShootingType {
         if (this.limitfireRate <= 0) {
             this.limitfireRate = fireRate;
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(0), range));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(90), range));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(90 * 2),
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(0), range));
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(90), range));
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(90 * 2),
                     range));
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(90 * 3),
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(90 * 3),
                     range));
 
         } else {

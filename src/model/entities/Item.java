@@ -17,7 +17,6 @@ public class Item implements Entity<HitboxRectangle> {
     private static final double WIDTH = 40;
     private static final double HEIGHT = 40;
     private final HitboxRectangle h;
-    private final double value;
     private final ItemType i;
     private final Property p;
 
@@ -25,17 +24,14 @@ public class Item implements Entity<HitboxRectangle> {
      * Constructs a new Pickup.
      * 
      * @param h
-     *            The HitboxRectangle of the pickup
-     * @param value
-     *            The value stored in this pickup.
+     *            The HitboxRectangle of the pickup.
      * @param item
      *            Defines which type of item this pickup is.
      * @param property
      *            Defines the property modified by this pickup.
      */
-    public Item(final Hitbox h, final double value, final ItemType item, final Property property) {
+    public Item(final Hitbox h, final ItemType item, final Property property) {
         this.h = new HitboxRectangle(h.getX(), h.getY(), WIDTH, HEIGHT);
-        this.value = value;
         this.i = item;
         this.p = property;
     }
@@ -46,7 +42,7 @@ public class Item implements Entity<HitboxRectangle> {
      * @return The value stored in this pickup.
      */
     public double getValue() {
-        return this.value;
+        return this.i.getValue();
     }
 
     /**

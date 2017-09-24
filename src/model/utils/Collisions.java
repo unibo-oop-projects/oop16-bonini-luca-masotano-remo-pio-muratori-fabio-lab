@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import model.Direction;
-import model.entities.MovableEntity;
+import model.entities.Movable;
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
 import model.map.StandardRoom;
@@ -58,13 +58,13 @@ public final class Collisions {
     /**
      * 
      * @param a
-     *            The first MovableEntity.
+     *            The first Movable entity.
      * @param b
-     *            The second MovableEntity.
+     *            The second Movable entity.
      * @return A collection of directions blocked by collisions with other
      *         entities.
      */
-    public static Collection<Direction> entityCollision(final MovableEntity a, final MovableEntity b) {
+    public static Collection<Direction> entityCollision(final Movable a, final Movable b) {
         return entityCollision(a.getHitbox(), b.getHitbox());
     }
 

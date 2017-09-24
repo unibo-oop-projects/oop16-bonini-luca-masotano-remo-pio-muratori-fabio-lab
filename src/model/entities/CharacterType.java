@@ -40,8 +40,8 @@ public enum CharacterType {
     private final double fireRate;
     private final double knockbackDelay;
 
-    CharacterType(final double radius, final double steps, final double damage, final double life, final double fireRate,
-            final double knockBackDelay) {
+    CharacterType(final double radius, final double steps, final double damage, final double life,
+            final double fireRate, final double knockBackDelay) {
         this.radius = radius;
         this.steps = steps;
         this.damage = damage;
@@ -51,55 +51,64 @@ public enum CharacterType {
     }
 
     /**
+     * Get the radius this type of character.
      * 
-     * @return The radius of the HitboxCircle of the enemy.
+     * @return The radius.
      */
     public double getRadius() {
         return this.radius;
     }
 
     /**
+     * Get the steps, which represents the speed, of this type of character.
      * 
-     * @return The number of steps performed during the movement. Represents the
-     *         speed of this entity.
+     * @return The radius.
      */
     public double getSteps() {
         return this.steps;
     }
 
     /**
+     * Get the collision's damage of this type of character. This damage is made
+     * by the character when it collide with another character.
      * 
-     * @return The damage made by this entity on collision with other entities.
+     * @return The collision's damage.
      */
     public double getDamage() {
         return this.damage;
     }
 
     /**
+     * Get the life or health this type of character.
      * 
-     * @return The health of this enemy.
+     * @return The life.
      */
     public double getLife() {
         return this.life;
     }
 
     /**
+     * Get the fire rate this type of character.
      * 
-     * @return The fire rate of this enemy.
+     * @return The fire rate.
      */
     public double getFireRate() {
         return this.fireRate;
     }
 
     /**
+     * Get the knockback delay of this type of character. This delay make the
+     * character invulnerable for a certain amount of time after that it has
+     * been damaged.
      * 
-     * @return The knockback delay of this enemy.
+     * @return The knockback delay.
      */
     public double getKnockbackDelay() {
         return this.knockbackDelay;
     }
 
     /**
+     * Select a random EnemyType.
      * 
      * @return A random EnemyType value.
      */

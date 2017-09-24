@@ -8,7 +8,7 @@ import model.hitbox.HitboxCircle;
  * Represents the player.
  *
  */
-public class Player extends Character {
+public class Player extends AbstractCharacter {
 
     /**
      * 

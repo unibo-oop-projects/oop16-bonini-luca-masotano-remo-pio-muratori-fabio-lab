@@ -5,6 +5,7 @@ import java.util.Collection;
 
 import model.Direction;
 import model.entities.Bullet;
+import model.entities.BulletImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.utils.ModelVariables;
@@ -43,7 +44,7 @@ public class InputShoot implements ShootingType {
                 final int size = ModelVariables.getShootDirection().size() - 1;
                 final double angle = d[size].getAngle();
 
-                cb.add(new Bullet(c, steps, damage, new BulletMovement(angle), range));
+                cb.add(new BulletImpl(c, steps, damage, new BulletMovement(angle), range));
             }
 
         } else {

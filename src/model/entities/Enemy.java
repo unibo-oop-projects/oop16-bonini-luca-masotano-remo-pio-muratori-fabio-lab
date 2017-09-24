@@ -8,7 +8,7 @@ import model.hitbox.HitboxCircle;
  * Represents all the types of enemy.
  *
  */
-public class Enemy extends Character {
+public class Enemy extends AbstractCharacter {
 
     /**
      * 

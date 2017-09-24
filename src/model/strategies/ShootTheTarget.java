@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import model.entities.Bullet;
+import model.entities.BulletImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.utils.ModelVariables;
@@ -39,7 +40,7 @@ public class ShootTheTarget implements ShootingType {
             final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerPosition().getX() - from.getX(),
                     -(ModelVariables.getPlayerPosition().getY() - from.getY())));
 
-            cb.add(new Bullet(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle),
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle),
                     range));
 
         } else {
