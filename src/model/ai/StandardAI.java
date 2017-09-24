@@ -48,14 +48,20 @@ public class StandardAI implements AI {
     }
 
     /**
-     * @param ms movement strategy
+     * Sets a new MovementStrategy.
+     * 
+     * @param ms
+     *            movement strategy
      */
     protected void setMovement(final MovementStrategy ms) {
         currentMS = ms;
     }
 
     /**
-     * @param st shooting type
+     * Sets a new ShootingType.
+     * 
+     * @param st
+     *            shooting type
      */
     protected void setShoot(final ShootingType st) {
         currentST = st;

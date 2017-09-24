@@ -7,7 +7,7 @@ import model.entities.Bullet;
 import model.hitbox.Hitbox;
 
 /**
- * 
+ * Doesn't shoot anything.
  */
 public class Shootless implements ShootingType {
 

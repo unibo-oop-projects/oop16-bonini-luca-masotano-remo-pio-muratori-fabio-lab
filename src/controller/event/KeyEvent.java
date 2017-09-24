@@ -6,7 +6,7 @@ package controller.event;
 public interface KeyEvent extends Event {
 
     /**
-     * @return if the key is pressed
+     * @return if the key is pressed or released
      */
     KeyEventType getType();
 

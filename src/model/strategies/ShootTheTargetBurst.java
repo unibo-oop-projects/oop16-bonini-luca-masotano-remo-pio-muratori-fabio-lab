@@ -9,7 +9,7 @@ import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
 /**
- * Shoots the target in a cone range.
+ * Shoots the target with a burst of 4 bullets.
  */
 public class ShootTheTargetBurst implements ShootingType {
 

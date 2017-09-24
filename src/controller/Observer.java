@@ -3,7 +3,7 @@ package controller;
 import controller.event.Event;
 
 /**
- * Handles the user input.
+ * Handles the events.
  */
 public interface Observer {
 

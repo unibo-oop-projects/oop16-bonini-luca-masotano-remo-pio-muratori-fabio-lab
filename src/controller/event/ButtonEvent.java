@@ -6,7 +6,7 @@ package controller.event;
 public interface ButtonEvent extends Event {
 
     /**
-     * @return view state when the event is generated
+     * @return the view's state when the event is generated
      */
     String getState();
 }

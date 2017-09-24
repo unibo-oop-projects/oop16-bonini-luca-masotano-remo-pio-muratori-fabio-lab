@@ -68,24 +68,32 @@ public interface Controller {
     void gameOver();
 
     /**
+     * Adds a direction key to the input movement set.
+     * 
      * @param d
      *            input movement key
      */
     void addMovements(Direction d);
 
     /**
+     * Adds a direction key to the input shoot set.
+     * 
      * @param d
      *            input shoot key
      */
     void addShoots(Direction d);
 
     /**
+     * Removes a direction key to the input movement set.
+     * 
      * @param d
      *            input movement key
      */
     void removeMovements(Direction d);
 
     /**
+     * Removes a direction key to the input shoot set.
+     * 
      * @param d
      *            input shoot key
      */
