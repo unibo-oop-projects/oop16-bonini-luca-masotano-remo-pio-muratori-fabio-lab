@@ -3,6 +3,11 @@ package model.strategies;
 import model.utils.Collisions;
 import model.utils.ModelVariables;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+
 import model.Direction;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
@@ -36,24 +41,30 @@ public class RandomMovement implements MovementStrategy {
 
     @Override
     public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
-        res = false;
+        /* res = false; */
+        final Collection<Direction> c /*= new ArrayList<>(Arrays.asList(Direction.values()))*/ = new ArrayList<>();
         ModelVariables.getEnemies().forEach(t -> {
-            if (!Collisions.entityCollision(h, t.getHitbox()).isEmpty() && !t.getHitbox().equals(h) && !res) {
-                res = true;
+            if (!t.getHitbox().equals(h) || t.getHitbox().getX() != h.getX()) {
+                c.addAll(Collisions.entityCollision(t.getHitbox(), h));
+                System.out.println("Collisione");
+                System.out.println(!t.getHitbox().equals(h));
             }
+
         });
-        if (!res) {
-            res = !Collisions.entityCollision(h, ModelVariables.getPlayerPosition()).isEmpty();
-        }
-        if (this.limitChangeRate <= 0 || Collisions.checkBoundaryCollision(h) || res) {
-            final Direction d = Direction.getRandomDirections().get(0);
-            bm = new BulletMovement(d.getAngle());
+        c.addAll(Collisions.entityCollision(ModelVariables.getPlayerPosition(), h));
+
+        if (this.limitChangeRate <= 0 || Collisions.checkBoundaryCollision(h)
+                || !c.isEmpty()) {
+            final List<Direction> d = Direction.getRandomDirections();
+            d.removeAll(c);
+
+            bm = new BulletMovement(d.get(0).getAngle());
             this.limitChangeRate = changeRate;
-            return bm.movement(h, steps, delta);
         } else {
             this.limitChangeRate -= delta;
-            return bm.movement(h, steps, delta);
         }
+
+        return bm.movement(h, steps, delta);
 
     }
 
