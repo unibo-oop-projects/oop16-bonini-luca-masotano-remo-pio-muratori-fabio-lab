@@ -14,12 +14,13 @@ public class ModelWrapperImpl implements ModelWrapper {
     private final double width;
     private final double height;
     private final ImageID img;
+    private final boolean circle;
 
     /**
      * @param circle
-     *            object
+     *            the object having a circle hitbox
      * @param img
-     *            object's image
+     *            object's image identifier
      */
     public ModelWrapperImpl(final HitboxCircle circle, final ImageID img) {
 
@@ -28,13 +29,14 @@ public class ModelWrapperImpl implements ModelWrapper {
         this.width = circle.getRadius() * 2;
         this.height = circle.getRadius() * 2;
         this.img = img;
+        this.circle = true;
     }
 
     /**
      * @param rectangle
-     *            object
+     *            the object having a rectangle hitbox
      * @param img
-     *            object's image
+     *            object's image ID
      */
     public ModelWrapperImpl(final HitboxRectangle rectangle, final ImageID img) {
 
@@ -43,6 +45,7 @@ public class ModelWrapperImpl implements ModelWrapper {
         this.width = rectangle.getWidth();
         this.height = rectangle.getHeight();
         this.img = img;
+        this.circle = false;
     }
 
     @Override
@@ -73,6 +76,11 @@ public class ModelWrapperImpl implements ModelWrapper {
     public double getWidth() {
 
         return width;
+    }
+
+    @Override
+    public boolean isCircle() {
+        return circle;
     }
 
 }
