@@ -8,6 +8,8 @@ import controller.event.Event;
 public interface Observer {
 
     /**
+     * Notifies the observer with the event given.
+     * 
      * @param e
      *            event
      * @param <E>
