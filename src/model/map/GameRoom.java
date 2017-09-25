@@ -56,7 +56,7 @@ public class GameRoom implements Serializable, Room {
     }
 
     @Override
-    public Collection<Item> gestAllItems() {
+    public Collection<Item> getAllItems() {
         return this.items;
     }
 

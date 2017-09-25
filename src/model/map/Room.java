@@ -28,7 +28,7 @@ public interface Room {
      * 
      * @return A collection of items.
      */
-    Collection<Item> gestAllItems();
+    Collection<Item> getAllItems();
 
     /**
      * Getter.
