@@ -159,18 +159,26 @@ public abstract class AbstractCharacter extends MovableEntity {
     }
 
     /**
-     * Getter.
+     * Get the value of the fireRate.
+     * @return the fireRate.
+     */
+    public double getFireRate() {
+        return fireRate;
+    }
+
+    /**
+     * Get the health of this character.
      * 
-     * @return the life of this character.
+     * @return the health.
      */
     public double getLife() {
         return life;
     }
 
     /**
-     * Getter for the knockback delay.
+     * Get the value of the knockback delay.
      * 
-     * @return the value of the knockback delay.
+     * @return the knockback delay.
      */
     public double getKnockbackDelay() {
         return knockbackDelay;
