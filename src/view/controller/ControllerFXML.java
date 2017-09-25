@@ -21,9 +21,10 @@ public interface ControllerFXML {
 
     /**
      * Whenever this method is called a default closing transition start.
-
+     * 
      * @param action
-     *          at the end of the transition the specifier {@link Runnable} action is started
+     *            at the end of the transition the specifier {@link Runnable} action
+     *            is started
      */
     void closeAnimation(Runnable action);
 }

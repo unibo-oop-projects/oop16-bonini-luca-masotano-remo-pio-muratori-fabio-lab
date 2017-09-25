@@ -18,6 +18,7 @@ import view.ViewManagerImpl;
  */
 public class PauseState extends WindowState {
 
+    private static final String PAUSE_ID = "PAUSE";
     private List<Observer> pauseObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     /**
@@ -31,10 +32,10 @@ public class PauseState extends WindowState {
     protected void specificKeyHandler(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
             ViewManagerImpl.get()
-                    .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, "PAUSE"));
+                    .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, PAUSE_ID));
         } else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
             ViewManagerImpl.get()
-                    .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_RELEASED, "PAUSE"));
+                    .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_RELEASED, PAUSE_ID));
         }
     }
 

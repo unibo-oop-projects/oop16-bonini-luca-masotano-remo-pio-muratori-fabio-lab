@@ -42,6 +42,10 @@ public class WindowState extends AbstractGenericState {
         temp.setAlignment(Pos.CENTER);
         temp.getChildren().add(this.controller.getRoot());
         manager.pushLayer(temp);
+
+        temp.setOnMouseClicked(e -> {
+            ViewManagerImpl.get().popState();
+        });
     }
 
     @Override

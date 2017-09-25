@@ -21,11 +21,13 @@ import view.controller.GameSceneControllerImpl;
  */
 public final class GameState extends PrimaryState {
 
+    private static final String GAME_ID = "GAME";
     private static GameSceneControllerImpl controller;
     private List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver()));
 
     /**
-     * Constructor used to properly set the {@link ControllerFXML} variable used in {@link PrimaryState}.
+     * Constructor used to properly set the {@link ControllerFXML} variable used in
+     * {@link PrimaryState}.
      */
     public GameState() {
         super(setController());
@@ -44,18 +46,19 @@ public final class GameState extends PrimaryState {
     @Override
     protected void specificKeyHandler(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            ViewManagerImpl.get().sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, "GAME"));
+            ViewManagerImpl.get()
+                    .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_PRESSED, GAME_ID));
         } else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
             ViewManagerImpl.get()
-                    .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_RELEASED, "GAME"));
+                    .sendViewEvent(new KeyEventImpl(event.getCode().toString(), KeyEventType.KEY_RELEASED, GAME_ID));
         }
 
-        if (event.getCode().equals(KeyCode.TAB) && event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-            controller.resizeMap(true);
-        }
-
-        if (event.getCode().equals(KeyCode.TAB) && event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-            controller.resizeMap(false);
+        if (event.getCode().equals(KeyCode.TAB)) {
+            if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
+                controller.resizeMap(true);
+            } else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
+                controller.resizeMap(false);
+            }
         }
     }
 

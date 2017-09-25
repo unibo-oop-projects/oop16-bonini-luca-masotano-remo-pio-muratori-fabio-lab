@@ -25,7 +25,6 @@ public final class MenuState extends PrimaryState {
      */
     public MenuState() {
         super(setController());
-
         controller.checkLoadButton();
     }
 

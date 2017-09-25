@@ -81,31 +81,27 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     }
 
     private void drawStaticRoomContents() {
-        staticCollection.stream().forEach(elem -> {
-            if (!Objects.isNull(elem)) {
-                gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
-                        this.convertModelY(elem.getY()), this.convertModelX(elem.getWidth()),
-                        this.convertModelY(elem.getHeight()));
-            }
+        staticCollection.stream().filter(e -> !Objects.isNull(e)).forEach(elem -> {
+            gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
+                    this.convertModelY(elem.getY()), this.convertModelX(elem.getWidth()),
+                    this.convertModelY(elem.getHeight()));
         });
     }
 
     private void drawDynamicRoomContents() {
-        dynamicCollection.stream().forEach(elem -> {
-            if (!Objects.isNull(elem)) {
-                double layoutX;
-                double layoutY;
-                if (!elem.isCircle()) {
-                    layoutX = elem.getX() - elem.getWidth() / 2;
-                    layoutY = elem.getY() - elem.getHeight() / 2;
-                } else {
-                    layoutX = elem.getX();
-                    layoutY = elem.getY();
-                }
-                gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(layoutX),
-                        this.convertModelY(layoutY), this.convertModelX(elem.getWidth()),
-                        this.convertModelY(elem.getHeight()));
+        dynamicCollection.stream().filter(e -> !Objects.isNull(e)).forEach(elem -> {
+            double layoutX;
+            double layoutY;
+            if (elem.isCircle()) {
+                layoutX = elem.getX() - elem.getWidth() / 2;
+                layoutY = elem.getY() - elem.getHeight() / 2;
+            } else {
+                layoutX = elem.getX();
+                layoutY = elem.getY();
             }
+            gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(layoutX),
+                    this.convertModelY(layoutY), this.convertModelX(elem.getWidth()),
+                    this.convertModelY(elem.getHeight()));
         });
     }
 
