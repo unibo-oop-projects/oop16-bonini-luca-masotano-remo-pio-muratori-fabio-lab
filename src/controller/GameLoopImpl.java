@@ -190,16 +190,14 @@ public class GameLoopImpl implements GameLoop, Runnable {
                 mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.ENEMY_SOLDIER));
             }
 
-            mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER));
-
         } else {
 
             for (final Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
                 mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.BOSS));
             }
-
-            mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER2));
         }
+
+        mwdynamic.add(new ModelWrapperImpl(gm.getPlayer().getHitbox(), ImageID.PLAYER));
 
         for (final Item elem : gm.getMap().getCurrentRoom().gestAllItems()) {
             mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.PICKUP));
