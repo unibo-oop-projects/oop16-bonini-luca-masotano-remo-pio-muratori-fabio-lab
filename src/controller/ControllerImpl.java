@@ -193,7 +193,6 @@ public final class ControllerImpl implements Controller {
     @Override
     public boolean isASavedGame() {
         return Files.exists(Paths.get(SAVE_PATH));
-
     }
 
 }

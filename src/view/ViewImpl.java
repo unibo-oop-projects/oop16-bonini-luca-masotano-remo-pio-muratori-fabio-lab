@@ -76,6 +76,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void foundSavedGame(final boolean value) {
+        System.out.println(value);
         ViewManagerImpl.setGameRunning(value);
     }
 

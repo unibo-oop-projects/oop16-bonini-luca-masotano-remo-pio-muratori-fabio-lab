@@ -6,6 +6,7 @@ import javafx.scene.layout.Region;
  * Manage the scene contents display on a StackPane root element.
  */
 public interface SceneManager {
+
     /**
      * Sets the principal scene graph content, everything else is removed from the
      * scene graph, except the scene root.

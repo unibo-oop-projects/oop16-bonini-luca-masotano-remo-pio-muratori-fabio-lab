@@ -108,10 +108,6 @@ public final class ImageLoaderProxy implements ImageLoader {
          */
         PLAYER("player.png"),
         /**
-         * Player image identifier.
-         */
-        PLAYER2("player2.png"),
-        /**
          * Enemy soldier image identifier.
          */
         ENEMY_SOLDIER("enemy.png"),
@@ -139,10 +135,6 @@ public final class ImageLoaderProxy implements ImageLoader {
          * Half life point representation image identifier.
          */
         HALF_HEART("halfheart.png"),
-        /**
-         * Empty life point representation .
-         */
-        EMPTY_HEARTH("emptyheart.png"),
         /**
          * Map background image identifier.
          */

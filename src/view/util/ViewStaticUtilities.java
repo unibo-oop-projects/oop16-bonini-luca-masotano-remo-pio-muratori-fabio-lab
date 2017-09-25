@@ -16,6 +16,7 @@ public final class ViewStaticUtilities {
     private static boolean godMode;
 
     private ViewStaticUtilities() {
+        
     }
 
     /**

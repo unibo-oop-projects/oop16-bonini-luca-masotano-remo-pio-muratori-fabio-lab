@@ -8,6 +8,8 @@ import controller.ButtonObserver;
 import controller.Observer;
 import util.SceneControllerLoaderProxy;
 import util.SceneControllerLoaderProxy.FxmlID;
+import view.controller.ControllerFXML;
+import view.controller.MenuSceneController;
 
 /**
  * The view state representing the main menu.
@@ -15,13 +17,16 @@ import util.SceneControllerLoaderProxy.FxmlID;
 public final class MenuState extends PrimaryState {
 
     private final List<Observer> menuObservers = new ArrayList<>(Arrays.asList(new ButtonObserver()));
+    private static MenuSceneController controller;
 
     /**
      * Constructor used to properly set the {@link ControllerFXML} variable used in
      * {@link PrimaryState}.
      */
     public MenuState() {
-        super(SceneControllerLoaderProxy.get().getController(FxmlID.MENU));
+        super(setController());
+
+        controller.checkLoadButton();
     }
 
     @Override
@@ -32,5 +37,10 @@ public final class MenuState extends PrimaryState {
     @Override
     public void exitState() {
 
+    }
+
+    private static ControllerFXML setController() {
+        controller = (MenuSceneController) SceneControllerLoaderProxy.get().getController(FxmlID.MENU);
+        return controller;
     }
 }

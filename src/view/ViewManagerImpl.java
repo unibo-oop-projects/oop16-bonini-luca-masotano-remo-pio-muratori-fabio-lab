@@ -50,7 +50,7 @@ public class ViewManagerImpl extends Application implements ViewManager {
             this.sendViewEvent(new StandardEvent("CLOSE_REQUEST"));
         });
 
-        // disabled annoying space autoclick to resolve bug.
+        // disabled space autoclick to resolve bug.
         stage.addEventFilter(KeyEvent.ANY, k -> {
             if (k.getCode().equals(KeyCode.SPACE)) {
                 k.consume();

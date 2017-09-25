@@ -4,9 +4,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 
 import controller.ModelWrapper;
-import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import util.ImageLoaderProxy;
@@ -54,9 +54,7 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
         gcMap.drawImage(ImageLoaderProxy.get().getImage(ImageID.MAP_BACKGROUND), 0, 0, gcMap.getCanvas().getWidth(),
                 gcMap.getCanvas().getHeight());
 
-        Platform.runLater(() -> {
-            this.drawDynamicRoomContents();
-        });
+        this.drawDynamicRoomContents();
         this.drawStaticRoomContents();
         this.drawPlayerLife();
         this.drawMap();
@@ -84,20 +82,31 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
 
     private void drawStaticRoomContents() {
         staticCollection.stream().forEach(elem -> {
-            gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
-                    this.convertModelY(elem.getY()), this.convertModelX(elem.getWidth()),
-                    this.convertModelY(elem.getHeight()));
+            if (!Objects.isNull(elem)) {
+                gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(elem.getX()),
+                        this.convertModelY(elem.getY()), this.convertModelX(elem.getWidth()),
+                        this.convertModelY(elem.getHeight()));
+            }
         });
     }
 
     private void drawDynamicRoomContents() {
-        for (ModelWrapper elem : dynamicCollection) {
-            gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()),
-                    this.convertModelX(elem.getX() - elem.getWidth() / 2),
-                    this.convertModelY(elem.getY() - elem.getHeight() / 2), this.convertModelX(elem.getWidth()),
-                    this.convertModelY(elem.getHeight()));
-
-        }
+        dynamicCollection.stream().forEach(elem -> {
+            if (!Objects.isNull(elem)) {
+                double layoutX;
+                double layoutY;
+                if (!elem.isCircle()) {
+                    layoutX = elem.getX() - elem.getWidth() / 2;
+                    layoutY = elem.getY() - elem.getHeight() / 2;
+                } else {
+                    layoutX = elem.getX();
+                    layoutY = elem.getY();
+                }
+                gcRoom.drawImage(ImageLoaderProxy.get().getImage(elem.getImg()), this.convertModelX(layoutX),
+                        this.convertModelY(layoutY), this.convertModelX(elem.getWidth()),
+                        this.convertModelY(elem.getHeight()));
+            }
+        });
     }
 
     private void drawPlayerLife() {
@@ -117,7 +126,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
             double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + gcMap.getCanvas().getWidth() / 2 - MAP_ROOM_WIDTH / 2;
             double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + gcMap.getCanvas().getHeight() / 2
                     - MAP_ROOM_WIDTH / 2;
-            gcMap.drawImage(ImageLoaderProxy.get().getImage(elem.getValue()), xPos, yPos, MAP_ROOM_WIDTH, MAP_ROOM_WIDTH);
+            gcMap.drawImage(ImageLoaderProxy.get().getImage(elem.getValue()), xPos, yPos, MAP_ROOM_WIDTH,
+                    MAP_ROOM_WIDTH);
         }
     }
 
