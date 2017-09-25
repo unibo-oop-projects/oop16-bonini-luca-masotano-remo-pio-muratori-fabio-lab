@@ -186,6 +186,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
 
         if (!gm.getMap().isBossRoom()) {
+
             for (final Enemy elem : gm.getMap().getCurrentRoom().getEnemies()) {
                 mwdynamic.add(new ModelWrapperImpl(elem.getHitbox(), ImageID.ENEMY_SOLDIER));
             }
