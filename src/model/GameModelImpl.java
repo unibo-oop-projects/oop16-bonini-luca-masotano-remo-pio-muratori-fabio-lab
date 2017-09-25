@@ -55,7 +55,7 @@ public final class GameModelImpl implements Serializable, GameModel {
      * variables.
      * 
      * @param godMode
-     *            True if the player cannot die, false vice versa.
+     *            True if the player cannot die, false otherwise.
      */
     public GameModelImpl(final boolean godMode) {
         final CharacterType cp = CharacterType.PLAYER;
