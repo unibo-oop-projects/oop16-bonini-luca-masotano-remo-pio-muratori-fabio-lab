@@ -11,7 +11,9 @@ import model.hitbox.HitboxRectangle;
 public class Item implements Entity<HitboxRectangle> {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 4717550341812112444L;
     private static final double WIDTH = 40;
@@ -20,12 +22,12 @@ public class Item implements Entity<HitboxRectangle> {
     private final ItemType i;
 
     /**
-     * Constructs a new Pickup.
+     * Constructs a new Item.
      * 
      * @param h
-     *            The HitboxRectangle of the pickup.
+     *            The Hitbox representing the position of this item.
      * @param item
-     *            Defines which type of item this pickup is.
+     *            Defines the ItemType value which is representing this item.
      */
     public Item(final Hitbox h, final ItemType item) {
         this.h = new HitboxRectangle(h.getX(), h.getY(), WIDTH, HEIGHT);
@@ -33,18 +35,18 @@ public class Item implements Entity<HitboxRectangle> {
     }
 
     /**
-     * Getter.
+     * Get the value stored in this Item.
      * 
-     * @return The value stored in this pickup.
+     * @return The value.
      */
     public double getValue() {
         return this.i.getValue();
     }
 
     /**
-     * Getter.
+     * Get the value of ItemType representing this item.
      * 
-     * @return The type of item of this pickup.
+     * @return A value of ItemType representing this item.
      */
     public ItemType getItemType() {
         return this.i;

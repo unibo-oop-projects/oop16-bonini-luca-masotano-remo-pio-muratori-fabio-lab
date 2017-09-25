@@ -10,30 +10,30 @@ import model.hitbox.HitboxRectangle;
 
 /**
  * 
- * Represents a the rooms of the game.
+ * Represents all the rooms of the game.
  *
  */
 public interface Room {
 
     /**
-     * Add all the spawned item to this room.
+     * Add all the Items provided to this room.
      * 
      * @param items
-     *            A collection of items to add to this room.
+     *            A collection of Items to add to this room.
      */
     void addAllItems(Collection<Item> items);
 
     /**
-     * Getter for the items contained in this room.
+     * Get the items contained in this room.
      * 
-     * @return A collection of items.
+     * @return A collection of Item.
      */
     Collection<Item> getAllItems();
 
     /**
-     * Getter.
+     * Get the enemies contained in this room..
      * 
-     * @return A list of enemies of this room.
+     * @return A list of Enemy.
      */
     List<Enemy> getEnemies();
 
@@ -42,14 +42,18 @@ public interface Room {
      * @param door
      *            The door the player has passed through.
      * @return Return an index representing the room connected with the door
-     *         given as parameter.
+     *         given as parameter. The index represents the position of the room
+     *         in the collection of the MapImpl class.
      */
     int getConnection(Direction door);
 
     /**
+     * Add a connection between this room and another room.
      * 
      * @param i
-     *            The index representing the room connected with this room.
+     *            The index representing the room that has to be connected with
+     *            this room. The index represents the position of the room in
+     *            the collection of the MapImpl class.
      */
     void addConnection(int i);
 
@@ -57,7 +61,7 @@ public interface Room {
      * Add a door to this room.
      * 
      * @param d
-     *            A door.
+     *            A direction that represents the door to add.
      */
     void addDoors(Direction d);
 
@@ -65,12 +69,12 @@ public interface Room {
      * Add enemies to this room.
      * 
      * @param e
-     *            A list of enemies.
+     *            A list of Enemy.
      */
     void addEnemies(List<Enemy> e);
 
     /**
-     * Add doors to this room.
+     * Add all the doors provided to this room.
      * 
      * @param d
      *            A list of doors
@@ -78,14 +82,14 @@ public interface Room {
     void addAllDoors(List<Direction> d);
 
     /**
-     * Getter.
+     * Get all the doors of this Room.
      * 
      * @return A list of Direction representing the doors of this room.
      */
     List<Direction> getDoors();
 
     /**
-     * Getter.
+     * Get the walls of this room.
      * 
      * @return The walls of this room.
      */

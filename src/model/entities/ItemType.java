@@ -12,42 +12,42 @@ import java.util.List;
 public enum ItemType {
 
     /**
-     * The full heart item.
+     * The full heart item. It modify the life of a character.
      */
     HEART(2, Property.LIFE),
 
     /**
-     * The half heart item.
+     * The half heart item. It modify the life of a character.
      */
     HALF_HEART(1, Property.LIFE),
 
     /**
-     * The range up items.
+     * The range up items. It modify the range of the bullets shot by a character.
      */
     RANGEUP(50, Property.RANGE),
 
     /**
-     * The range down item.
+     * The range down item. It modify the range of the bullets shot by a character.
      */
     RANGEDOWN(-50, Property.RANGE),
 
     /**
-     * The damage up item.
+     * The damage up item. It modify the damage of the bullets shot by a character.
      */
     DAMAGEUP(1, Property.DAMAGE),
 
     /**
-     * The damage down item.
+     * The damage down item. It modify the damage of the bullets shot by a character.
      */
     DAMAGEDOWN(1, Property.DAMAGE),
 
     /**
-     * The fire rate up item.
+     * The fire rate up item. It modify the fire rate of a character.
      */
     FIREUP(-5, Property.FIRERATE),
 
     /**
-     * The fire rate down item.
+     * The fire rate down item. It modify the fire rate of a character.
      */
     FIREDOWN(5, Property.FIRERATE);
 
@@ -61,9 +61,9 @@ public enum ItemType {
     }
 
     /**
-     * Getter.
+     * Get the value contained in this items.
      * 
-     * @return The value contained in this Item.
+     * @return The value.
      */
     public double getValue() {
         return this.value;
@@ -79,7 +79,7 @@ public enum ItemType {
     }
 
     /**
-     * Getter.
+     * Generate a random item's type.
      * 
      * @return A random item type.
      */

@@ -4,7 +4,7 @@ import model.hitbox.HitboxCircle;
 
 /**
  * 
- * The common interface that represents all the movable entities.
+ * Represents all the movable entities.
  *
  */
 public interface Movable extends Entity<HitboxCircle> {
@@ -24,7 +24,6 @@ public interface Movable extends Entity<HitboxCircle> {
 
     /**
      * Perform the movement that change the position of this entity.
-     * The movement is based on the MovementStrategy provided.
      * 
      * @param delta The delta of time
      */

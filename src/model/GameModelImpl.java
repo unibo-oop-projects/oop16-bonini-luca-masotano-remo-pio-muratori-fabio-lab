@@ -27,14 +27,16 @@ import model.utils.Collisions;
 import model.utils.ModelVariables;
 
 /**
- * Defines the main class of the model.
- * Contains all the model entities and performs all the needed operation.
+ * Defines the main class of the model. Contains all the model entities and
+ * performs all the needed operation to update this entities.
  *
  */
 public final class GameModelImpl implements Serializable, GameModel {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 4683524972145592356L;
     private final Map m;

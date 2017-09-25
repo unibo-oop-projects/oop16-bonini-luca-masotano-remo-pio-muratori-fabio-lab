@@ -28,7 +28,7 @@ public final class ModelVariables {
      * Set all the internal variable to refer to the parameters.
      * 
      * @param player
-     *            The position of the entity player.
+     *            The HitboxCircle of the entity player.
      * @param playerMove
      *            The possible directions for the player.
      * @param playerShoot
@@ -44,7 +44,8 @@ public final class ModelVariables {
     }
 
     /**
-     * Set the playerMove and playerShoot to refer to parameters.
+     * Set the internal variables to refer to the parameters provided.
+     * 
      * @param playerMove
      *            The possible directions for the player.
      * @param playerShoot
@@ -56,7 +57,8 @@ public final class ModelVariables {
     }
 
     /**
-     * Set the player hitbox.
+     * Set the HitboxCircle of the player.
+     * 
      * @param player
      *            The position of the entity player.
      */
@@ -65,42 +67,46 @@ public final class ModelVariables {
     }
 
     /**
+     * Get the collection of possible move direction of the player.
      * 
-     * @return A collection of possible move direction of the player.
+     * @return A collection of Direction.
      */
     public static Collection<Direction> getMoveDirection() {
         return moveInput;
     }
 
     /**
+     * Get the collection of possible shoot direction of the player.
      * 
-     * @return A collection of possible shoot direction of the player.
+     * @return A collection Direction.
      */
     public static Collection<Direction> getShootDirection() {
         return shootInput;
     }
 
     /**
+     * Get the HitboxCircle of the player.
      * 
-     * @return The position of the player.
+     * @return The HitboxCircle of the player.
      */
-    public static HitboxCircle getPlayerPosition() {
+    public static HitboxCircle getPlayerHitbox() {
         return p;
     }
 
     /**
-     * Getter for the enemies.
+     * Get the collection of the enemies.
      * 
-     * @return A collection of enemies.
+     * @return A collection of Enemy.
      */
     public static Collection<Enemy> getEnemies() {
         return enemies;
     }
 
     /**
-     * Setter for the collection of enemies.
+     * Set the collection of enemies.
      * 
-     * @param enemies The collection of enemies.
+     * @param enemies
+     *            The collection of Enemy.
      */
     public static void setEnemies(final Collection<Enemy> enemies) {
         ModelVariables.enemies = enemies;

@@ -21,11 +21,12 @@ public final class Collisions {
     }
 
     /**
+     * Check the if an HitboxCircle has collided with the walls.
      * 
      * @param c
      *            The Hitbox of the entity.
-     * @return A boolean. True if the the entity has reached the border of the
-     *         room, false otherwise.
+     * @return A boolean. True if the the HitboxCircle has collided with the
+     *         walls, false otherwise.
      */
     public static boolean checkBoundaryCollision(final HitboxCircle c) {
         final HitboxRectangle room = StandardRoom.getRoomSpace();
@@ -56,11 +57,11 @@ public final class Collisions {
     }
 
     /**
-     * 
+     * Check if the second Movable provided has collided with the first Mpvable provided as parameter.
      * @param a
      *            The first Movable entity.
      * @param b
-     *            The second Movable entity.
+     *            The second Movable entity to check if it has collided with the first.
      * @return A collection of directions blocked by collisions with other
      *         entities.
      */
@@ -69,7 +70,7 @@ public final class Collisions {
     }
 
     /**
-     * 
+     * Check if the second HitboxCircle provided has collided with the first HitboxCircle provided as parameter.
      * @param c1
      *            The first HitboxCircle.
      * @param c2

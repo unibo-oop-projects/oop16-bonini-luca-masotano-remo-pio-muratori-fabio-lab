@@ -8,13 +8,16 @@ import model.hitbox.HitboxCircle;
 
 /**
  * 
- * Represent all the playable and enemy characters.
+ * Base abstract class that defines all the needed methods to represent all the
+ * playable and enemy characters.
  *
  */
-public abstract class AbstractCharacter extends MovableEntity {
+public abstract class AbstractCharacter extends MovableEntity implements Character {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 1371676753424457720L;
     private static final double MINDAMAGE = 1;
@@ -42,8 +45,8 @@ public abstract class AbstractCharacter extends MovableEntity {
      * @param life
      *            The health of this character.
      * @param knockBackDelay
-     *            The time where the character is invulnerable, after that it is
-     *            has been damaged.
+     *            This delay makes the character invulnerable, for the amount of
+     *            time provided, after that it has been damaged.
      * @param fireRate
      *            The fire rate of this character
      * @param bulletDamage
@@ -73,13 +76,7 @@ public abstract class AbstractCharacter extends MovableEntity {
         return ai.move(super.getHitbox(), super.getSteps(), delta);
     }
 
-    /**
-     * Create a bullet shoot by this character.
-     * 
-     * @param delta
-     *            The delta of time.
-     * @return A Collection of bullet shot
-     */
+    @Override
     public Collection<Bullet> shoot(final double delta) {
         ai.decide((int) this.getLife());
         return ai.shoot(super.getHitbox(), delta, this.fireRate, this.bulletDamage, this.bulletRange, this.bulletSteps);
@@ -90,7 +87,7 @@ public abstract class AbstractCharacter extends MovableEntity {
      * 
      * @return The knockbackDelay
      */
-    public double getLimitKnockbackDelay() {
+    protected double getLimitKnockbackDelay() {
         return limitKnockbackDelay;
     }
 
@@ -111,12 +108,7 @@ public abstract class AbstractCharacter extends MovableEntity {
         this.limitKnockbackDelay = knockbackDelay;
     }
 
-    /**
-     * Subtract the damage, given as parameter, to the life.
-     * 
-     * @param dmg
-     *            The damage taken.
-     */
+    @Override
     public void takeDamage(final double dmg) {
         if (this.getLimitKnockbackDelay() <= 0 && this.life > 0) {
             this.life -= dmg;
@@ -124,16 +116,9 @@ public abstract class AbstractCharacter extends MovableEntity {
         }
     }
 
-    /**
-     * Modify a property of character based on the item provided.
-     * 
-     * @param item
-     *            The item picked up.
-     */
+    @Override
     public void pickUpItem(final Item item) {
-        final Property p = item.getItemType().getProperty();
-
-        switch (p) {
+        switch (item.getItemType().getProperty()) {
         case DAMAGE:
             this.bulletDamage += item.getValue();
             break;
@@ -156,28 +141,17 @@ public abstract class AbstractCharacter extends MovableEntity {
         }
     }
 
-    /**
-     * Get the value of the fireRate.
-     * @return the fireRate.
-     */
+    @Override
     public double getFireRate() {
         return fireRate;
     }
 
-    /**
-     * Get the health of this character.
-     * 
-     * @return the health.
-     */
+    @Override
     public double getLife() {
         return life;
     }
 
-    /**
-     * Get the value of the knockback delay.
-     * 
-     * @return the knockback delay.
-     */
+    @Override
     public double getKnockbackDelay() {
         return knockbackDelay;
     }

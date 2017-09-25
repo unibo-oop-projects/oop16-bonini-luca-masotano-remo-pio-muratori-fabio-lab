@@ -108,7 +108,8 @@ public final class ItemFactory {
      * 
      * @param h
      *            The Hitbox where the item will spawn
-     * @return The item dropped.
+     * @return An Optional of the item dropped. An empty Optional is returned if
+     *         no items are dropped.
      */
     public static Optional<Item> randomItemDrop(final Hitbox h) {
         final Random r = new Random();

@@ -16,8 +16,8 @@ public class ChaseTheTarget implements MovementStrategy {
 
     @Override
     public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
-        final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerPosition().getX() - h.getX(),
-                -(ModelVariables.getPlayerPosition().getY() - h.getY())));
+        final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerHitbox().getX() - h.getX(),
+                -(ModelVariables.getPlayerHitbox().getY() - h.getY())));
 
         final double stepsx = steps * delta * Math.sin(angle * Math.PI / 180);
         final double stepsy = -steps * delta * Math.cos(angle * Math.PI / 180);

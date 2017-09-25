@@ -12,13 +12,14 @@ import model.hitbox.HitboxRectangle;
 
 /**
  * 
- * Defines a Room, which contains doors and enemies.
- *
+ * Defines the GameRoom which contains doors and enemies.
  */
 public class GameRoom implements Serializable, Room {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = -5753259252379074133L;
     private List<Enemy> e;
@@ -27,7 +28,7 @@ public class GameRoom implements Serializable, Room {
     private final Collection<Item> items;
 
     /**
-     * Constructs a new room.
+     * Constructs a new instance of GameRoom.
      * 
      * @param d
      *            A list of doors.
@@ -44,7 +45,7 @@ public class GameRoom implements Serializable, Room {
     }
 
     /**
-     * Construct an empty new room.
+     * Construct an empty new instance of GameRoom.
      */
     public GameRoom() {
         this(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
@@ -92,7 +93,6 @@ public class GameRoom implements Serializable, Room {
         d.forEach(t -> {
             this.addDoors(t);
         });
-        // this.d.addAll(d);
     }
 
     @Override

@@ -7,13 +7,15 @@ import model.hitbox.HitboxCircle;
 
 /**
  * 
- * Definens the movement strategy followed by the player.
+ * Defines the movement strategy followed by the player.
  *
  */
 public class InputMovement implements MovementStrategy {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = -4037578062094505090L;
 

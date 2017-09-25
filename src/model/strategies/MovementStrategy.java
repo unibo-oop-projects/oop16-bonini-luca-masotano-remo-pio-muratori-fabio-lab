@@ -18,7 +18,8 @@ public interface MovementStrategy extends Serializable {
      * @param h
      *            the coordinate Hitbox of the entity to be moved
      * @param steps
-     *            The steps covered by an entity type
+     *            The number of steps performed during the movement. Represents
+     *            the speed of the entity that follow this MovementStrategy.
      * @param delta
      *            The delta of time.
      * @return A new Hitbox of the position computed.

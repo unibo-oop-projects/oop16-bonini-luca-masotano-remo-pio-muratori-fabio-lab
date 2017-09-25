@@ -38,7 +38,7 @@ public enum BulletType {
     }
 
     /**
-     * Getter for the value of the damage.
+     * Get the value of the damage.
      * 
      * @return The damage made by this bullet.
      */
@@ -47,7 +47,7 @@ public enum BulletType {
     }
 
     /**
-     * Getter for the value of the range.
+     * Get the value of the range.
      * 
      * @return The range of this bullet
      */
@@ -56,7 +56,7 @@ public enum BulletType {
     }
 
     /**
-     * Getter for the value of the steps, the speed of this bullet.
+     * Get the value of the steps, the speed of this bullet.
      * 
      * @return The steps of this bullet.
      */

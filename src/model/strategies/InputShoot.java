@@ -18,13 +18,15 @@ import model.utils.ModelVariables;
 public class InputShoot implements ShootingType {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 5877810118595591688L;
     private double limitFireRate;
 
     /**
-     * Constructs a new InputShoot.
+     * Constructs a new instance of InputShoot.
      */
     public InputShoot() {
         this.limitFireRate = 1;

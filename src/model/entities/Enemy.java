@@ -11,7 +11,9 @@ import model.hitbox.HitboxCircle;
 public class Enemy extends AbstractCharacter {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 7584451913576603917L;
 
@@ -32,8 +34,8 @@ public class Enemy extends AbstractCharacter {
      * @param ai
      *            The AI chosen for this enemy.
      * @param knockBackDelay
-     *            The time where the enemy is invulnerable, after that it has
-     *            been damaged.
+     *            This delay makes the enemy invulnerable, for the amount of time
+     *            provided, after that it has been damaged.
      * @param fireRate
      *            The fire rate of this enemy
      * @param bulletDamage

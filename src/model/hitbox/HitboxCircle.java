@@ -14,13 +14,14 @@ public class HitboxCircle extends Hitbox {
     private final double radius;
 
     /**
+     * Constructs a new instance of the class HitboxCircle.
      * 
      * @param x
      *            The x coordinate of the center of the circle.
      * @param y
      *            The y coordinate of the center of the circle.
      * @param radius
-     *            The radius.
+     *            The radius of this circle.
      */
     public HitboxCircle(final double x, final double y, final double radius) {
         super(x, y);
@@ -28,7 +29,7 @@ public class HitboxCircle extends Hitbox {
     }
 
     /**
-     * Getter.
+     * Get the value of the radius of this circle.
      * 
      * @return The radius.
      */

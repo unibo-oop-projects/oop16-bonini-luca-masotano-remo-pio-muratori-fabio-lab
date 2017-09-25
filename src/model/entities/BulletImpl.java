@@ -12,7 +12,8 @@ import model.strategies.MovementStrategy;
 public class BulletImpl extends MovableEntity implements Bullet {
 
     /**
-     * 
+     * A unique serial version identifier
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 1466705058995317346L;
     private double range;
@@ -26,7 +27,7 @@ public class BulletImpl extends MovableEntity implements Bullet {
      *            The number of steps performed during the movement. Represents
      *            the speed of this entity.
      * @param damage
-     *            The damage made by this entity when it hit another entity.
+     *            The damage made by this entity on collisions with other entity.
      * @param ms
      *            The MovementStrategy followed by this enemy.
      * @param range

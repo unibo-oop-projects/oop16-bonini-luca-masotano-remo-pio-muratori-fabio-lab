@@ -8,14 +8,30 @@ import java.util.List;
 
 /**
  * 
- * Represents the standard four direction.
- *
+ * Represents the cardinal four direction. All the angle associated are computed
+ * based on the Math.atan2 method.
+ * {@link Math.atan2}
  */
 public enum Direction implements Serializable {
     /**
-     * The four directions.
+     * The direction right.
      */
-    RIGHT(90), LEFT(-90), UP(0), DOWN(180);
+    RIGHT(90),
+
+    /**
+     * The direction left.
+     */
+    LEFT(-90),
+
+    /**
+     * The direction up.
+     */
+    UP(0),
+
+    /**
+     * The direction down.
+     */
+    DOWN(180);
 
     private final double angle;
 
@@ -24,7 +40,7 @@ public enum Direction implements Serializable {
     }
 
     /**
-     * 
+     * Shuffle the values to generate four random directions.
      * @return A List of four random directions.
      */
     public static List<Direction> getRandomDirections() {
@@ -34,9 +50,9 @@ public enum Direction implements Serializable {
     }
 
     /**
-     * 
+     * Get the opposite direction of the one provided as parameter.
      * @param d
-     *            The direction.
+     *            A direction.
      * @return The opposite direction.
      */
     public static Direction getOpposite(final Direction d) {

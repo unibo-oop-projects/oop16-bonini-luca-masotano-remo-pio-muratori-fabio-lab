@@ -17,14 +17,16 @@ import model.utils.ModelVariables;
 public class ShootTheTarget implements ShootingType {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 3781962509028827625L;
     private double limitfireRate;
 
     /**
      * 
-     * Constructs a new ShootTheTarget class.
+     * Constructs a new instance of ShootTheTarget.
      */
     public ShootTheTarget() {
         limitfireRate = 1;
@@ -37,11 +39,11 @@ public class ShootTheTarget implements ShootingType {
 
         if (this.limitfireRate <= 0) {
             this.limitfireRate = fireRate;
-            final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerPosition().getX() - from.getX(),
-                    -(ModelVariables.getPlayerPosition().getY() - from.getY())));
+            final double angle = Math.toDegrees(Math.atan2(ModelVariables.getPlayerHitbox().getX() - from.getX(),
+                    -(ModelVariables.getPlayerHitbox().getY() - from.getY())));
 
-            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage, new BulletMovement(angle),
-                    range));
+            cb.add(new BulletImpl(new HitboxCircle(from.getX(), from.getY(), 10), steps, damage,
+                    new BulletMovement(angle), range));
 
         } else {
             this.limitfireRate -= delta;

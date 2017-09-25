@@ -11,7 +11,9 @@ import model.hitbox.HitboxCircle;
 public abstract class MovableEntity implements Movable {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = -1731480086869764267L;
     private final double steps;

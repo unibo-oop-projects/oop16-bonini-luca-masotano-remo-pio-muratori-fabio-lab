@@ -20,7 +20,9 @@ import model.hitbox.HitboxCircle;
 public class RandomMovement implements MovementStrategy {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 3266448977818691855L;
     private MovementStrategy ms;
@@ -46,7 +48,7 @@ public class RandomMovement implements MovementStrategy {
             }
 
         });
-        c.addAll(Collisions.entityCollision(ModelVariables.getPlayerPosition(), h));
+        c.addAll(Collisions.entityCollision(ModelVariables.getPlayerHitbox(), h));
 
         if (this.limitChangeRate <= 0 || Collisions.checkBoundaryCollision(h) || !c.isEmpty()) {
             final List<Direction> d = Direction.getRandomDirections();

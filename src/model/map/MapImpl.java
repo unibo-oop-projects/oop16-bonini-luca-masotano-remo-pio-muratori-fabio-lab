@@ -14,21 +14,24 @@ import model.hitbox.Hitbox;
 
 /**
  * 
- * Defines the map of the game, made up of all the MyRooms created.
+ * Defines the map of the game, made up of all the GameRooms created.
  *
  */
 public class MapImpl implements Serializable, Map {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = -4658690721410765112L;
-    private final List<GameRoom> gameMap;
+    private final List<Room> gameMap;
     private int currentRoom;
     private int bossRoom;
 
     /**
-     * Initialize all the variables and generate randomly the map of the game.
+     * Constructs a new instance of MapImpl. It randomly generates the map of
+     * the game.
      */
     public MapImpl() {
         gameMap = new ArrayList<>();
@@ -42,7 +45,7 @@ public class MapImpl implements Serializable, Map {
     }
 
     @Override
-    public List<GameRoom> getAllRooms() {
+    public List<Room> getAllRooms() {
         return Collections.unmodifiableList(gameMap);
     }
 
@@ -74,7 +77,7 @@ public class MapImpl implements Serializable, Map {
         final int limitRoom = 10;
         int roomCreated = 1;
 
-        GameRoom m = new GameRoom();
+        Room m = new GameRoom();
         position.add(new Hitbox(0, 0));
         gameMap.add(m);
 
@@ -82,7 +85,7 @@ public class MapImpl implements Serializable, Map {
             m = gameMap.get(i);
 
             /* Generation of doors */
-            /* Between 0 and 3 (inclusive) */
+            /* Between 1 and 4 (inclusive) */
             int maxDoors = 1 + rdoors.nextInt(Integer.MAX_VALUE) % 4;
             /* Can return duplicate values */
             doors = Direction.getRandomDirections();
@@ -95,12 +98,12 @@ public class MapImpl implements Serializable, Map {
                 d = doors.get(j);
 
                 final Hitbox h = position.get(gameMap.indexOf(m));
-                GameRoom m2 = new GameRoom();
+                Room m2 = new GameRoom();
 
                 if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && roomCreated <= limitRoom) {
                     // The actual room doesn't have this door yet and this
                     // position is free
-                    /* Generation of enemies */
+                    // Generation of enemies
                     maxEnemies = 1 + renemies.nextInt(maxEnemiesGeneratedPerRoom);
                     for (int k = 0; k < maxEnemies; k++) {
                         e.add(Enemies.getEnemy(CharacterType.getRandomEnemy()));

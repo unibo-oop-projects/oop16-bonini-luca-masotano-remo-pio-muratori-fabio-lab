@@ -11,15 +11,18 @@ import model.hitbox.HitboxCircle;
 public class BulletMovement implements MovementStrategy {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = -8343307789873174063L;
     private final double angle;
 
     /**
-     * Constructs a new BulletMovement.
+     * Constructs a new instance of BulletMovement.
      * 
-     * @param angle The angle the movable entity follow.
+     * @param angle
+     *            The angle the movable entity follow.
      */
     public BulletMovement(final double angle) {
         this.angle = angle;

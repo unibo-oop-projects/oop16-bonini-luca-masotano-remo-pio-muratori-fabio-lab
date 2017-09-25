@@ -8,12 +8,14 @@ import model.hitbox.Hitbox;
  * 
  * Represents all the entities that can be created in the game.
  *
- * @param <T> The type of Hitbox of this entity.
+ * @param <T> The type of Hitbox used of this entity.
  */
 public interface Entity<T extends Hitbox> extends Serializable {
 
     /**
-     * @return The type of Hitbox used by this class.
+     * Get the Hitbox used by this entity.
+     * 
+     * @return The Hitbox.
      */
     T getHitbox();
 }

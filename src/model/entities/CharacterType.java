@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Represent all the types of characters of the game and their properties.
+ * Represents all the types of characters of the game and their properties.
  */
 public enum CharacterType {
 
     /**
-     * The player.
+     * The player. The character played by the user.
      */
-    PLAYER(30, 7, 0, 10, 15, 30),
+    PLAYER(30, 7, 0, 10, 16, 30),
 
     /**
      * The turret. A weak enemy.
@@ -97,7 +97,7 @@ public enum CharacterType {
     }
 
     /**
-     * Get the knockback delay of this type of character. This delay make the
+     * Get the knockback delay of this type of character. This delay makes the
      * character invulnerable for a certain amount of time after that it has
      * been damaged.
      * 

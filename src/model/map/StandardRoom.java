@@ -11,7 +11,8 @@ import model.hitbox.HitboxRectangle;
 
 /**
  * 
- * An utility class that contain all the doors and walls of all rooms.
+ * An utility class that contain all the doors and walls of all rooms and
+ * utility methods.
  *
  */
 public final class StandardRoom {
@@ -46,7 +47,8 @@ public final class StandardRoom {
     }
 
     /**
-     * Getter for the instance of this class.
+     * Get the instance of this class.
+     * 
      * @return The instance of this class.
      */
     public static StandardRoom getStandardRoom() {
@@ -54,7 +56,8 @@ public final class StandardRoom {
     }
 
     /**
-     * Getter for the width of rooms.
+     * Get the value of the standard width for all rooms.
+     * 
      * @return The standard width of all rooms.
      */
     public static double getWidth() {
@@ -62,7 +65,8 @@ public final class StandardRoom {
     }
 
     /**
-     * Getter for the height of rooms.
+     * Get the value of the standard height for all rooms.
+     * 
      * @return The standard height of all rooms.
      */
     public static double getHeight() {
@@ -70,9 +74,10 @@ public final class StandardRoom {
     }
 
     /**
+     * Get the available space of a room where the player can move.
      * 
      * @return An HitboxRectangle that defines the position, width and height of
-     *         the space where the player can move. So the walls are excluded.
+     *         the space where the player can move. The walls are excluded.
      */
     public static HitboxRectangle getRoomSpace() {
         return new HitboxRectangle(WALL_THICKNESS, WALL_THICKNESS, WIDTH - WALL_THICKNESS * 2,
@@ -80,9 +85,10 @@ public final class StandardRoom {
     }
 
     /**
+     * Get the HitboxRectangle of the door provided.
      * 
      * @param d
-     *            The direction of the door.
+     *            The direction representing the door.
      * @return The HitboxRectangle of the door.
      */
     public static HitboxRectangle getDoor(final Direction d) {
@@ -101,8 +107,12 @@ public final class StandardRoom {
     }
 
     /**
+     * Computes the new coordinates of the player when he passes through a door
+     * and change room.
      * 
-     * @param d The direction which represents the door the player have passed through.
+     * @param d
+     *            The direction representing the door the player have passed
+     *            through.
      * @return The Hitbox of the player's position in the new room.
      */
     public static Hitbox getExitCoordinate(final Direction d) {
@@ -127,6 +137,7 @@ public final class StandardRoom {
 
     /**
      * Return the walls of the room.
+     * 
      * @return A list of walls, represented with HitboxRectangle.
      */
     public static List<HitboxRectangle> getWalls() {

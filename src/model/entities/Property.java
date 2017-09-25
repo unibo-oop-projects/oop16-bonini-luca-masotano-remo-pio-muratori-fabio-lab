@@ -8,7 +8,7 @@ package model.entities;
 public enum Property {
 
     /**
-     * The life of characters.
+     * The life of a certain character.
      */
     LIFE,
 

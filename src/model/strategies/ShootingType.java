@@ -15,7 +15,7 @@ public interface ShootingType extends Serializable {
 
     /**
      * Implements the algorithm which determines how many bullet are shot and
-     * their type.
+     * the way they are shot.
      * 
      * @param from
      *            The Hitbox where the bullet should start.
@@ -28,7 +28,8 @@ public interface ShootingType extends Serializable {
      * @param range
      *            The range of the bullet.
      * @param steps
-     *            The speed of the bullet.
+     *            The number of steps performed during the movement. Represents
+     *            the speed of the bullet.
      * @return The bullet shot
      */
     Collection<Bullet> shoot(Hitbox from, double delta, double fireRate, double damage, double range, double steps);

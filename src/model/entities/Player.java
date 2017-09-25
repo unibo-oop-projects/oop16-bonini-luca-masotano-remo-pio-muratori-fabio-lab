@@ -11,12 +11,14 @@ import model.hitbox.HitboxCircle;
 public class Player extends AbstractCharacter {
 
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 1228468980197930438L;
 
     /**
-     * The constructor of the class Enemy.
+     * The constructor of the class Player.
      * 
      * @param h
      *            The HitboxCircle of the player. Movable entities have only
@@ -32,8 +34,8 @@ public class Player extends AbstractCharacter {
      * @param ai
      *            The AI chosen for the player.
      * @param knockBackDelay
-     *            The time where the player is invulnerable, after that it has
-     *            been damaged.
+     *            This delay makes the player invulnerable, for the amount of time
+     *            provided, after that it has been damaged.
      * @param fireRate
      *            The fire rate of the player
      * @param bulletDamage

@@ -10,7 +10,6 @@ import java.util.Iterator;
 import org.junit.Test;
 
 import model.GameModelImpl;
-import model.map.GameRoom;
 import model.map.Room;
 import model.map.StandardRoom;
 import util.Pair;
@@ -63,7 +62,7 @@ public class TestMap {
         for (int limit = 0; limit < LIMITCREATION; limit++) {
             gm = new GameModelImpl(false);
 
-            final Iterator<GameRoom> i = gm.getMap().getAllRooms().iterator();
+            final Iterator<Room> i = gm.getMap().getAllRooms().iterator();
             isFirst = true;
             if (i.hasNext()) {
                 final Room r = i.next();
@@ -81,10 +80,5 @@ public class TestMap {
                 }
             }
         }
-
     }
-
-    // Creare due oggetti sovrapposti per vedere se le collizioni funzionano.
-    // Testare gli oggetti.
-
 }

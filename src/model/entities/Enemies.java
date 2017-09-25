@@ -15,7 +15,7 @@ import model.strategies.Stactionary;
 
 /**
  * 
- * Contains all the type of enemies.
+ * Constructs all the type of enemies.
  *
  */
 public final class Enemies {
@@ -24,10 +24,11 @@ public final class Enemies {
     }
 
     /**
+     * Constructs a new enemy of the type provided.
      * 
      * @param e
-     *            The type of enemy you want.
-     * @return The enemy associated with the EnemyType
+     *            The type of enemy.
+     * @return The enemy associated with the type provided.
      */
     public static Enemy getEnemy(final CharacterType e) {
         switch (e) {
@@ -48,36 +49,24 @@ public final class Enemies {
         return new Hitbox(hr.getX() + r.nextDouble() * hr.getWidth(), hr.getY() + r.nextDouble() * hr.getHeight());
     }
 
-    /**
-     * 
-     * @return An enemy turret.
-     */
     private static Enemy getTurret() {
         final Hitbox position = getRandomPosition();
         final CharacterType e = CharacterType.TURRET;
         final BulletType b = BulletType.BULLET_TURRET;
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()),
-                new StandardAI(new Stactionary(), new ShootTheTarget()), e.getSteps(), e.getDamage(),
-                e.getLife(), e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
+                new StandardAI(new Stactionary(), new ShootTheTarget()), e.getSteps(), e.getDamage(), e.getLife(),
+                e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
     }
 
-    /**
-     * 
-     * @return An enemy tank.
-     */
     private static Enemy getTank() {
         final Hitbox position = getRandomPosition();
         final CharacterType e = CharacterType.TANK;
         final BulletType b = BulletType.BULLET_TANK;
         return new Enemy(new HitboxCircle(position.getX(), position.getY(), e.getRadius()),
-                new StandardAI(new RandomMovement(90), new ShootCross()), e.getSteps(), e.getDamage(),
-                e.getLife(), e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
+                new StandardAI(new RandomMovement(90), new ShootCross()), e.getSteps(), e.getDamage(), e.getLife(),
+                e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
     }
 
-    /**
-     * 
-     * @return The final boss.
-     */
     private static Enemy getFinalBoss() {
         final HitboxRectangle position = StandardRoom.getRoomSpace();
         final double x = position.getX() + position.getWidth() / 2;
@@ -87,10 +76,6 @@ public final class Enemies {
 
         return new Enemy(new HitboxCircle(x, y, e.getRadius()), new BossAI(), e.getSteps(), e.getDamage(), e.getLife(),
                 e.getKnockbackDelay(), e.getFireRate(), b.getDamage(), b.getRange(), b.getSteps());
-        /*
-         * return new Enemy(new HitboxCircle(x, y, e.getRadius()), e.getSteps(),
-         * e.getDamage(), e.getLife(), new BossAI());
-         */
     }
 
 }
