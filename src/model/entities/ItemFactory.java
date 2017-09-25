@@ -24,7 +24,7 @@ public final class ItemFactory {
      * @return The Item heart.
      */
     public static Item getHeartItem(final Hitbox h) {
-        return new Item(h, ItemType.HEART, Property.LIFE);
+        return new Item(h, ItemType.HEART);
     }
 
     /**
@@ -35,7 +35,7 @@ public final class ItemFactory {
      * @return The Item half heart.
      */
     public static Item getHalfHeartItem(final Hitbox h) {
-        return new Item(h, ItemType.HALF_HEART, Property.LIFE);
+        return new Item(h, ItemType.HALF_HEART);
     }
 
     /**
@@ -46,7 +46,7 @@ public final class ItemFactory {
      * @return The Item damage up.
      */
     public static Item getDamageUpItem(final Hitbox h) {
-        return new Item(h, ItemType.DAMAGEUP, Property.DAMAGE);
+        return new Item(h, ItemType.DAMAGEUP);
     }
 
     /**
@@ -57,7 +57,7 @@ public final class ItemFactory {
      * @return The Item damage down.
      */
     public static Item getDamageDownItem(final Hitbox h) {
-        return new Item(h, ItemType.DAMAGEDOWN, Property.DAMAGE);
+        return new Item(h, ItemType.DAMAGEDOWN);
     }
 
     /**
@@ -68,7 +68,7 @@ public final class ItemFactory {
      * @return The Item range up.
      */
     public static Item getRangeUpItem(final Hitbox h) {
-        return new Item(h, ItemType.RANGEUP, Property.RANGE);
+        return new Item(h, ItemType.RANGEUP);
     }
 
     /**
@@ -79,7 +79,7 @@ public final class ItemFactory {
      * @return The Item range down.
      */
     public static Item getRangeDownItem(final Hitbox h) {
-        return new Item(h, ItemType.RANGEDOWN, Property.RANGE);
+        return new Item(h, ItemType.RANGEDOWN);
     }
 
     /**
@@ -90,7 +90,7 @@ public final class ItemFactory {
      * @return The Item fire rate up.
      */
     public static Item getFireRateUpItem(final Hitbox h) {
-        return new Item(h, ItemType.FIREUP, Property.RANGE);
+        return new Item(h, ItemType.FIREUP);
     }
 
     /**
@@ -101,7 +101,7 @@ public final class ItemFactory {
      * @return The Item fire rate down.
      */
     public static Item getFireRateDownItem(final Hitbox h) {
-        return new Item(h, ItemType.FIREDOWN, Property.RANGE);
+        return new Item(h, ItemType.FIREDOWN);
     }
 
     /**

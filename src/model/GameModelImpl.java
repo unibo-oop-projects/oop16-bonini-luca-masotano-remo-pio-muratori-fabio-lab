@@ -11,7 +11,6 @@ import model.entities.CharacterType;
 import model.ai.StandardAI;
 import model.entities.Bullet;
 import model.entities.BulletType;
-import model.entities.Character;
 import model.entities.Item;
 import model.entities.ItemFactory;
 import model.entities.MovableEntity;
@@ -148,7 +147,7 @@ public final class GameModelImpl implements Serializable, GameModel {
 
         m.getCurrentRoom().addAllItems(c); // adding items
 
-        m.getCurrentRoom().gestAllItems().removeAll(m.getCurrentRoom().gestAllItems().stream().filter(i -> {
+        m.getCurrentRoom().getAllItems().removeAll(m.getCurrentRoom().getAllItems().stream().filter(i -> {
             if (rectangleCircleCollisions(p.getHitbox(), i.getHitbox())) {
                 p.pickUpItem(i);
                 return true;

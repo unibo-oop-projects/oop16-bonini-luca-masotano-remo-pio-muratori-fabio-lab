@@ -5,11 +5,17 @@ import static org.junit.Assert.fail;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 
 import org.junit.Test;
 
 import model.GameModelImpl;
+import model.entities.Bullet;
+import model.entities.BulletType;
+import model.entities.Item;
+import model.entities.ItemType;
 import model.entities.Player;
+import model.hitbox.Hitbox;
 import model.map.StandardRoom;
 import model.Direction;
 import model.GameModel;
@@ -63,72 +69,6 @@ public class TestPlayer {
     }
 
     /**
-     * Test if the boundary collision work.
-     */
-    @Test
-    public void testBoundaryCollision() {
-        final GameModel gm = new GameModelImpl(false);
-        final Player p = gm.getPlayer();
-        boolean go = true;
-        double lastY;
-        double lastX;
-
-        while (go) {
-            lastY = p.getHitbox().getY();
-            gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.RIGHT)),
-                    new ArrayList<Direction>(Arrays.asList(Direction.UP)), 1);
-            if (lastY <= StandardRoom.getRoomSpace().getY() + p.getHitbox().getRadius()) {
-                assertEquals(lastY, gm.getPlayer().getHitbox().getY(), DOUBLEDELTA);
-                go = false;
-            }
-        }
-
-        go = true;
-        while (go) {
-            lastX = p.getHitbox().getX();
-            gm.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)),
-                    new ArrayList<Direction>(Arrays.asList(Direction.UP)), MDELTA);
-            if (lastX >= StandardRoom.getRoomSpace().getX() + StandardRoom.getRoomSpace().getWidth()
-                    - p.getHitbox().getRadius()) {
-                assertEquals(lastX, gm.getPlayer().getHitbox().getX(), DOUBLEDELTA);
-                go = false;
-            }
-        }
-
-        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.DOWN)), new ArrayList<Direction>(Arrays.asList()),
-                MDELTA);
-        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.DOWN)), new ArrayList<Direction>(Arrays.asList()),
-                MDELTA);
-
-        go = true;
-        while (go) {
-            lastX = p.getHitbox().getX();
-            gm.update(new ArrayList<Direction>(Arrays.asList(Direction.LEFT)),
-                    new ArrayList<Direction>(Arrays.asList(Direction.UP)), MDELTA);
-            if (lastX <= StandardRoom.getRoomSpace().getX() + p.getHitbox().getRadius()) {
-                assertEquals(lastX, gm.getPlayer().getHitbox().getX(), DOUBLEDELTA);
-                go = false;
-            }
-        }
-
-        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)), new ArrayList<Direction>(Arrays.asList()),
-                MDELTA);
-        gm.update(new ArrayList<Direction>(Arrays.asList(Direction.RIGHT)), new ArrayList<Direction>(Arrays.asList()),
-                MDELTA);
-
-        go = true;
-        while (go) {
-            lastY = p.getHitbox().getY();
-            gm.update(new ArrayList<Direction>(Arrays.asList(Direction.DOWN)),
-                    new ArrayList<Direction>(Arrays.asList(Direction.UP)), MDELTA);
-            if (lastY >= StandardRoom.getRoomSpace().getY() + StandardRoom.getRoomSpace().getHeight() - p.getHitbox().getRadius()) {
-                assertEquals(lastY, gm.getPlayer().getHitbox().getY(), DOUBLEDELTA);
-                go = false;
-            }
-        }
-    }
-
-    /**
      * Test if the player can shoot.
      */
     @Test
@@ -155,6 +95,62 @@ public class TestPlayer {
                 fail("The fire rate doesn't work");
             }
         }
+    }
+
+    /**
+     * Test if the player can pick up an item.
+     */
+    @Test
+    public void testItemPickUp() {
+        final GameModel gm = new GameModelImpl(false);
+        final Player p = gm.getPlayer();
+        final double life = p.getLife();
+        final double fireRate = p.getFireRate();
+        final double bulletDmg = BulletType.BULLET_PLAYER.getDamage();
+        final double bulletRange = BulletType.BULLET_PLAYER.getRange();
+        final Collection<ItemType> c = new ArrayList<>(
+                Arrays.asList(ItemType.FIREUP, ItemType.HALF_HEART, ItemType.DAMAGEUP, ItemType.RANGEUP));
+        Bullet b;
+
+        c.forEach(i -> {
+            p.pickUpItem(new Item(new Hitbox(0, 0), i));
+        });
+
+        for (int i = 0; i <= 1; i++) {
+            gm.update(new ArrayList<>(), new ArrayList<>(Arrays.asList(Direction.UP)), MDELTA);
+        }
+
+        b = (Bullet) gm.getPlayerBullets().toArray()[0];
+        if (life == p.getLife()) {
+            fail("The item HALF_HEART doesn't modifiy any property");
+        }
+        if (fireRate == p.getFireRate()) {
+            fail("The item FIREUP doesn't modifiy any property");
+        }
+        if (bulletRange == b.getRange()) {
+            fail("The item RANGEUP doesn't modifiy any property");
+        }
+        if (bulletDmg == b.getCollisionDamage()) {
+            fail("The item DAMAGEUP doesn't modifiy any property");
+        }
+
+    }
+
+    /**
+     * Test if the player can be damaged.
+     */
+    @Test
+    public void testDamage() {
+        final GameModel gm = new GameModelImpl(false);
+        final Player p = gm.getPlayer();
+        final double life = p.getLife();
+
+        p.takeDamage(1);
+
+        if (life <= p.getLife()) {
+            fail("The player cannot be damaged.");
+        }
+
     }
 
 }

@@ -49,4 +49,9 @@ public class BulletImpl extends MovableEntity implements Bullet {
     public boolean isDead() {
         return range <= 0;
     }
+
+    @Override
+    public double getRange() {
+        return this.range;
+    }
 }

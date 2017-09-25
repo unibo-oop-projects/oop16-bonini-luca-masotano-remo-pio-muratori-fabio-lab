@@ -1,24 +1,33 @@
 package test.model;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 
 import org.junit.Test;
 
 import model.GameModelImpl;
+import model.map.GameRoom;
+import model.map.Room;
+import model.map.StandardRoom;
 import util.Pair;
 import model.Direction;
 import model.GameModel;
 
 /**
  * 
- * Test the map.
+ * Test some aspects of the map.
  *
  */
 public class TestMap {
 
     private static final double MDELTA = 1;
-    private static final Pair<Double, Double> MIDCOORDINATES = new Pair<>(800.0, 450.0);
+    private static final Pair<Double, Double> MIDCOORDINATES = new Pair<>(StandardRoom.getWidth() / 2,
+            StandardRoom.getHeight() / 2);
+    private static final int LIMITCREATION = 200;
 
     /**
      * Test the map and the change of room when the player pass through the
@@ -32,10 +41,50 @@ public class TestMap {
             gm = new GameModelImpl(false);
         } while (!gm.getMap().getCurrentRoom().getDoors().contains(Direction.UP));
 
-        while (!gm.roomChanged() && i <= MIDCOORDINATES.getY()) {
+        while (i <= MIDCOORDINATES.getY()) {
             i += gm.getPlayer().getSteps();
             gm.update(new ArrayList<Direction>(Arrays.asList(Direction.UP)), new ArrayList<>(), MDELTA);
         }
+
+        if (!gm.roomChanged()) {
+            fail("Room not changed");
+        }
     }
+
+    /**
+     * Test if enemies are generated in every room, except the first room.
+     */
+    @Test
+    public void testEnemiesCreatedAndBossRoom() {
+        GameModel gm = new GameModelImpl(false);
+        boolean isFirst;
+
+        // The first room is without enemies.
+        for (int limit = 0; limit < LIMITCREATION; limit++) {
+            gm = new GameModelImpl(false);
+
+            final Iterator<GameRoom> i = gm.getMap().getAllRooms().iterator();
+            isFirst = true;
+            if (i.hasNext()) {
+                final Room r = i.next();
+                if (isFirst) {
+                    assertEquals(r.getEnemies().size(), 0);
+                    isFirst = false;
+                } else {
+                    if (r.getEnemies().size() == 0) {
+                        fail("Enemy not created.");
+                    }
+                }
+            } else { // This is the boss room
+                if (!gm.getMap().isBossRoom()) {
+                    fail("No boss room found");
+                }
+            }
+        }
+
+    }
+
+    // Creare due oggetti sovrapposti per vedere se le collizioni funzionano.
+    // Testare gli oggetti.
 
 }

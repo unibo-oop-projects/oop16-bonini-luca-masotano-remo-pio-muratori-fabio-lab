@@ -14,48 +14,50 @@ public enum ItemType {
     /**
      * The full heart item.
      */
-    HEART(2),
+    HEART(2, Property.LIFE),
 
     /**
      * The half heart item.
      */
-    HALF_HEART(1),
+    HALF_HEART(1, Property.LIFE),
 
     /**
      * The range up items.
      */
-    RANGEUP(50),
+    RANGEUP(50, Property.RANGE),
 
     /**
      * The range down item.
      */
-    RANGEDOWN(-50),
+    RANGEDOWN(-50, Property.RANGE),
 
     /**
      * The damage up item.
      */
-    DAMAGEUP(1),
+    DAMAGEUP(1, Property.DAMAGE),
 
     /**
      * The damage down item.
      */
-    DAMAGEDOWN(1),
+    DAMAGEDOWN(1, Property.DAMAGE),
 
     /**
      * The fire rate up item.
      */
-    FIREUP(-5),
+    FIREUP(-5, Property.FIRERATE),
 
     /**
      * The fire rate down item.
      */
-    FIREDOWN(5);
+    FIREDOWN(5, Property.FIRERATE);
 
     private static List<ItemType> l = Arrays.asList(values());
     private double value;
+    private Property p;
 
-    ItemType(final double value) {
+    ItemType(final double value, final Property p) {
         this.value = value;
+        this.p = p;
     }
 
     /**
@@ -65,6 +67,15 @@ public enum ItemType {
      */
     public double getValue() {
         return this.value;
+    }
+
+    /**
+     * Get the property modified by this item.
+     * 
+     * @return The property.
+     */
+    public Property getProperty() {
+        return this.p;
     }
 
     /**

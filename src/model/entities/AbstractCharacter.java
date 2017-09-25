@@ -64,6 +64,7 @@ public abstract class AbstractCharacter extends MovableEntity {
         this.bulletDamage = bulletDamage;
         this.bulletRange = bulletRange;
         this.bulletSteps = bulletSteps;
+        this.limitKnockbackDelay = 0;
     }
 
     @Override
@@ -117,7 +118,7 @@ public abstract class AbstractCharacter extends MovableEntity {
      *            The damage taken.
      */
     public void takeDamage(final double dmg) {
-        if (this.getLimitKnockbackDelay() <= 0) {
+        if (this.getLimitKnockbackDelay() <= 0 && this.life > 0) {
             this.life -= dmg;
             this.resetKnockbackDelay();
         }
@@ -130,7 +131,7 @@ public abstract class AbstractCharacter extends MovableEntity {
      *            The item picked up.
      */
     public void pickUpItem(final Item item) {
-        final Property p = item.getProperty();
+        final Property p = item.getItemType().getProperty();
 
         switch (p) {
         case DAMAGE:
@@ -152,9 +153,6 @@ public abstract class AbstractCharacter extends MovableEntity {
 
         if (this.bulletDamage < MINDAMAGE) {
             this.bulletDamage = MINDAMAGE;
-        }
-        if (this.life < 0) {
-            this.life = 0;
         }
     }
 

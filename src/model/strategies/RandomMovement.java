@@ -23,7 +23,7 @@ public class RandomMovement implements MovementStrategy {
      * 
      */
     private static final long serialVersionUID = 3266448977818691855L;
-    private BulletMovement bm;
+    private MovementStrategy ms;
     private final double changeRate;
     private double limitChangeRate;
 
@@ -48,18 +48,21 @@ public class RandomMovement implements MovementStrategy {
         });
         c.addAll(Collisions.entityCollision(ModelVariables.getPlayerPosition(), h));
 
-        if (this.limitChangeRate <= 0 || Collisions.checkBoundaryCollision(h)
-                || !c.isEmpty()) {
+        if (this.limitChangeRate <= 0 || Collisions.checkBoundaryCollision(h) || !c.isEmpty()) {
             final List<Direction> d = Direction.getRandomDirections();
             d.removeAll(c);
 
-            bm = new BulletMovement(d.get(0).getAngle());
+            if (d.isEmpty()) {
+                this.ms = new Stactionary();
+            } else {
+                ms = new BulletMovement(d.get(0).getAngle());
+            }
             this.limitChangeRate = changeRate;
         } else {
             this.limitChangeRate -= delta;
         }
 
-        return bm.movement(h, steps, delta);
+        return ms.movement(h, steps, delta);
 
     }
 
