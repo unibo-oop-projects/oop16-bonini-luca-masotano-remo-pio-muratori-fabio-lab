@@ -1,13 +1,13 @@
 package model.strategies;
 
 import model.utils.Collisions;
+import model.utils.Direction;
 import model.utils.ModelVariables;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import model.Direction;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 

@@ -24,12 +24,12 @@ public enum ItemType {
     /**
      * The range up items. It modify the range of the bullets shot by a character.
      */
-    RANGEUP(50, Property.RANGE),
+    RANGEUP(40, Property.RANGE),
 
     /**
      * The range down item. It modify the range of the bullets shot by a character.
      */
-    RANGEDOWN(-50, Property.RANGE),
+    RANGEDOWN(-40, Property.RANGE),
 
     /**
      * The damage up item. It modify the damage of the bullets shot by a character.
@@ -44,12 +44,12 @@ public enum ItemType {
     /**
      * The fire rate up item. It modify the fire rate of a character.
      */
-    FIREUP(-5, Property.FIRERATE),
+    FIREUP(-3, Property.FIRERATE),
 
     /**
      * The fire rate down item. It modify the fire rate of a character.
      */
-    FIREDOWN(5, Property.FIRERATE);
+    FIREDOWN(3, Property.FIRERATE);
 
     private static List<ItemType> l = Arrays.asList(values());
     private double value;

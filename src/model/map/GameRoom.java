@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import model.Direction;
 import model.entities.Enemy;
 import model.entities.Item;
 import model.hitbox.HitboxRectangle;
+import model.utils.Direction;
 
 /**
  * 

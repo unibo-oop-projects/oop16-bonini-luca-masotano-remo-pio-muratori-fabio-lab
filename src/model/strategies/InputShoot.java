@@ -3,11 +3,11 @@ package model.strategies;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import model.Direction;
 import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
+import model.utils.Direction;
 import model.utils.ModelVariables;
 
 /**

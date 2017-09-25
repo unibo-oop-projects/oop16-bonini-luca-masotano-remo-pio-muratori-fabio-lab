@@ -13,9 +13,9 @@ import org.junit.Test;
 import controller.ControllerImpl;
 import controller.GameLoop;
 import controller.GameLoopImpl;
-import model.Direction;
 import model.GameModel;
 import model.GameModelImpl;
+import model.utils.Direction;
 
 /**
  * 

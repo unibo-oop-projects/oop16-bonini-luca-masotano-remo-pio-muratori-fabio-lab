@@ -2,7 +2,7 @@ package controller;
 
 import controller.event.Event;
 import controller.event.KeyEvent;
-import model.Direction;
+import model.utils.Direction;
 
 /**
  * 

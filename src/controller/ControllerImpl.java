@@ -14,10 +14,10 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import model.Direction;
 import model.GameModel;
 import model.GameModelImpl;
 import model.map.StandardRoom;
+import model.utils.Direction;
 import util.Log;
 import view.View;
 import view.ViewImpl;

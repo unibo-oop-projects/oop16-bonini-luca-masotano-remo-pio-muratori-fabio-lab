@@ -5,6 +5,7 @@ import java.util.Collection;
 import model.entities.Bullet;
 import model.entities.Player;
 import model.map.Map;
+import model.utils.Direction;
 
 /**
  * 

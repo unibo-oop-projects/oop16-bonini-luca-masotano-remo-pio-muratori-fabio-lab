@@ -3,7 +3,6 @@ package model.utils;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import model.Direction;
 import model.entities.Movable;
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;

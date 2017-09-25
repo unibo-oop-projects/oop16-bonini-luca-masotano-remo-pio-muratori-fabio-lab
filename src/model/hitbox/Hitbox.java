@@ -3,13 +3,16 @@ package model.hitbox;
 import java.io.Serializable;
 
 /**
- * The basic shape used to check collisions between entities. It's represented with two
- * coordinates.
+ * The basic shape used to check collisions between entities. It's represented
+ * with two coordinates.
  *
  */
 public class Hitbox implements Serializable {
+
     /**
+     * A unique serial version identifier
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 4280161680607338579L;
     private double x;
@@ -17,8 +20,11 @@ public class Hitbox implements Serializable {
 
     /**
      * Constructs a new instance of the class Hitbox.
-     * @param x The x coordinate.
-     * @param y The y coordinate.
+     * 
+     * @param x
+     *            The x coordinate.
+     * @param y
+     *            The y coordinate.
      */
     public Hitbox(final double x, final double y) {
         changePosition(x, y);
@@ -27,8 +33,11 @@ public class Hitbox implements Serializable {
 
     /**
      * Change the coordinates of this Hitbox.
-     * @param x The new coordinate x.
-     * @param y The new coordinate y.
+     * 
+     * @param x
+     *            The new coordinate x.
+     * @param y
+     *            The new coordinate y.
      */
     public void changePosition(final double x, final double y) {
         this.x = x;

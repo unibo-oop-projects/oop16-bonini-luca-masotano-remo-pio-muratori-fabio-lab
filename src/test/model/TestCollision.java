@@ -9,7 +9,6 @@ import java.util.Collection;
 
 import org.junit.Test;
 
-import model.Direction;
 import model.GameModel;
 import model.GameModelImpl;
 import model.entities.CharacterType;
@@ -17,6 +16,7 @@ import model.entities.Player;
 import model.hitbox.HitboxCircle;
 import model.map.StandardRoom;
 import model.utils.Collisions;
+import model.utils.Direction;
 
 /**
  * 

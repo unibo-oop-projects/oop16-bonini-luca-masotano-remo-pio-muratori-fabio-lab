@@ -2,7 +2,7 @@ package model.map;
 
 import java.util.List;
 
-import model.Direction;
+import model.utils.Direction;
 
 /**
  * 

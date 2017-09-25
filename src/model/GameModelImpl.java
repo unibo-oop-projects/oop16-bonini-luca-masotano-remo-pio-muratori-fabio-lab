@@ -24,6 +24,7 @@ import model.map.StandardRoom;
 import model.strategies.InputMovement;
 import model.strategies.InputShoot;
 import model.utils.Collisions;
+import model.utils.Direction;
 import model.utils.ModelVariables;
 
 /**

@@ -2,7 +2,7 @@ package controller;
 
 import java.util.Set;
 
-import model.Direction;
+import model.utils.Direction;
 import view.View;
 
 /**

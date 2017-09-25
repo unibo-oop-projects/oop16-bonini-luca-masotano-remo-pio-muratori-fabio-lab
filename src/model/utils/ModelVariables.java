@@ -3,7 +3,6 @@ package model.utils;
 import java.util.Collection;
 import java.util.List;
 
-import model.Direction;
 import model.entities.Enemy;
 import model.hitbox.HitboxCircle;
 

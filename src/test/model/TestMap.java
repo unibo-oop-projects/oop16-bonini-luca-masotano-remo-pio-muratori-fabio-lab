@@ -12,8 +12,8 @@ import org.junit.Test;
 import model.GameModelImpl;
 import model.map.Room;
 import model.map.StandardRoom;
+import model.utils.Direction;
 import util.Pair;
-import model.Direction;
 import model.GameModel;
 
 /**

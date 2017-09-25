@@ -7,8 +7,11 @@ package model.hitbox;
  *
  */
 public class HitboxCircle extends Hitbox {
+
     /**
+     * A unique serial version identifier.
      * 
+     * @see Serializable#serialVersionUID
      */
     private static final long serialVersionUID = 1059092100874741852L;
     private final double radius;

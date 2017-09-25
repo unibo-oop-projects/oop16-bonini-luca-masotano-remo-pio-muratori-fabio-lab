@@ -17,7 +17,7 @@ import model.entities.ItemType;
 import model.entities.Player;
 import model.hitbox.Hitbox;
 import model.map.StandardRoom;
-import model.Direction;
+import model.utils.Direction;
 import model.GameModel;
 
 /**

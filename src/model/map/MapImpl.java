@@ -6,11 +6,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import model.Direction;
 import model.entities.Enemies;
 import model.entities.Enemy;
 import model.entities.CharacterType;
 import model.hitbox.Hitbox;
+import model.utils.Direction;
 
 /**
  * 

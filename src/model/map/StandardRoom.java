@@ -5,9 +5,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import model.Direction;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxRectangle;
+import model.utils.Direction;
 
 /**
  * 

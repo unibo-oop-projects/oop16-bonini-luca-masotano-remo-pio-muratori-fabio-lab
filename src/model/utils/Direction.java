@@ -1,4 +1,4 @@
-package model;
+package model.utils;
 
 import java.io.Serializable;
 import java.util.ArrayList;

@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import javafx.application.Platform;
-import model.Direction;
 import model.GameModel;
 import model.entities.Bullet;
 import model.entities.Enemy;
@@ -14,6 +13,7 @@ import model.entities.Item;
 import model.hitbox.HitboxRectangle;
 import model.map.Room;
 import model.map.StandardRoom;
+import model.utils.Direction;
 import util.Log;
 import util.Pair;
 import static util.ImageLoaderProxy.ImageID;;
