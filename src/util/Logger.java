@@ -8,12 +8,12 @@ import java.io.IOException;
 /**
  * Logger to write into a file.
  */
-public final class Log {
+public final class Logger {
 
-    private static final Log LOG = new Log();
+    private static final Logger LOG = new Logger();
     private final File logFile = new File("log.txt");
 
-    private Log() {
+    private Logger() {
 
     }
 
@@ -22,7 +22,7 @@ public final class Log {
      * 
      * @return Log
      */
-    public static Log getLog() {
+    public static Logger getLog() {
         return LOG;
 
     }

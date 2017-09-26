@@ -1,6 +1,6 @@
 package controller;
 
-import util.Log;
+import util.Logger;
 
 /**
  * The main class where the game is launched.
@@ -22,7 +22,7 @@ public final class GameInit {
         try {
             ControllerImpl.get().initView();
         } catch (Exception e) {
-            Log.getLog().write(e.getStackTrace());
+            Logger.getLog().write(e.getStackTrace());
         }
     }
 
