@@ -16,7 +16,7 @@ import model.map.StandardRoom;
 import model.utils.Direction;
 import util.Log;
 import util.Pair;
-import static util.ImageLoaderProxy.ImageID;;
+import static util.ImageLoaderProxy.ImageID;
 
 /**
  * Defines the class which contains the game model and performs all the
@@ -237,7 +237,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
         }
 
         for (final Direction elem : currRoom.getDoors()) {
-            if (elem != dir) {
+            if (!elem.equals(dir)) {
                 switch (elem) {
                 case UP:
                     recursiveExplore(gm.getMap().getAllRooms().get(currRoom.getConnection(Direction.UP)),

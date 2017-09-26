@@ -6,28 +6,30 @@ import java.io.PrintWriter;
 import java.io.IOException;
 
 /**
- * 
+ * Logger to write into a file.
  */
 public final class Log {
 
-    private static final Log SINGLETON = new Log();
-    private final File log = new File("log.txt");
+    private static final Log LOG = new Log();
+    private final File logFile = new File("log.txt");
 
     private Log() {
 
     }
 
     /**
-     * @return the instance of Log
+     * Returns the instance of Log.
+     * 
+     * @return Log
      */
     public static Log getLog() {
-        return SINGLETON;
+        return LOG;
 
     }
 
     private void createFile() {
         try {
-            log.createNewFile();
+            logFile.createNewFile();
 
         } catch (IOException e) {
             System.err.println(e);
@@ -35,8 +37,10 @@ public final class Log {
     }
 
     /**
+     * Writes the given message into the Log file.
+     * 
      * @param text
-     *            is what will be written into log file.
+     *            message.
      */
     public void write(final String text) {
 
@@ -44,7 +48,7 @@ public final class Log {
 
         try {
 
-            final PrintWriter write = new PrintWriter(new FileWriter(log, true));
+            final PrintWriter write = new PrintWriter(new FileWriter(logFile, true));
             write.println(text);
             write.close();
 
@@ -54,17 +58,19 @@ public final class Log {
     }
 
     /**
+     * Writes the StackTrace into the Log file.
+     * 
      * @param elem
-     *            Exception's stack trace
+     *            Exception's StackTrace
      */
-    public void write(final StackTraceElement[] elem) {
+    public void write(final StackTraceElement... elem) {
 
         createFile();
 
         try {
 
-            final PrintWriter write = new PrintWriter(new FileWriter(log, true));
-            for (StackTraceElement elem2 : elem) {
+            final PrintWriter write = new PrintWriter(new FileWriter(logFile, true));
+            for (final StackTraceElement elem2 : elem) {
                 write.println(elem2.toString());
             }
             write.close();
