@@ -105,10 +105,10 @@ public final class ItemFactory {
     }
 
     /**
-     * 
+     * Computes if a random item should be dropped based on a probability.
      * @param h
      *            The Hitbox where the item will spawn
-     * @return An Optional of the item dropped. An empty Optional is returned if
+     * @return An Optional which contains the item dropped. An empty Optional is returned if
      *         no items are dropped.
      */
     public static Optional<Item> randomItemDrop(final Hitbox h) {

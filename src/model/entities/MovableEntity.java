@@ -45,7 +45,7 @@ public abstract class MovableEntity implements Movable {
      *            The delta of time.
      * @return The hitbox of the new positions of this entities.
      */
-    protected abstract Hitbox performMove(final double delta);
+    protected abstract Hitbox performMove(double delta);
 
     @Override
     public void move(final double delta) {
