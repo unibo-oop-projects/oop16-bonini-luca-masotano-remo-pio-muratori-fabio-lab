@@ -6,10 +6,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
-import util.SceneControllerLoaderProxy.FxmlID;
 import view.ViewManagerImpl;
-import view.state.GameState;
-import view.state.WindowState;
+import view.util.StateFactoryImpl;
 
 /**
  * Controller of the MenuScreen FXML file.
@@ -26,27 +24,27 @@ public class MenuSceneControllerImpl extends AbstractControllerFXML implements M
 
     @FXML
     private void creditsButtonPressed() {
-        ViewManagerImpl.get().pushState(new WindowState(FxmlID.CREDITS));
+        ViewManagerImpl.get().pushState(StateFactoryImpl.get().createCreditsState());
     }
 
     @FXML
     private void helpButtonPressed() {
-        ViewManagerImpl.get().pushState(new WindowState(FxmlID.HELP));
+        ViewManagerImpl.get().pushState(StateFactoryImpl.get().createHelpState());
     }
 
     @FXML
     private void loadGamePressed() {
-        ViewManagerImpl.get().pushState(new GameState());
+        ViewManagerImpl.get().pushState(StateFactoryImpl.get().createGameState());
     }
 
     @FXML
     private void newGamePressed() {
-        ViewManagerImpl.get().pushState(new GameState());
+        ViewManagerImpl.get().pushState(StateFactoryImpl.get().createGameState());
     }
 
     @FXML
     private void optionsButtonPressed() {
-        ViewManagerImpl.get().pushState(new WindowState(FxmlID.OPTIONS));
+        ViewManagerImpl.get().pushState(StateFactoryImpl.get().createOptionsState());
     }
 
     @FXML

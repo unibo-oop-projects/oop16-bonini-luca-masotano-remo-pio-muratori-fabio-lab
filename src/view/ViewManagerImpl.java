@@ -60,6 +60,7 @@ public class ViewManagerImpl extends Application implements ViewManager {
 
     @Override
     public void pushState(final ViewState newState) {
+        System.out.println(this.stateStack.size());
         this.updateCurrentState(
                 this.stateStack.isEmpty() ? Optional.empty() : Optional.of(this.stateStack.lastElement()),
                 Optional.of(newState));

@@ -39,8 +39,8 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
 
     /**
      * Method used to set buttons common behavior in case a {@link ButtonObserver}
-     * must be notified. Whenever the root node detect an event it checks who
-     * generated the event and notify the observers.
+     * have to be notified. Whenever the root node detect an event it checks who
+     * generated the event and notify the observers accordingly.
      * 
      * @param sceneButtons
      *            the list of buttons that can generate an event

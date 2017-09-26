@@ -15,6 +15,7 @@ import util.SceneControllerLoaderProxy.FxmlID;
 import view.ViewManagerImpl;
 import view.controller.ControllerFXML;
 import view.controller.GameSceneControllerImpl;
+import view.util.StateFactoryImpl;
 
 /**
  * The view state representing the game.
@@ -40,7 +41,7 @@ public final class GameState extends PrimaryState {
 
     @Override
     public void exitState() {
-        ViewManagerImpl.get().pushState(new PauseState());
+        ViewManagerImpl.get().pushState(StateFactoryImpl.get().createPauseState());
     }
 
     @Override
