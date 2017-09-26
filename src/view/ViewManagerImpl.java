@@ -33,7 +33,7 @@ public class ViewManagerImpl extends Application implements ViewManager {
     private static ViewManagerImpl singleton;
 
     @Override
-    public void start(final Stage stage) throws Exception {
+    public void start(final Stage stage) {
         setSingleton(this);
 
         this.stage = stage;
@@ -60,7 +60,6 @@ public class ViewManagerImpl extends Application implements ViewManager {
 
     @Override
     public void pushState(final ViewState newState) {
-        System.out.println(this.stateStack.size());
         this.updateCurrentState(
                 this.stateStack.isEmpty() ? Optional.empty() : Optional.of(this.stateStack.lastElement()),
                 Optional.of(newState));

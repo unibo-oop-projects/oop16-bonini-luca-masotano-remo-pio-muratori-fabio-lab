@@ -36,7 +36,6 @@ public class SceneManagerImpl implements SceneManager {
 
         Font.loadFont(this.getClass().getClassLoader().getResourceAsStream("fonts/upheavtt.ttf"), 10);
         stage.getScene().getStylesheets().add("stylesheets/style.css");
-        scaleRootContents();
     }
 
     /**

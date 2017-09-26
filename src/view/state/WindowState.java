@@ -31,6 +31,7 @@ public class WindowState extends AbstractGenericState {
      *            {@link FxmlID} value
      */
     public WindowState(final FxmlID controllerIdentifier) {
+        super();
         this.controller = SceneControllerLoaderProxy.get().getController(controllerIdentifier);
         this.controller.openAnimation();
     }

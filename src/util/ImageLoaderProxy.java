@@ -22,6 +22,23 @@ public final class ImageLoaderProxy implements ImageLoader {
         this.loadedImages = new HashMap<>();
     }
 
+    @Override
+    public Image getImage(final ImageID identifier) {
+        if (!loadedImages.containsKey(identifier)) {
+            loadedImages.put(identifier, this.realLoader.getImage(identifier));
+        }
+        return loadedImages.get(identifier);
+    }
+
+    /**
+     * Getter of all the loaded images.
+     * 
+     * @return a map of all the images requested
+     */
+    public Map<ImageID, Image> getLoadedImages() {
+        return this.loadedImages;
+    }
+
     /**
      * Getter of the singleton of this class.
      * 
@@ -32,14 +49,6 @@ public final class ImageLoaderProxy implements ImageLoader {
             singleton = new ImageLoaderProxy();
         }
         return singleton;
-    }
-
-    @Override
-    public Image getImage(final ImageID identifier) {
-        if (!loadedImages.containsKey(identifier)) {
-            loadedImages.put(identifier, this.realLoader.getImage(identifier));
-        }
-        return loadedImages.get(identifier);
     }
 
     /**
