@@ -27,7 +27,7 @@ public class BossAI extends StandardAI {
     private int c;
 
     /**
-     * 
+     * Constructs a new instance of Boss AI.
      */
     public BossAI() {
         super(new Stactionary(), new ShootRotatingCross());

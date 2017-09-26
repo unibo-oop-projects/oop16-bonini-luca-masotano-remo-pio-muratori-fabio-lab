@@ -21,6 +21,8 @@ public class StandardAI implements AI {
     private ShootingType currentST;
 
     /**
+     * Construct a new instance of Standard AI.
+     * 
      * @param ms
      *            Movement Strategy
      * @param st

@@ -19,6 +19,7 @@ public interface AI extends Serializable {
     void decide(int currentHealth);
 
     /**
+     * Manage the shoot of the character using this AI.
      * 
      * @param from
      *            origin position
@@ -27,7 +28,7 @@ public interface AI extends Serializable {
      * @param fireRate
      *            rate of fire
      * @param damage
-     *            damage dealing
+     *            damage dealt by the bullet
      * @param range
      *            range when the bullet disappear
      * @param steps
@@ -37,6 +38,8 @@ public interface AI extends Serializable {
     Collection<Bullet> shoot(Hitbox from, double delta, double fireRate, double damage, double range, double steps);
 
     /**
+     * Manage the movement of the character using this AI.
+     * 
      * @param h
      *            origin position
      * @param steps

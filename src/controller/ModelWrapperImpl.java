@@ -5,7 +5,7 @@ import model.hitbox.HitboxRectangle;
 import util.ImageLoaderProxy.ImageID;
 
 /**
- * 
+ * Defines the wrapper of the model's objects.
  */
 public class ModelWrapperImpl implements ModelWrapper {
 
@@ -17,6 +17,9 @@ public class ModelWrapperImpl implements ModelWrapper {
     private final boolean circle;
 
     /**
+     * Construct a new instance of ModelWrapperImpl with an object having a
+     * circle hitbox.
+     * 
      * @param circle
      *            the object having a circle hitbox
      * @param img
@@ -33,6 +36,9 @@ public class ModelWrapperImpl implements ModelWrapper {
     }
 
     /**
+     * Construct a new instance of ModelWrapperImpl with an object having a
+     * rectangle hitbox.
+     * 
      * @param rectangle
      *            the object having a rectangle hitbox
      * @param img

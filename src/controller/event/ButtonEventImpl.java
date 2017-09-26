@@ -1,13 +1,15 @@
 package controller.event;
 
 /**
- * 
+ * Defines the wrapper of the ButtonEvent generated in the View.
  */
 public class ButtonEventImpl extends StandardEvent implements ButtonEvent {
 
     private final String state;
 
     /**
+     * Constructs a new instance of ButtonEventImpl.
+     * 
      * @param message
      *            which button is pressed
      * @param state

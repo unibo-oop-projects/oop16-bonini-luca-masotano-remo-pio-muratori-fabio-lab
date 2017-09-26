@@ -3,7 +3,8 @@ package controller;
 import controller.event.Event;
 
 /**
- * 
+ * Observer used to catch the application closure event. The specific event
+ * handled is {@link controller.event.StandardEvent}
  */
 public class ClosureObserver implements Observer {
 

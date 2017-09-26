@@ -21,7 +21,7 @@ public class ShootRotatingCross implements ShootingType {
     private double angle;
 
     /**
-     * 
+     * Constructs a new instance of ShootRotatingCross.
      */
     public ShootRotatingCross() {
         limitfireRate = 1;

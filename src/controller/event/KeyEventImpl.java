@@ -1,7 +1,7 @@
 package controller.event;
 
 /**
- * 
+ * Defines the wrapper of the KeyEvent generated in the View.
  */
 public class KeyEventImpl extends StandardEvent implements KeyEvent {
 
@@ -9,6 +9,8 @@ public class KeyEventImpl extends StandardEvent implements KeyEvent {
     private final String state;
 
     /**
+     * Constructs a new instance of KeyEventImpl.
+     * 
      * @param message
      *            which key is pressed
      * @param type

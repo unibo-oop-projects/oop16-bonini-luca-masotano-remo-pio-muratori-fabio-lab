@@ -3,7 +3,7 @@ package controller;
 import util.Log;
 
 /**
- * Main class where the game is launched.
+ * The main class where the game is launched.
  */
 public final class GameInit {
 

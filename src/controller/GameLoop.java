@@ -1,8 +1,8 @@
 package controller;
 
 /**
- * Requests the model updates and passes the objects to the view in order to be
- * rendered.
+ * Represents the game loop which requests the model updates and passes the
+ * wrapped model's objects to the view in order to be rendered.
  */
 public interface GameLoop {
 
@@ -17,7 +17,9 @@ public interface GameLoop {
     void stop();
 
     /**
-     * @return if the gameloop is running returns true otherwise false
+     * Check if the GameLoop is running.
+     * 
+     * @return if the GameLoop is running returns true otherwise false
      */
     boolean isRunning();
 

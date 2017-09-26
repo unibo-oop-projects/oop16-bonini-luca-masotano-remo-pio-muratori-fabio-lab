@@ -4,7 +4,9 @@ import controller.event.Event;
 import controller.event.ButtonEvent;
 
 /**
- * 
+ * Observer used to catch a ButtonEvent. It handles the event based on the
+ * message contained in the event. For this reason, ButtonEvent that cannot be
+ * handled may be created.
  */
 public class ButtonObserver implements Observer {
 

@@ -19,7 +19,9 @@ import util.Pair;
 import static util.ImageLoaderProxy.ImageID;;
 
 /**
- * 
+ * Defines the class which contains the game model and performs all the
+ * operations to update the model and pass the wrapped model's object to the
+ * view.
  */
 public class GameLoopImpl implements GameLoop, Runnable {
 
@@ -39,6 +41,8 @@ public class GameLoopImpl implements GameLoop, Runnable {
     private final Map<Pair<Integer, Integer>, ImageID> map = new HashMap<>();
 
     /**
+     * Constructs a new instance of GameLoopImpl.
+     * 
      * @param gm
      *            GameModel
      */

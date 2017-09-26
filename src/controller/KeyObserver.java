@@ -5,7 +5,7 @@ import controller.event.KeyEvent;
 import model.utils.Direction;
 
 /**
- * 
+ * This observer handles the key events by the user and provided by the View.
  */
 public class KeyObserver implements Observer {
 

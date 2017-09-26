@@ -20,7 +20,7 @@ public class ShootCross implements ShootingType {
     private double limitfireRate;
 
     /**
-     * 
+     * Constructs a new instance of ShootCross.
      */
     public ShootCross() {
         limitfireRate = 1;

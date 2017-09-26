@@ -23,7 +23,8 @@ import view.View;
 import view.ViewImpl;
 
 /**
- * 
+ * Defines the class that implements the Controller interface.
+ * {@link Controller}
  */
 public final class ControllerImpl implements Controller {
 
@@ -46,6 +47,8 @@ public final class ControllerImpl implements Controller {
     }
 
     /**
+     * Get the instance of the ControllerImpl.
+     * 
      * @return the instance of Controller
      */
     public static Controller get() {

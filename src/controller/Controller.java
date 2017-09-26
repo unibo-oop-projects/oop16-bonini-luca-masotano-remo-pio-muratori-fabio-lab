@@ -48,16 +48,22 @@ public interface Controller {
     void initView();
 
     /**
-     * @return the gameView
+     * Get the instance of the View of the game.
+     * 
+     * @return the game view
      */
     View getGameView();
 
     /**
+     * Get the input directions to move the player.
+     * 
      * @return a set of player's movement directions
      */
     Set<Direction> getObserverMovements();
 
     /**
+     * Get the input directions to allow the player to shoot.
+     * 
      * @return a set of player's shoot directions
      */
     Set<Direction> getObserverShoot();

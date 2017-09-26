@@ -1,12 +1,14 @@
 package controller.event;
 
 /**
- * Button pressed event.
+ * Represents the button pressed event.
  */
 public interface ButtonEvent extends Event {
 
     /**
-     * @return the view's state when the event is generated
+     * Get the view state.
+     * 
+     * @return view state when the event is generated
      */
     String getState();
 }
