@@ -8,21 +8,21 @@ import java.io.IOException;
 /**
  * Logger to write into a file.
  */
-public final class Log {
+public final class Logger {
 
-    private static final Log LOG = new Log();
+    private static final Logger LOG = new Logger();
     private final File logFile = new File("log.txt");
 
-    private Log() {
+    private Logger() {
 
     }
 
     /**
-     * Returns the instance of Log.
+     * Returns the instance of Logger.
      * 
-     * @return Log
+     * @return Logger
      */
-    public static Log getLog() {
+    public static Logger getLog() {
         return LOG;
 
     }

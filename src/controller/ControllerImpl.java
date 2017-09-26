@@ -18,7 +18,7 @@ import model.GameModel;
 import model.GameModelImpl;
 import model.map.StandardRoom;
 import model.utils.Direction;
-import util.Log;
+import util.Logger;
 import view.View;
 import view.ViewImpl;
 
@@ -70,7 +70,7 @@ public final class ControllerImpl implements Controller {
             Files.write(Paths.get(SAVE_PATH), data, StandardOpenOption.CREATE);
             bos.close();
         } catch (IOException e) {
-            Log.getLog().write(e.getStackTrace());
+            Logger.getLog().write(e.getStackTrace());
         }
     }
 
@@ -134,7 +134,7 @@ public final class ControllerImpl implements Controller {
         try {
             Files.deleteIfExists(Paths.get(SAVE_PATH));
         } catch (IOException e) {
-            Log.getLog().write(e.getStackTrace());
+            Logger.getLog().write(e.getStackTrace());
         }
 
         gui.foundSavedGame(isASavedGame());
@@ -159,10 +159,10 @@ public final class ControllerImpl implements Controller {
                 resumeGameLoop();
 
             } catch (IOException e) {
-                Log.getLog().write(e.getStackTrace());
+                Logger.getLog().write(e.getStackTrace());
 
             } catch (ClassNotFoundException e) {
-                Log.getLog().write(e.getStackTrace());
+                Logger.getLog().write(e.getStackTrace());
 
             }
         }

@@ -14,7 +14,7 @@ import model.hitbox.HitboxRectangle;
 import model.map.Room;
 import model.map.StandardRoom;
 import model.utils.Direction;
-import util.Log;
+import util.Logger;
 import util.Pair;
 import static util.ImageLoaderProxy.ImageID;
 
@@ -71,7 +71,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
             try {
                 thread.join(MSWAIT);
             } catch (InterruptedException e) {
-                Log.getLog().write(e.getStackTrace());
+                Logger.getLog().write(e.getStackTrace());
             }
         }
     }
@@ -96,7 +96,7 @@ public class GameLoopImpl implements GameLoop, Runnable {
                 try {
                     Thread.sleep(sleepTime);
                 } catch (Exception e) {
-                    Log.getLog().write(e.getStackTrace());
+                    Logger.getLog().write(e.getStackTrace());
                 }
             }
         }
