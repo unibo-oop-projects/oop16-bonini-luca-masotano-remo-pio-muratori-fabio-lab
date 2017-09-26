@@ -16,7 +16,7 @@ public final class ViewStaticUtilities {
     private static boolean godMode;
 
     private ViewStaticUtilities() {
-        
+
     }
 
     /**
@@ -87,7 +87,7 @@ public final class ViewStaticUtilities {
      * current "session".
      * 
      * @param value
-     *          true if god mode is selected, false otherwise
+     *            true if god mode is selected, false otherwise
      */
     public static void setGodMode(final boolean value) {
         godMode = value;

@@ -2,7 +2,6 @@ package view.controller;
 
 import java.util.Arrays;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
@@ -26,27 +25,27 @@ public class MenuSceneControllerImpl extends AbstractControllerFXML implements M
     @FXML private Button exitGame;
 
     @FXML
-    private void creditsButtonPressed(final ActionEvent event) {
+    private void creditsButtonPressed() {
         ViewManagerImpl.get().pushState(new WindowState(FxmlID.CREDITS));
     }
 
     @FXML
-    private void helpButtonPressed(final ActionEvent event) {
+    private void helpButtonPressed() {
         ViewManagerImpl.get().pushState(new WindowState(FxmlID.HELP));
     }
 
     @FXML
-    private void loadGamePressed(final ActionEvent event) {
+    private void loadGamePressed() {
         ViewManagerImpl.get().pushState(new GameState());
     }
 
     @FXML
-    private void newGamePressed(final ActionEvent event) {
+    private void newGamePressed() {
         ViewManagerImpl.get().pushState(new GameState());
     }
 
     @FXML
-    private void optionsButtonPressed(final ActionEvent event) {
+    private void optionsButtonPressed() {
         ViewManagerImpl.get().pushState(new WindowState(FxmlID.OPTIONS));
     }
 

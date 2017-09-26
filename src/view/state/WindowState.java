@@ -15,12 +15,12 @@ import view.controller.ControllerFXML;
 
 /**
  * This abstract class represents a "minor" state. Those kind of states modify
- * the scene by adding themself to the scene graph on a window style (over the
- * current scene contents) and simply pushing themself to the state stack.
+ * the scene by adding themselves to the scene graph on a window style (over the
+ * current scene contents) and simply pushing themselves to the state stack.
  */
 public class WindowState extends AbstractGenericState {
 
-    private ControllerFXML controller;
+    private final ControllerFXML controller;
 
     /**
      * Contructor of WindowState class.
@@ -42,10 +42,6 @@ public class WindowState extends AbstractGenericState {
         temp.setAlignment(Pos.CENTER);
         temp.getChildren().add(this.controller.getRoot());
         manager.pushLayer(temp);
-
-        temp.setOnMouseClicked(e -> {
-            ViewManagerImpl.get().popState();
-        });
     }
 
     @Override

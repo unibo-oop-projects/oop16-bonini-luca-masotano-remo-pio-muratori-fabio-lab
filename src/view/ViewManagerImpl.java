@@ -26,7 +26,7 @@ import view.state.WindowState;
 public class ViewManagerImpl extends Application implements ViewManager {
 
     private Stage stage;
-    private Stack<ViewState> stateStack = new Stack<>();
+    private final Stack<ViewState> stateStack = new Stack<>();
     private ObserverManager subject;
     private SceneManager sceneManager;
     private static boolean gameRunning;

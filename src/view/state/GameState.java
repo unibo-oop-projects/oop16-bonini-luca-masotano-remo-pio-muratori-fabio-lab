@@ -23,7 +23,7 @@ public final class GameState extends PrimaryState {
 
     private static final String GAME_ID = "GAME";
     private static GameSceneControllerImpl controller;
-    private List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver()));
+    private final List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver()));
 
     /**
      * Constructor used to properly set the {@link ControllerFXML} variable used in

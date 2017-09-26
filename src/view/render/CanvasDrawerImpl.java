@@ -15,7 +15,7 @@ import util.Pair;
 import view.util.ViewStaticUtilities;
 
 /**
- * Class impleneting CanvasDrawer.
+ * Class implementing CanvasDrawer.
  */
 public final class CanvasDrawerImpl implements CanvasDrawer {
     private static final int CANVAS_STD_WIDTH = ViewStaticUtilities.getStandardResolution().getX();
@@ -23,8 +23,8 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     private static final int LIFE_WIDTH = 40;
     private static final double MAP_ROOM_WIDTH = 20;
 
-    private GraphicsContext gcRoom;
-    private GraphicsContext gcMap;
+    private final GraphicsContext gcRoom;
+    private final GraphicsContext gcMap;
 
     private static double modelWidth;
     private static double modelHeight;
@@ -118,9 +118,9 @@ public final class CanvasDrawerImpl implements CanvasDrawer {
     }
 
     private void drawMap() {
-        for (Entry<Pair<Integer, Integer>, ImageID> elem : world.entrySet()) {
-            double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + gcMap.getCanvas().getWidth() / 2 - MAP_ROOM_WIDTH / 2;
-            double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + gcMap.getCanvas().getHeight() / 2
+        for (final Entry<Pair<Integer, Integer>, ImageID> elem : world.entrySet()) {
+            final double xPos = elem.getKey().getX() * MAP_ROOM_WIDTH + gcMap.getCanvas().getWidth() / 2 - MAP_ROOM_WIDTH / 2;
+            final double yPos = elem.getKey().getY() * MAP_ROOM_WIDTH + gcMap.getCanvas().getHeight() / 2
                     - MAP_ROOM_WIDTH / 2;
             gcMap.drawImage(ImageLoaderProxy.get().getImage(elem.getValue()), xPos, yPos, MAP_ROOM_WIDTH,
                     MAP_ROOM_WIDTH);

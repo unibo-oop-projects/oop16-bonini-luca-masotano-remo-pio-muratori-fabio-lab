@@ -10,11 +10,11 @@ import javafx.scene.input.KeyEvent;
 import view.SceneManager;
 
 /**
- * Abstract class containing the common states behaviour.
+ * Abstract class containing the common states behavior.
  */
 public abstract class AbstractGenericState implements ViewState {
 
-    private EventHandler<KeyEvent> genericKeyHandler;
+    private final EventHandler<KeyEvent> genericKeyHandler;
 
     /**
      * Contructor of AbstractGenericState class.

@@ -1,8 +1,6 @@
 package view.controller;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
@@ -20,16 +18,14 @@ public class OptionsSceneController extends AbstractControllerFXML {
     @FXML private ComboBox<String> resolutionComboBox;
     @FXML private ComboBox<String> fpsComboBox;
     @FXML private CheckBox godModeCheckBox;
-    @FXML private Button applyButton;
-    @FXML private Button exitButton;
 
     private static final Pair<Integer, Integer> LOW_RESOLUTION = new Pair<>(800, 450);
     private static final Pair<Integer, Integer> MEDIUM_RESOLUTION = new Pair<>(1280, 720);
     private static final Pair<Integer, Integer> HIGH_RESOLUTION = new Pair<>(1600, 900);
 
     @FXML
-    private void applyButtonPressed(final ActionEvent event) {
-        String selectedResolution = resolutionComboBox.getValue();
+    private void applyButtonPressed() {
+        final String selectedResolution = resolutionComboBox.getValue();
         if (selectedResolution.equals("800x450")) {
             ViewStaticUtilities.setSelectedResolution(LOW_RESOLUTION);
         } else if (selectedResolution.equals("1280x720")) {
@@ -46,14 +42,14 @@ public class OptionsSceneController extends AbstractControllerFXML {
     }
 
     @FXML
-    private void exitButtonPressed(final ActionEvent event) {
+    private void exitButtonPressed() {
         super.closeAnimation(() -> ViewManagerImpl.get().popState());
     }
 
     @FXML
     private void initialize() {
         resolutionComboBox.setValue(ViewStaticUtilities.getSelectedResolution().getX() + "x" + ViewStaticUtilities.getSelectedResolution().getY());
-        fpsComboBox.setValue(ViewStaticUtilities.getSelectedFPS() + "");
+        fpsComboBox.setValue(Integer.toString(ViewStaticUtilities.getSelectedFPS()));
         godModeCheckBox.setSelected(ViewStaticUtilities.isGodModeSelected());
     }
 

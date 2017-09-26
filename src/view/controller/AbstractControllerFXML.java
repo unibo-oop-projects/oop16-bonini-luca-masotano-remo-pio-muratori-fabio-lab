@@ -1,6 +1,7 @@
 package view.controller;
 
 import java.util.List;
+import java.util.Locale;
 
 import controller.event.ButtonEventImpl;
 import javafx.animation.FadeTransition;
@@ -12,7 +13,7 @@ import javafx.util.Duration;
 import view.ViewManagerImpl;
 
 /**
- * Abstract class containing the common controller behaviour.
+ * Abstract class containing the common controller behavior.
  */
 public abstract class AbstractControllerFXML implements ControllerFXML {
 
@@ -37,7 +38,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
     public abstract Region getRoot();
 
     /**
-     * Method used to set buttons common behaviour in case a {@link ButtonObserver}
+     * Method used to set buttons common behavior in case a {@link ButtonObserver}
      * must be notified. Whenever the root node detect an event it checks who
      * generated the event and notify the observers.
      * 
@@ -51,7 +52,7 @@ public abstract class AbstractControllerFXML implements ControllerFXML {
         this.getRoot().addEventFilter(ActionEvent.ACTION, e -> {
             sceneButtons.stream().forEach(e2 -> {
                 if (e2.equals(e.getTarget())) {
-                    ViewManagerImpl.get().sendViewEvent(new ButtonEventImpl(e2.getText().toUpperCase(), sceneName));
+                    ViewManagerImpl.get().sendViewEvent(new ButtonEventImpl(e2.getText().toUpperCase(Locale.ENGLISH), sceneName));
                 }
             });
         });

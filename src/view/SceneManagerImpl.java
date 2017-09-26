@@ -15,9 +15,9 @@ import view.util.ViewStaticUtilities;
  */
 public class SceneManagerImpl implements SceneManager {
 
-    private Stage stage;
-    private StackPane root;
-    private Stack<Region> regionStack = new Stack<>();
+    private final Stage stage;
+    private final StackPane root;
+    private final Stack<Region> regionStack = new Stack<>();
 
     /**
      * Constructor the SceneManager class.
@@ -32,8 +32,7 @@ public class SceneManagerImpl implements SceneManager {
         stage.setTitle("Like A Bullet");
         this.root.setPrefSize(ViewStaticUtilities.getSelectedResolution().getX(),
                 ViewStaticUtilities.getSelectedResolution().getY());
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
+        stage.setScene(new Scene(root));
 
         Font.loadFont(this.getClass().getClassLoader().getResourceAsStream("fonts/upheavtt.ttf"), 10);
         stage.getScene().getStylesheets().add("stylesheets/style.css");
@@ -80,11 +79,11 @@ public class SceneManagerImpl implements SceneManager {
     }
 
     /**
-     * Force the scene graph root ro resize it's contents as well as adapting the
+     * Force the scene graph root to resize it's contents as well as adapting the
      * window to the new resolution.
      */
     public void scaleRootContents() {
-        Pair<Integer, Integer> res = ViewStaticUtilities.getSelectedResolution();
+        final Pair<Integer, Integer> res = ViewStaticUtilities.getSelectedResolution();
         this.root.setPrefSize(res.getX(), res.getY());
 
         this.root.getChildren().stream().forEach(e -> {

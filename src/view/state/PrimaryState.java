@@ -9,12 +9,12 @@ import view.controller.ControllerFXML;
 
 /**
  * This abstract class represents an "important" state. Those kind of states
- * modify the scene by setting themself as the only content of the scene graph
- * and similarly setting themself as the only state of the state stack.
+ * modify the scene by setting themselves as the only content of the scene graph
+ * and similarly setting themselves as the only state of the state stack.
  */
 public abstract class PrimaryState extends AbstractGenericState {
 
-    private ControllerFXML controller;
+    private final ControllerFXML controller;
 
     /**
      * Contructor of PrimaryState class.
@@ -23,6 +23,7 @@ public abstract class PrimaryState extends AbstractGenericState {
      *          the initialized controller passed by subclasses.
      */
     public PrimaryState(final ControllerFXML controller) {
+        super();
         this.controller = controller;
     }
 

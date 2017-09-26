@@ -19,7 +19,7 @@ import view.ViewManagerImpl;
 public class PauseState extends WindowState {
 
     private static final String PAUSE_ID = "PAUSE";
-    private List<Observer> pauseObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
+    private final List<Observer> pauseObservers = new ArrayList<>(Arrays.asList(new KeyObserver(), new ButtonObserver()));
 
     /**
      * Constructor used to properly set the {@link ControllerFXML} variable used in {@link WindowState}.
