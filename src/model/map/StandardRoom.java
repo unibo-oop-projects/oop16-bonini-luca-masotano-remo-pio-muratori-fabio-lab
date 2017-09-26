@@ -1,6 +1,7 @@
 package model.map;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -22,37 +23,18 @@ public final class StandardRoom {
     private static final double WALL_THICKNESS = 50;
     private static final double DOOR_HEIGHT = 50;
     private static final double DOOR_WIDTH = 200;
-    private static final List<HitboxRectangle> DOORS = new ArrayList<HitboxRectangle>();
-    private static final List<HitboxRectangle> WALLS = new ArrayList<HitboxRectangle>();
-    private static final StandardRoom SR = new StandardRoom();
+    private static final List<HitboxRectangle> DOORS = new ArrayList<HitboxRectangle>(
+            Arrays.asList(new HitboxRectangle(WIDTH / 2 - DOOR_WIDTH / 2, 0, DOOR_WIDTH, DOOR_HEIGHT),
+                    new HitboxRectangle(WIDTH / 2 - DOOR_WIDTH / 2, HEIGHT - DOOR_HEIGHT, DOOR_WIDTH, DOOR_HEIGHT),
+                    new HitboxRectangle(0, HEIGHT / 2 - DOOR_WIDTH / 2, DOOR_HEIGHT, DOOR_WIDTH),
+                    new HitboxRectangle(WIDTH - DOOR_HEIGHT, HEIGHT / 2 - DOOR_WIDTH / 2, DOOR_HEIGHT, DOOR_WIDTH)));
+    private static final List<HitboxRectangle> WALLS = new ArrayList<HitboxRectangle>(
+            Arrays.asList(new HitboxRectangle(0, 0, WIDTH, WALL_THICKNESS),
+                    new HitboxRectangle(0, HEIGHT - WALL_THICKNESS, WIDTH, WALL_THICKNESS),
+                    new HitboxRectangle(0, 0, WALL_THICKNESS, HEIGHT),
+                    new HitboxRectangle(WIDTH - WALL_THICKNESS, 0, WALL_THICKNESS, HEIGHT)));
 
     private StandardRoom() {
-        /* North Door */
-        DOORS.add(new HitboxRectangle(WIDTH / 2 - DOOR_WIDTH / 2, 0, DOOR_WIDTH, DOOR_HEIGHT));
-        /* South Door */
-        DOORS.add(new HitboxRectangle(WIDTH / 2 - DOOR_WIDTH / 2, HEIGHT - DOOR_HEIGHT, DOOR_WIDTH, DOOR_HEIGHT));
-        /* West Door */
-        DOORS.add(new HitboxRectangle(0, HEIGHT / 2 - DOOR_WIDTH / 2, DOOR_HEIGHT, DOOR_WIDTH));
-        /* East Door */
-        DOORS.add(new HitboxRectangle(WIDTH - DOOR_HEIGHT, HEIGHT / 2 - DOOR_WIDTH / 2, DOOR_HEIGHT, DOOR_WIDTH));
-
-        /* North Wall */
-        WALLS.add(new HitboxRectangle(0, 0, WIDTH, WALL_THICKNESS));
-        /* South Wall */
-        WALLS.add(new HitboxRectangle(0, HEIGHT - WALL_THICKNESS, WIDTH, WALL_THICKNESS));
-        /* West Wall */
-        WALLS.add(new HitboxRectangle(0, 0, WALL_THICKNESS, HEIGHT));
-        /* East Wall */
-        WALLS.add(new HitboxRectangle(WIDTH - WALL_THICKNESS, 0, WALL_THICKNESS, HEIGHT));
-    }
-
-    /**
-     * Get the instance of this class.
-     * 
-     * @return The instance of this class.
-     */
-    public static StandardRoom getStandardRoom() {
-        return SR;
     }
 
     /**

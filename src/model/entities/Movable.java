@@ -27,6 +27,6 @@ public interface Movable extends Entity<HitboxCircle> {
      * 
      * @param delta The delta of time
      */
-    void move(final double delta);
+    void move(double delta);
 
 }
