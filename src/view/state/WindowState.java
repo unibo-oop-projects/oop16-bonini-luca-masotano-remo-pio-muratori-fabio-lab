@@ -23,7 +23,7 @@ public class WindowState extends AbstractGenericState {
     private final ControllerFXML controller;
 
     /**
-     * Contructor of WindowState class.
+     * Constructor of WindowState class.
      * 
      * @param controllerIdentifier
      *            Those kind of states can initialized {@link ControllerFXML} on
@@ -37,7 +37,7 @@ public class WindowState extends AbstractGenericState {
 
     @Override
     public void modifyScene(final SceneManager manager) {
-        FlowPane temp = new FlowPane();
+        final FlowPane temp = new FlowPane();
         temp.setId("darkGlassPane");
         temp.setAlignment(Pos.CENTER);
         temp.getChildren().add(this.controller.getRoot());

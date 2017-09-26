@@ -12,7 +12,7 @@ import controller.event.Event;
  */
 public class ObserverManagerImpl implements ObserverManager {
 
-    private List<Observer> observerList = new ArrayList<>();
+    private final List<Observer> observerList = new ArrayList<>();
 
     @Override
     public void notifyAll(final Event event) {

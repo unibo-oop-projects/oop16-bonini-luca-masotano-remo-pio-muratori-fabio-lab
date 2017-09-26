@@ -17,7 +17,7 @@ public abstract class AbstractGenericState implements ViewState {
     private final EventHandler<KeyEvent> genericKeyHandler;
 
     /**
-     * Contructor of AbstractGenericState class.
+     * Constructor of AbstractGenericState class.
      */
     protected AbstractGenericState() {
         this.genericKeyHandler = event -> {
