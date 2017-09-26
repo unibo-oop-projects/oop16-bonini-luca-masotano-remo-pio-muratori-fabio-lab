@@ -18,9 +18,9 @@ public final class Logger {
     }
 
     /**
-     * Returns the instance of Log.
+     * Returns the instance of Logger.
      * 
-     * @return Log
+     * @return Logger
      */
     public static Logger getLog() {
         return LOG;
