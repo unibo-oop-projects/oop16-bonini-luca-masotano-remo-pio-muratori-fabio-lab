@@ -3,9 +3,9 @@ package model;
 import java.util.Collection;
 
 import model.entities.Bullet;
-import model.entities.Player;
 import model.map.Map;
 import model.utils.Direction;
+import model.entities.Character;
 
 /**
  * 
@@ -32,7 +32,7 @@ public interface GameModel {
      * 
      * @return the player.
      */
-    Player getPlayer();
+    Character getPlayer();
 
     /**
      * Get a collection of bullets out of their range.

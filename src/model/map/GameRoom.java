@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.List;
 
 import model.entities.Enemy;
-import model.entities.Item;
+import model.entities.ItemImpl;
 import model.hitbox.HitboxRectangle;
 import model.utils.Direction;
 
@@ -25,7 +25,7 @@ public class GameRoom implements Serializable, Room {
     private List<Enemy> e;
     private final List<Direction> d;
     private final List<Integer> connections;
-    private final Collection<Item> items;
+    private final Collection<ItemImpl> items;
 
     /**
      * Constructs a new instance of GameRoom.
@@ -52,12 +52,12 @@ public class GameRoom implements Serializable, Room {
     }
 
     @Override
-    public void addAllItems(final Collection<Item> items) {
+    public void addAllItems(final Collection<ItemImpl> items) {
         this.items.addAll(items);
     }
 
     @Override
-    public Collection<Item> getAllItems() {
+    public Collection<ItemImpl> getAllItems() {
         return this.items;
     }
 

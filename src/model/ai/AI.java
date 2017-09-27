@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.Collection;
 
 import model.entities.Bullet;
+import model.hitbox.HitboxImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 
@@ -48,6 +49,6 @@ public interface AI extends Serializable {
      *            delta movement
      * @return character's new position
      */
-    Hitbox move(HitboxCircle h, double steps, double delta);
+    HitboxImpl move(HitboxCircle h, double steps, double delta);
 
 }

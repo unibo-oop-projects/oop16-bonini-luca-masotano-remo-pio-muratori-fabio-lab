@@ -12,7 +12,7 @@ import org.junit.Test;
 import model.GameModel;
 import model.GameModelImpl;
 import model.entities.CharacterType;
-import model.entities.Player;
+import model.entities.Character;
 import model.hitbox.HitboxCircle;
 import model.map.StandardRoom;
 import model.utils.Collisions;
@@ -72,7 +72,7 @@ public class TestCollision {
     @Test
     public void testBoundaryCollision() {
         final GameModel gm = new GameModelImpl(false);
-        final Player p = gm.getPlayer();
+        final Character p = gm.getPlayer();
         boolean go = true;
         double lastY;
         double lastX;

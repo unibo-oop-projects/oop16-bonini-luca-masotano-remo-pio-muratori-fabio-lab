@@ -11,13 +11,14 @@ import model.entities.CharacterType;
 import model.ai.StandardAI;
 import model.entities.Bullet;
 import model.entities.BulletType;
-import model.entities.Item;
+import model.entities.ItemImpl;
+import model.entities.Movable;
 import model.entities.ItemFactory;
-import model.entities.MovableEntity;
 import model.entities.Player;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
+import model.entities.Character;
 import model.map.Map;
 import model.map.MapImpl;
 import model.map.StandardRoom;
@@ -41,7 +42,7 @@ public final class GameModelImpl implements Serializable, GameModel {
      */
     private static final long serialVersionUID = 4683524972145592356L;
     private final Map m;
-    private final Player p;
+    private final Character p;
     private final Collection<Bullet> bulletsEnemy;
     private final Collection<Bullet> bulletsPlayer;
     private final Collection<Bullet> deadBulletsPlayer;
@@ -85,7 +86,7 @@ public final class GameModelImpl implements Serializable, GameModel {
 
         ModelVariables.setEnemies(this.m.getCurrentRoom().getEnemies());
 
-        /* Moving */
+        /* Move and collision with enemies */
         m.getCurrentRoom().getEnemies().forEach(t -> {
             t.move(delta);
             if (!Collisions.entityCollision(t, p).isEmpty()) {
@@ -100,7 +101,7 @@ public final class GameModelImpl implements Serializable, GameModel {
         p.move(delta);
         ModelVariables.setPlayerHitbox(p.getHitbox());
 
-        /**/
+        /* updating bullets */
         this.updateBullets(bulletsPlayer, delta);
         this.updateBullets(bulletsEnemy, delta);
 
@@ -135,10 +136,11 @@ public final class GameModelImpl implements Serializable, GameModel {
             return false;
         }).collect(Collectors.toList()));
 
-        final Collection<Item> c = new ArrayList<>();
+        /*removing items and enemy spawn*/
+        final Collection<ItemImpl> c = new ArrayList<>();
         m.getCurrentRoom().getEnemies().removeAll(m.getCurrentRoom().getEnemies().stream().filter(t -> {
             if (t.getLife() <= 0) {
-                final Optional<Item> o = ItemFactory.randomItemDrop(t.getHitbox());
+                final Optional<ItemImpl> o = ItemFactory.randomItemDrop(t.getHitbox());
                 if (!o.equals(Optional.empty())) {
                     c.add(o.get());
                 }
@@ -190,7 +192,7 @@ public final class GameModelImpl implements Serializable, GameModel {
     }
 
     @Override
-    public Player getPlayer() {
+    public Character getPlayer() {
         return p;
     }
 
@@ -248,7 +250,7 @@ public final class GameModelImpl implements Serializable, GameModel {
         deadBulletsPlayer.clear();
     }
 
-    private Collection<Direction> checkDoorCollision(final MovableEntity a) {
+    private Collection<Direction> checkDoorCollision(final Movable a) {
         final HitboxCircle c = a.getHitbox();
         final Collection<Direction> d = new ArrayList<>();
         final List<Direction> doors = m.getCurrentRoom().getDoors();

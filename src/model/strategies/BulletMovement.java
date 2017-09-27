@@ -1,6 +1,6 @@
 package model.strategies;
 
-import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.hitbox.HitboxCircle;
 
 /**
@@ -29,10 +29,10 @@ public class BulletMovement implements MovementStrategy {
     }
 
     @Override
-    public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
+    public HitboxImpl movement(final HitboxCircle h, final double steps, final double delta) {
         final double stepsx = steps * delta * Math.sin(angle * Math.PI / 180);
         final double stepsy = -steps * delta * Math.cos(angle * Math.PI / 180);
-        return new Hitbox(h.getX() + stepsx, h.getY() + stepsy);
+        return new HitboxImpl(h.getX() + stepsx, h.getY() + stepsy);
     }
 
 }

@@ -4,6 +4,7 @@ import java.util.Random;
 
 import model.ai.BossAI;
 import model.ai.StandardAI;
+import model.hitbox.HitboxImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.hitbox.HitboxRectangle;
@@ -46,7 +47,7 @@ public final class Enemies {
     private static Hitbox getRandomPosition() {
         final HitboxRectangle hr = StandardRoom.getRoomSpace();
         final Random r = new Random();
-        return new Hitbox(hr.getX() + r.nextDouble() * hr.getWidth(), hr.getY() + r.nextDouble() * hr.getHeight());
+        return new HitboxImpl(hr.getX() + r.nextDouble() * hr.getWidth(), hr.getY() + r.nextDouble() * hr.getHeight());
     }
 
     private static Enemy getTurret() {

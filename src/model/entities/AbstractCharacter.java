@@ -3,7 +3,7 @@ package model.entities;
 import java.util.Collection;
 
 import model.ai.AI;
-import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.hitbox.HitboxCircle;
 
 /**
@@ -71,7 +71,7 @@ public abstract class AbstractCharacter extends MovableEntity implements Charact
     }
 
     @Override
-    protected Hitbox performMove(final double delta) {
+    protected HitboxImpl performMove(final double delta) {
         ai.decide((int) this.getLife());
         return ai.move(super.getHitbox(), super.getSteps(), delta);
     }

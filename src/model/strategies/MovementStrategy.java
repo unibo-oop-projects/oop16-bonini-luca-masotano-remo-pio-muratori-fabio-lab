@@ -2,7 +2,7 @@ package model.strategies;
 
 import java.io.Serializable;
 
-import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.hitbox.HitboxCircle;
 
 /**
@@ -24,5 +24,5 @@ public interface MovementStrategy extends Serializable {
      *            The delta of time.
      * @return A new Hitbox of the position computed.
      */
-    Hitbox movement(HitboxCircle h, double steps, double delta);
+    HitboxImpl movement(HitboxCircle h, double steps, double delta);
 }

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.hitbox.HitboxCircle;
 
 /**
@@ -40,7 +40,7 @@ public class RandomMovement implements MovementStrategy {
     }
 
     @Override
-    public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
+    public HitboxImpl movement(final HitboxCircle h, final double steps, final double delta) {
         final Collection<Direction> c = new ArrayList<>();
         ModelVariables.getEnemies().forEach(t -> {
             if (!t.getHitbox().equals(h) || t.getHitbox().getX() != h.getX()) {

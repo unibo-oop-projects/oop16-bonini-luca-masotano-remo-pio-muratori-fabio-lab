@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.List;
 
 import model.entities.Enemy;
-import model.entities.Item;
+import model.entities.ItemImpl;
 import model.hitbox.HitboxRectangle;
 import model.utils.Direction;
 
@@ -21,14 +21,14 @@ public interface Room {
      * @param items
      *            A collection of Items to add to this room.
      */
-    void addAllItems(Collection<Item> items);
+    void addAllItems(Collection<ItemImpl> items);
 
     /**
      * Get the items contained in this room.
      * 
      * @return A collection of Item.
      */
-    Collection<Item> getAllItems();
+    Collection<ItemImpl> getAllItems();
 
     /**
      * Get the enemies contained in this room..

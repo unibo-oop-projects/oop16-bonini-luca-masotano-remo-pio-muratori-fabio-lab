@@ -12,10 +12,10 @@ import org.junit.Test;
 import model.GameModelImpl;
 import model.entities.Bullet;
 import model.entities.BulletType;
-import model.entities.Item;
+import model.entities.ItemImpl;
 import model.entities.ItemType;
-import model.entities.Player;
-import model.hitbox.Hitbox;
+import model.entities.Character;
+import model.hitbox.HitboxImpl;
 import model.map.StandardRoom;
 import model.utils.Direction;
 import model.GameModel;
@@ -103,7 +103,7 @@ public class TestPlayer {
     @Test
     public void testItemPickUp() {
         final GameModel gm = new GameModelImpl(false);
-        final Player p = gm.getPlayer();
+        final Character p = gm.getPlayer();
         final double life = p.getLife();
         final double fireRate = p.getFireRate();
         final double bulletDmg = BulletType.BULLET_PLAYER.getDamage();
@@ -113,7 +113,7 @@ public class TestPlayer {
         Bullet b;
 
         c.forEach(i -> {
-            p.pickUpItem(new Item(new Hitbox(0, 0), i));
+            p.pickUpItem(new ItemImpl(new HitboxImpl(0, 0), i));
         });
 
         for (int i = 0; i <= 1; i++) {
@@ -142,7 +142,7 @@ public class TestPlayer {
     @Test
     public void testDamage() {
         final GameModel gm = new GameModelImpl(false);
-        final Player p = gm.getPlayer();
+        final Character p = gm.getPlayer();
         final double life = p.getLife();
 
         p.takeDamage(1);

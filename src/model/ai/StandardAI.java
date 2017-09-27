@@ -3,6 +3,7 @@ package model.ai;
 import java.util.Collection;
 
 import model.entities.Bullet;
+import model.hitbox.HitboxImpl;
 import model.hitbox.Hitbox;
 import model.hitbox.HitboxCircle;
 import model.strategies.MovementStrategy;
@@ -45,7 +46,7 @@ public class StandardAI implements AI {
     }
 
     @Override
-    public Hitbox move(final HitboxCircle h, final double steps, final double delta) {
+    public HitboxImpl move(final HitboxCircle h, final double steps, final double delta) {
         return currentMS.movement(h, steps, delta);
     }
 

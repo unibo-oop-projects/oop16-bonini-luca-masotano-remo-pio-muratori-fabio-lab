@@ -1,6 +1,6 @@
 package model.entities;
 
-import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.hitbox.HitboxCircle;
 import model.strategies.MovementStrategy;
 
@@ -41,7 +41,7 @@ public class BulletImpl extends MovableEntity implements Bullet {
     }
 
     @Override
-    protected Hitbox performMove(final double delta) {
+    protected HitboxImpl performMove(final double delta) {
         range -= super.getSteps() * delta;
         return ms.movement(super.getHitbox(), super.getSteps(), delta);
     }

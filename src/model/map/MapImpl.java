@@ -10,6 +10,7 @@ import model.entities.Enemies;
 import model.entities.Enemy;
 import model.entities.CharacterType;
 import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.utils.Direction;
 
 /**
@@ -69,7 +70,7 @@ public class MapImpl implements Serializable, Map {
         final Random rdoors = new Random();
         final ArrayList<Enemy> e = new ArrayList<>();
         List<Direction> doors = new ArrayList<>();
-        final ArrayList<Hitbox> position = new ArrayList<>();
+        final ArrayList<HitboxImpl> position = new ArrayList<>();
         Direction d;
         int maxEnemies;
         final int maxEnemiesGeneratedPerRoom = 5;
@@ -78,7 +79,7 @@ public class MapImpl implements Serializable, Map {
         int roomCreated = 1;
 
         Room m = new GameRoom();
-        position.add(new Hitbox(0, 0));
+        position.add(new HitboxImpl(0, 0));
         gameMap.add(m);
 
         for (int i = 0; i < roomCreated; i++) {
@@ -139,16 +140,16 @@ public class MapImpl implements Serializable, Map {
         position.clear();
     }
 
-    private Hitbox positionOf(final Hitbox h, final Direction door) {
+    private HitboxImpl positionOf(final Hitbox h, final Direction door) {
         switch (door) {
         case UP:
-            return new Hitbox(h.getX(), h.getY() + 1);
+            return new HitboxImpl(h.getX(), h.getY() + 1);
         case DOWN:
-            return new Hitbox(h.getX(), h.getY() - 1);
+            return new HitboxImpl(h.getX(), h.getY() - 1);
         case LEFT:
-            return new Hitbox(h.getX() - 1, h.getY());
+            return new HitboxImpl(h.getX() - 1, h.getY());
         default: /* case RIGHT */
-            return new Hitbox(h.getX() + 1, h.getY());
+            return new HitboxImpl(h.getX() + 1, h.getY());
         }
     }
 

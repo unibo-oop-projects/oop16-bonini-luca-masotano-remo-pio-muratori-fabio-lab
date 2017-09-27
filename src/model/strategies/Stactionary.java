@@ -1,6 +1,6 @@
 package model.strategies;
 
-import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.hitbox.HitboxCircle;
 
 /**
@@ -17,7 +17,7 @@ public class Stactionary implements MovementStrategy {
     private static final long serialVersionUID = -6192760818860887347L;
 
     @Override
-    public Hitbox movement(final HitboxCircle h, final double steps, final double delta) {
+    public HitboxImpl movement(final HitboxCircle h, final double steps, final double delta) {
         return h;
     }
 

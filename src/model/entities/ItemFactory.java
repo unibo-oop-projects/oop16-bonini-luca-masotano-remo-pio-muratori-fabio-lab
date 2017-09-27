@@ -23,8 +23,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item
      * @return The Item heart.
      */
-    public static Item getHeartItem(final Hitbox h) {
-        return new Item(h, ItemType.HEART);
+    public static ItemImpl getHeartItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.HEART);
     }
 
     /**
@@ -34,8 +34,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item
      * @return The Item half heart.
      */
-    public static Item getHalfHeartItem(final Hitbox h) {
-        return new Item(h, ItemType.HALF_HEART);
+    public static ItemImpl getHalfHeartItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.HALF_HEART);
     }
 
     /**
@@ -45,8 +45,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item
      * @return The Item damage up.
      */
-    public static Item getDamageUpItem(final Hitbox h) {
-        return new Item(h, ItemType.DAMAGEUP);
+    public static ItemImpl getDamageUpItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.DAMAGEUP);
     }
 
     /**
@@ -56,8 +56,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item
      * @return The Item damage down.
      */
-    public static Item getDamageDownItem(final Hitbox h) {
-        return new Item(h, ItemType.DAMAGEDOWN);
+    public static ItemImpl getDamageDownItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.DAMAGEDOWN);
     }
 
     /**
@@ -67,8 +67,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item
      * @return The Item range up.
      */
-    public static Item getRangeUpItem(final Hitbox h) {
-        return new Item(h, ItemType.RANGEUP);
+    public static ItemImpl getRangeUpItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.RANGEUP);
     }
 
     /**
@@ -78,8 +78,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item
      * @return The Item range down.
      */
-    public static Item getRangeDownItem(final Hitbox h) {
-        return new Item(h, ItemType.RANGEDOWN);
+    public static ItemImpl getRangeDownItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.RANGEDOWN);
     }
 
     /**
@@ -89,8 +89,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item
      * @return The Item fire rate up.
      */
-    public static Item getFireRateUpItem(final Hitbox h) {
-        return new Item(h, ItemType.FIREUP);
+    public static ItemImpl getFireRateUpItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.FIREUP);
     }
 
     /**
@@ -100,8 +100,8 @@ public final class ItemFactory {
      *            The Hitbox of the Item.
      * @return The Item fire rate down.
      */
-    public static Item getFireRateDownItem(final Hitbox h) {
-        return new Item(h, ItemType.FIREDOWN);
+    public static ItemImpl getFireRateDownItem(final Hitbox h) {
+        return new ItemImpl(h, ItemType.FIREDOWN);
     }
 
     /**
@@ -111,7 +111,7 @@ public final class ItemFactory {
      * @return An Optional which contains the item dropped. An empty Optional is returned if
      *         no items are dropped.
      */
-    public static Optional<Item> randomItemDrop(final Hitbox h) {
+    public static Optional<ItemImpl> randomItemDrop(final Hitbox h) {
         final Random r = new Random();
         final int prob = r.nextInt(5);
 

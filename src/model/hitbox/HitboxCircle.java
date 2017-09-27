@@ -6,7 +6,7 @@ package model.hitbox;
  * This shape is used for collisions between entities.
  *
  */
-public class HitboxCircle extends Hitbox {
+public class HitboxCircle extends HitboxImpl {
 
     /**
      * A unique serial version identifier.

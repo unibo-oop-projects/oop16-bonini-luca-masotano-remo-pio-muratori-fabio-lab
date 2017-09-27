@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import model.hitbox.Hitbox;
+import model.hitbox.HitboxImpl;
 import model.hitbox.HitboxRectangle;
 import model.utils.Direction;
 
@@ -102,16 +103,16 @@ public final class StandardRoom {
         switch (d) {
         case UP:
             h = getDoor(Direction.DOWN);
-            return new Hitbox(h.getX() + (h.getWidth() / 2), h.getY() - h.getHeight());
+            return new HitboxImpl(h.getX() + (h.getWidth() / 2), h.getY() - h.getHeight());
         case DOWN:
             h = getDoor(Direction.UP);
-            return new Hitbox(h.getX() + (h.getWidth()) / 2, h.getY() + 2 * h.getHeight());
+            return new HitboxImpl(h.getX() + (h.getWidth()) / 2, h.getY() + 2 * h.getHeight());
         case LEFT:
             h = getDoor(Direction.RIGHT);
-            return new Hitbox(h.getX() - h.getWidth(), h.getY() + (h.getHeight()) / 2);
+            return new HitboxImpl(h.getX() - h.getWidth(), h.getY() + (h.getHeight()) / 2);
         case RIGHT:
             h = getDoor(Direction.LEFT);
-            return new Hitbox(h.getX() + 2 * h.getWidth(), h.getY() + (h.getHeight()) / 2);
+            return new HitboxImpl(h.getX() + 2 * h.getWidth(), h.getY() + (h.getHeight()) / 2);
         default:
             throw new IllegalArgumentException();
         }
