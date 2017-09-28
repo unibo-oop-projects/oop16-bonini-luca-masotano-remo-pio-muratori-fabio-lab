@@ -70,6 +70,10 @@ public class MapImpl implements Serializable, Map {
         final Random rdoors = new Random();
         final ArrayList<Enemy> e = new ArrayList<>();
         List<Direction> doors = new ArrayList<>();
+        /*
+         * A list of position to support the creation of rooms. Only in the
+         * generation process every room is associated with a position.
+         */
         final ArrayList<HitboxImpl> position = new ArrayList<>();
         Direction d;
         int maxEnemies;
@@ -82,6 +86,14 @@ public class MapImpl implements Serializable, Map {
         position.add(new HitboxImpl(0, 0));
         gameMap.add(m);
 
+        /*
+         * The algorithm keeps generating between 1 and 4 doors for every room
+         * created until it reach limitRoom or roomCreated. roomCreated is
+         * incremented every time a room is generated. Rooms are generated after
+         * the doors and only if the position where the room should be created
+         * is free. If no rooms can be generated the algorithm stops. limitRoom
+         * is only an upper-bound, the rooms created an be less than limitRoom.
+         */
         for (int i = 0; i < roomCreated; i++) {
             m = gameMap.get(i);
 
@@ -102,9 +114,10 @@ public class MapImpl implements Serializable, Map {
                 Room m2 = new GameRoom();
 
                 if (!m.getDoors().contains(d) && !position.contains(positionOf(h, d)) && roomCreated <= limitRoom) {
-                    // The actual room doesn't have this door yet and this
-                    // position is free
-                    // Generation of enemies
+                    /*
+                     * The actual room doesn't have this door yet and this
+                     * position is free Generation of enemies
+                     */
                     maxEnemies = 1 + renemies.nextInt(maxEnemiesGeneratedPerRoom);
                     for (int k = 0; k < maxEnemies; k++) {
                         e.add(Enemies.getEnemy(CharacterType.getRandomEnemy()));
@@ -120,8 +133,11 @@ public class MapImpl implements Serializable, Map {
                     e.clear();
 
                 } else if (!m.getDoors().contains(d) && position.contains(positionOf(h, d))) {
-                    // The actual room doesn't have this door yet and this
-                    // position is not free
+                    /*
+                     * The actual room doesn't have this door yet and this
+                     * position is not free. So the room that occupy this
+                     * position is connected with the actual room.
+                     */
                     m2 = gameMap.get(position.indexOf(positionOf(h, d)));
                     m.addDoors(d);
                     m.addConnection(gameMap.indexOf(m2));
