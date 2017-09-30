@@ -38,49 +38,31 @@ public class SceneManagerImpl implements SceneManager {
         stage.getScene().getStylesheets().add("stylesheets/style.css");
     }
 
-    /**
-     * Sets the principal scene graph content, everything else is removed from the
-     * scene graph, except the scene root.
-     * 
-     * @param firstLayer
-     *            the layer to set as first and only layer of the stack
-     */
+    @Override
     public void setStackHead(final Region firstLayer) {
         this.regionStack.clear();
-        this.regionStack.push(firstLayer);
         this.root.getChildren().removeAll(this.root.getChildren());
         this.pushLayer(firstLayer);
-        this.scaleRootContents();
     }
 
-    /**
-     * Add the specified Region to the scene graph. Since the scene graph root is a
-     * StackPane the specified Region will be added as a stack element.
-     * 
-     * Adding elements automatically scale them so that it will be rendered
-     * proportionally to the scene's sizes.
-     * 
-     * @param layer
-     *            the layer to be added to the stack
-     */
+    @Override
     public void pushLayer(final Region layer) {
-        this.regionStack.push(layer);
-        this.root.getChildren().add(layer);
-        this.scaleRootContents();
+        if (!this.regionStack.contains(layer)) {
+            this.regionStack.push(layer);
+            this.root.getChildren().add(layer);
+            this.scaleRootContents();
+        }
     }
 
-    /**
-     * Remove the element at the top of the StackPane collection.
-     */
+    @Override
     public void popLayer() {
-        this.root.getChildren().remove(this.regionStack.lastElement());
-        this.regionStack.pop();
+        if (!this.regionStack.isEmpty()) {
+            this.root.getChildren().remove(this.regionStack.lastElement());
+            this.regionStack.pop();
+        }
     }
 
-    /**
-     * Force the scene graph root to resize it's contents as well as adapting the
-     * window to the new resolution.
-     */
+    @Override
     public void scaleRootContents() {
         final Pair<Integer, Integer> res = ViewStaticUtilities.getSelectedResolution();
         this.root.setPrefSize(res.getX(), res.getY());

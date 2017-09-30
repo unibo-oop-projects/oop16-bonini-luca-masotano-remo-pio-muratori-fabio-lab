@@ -2,7 +2,6 @@ package view;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 import controller.Observer;
 import controller.event.Event;
@@ -28,9 +27,8 @@ public class ObserverManagerImpl implements ObserverManager {
 
     @Override
     public void removeObserver(final Observer obs) {
-        if (!this.observerList.contains(obs)) {
-            throw new NoSuchElementException();
+        if (this.observerList.contains(obs)) {
+            this.observerList.remove(obs);
         }
-        this.observerList.remove(obs);
     }
 }

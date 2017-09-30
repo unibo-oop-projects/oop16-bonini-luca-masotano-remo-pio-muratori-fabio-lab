@@ -9,8 +9,8 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.FlowPane;
 import util.SceneControllerLoaderProxy;
 import util.SceneControllerLoaderProxy.FxmlID;
-import view.ViewManagerImpl;
 import view.SceneManager;
+import view.ViewManagerImpl;
 import view.controller.ControllerFXML;
 
 /**
@@ -19,8 +19,6 @@ import view.controller.ControllerFXML;
  * current scene contents) and simply pushing themselves to the state stack.
  */
 public class WindowState extends AbstractGenericState {
-
-    private final ControllerFXML controller;
 
     /**
      * Constructor of WindowState class.
@@ -31,9 +29,8 @@ public class WindowState extends AbstractGenericState {
      *            {@link FxmlID} value
      */
     public WindowState(final FxmlID controllerIdentifier) {
-        super();
-        this.controller = SceneControllerLoaderProxy.get().getController(controllerIdentifier);
-        this.controller.openAnimation();
+        super(SceneControllerLoaderProxy.get().getController(controllerIdentifier));
+        super.getController().openAnimation();
     }
 
     @Override
@@ -41,7 +38,7 @@ public class WindowState extends AbstractGenericState {
         final FlowPane temp = new FlowPane();
         temp.setId("darkGlassPane");
         temp.setAlignment(Pos.CENTER);
-        temp.getChildren().add(this.controller.getRoot());
+        temp.getChildren().add(super.getController().getRoot());
         manager.pushLayer(temp);
     }
 
@@ -57,6 +54,6 @@ public class WindowState extends AbstractGenericState {
 
     @Override
     public void exitState() {
-        this.controller.closeAnimation(() -> ViewManagerImpl.get().popState());
+        super.getController().closeAnimation(() -> ViewManagerImpl.get().popState());
     }
 }

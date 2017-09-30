@@ -81,12 +81,10 @@ public class ViewManagerImpl extends Application implements ViewManager {
         this.sceneManager.popLayer();
     }
 
-
     @Override
     public void sendViewEvent(final Event event) {
         subject.notifyAll(event);
     }
-
 
     @Override
     public void receiveGameEvent(final String string) {
@@ -95,12 +93,10 @@ public class ViewManagerImpl extends Application implements ViewManager {
         }
     }
 
-
     @Override
     public void resizeScene() {
         this.sceneManager.scaleRootContents();
     }
-
 
     @Override
     public boolean isGameRunning() {

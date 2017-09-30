@@ -4,8 +4,9 @@ import java.util.List;
 import java.util.Stack;
 
 import controller.Observer;
+import util.SceneControllerLoaderProxy;
+import util.SceneControllerLoaderProxy.FxmlID;
 import view.SceneManager;
-import view.controller.ControllerFXML;
 
 /**
  * This abstract class represents an "important" state. Those kind of states
@@ -14,22 +15,19 @@ import view.controller.ControllerFXML;
  */
 public abstract class PrimaryState extends AbstractGenericState {
 
-    private final ControllerFXML controller;
-
     /**
      * Contructor of PrimaryState class.
      * 
-     * @param controller
-     *          the initialized controller passed by subclasses.
+     * @param controllerIdentifier
+     *            the indentifier of a controller passed by subclasses.
      */
-    public PrimaryState(final ControllerFXML controller) {
-        super();
-        this.controller = controller;
+    public PrimaryState(final FxmlID controllerIdentifier) {
+        super(SceneControllerLoaderProxy.get().getController(controllerIdentifier));
     }
 
     @Override
     public void modifyScene(final SceneManager manager) {
-        manager.setStackHead(this.controller.getRoot());
+        manager.setStackHead(super.getController().getRoot());
     }
 
     @Override

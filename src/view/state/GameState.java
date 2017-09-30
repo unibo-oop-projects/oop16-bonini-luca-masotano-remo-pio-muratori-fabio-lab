@@ -10,7 +10,6 @@ import controller.event.KeyEvent.KeyEventType;
 import controller.event.KeyEventImpl;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import util.SceneControllerLoaderProxy;
 import util.SceneControllerLoaderProxy.FxmlID;
 import view.ViewManagerImpl;
 import view.controller.ControllerFXML;
@@ -23,15 +22,17 @@ import view.util.StateFactoryImpl;
 public final class GameState extends PrimaryState {
 
     private static final String GAME_ID = "GAME";
-    private static GameSceneControllerImpl controller;
-    private final List<Observer> gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver()));
+    private GameSceneControllerImpl controller;
+    private final List<Observer> gameObservers;
 
     /**
      * Constructor used to properly set the {@link ControllerFXML} variable used in
      * {@link PrimaryState}.
      */
     public GameState() {
-        super(setController());
+        super(FxmlID.GAME);
+        gameObservers = new ArrayList<>(Arrays.asList(new KeyObserver()));
+        this.controller = (GameSceneControllerImpl) super.getController();
     }
 
     @Override
@@ -61,10 +62,5 @@ public final class GameState extends PrimaryState {
                 controller.resizeMap(false);
             }
         }
-    }
-
-    private static ControllerFXML setController() {
-        controller = (GameSceneControllerImpl) SceneControllerLoaderProxy.get().getController(FxmlID.GAME);
-        return controller;
     }
 }
