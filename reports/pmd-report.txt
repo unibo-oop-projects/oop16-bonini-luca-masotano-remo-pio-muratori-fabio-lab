@@ -1,0 +1,1 @@
+src/view/controller/GameSceneControllerImpl.java:24:	Avoid unused private methods such as 'initialize()'.
